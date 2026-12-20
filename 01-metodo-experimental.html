@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El método experimental · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="metodo-experimental">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 12</span><h1>El método experimental: replicación, bloqueo y aleatorización</h1><p class="lede">La panadería sospecha que la harina de fuerza da panes más altos. Si mira los panes de la semana, el de fuerza siempre salió del horno 1, el que más calienta, y no hay manera de saber si la altura viene de la harina o del horno. Si en cambio decide antes de hornear qué harina va en qué molde, y lo decide con un sorteo, la comparación queda limpia. Este capítulo fija el vocabulario de todo diseño (unidad, tratamiento, factor, nivel, respuesta, error experimental), clasifica las variables que intervienen y demuestra por qué los tres principios de Fisher, replicar, bloquear y aleatorizar, bastan para que una diferencia observada sea una diferencia causada.</p><p class="descargas"><a href="01-metodo-experimental.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Este curso trata de cómo planear un experimento para que los datos respondan la pregunta. El análisis está en <a href="https://aaramirez.github.io/mate-modelos-lineales/" target="_blank" rel="noopener">Modelos lineales</a>: la proyección, la prueba F y las comparaciones múltiples se usan aquí sin repetirlas. Lo nuevo es lo que pasa <i>antes</i> de tener datos: qué probar, en cuántas unidades, en qué orden y con qué agrupación.</p></div><div class="enunciado enunciado-observacion" id="dde01-panaderia"><p class="enunciado-t"><b>Observación 1.1</b> <span class="nombre">(La panadería)</span></p><p>El curso entero sigue a una panadería ficticia que quiere el pan más alto. Tiene <b>cuatro hornos</b> (el 1 calienta más y el 4 menos), tres harinas (<b>panadera</b>, la de siempre; <b>de fuerza</b>, con más proteína, e <b>integral</b>) y puede variar la levadura, la temperatura y el tiempo de fermentación. La respuesta es siempre la <b>altura del pan en centímetros</b>. Los datos son simulados con semilla fija (2026) por el programa <code>panaderia.py</code>, que la práctica de este capítulo instala; en este capítulo se simula además un caso pequeño: 3 harinas en 12 panes, con un horno que suma 2 cm a los primeros seis.</p></div></section>
+<section><h2>Observar frente a experimentar: por qué solo el experimento prueba causas</h2><div class="analogia"><b>Imagínalo así</b><p>Un vecino te dice que los panes de fuerza le salen más altos. Le preguntas cómo lo sabe y te cuenta que los hornea los domingos, cuando tiene tiempo y usa el horno grande, y que los de harina panadera los hace entre semana en el horno chico. Su observación es cierta, pero no dice nada sobre la harina: el domingo, el horno grande y la harina de fuerza vienen siempre juntos. Para saber qué hace la harina tendrías que hornear las dos el mismo día, en el mismo horno, y elegir tú cuál va primero.</p></div><div class="prose"><p>Un <b>estudio observacional</b> (<i>observational study</i>) registra lo que pasa sin intervenir: qué harina usó cada panadero y qué altura obtuvo. Un <b>experimento</b> (<i>experiment</i>) interviene: el investigador decide qué tratamiento recibe cada unidad y luego mide. En el estudio observacional, lo que decidió la harina (el día, el horno, la costumbre) también puede afectar la altura, y la comparación mezcla los dos efectos. En el experimento decide el investigador, y si decide con un sorteo, nada de lo que afecta a la altura pudo influir en la elección.</p></div><div class="enunciado enunciado-definicion" id="dde01-confusion"><p class="enunciado-t"><b>Definición 1.2</b> <span class="nombre">(confusión)</span></p><p>Dos factores están <b>confundidos</b> (<i>confounded</i>) en un conjunto de datos cuando sus niveles cambian juntos de tal manera que sus efectos sobre la respuesta no se pueden separar con esos datos. Una <b>variable de confusión</b> (<i>confounder</i>) es una variable que influye a la vez en qué tratamiento recibe una unidad y en su respuesta.</p></div><div class="prose"><p>En el ejemplo del vecino, el horno es una variable de confusión: va con la harina de fuerza y además sube el pan. Si la diferencia es de 2 cm, los datos son compatibles con «la harina sube 2 cm y el horno nada», con lo contrario y con cualquier reparto intermedio. Ningún análisis lo resuelve, porque la información no está en los datos: <b>el mejor análisis no salva un experimento mal planeado</b>.</p></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Dos diagramas. Estudio observacional: el horno grande influye en qué harina se usa y en la altura del pan, así que la asociación entre harina y altura mezcla los dos caminos. Experimento aleatorizado: un sorteo decide la harina, la flecha del horno a la harina queda tachada y el horno solo agrega ruido parejo a la altura." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-1-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-1-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-1-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-1-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="190.0" y="24.0" class="t t-b" text-anchor="middle">Estudio observacional</text>
+<text x="570.0" y="24.0" class="t t-b" text-anchor="middle">Experimento aleatorizado</text>
+<path d="M380.0 40.0 L380.0 290.0" style="stroke:var(--line);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<rect x="110.0" y="50.0" width="160.0" height="44.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="190.0" y="68.0" class="t t-s t-b" text-anchor="middle">horno grande</text>
+<text x="190.0" y="84.0" class="t t-s" text-anchor="middle">el panadero lo usa</text>
+<rect x="20.0" y="190.0" width="150.0" height="44.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="95.0" y="208.0" class="t t-s t-b" text-anchor="middle">harina de fuerza</text>
+<text x="95.0" y="224.0" class="t t-s" text-anchor="middle">(la que se ve)</text>
+<rect x="220.0" y="190.0" width="140.0" height="44.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="290.0" y="208.0" class="t t-s t-b" text-anchor="middle">altura del pan</text>
+<text x="290.0" y="224.0" class="t t-s" text-anchor="middle">la respuesta</text>
+<path d="M160.0 96.0 L110.0 186.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-1-m)"/>
+<path d="M220.0 96.0 L280.0 186.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-1-m)"/>
+<text x="105.0" y="140.0" class="t t-xs t-m" text-anchor="end">elige</text>
+<text x="268.0" y="140.0" class="t t-xs t-m" text-anchor="start">sube el pan</text>
+<path d="M172.0 212.0 L216.0 212.0" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:5 4" marker-end="url(#d01-1-mwarm)"/>
+<text x="194.0" y="204.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">?</text>
+<text x="190.0" y="266.0" class="t t-xs t-m" text-anchor="middle">la asociación mezcla los dos caminos:</text>
+<text x="190.0" y="280.0" class="t t-xs t-m" text-anchor="middle">harina y horno quedan confundidos</text>
+<rect x="400.0" y="50.0" width="150.0" height="44.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="475.0" y="68.0" class="t t-s t-b" text-anchor="middle">sorteo</text>
+<text x="475.0" y="84.0" class="t t-s" text-anchor="middle">semilla 2026</text>
+<rect x="600.0" y="50.0" width="140.0" height="44.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="670.0" y="68.0" class="t t-s t-b" text-anchor="middle">horno</text>
+<text x="670.0" y="84.0" class="t t-s" text-anchor="middle">calienta distinto</text>
+<rect x="400.0" y="190.0" width="150.0" height="44.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="475.0" y="208.0" class="t t-s t-b" text-anchor="middle">harina</text>
+<text x="475.0" y="224.0" class="t t-s" text-anchor="middle">la decide el sorteo</text>
+<rect x="600.0" y="190.0" width="140.0" height="44.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="670.0" y="208.0" class="t t-s t-b" text-anchor="middle">altura del pan</text>
+<text x="670.0" y="224.0" class="t t-s" text-anchor="middle">la respuesta</text>
+<path d="M475.0 96.0 L475.0 186.0" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#d01-1-maccent)"/>
+<path d="M552.0 212.0 L596.0 212.0" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#d01-1-mgood)"/>
+<path d="M670.0 96.0 L670.0 186.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-1-m)"/>
+<text x="678.0" y="145.0" class="t t-xs t-m" text-anchor="start">ruido parejo</text>
+<path d="M600.0 96.0 L540.0 186.0" style="stroke:var(--warm);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<text x="570.0" y="146.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">✕</text>
+<text x="570.0" y="266.0" class="t t-xs t-m" text-anchor="middle">el horno ya no decide la harina:</text>
+<text x="570.0" y="280.0" class="t t-xs t-m" text-anchor="middle">solo queda el camino harina → altura</text>
+</svg></div><figcaption><b>La cadena de la confusión.</b> A la izquierda, un estudio observacional: una caja «horno grande» con dos flechas, una hacia «harina de fuerza» (el panadero la usa ahí) y otra hacia «altura del pan» (el horno sube el pan); entre la harina y la altura, una flecha punteada con un signo de pregunta: la asociación que se ve mezcla los dos caminos. A la derecha, un experimento: un sorteo con semilla decide la harina, la flecha del horno hacia la harina está tachada y solo queda el camino directo harina → altura más la flecha horno → altura, que ahora es ruido parejo para las dos harinas.</figcaption></figure><div class="prose"><p>¿Y si el investigador decide, pero sin sorteo? Un panadero que asigna las harinas «a mano» suele seguir un orden, y ese orden casi siempre coincide con algo: el horno que se llena primero, la masa que reposó más. Hace falta que la regla que asigna sea independiente de todo lo demás, y el único procedimiento que lo garantiza sin conocer las variables de confusión es el azar.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Asigna tú las harinas a los panes y luego deja que el azar lo haga: mira cómo tu asignación se confunde con el horno y la aleatoria no</h3></div><p class="hint">Hay 12 moldes en fila: los seis primeros entran al horno que suma 2 cm y los seis últimos al otro. Haz clic en cada molde para elegir su harina (cuatro de cada una) o usa «La del panadero» (fuerza en los cuatro primeros). Al hornear, el laboratorio simula las alturas con semilla (fuerza 1,2 cm sobre panadera, integral 0,8 cm por debajo, ruido de 0,5 cm) y la lectura da la diferencia estimada fuerza − panadera y la parte que es horno. «Sortear 1000 veces» repite el experimento con asignaciones al azar y dibuja el histograma de las diferencias junto al de tu asignación: el del azar se centra en la verdad, 1,2 cm; el tuyo, donde haya caído tu sesgo.</p><style>
+[id="01-lab-1"] .e1a-mesa{display:grid;gap:6px}
+[id="01-lab-1"] .e1a-fila{display:grid;grid-template-columns:88px repeat(6,minmax(0,1fr));gap:6px;align-items:center}
+[id="01-lab-1"] .e1a-rot{font:600 .74rem var(--f-display);color:var(--muted);line-height:1.2}
+[id="01-lab-1"] .e1a-molde{min-height:46px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 .72rem var(--f-display);cursor:pointer;padding:2px;display:grid;place-items:center;line-height:1.1}
+[id="01-lab-1"] .e1a-molde span{display:block;font-weight:400;font-size:.66rem;color:var(--muted)}
+[id="01-lab-1"] .e1a-molde[data-h="panadera"]{background:var(--accent-soft);border-color:var(--accent)}
+[id="01-lab-1"] .e1a-molde[data-h="fuerza"]{background:var(--good-soft);border-color:var(--good)}
+[id="01-lab-1"] .e1a-molde[data-h="integral"]{background:var(--warm-soft);border-color:var(--warm)}
+[id="01-lab-1"] .e1a-caliente{border-left:4px solid var(--c-apl);padding-left:6px}
+[id="01-lab-1"] .e1a-frio{border-left:4px solid var(--c-enl);padding-left:6px}
+[id="01-lab-1"] canvas{max-width:720px;margin:0 auto;display:block}
+@media (max-width:520px){[id="01-lab-1"] .e1a-fila{grid-template-columns:52px repeat(6,minmax(0,1fr));gap:4px}[id="01-lab-1"] .e1a-molde{font-size:.62rem}}
+</style>
+<div class="e1a-mesa" role="group" aria-label="Doce moldes: seis en el horno que suma 2 cm y seis en el otro">
+  <div class="e1a-fila"><div class="e1a-rot e1a-caliente">Horno que suma 2 cm</div><div id="e1a-f1" style="display:contents"></div></div>
+  <div class="e1a-fila"><div class="e1a-rot e1a-frio">Horno sin efecto</div><div id="e1a-f2" style="display:contents"></div></div>
+</div>
+<p class="hint">Haz clic en un molde para cambiar su harina: panadera → fuerza → integral. Cada harina necesita exactamente cuatro moldes.</p>
+<div class="btns">
+  <button type="button" id="e1a-pan">La del panadero</button>
+  <button type="button" id="e1a-sort">Sortear una asignación</button>
+  <button type="button" class="primary" id="e1a-horn">Hornear una vez</button>
+  <button type="button" class="primary" id="e1a-mil">Sortear 1000 veces</button>
+</div>
+<div class="btns">
+  <button type="button" id="e1a-sem">Otra semilla</button>
+  <button type="button" id="e1a-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="e1a-cv" role="img" aria-label="Dos histogramas de la diferencia estimada fuerza menos panadera: el de 1000 asignaciones al azar, centrado en la verdad de 1,2 cm, y el de 1000 repeticiones de tu asignación, centrado donde la lleve el sesgo del horno; una línea vertical marca la verdad."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>1000 asignaciones al azar</span><span><i style="background:var(--warm)"></i>tu asignación, 1000 hornadas</span><span><i style="background:var(--ink)"></i>verdad: 1,2 cm</span></div>
+<div class="readout texto" id="e1a-out" aria-live="polite"></div></div><div class="prose"><p>La medicina aprendió esto a la fuerza: cuando el médico elegía quién recibía el tratamiento nuevo, los enfermos más graves recibían el más agresivo, y el tratamiento parecía peor de lo que era. El ensayo de la estreptomicina contra la tuberculosis del Medical Research Council británico (1948) asignó el tratamiento con números aleatorios en sobres cerrados y se cita como el primer <b>ensayo clínico aleatorizado</b> (<i>randomized controlled trial</i>) moderno. Los estudios observacionales pueden acercarse a conclusiones causales, pero solo suponiendo que se midieron todas las variables de confusión; el experimento aleatorizado no necesita ese supuesto.</p></div></section>
+<section><h2>Experimentos comparativos y absolutos</h2><div class="prose"><p>No todo experimento compara. Un <b>experimento absoluto</b> (<i>absolute experiment</i>) busca el valor de una cantidad: la altura media del pan con la receta de siempre, la velocidad de la luz, la resistencia de un material. Un <b>experimento comparativo</b> (<i>comparative experiment</i>) busca la diferencia entre tratamientos: cuánto más alto sale el pan de fuerza que el de harina panadera.</p><p>Una medición absoluta arrastra todo sesgo del procedimiento: si el horno calienta de más, la «altura media de la receta de siempre» medida ahí vale solo para ese horno, y ninguna repetición lo corrige. Un experimento comparativo cancela el sesgo que afecta por igual a todos los tratamientos: si los dos panes salen del mismo horno caliente, su diferencia no tiene horno. Por eso los diseños de este curso son comparativos.</p><p>La cancelación exige que el sesgo afecte <i>por igual</i> a los tratamientos: si la harina de fuerza fue al horno caliente y la panadera al frío, el sesgo se suma a la diferencia. El bloqueo y la aleatorización son las dos maneras de que los tratamientos compartan las condiciones.</p></div></section>
+<section><h2>Unidad experimental, tratamiento, factor, nivel y respuesta</h2><div class="enunciado enunciado-definicion" id="dde01-vocabulario"><p class="enunciado-t"><b>Definición 1.3</b> <span class="nombre">(el vocabulario del experimento)</span></p><ul><li>Una <b>unidad experimental</b> (<i>experimental unit</i>) es la porción más pequeña de material a la que se le asigna un tratamiento de manera independiente.</li><li>Un <b>tratamiento</b> (<i>treatment</i>) es la condición que se aplica a una unidad: una receta completa.</li><li>Un <b>factor</b> (<i>factor</i>) es una variable que el investigador controla y cuyos valores definen los tratamientos; cada valor es un <b>nivel</b> (<i>level</i>).</li><li>La <b>respuesta</b> (<i>response</i>) es la medición que se toma en cada unidad para comparar los tratamientos.</li><li>Una <b>unidad observacional</b> (<i>observational unit</i>) es aquella en la que se mide la respuesta; puede coincidir con la unidad experimental o ser una parte de ella.</li></ul></div><div class="prose"><p>En la panadería, si cada pan se amasa por separado y la harina se elige pan por pan, la unidad experimental es el pan (su porción de masa), el factor es la harina, con tres niveles, el tratamiento es cada harina y la respuesta es la altura. Si la panadería prueba la harina y la levadura a la vez, hay dos factores; con 3 harinas y 3 dosis hay 9 tratamientos, uno por combinación. Un factor puede ser <b>cualitativo</b> (<i>qualitative</i>), como la harina, o <b>cuantitativo</b> (<i>quantitative</i>), como la levadura en gramos por kilo de harina, y esa distinción decidirá más adelante si se ajusta una curva (<a href="03-completamente-aleatorizado.html">cap. 3</a>) o una superficie (<a href="12-superficies-de-respuesta.html">cap. 12</a>).</p></div><div class="enunciado enunciado-ejemplo" id="dde01-ej-unidad"><p class="enunciado-t"><b>Ejemplo 1.4</b> <span class="nombre">(¿qué es la unidad?)</span></p><p>La panadería amasa una masa grande de harina de fuerza, la divide en cuatro panes y los hornea; luego hace lo mismo con la integral. Mide los ocho panes. Aunque haya ocho mediciones, el tratamiento se aplicó a <b>dos</b> masas: la unidad experimental es la masa, y los panes son unidades observacionales. Si la masa de fuerza quedó más húmeda por casualidad, sus cuatro panes lo heredan juntos, y la diferencia entre masas no se puede separar de la diferencia entre harinas. Hay una sola réplica por tratamiento, aunque haya cuatro panes.</p></div><div class="prose"><p>Tratar las unidades observacionales como réplicas es la <b>pseudorreplicación</b> (<i>pseudoreplication</i>): subestima el error, porque los panes de una misma masa se parecen más que dos masas, y las pruebas rechazan de más. El <a href="11-factores-aleatorios-y-parcelas-divididas.html">cap. 11</a> vuelve al tema con las parcelas divididas, que tienen dos tamaños de unidad: la hornada y la bandeja.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 305" role="img" aria-label="Anatomía de un experimento: el factor harina con tres niveles de color asigna un tratamiento a cada uno de seis panes, que son las unidades experimentales; una regla mide la altura de cada pan, la respuesta. A la derecha, un pan cortado en rebanadas: unidades observacionales que no son réplicas." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-2-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-2-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-2-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-2-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="250.0" y="22.0" class="t t-b" text-anchor="middle">factor: harina, con tres niveles</text>
+<rect x="70.0" y="34.0" width="120.0" height="32.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="130.0" y="55.0" class="t t-s t-b" text-anchor="middle">panadera</text>
+<rect x="210.0" y="34.0" width="120.0" height="32.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="270.0" y="55.0" class="t t-s t-b" text-anchor="middle">fuerza</text>
+<rect x="350.0" y="34.0" width="120.0" height="32.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="410.0" y="55.0" class="t t-s t-b" text-anchor="middle">integral</text>
+<text x="250.0" y="96.0" class="t t-xs t-m" text-anchor="middle">cada pan recibe un nivel al azar (su color)</text>
+<path d="M40.0 214.0 L40.0 173.3 Q40.0 140.0 70.0 140.0 Q100.0 140.0 100.0 173.3 L100.0 214.0 Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="70.0" y="232.0" class="t t-xs t-m" text-anchor="middle">pan 1</text>
+<path d="M115.0 214.0 L115.0 177.7 Q115.0 148.0 145.0 148.0 Q175.0 148.0 175.0 177.7 L175.0 214.0 Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="145.0" y="232.0" class="t t-xs t-m" text-anchor="middle">pan 2</text>
+<path d="M190.0 214.0 L190.0 184.3 Q190.0 160.0 220.0 160.0 Q250.0 160.0 250.0 184.3 L250.0 214.0 Z" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="220.0" y="232.0" class="t t-xs t-m" text-anchor="middle">pan 3</text>
+<path d="M265.0 214.0 L265.0 177.7 Q265.0 148.0 295.0 148.0 Q325.0 148.0 325.0 177.7 L325.0 214.0 Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="295.0" y="232.0" class="t t-xs t-m" text-anchor="middle">pan 4</text>
+<path d="M340.0 214.0 L340.0 184.3 Q340.0 160.0 370.0 160.0 Q400.0 160.0 400.0 184.3 L400.0 214.0 Z" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="370.0" y="232.0" class="t t-xs t-m" text-anchor="middle">pan 5</text>
+<path d="M415.0 214.0 L415.0 171.1 Q415.0 136.0 445.0 136.0 Q475.0 136.0 475.0 171.1 L475.0 214.0 Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="445.0" y="232.0" class="t t-xs t-m" text-anchor="middle">pan 6</text>
+<text x="250.0" y="116.0" class="t t-s t-b" text-anchor="middle">unidades experimentales: los seis panes</text>
+<path d="M30.0 246.0 L480.0 246.0" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M70.0 214.0 L70.0 140.0" style="stroke:var(--c-red);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<path d="M145.0 214.0 L145.0 148.0" style="stroke:var(--c-red);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<path d="M220.0 214.0 L220.0 160.0" style="stroke:var(--c-red);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<path d="M295.0 214.0 L295.0 148.0" style="stroke:var(--c-red);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<path d="M370.0 214.0 L370.0 160.0" style="stroke:var(--c-red);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<path d="M445.0 214.0 L445.0 136.0" style="stroke:var(--c-red);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<text x="255.0" y="266.0" class="t t-s" text-anchor="middle" style="fill:var(--c-red)">respuesta: la altura de cada pan, en cm (la regla)</text>
+<text x="255.0" y="290.0" class="t t-xs t-m" text-anchor="middle">tratamiento = un nivel del factor; con dos factores, una combinación de niveles</text>
+<rect x="520.0" y="40.0" width="225.0" height="250.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="632.0" y="62.0" class="t t-s t-b" text-anchor="middle">unidad observacional</text>
+<path d="M560.0 160.0 L560.0 121.5 Q560.0 90.0 630.0 90.0 Q700.0 90.0 700.0 121.5 L700.0 160.0 Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<path d="M588.0 100.0 L588.0 160.0" style="stroke:var(--good);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M616.0 100.0 L616.0 160.0" style="stroke:var(--good);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M644.0 100.0 L644.0 160.0" style="stroke:var(--good);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<path d="M672.0 100.0 L672.0 160.0" style="stroke:var(--good);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<text x="632.0" y="182.0" class="t t-xs t-m" text-anchor="middle">un pan cortado en 5 rebanadas:</text>
+<text x="632.0" y="198.0" class="t t-xs t-m" text-anchor="middle">se mide cada rebanada, pero el</text>
+<text x="632.0" y="214.0" class="t t-xs t-m" text-anchor="middle">tratamiento se asignó al pan entero</text>
+<text x="632.0" y="244.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">las rebanadas no son réplicas</text>
+<text x="632.0" y="262.0" class="t t-xs t-m" text-anchor="middle">(pseudorreplicación)</text>
+</svg></div><figcaption><b>La anatomía de un experimento.</b> En el centro, una fila de seis panes (las unidades experimentales). Arriba, el factor «harina» con sus tres niveles en tres colores (panadera azul, fuerza verde, integral rojo); cada pan lleva el color del nivel que le tocó en el sorteo. Abajo, una regla mide la altura de cada pan: la respuesta. A la derecha, el recuadro de la unidad observacional: un pan cortado en rebanadas, con la advertencia de que las rebanadas no son réplicas.</figcaption></figure></section>
+<section><h2>El error experimental y sus fuentes</h2><div class="prose"><p>Dos panes hechos con la misma harina, la misma receta y el mismo horno no miden lo mismo. La diferencia entre unidades tratadas igual es el <b>error experimental</b> (<i>experimental error</i>), y no es una equivocación: es la variación natural que todo experimento tiene.</p></div><div class="enunciado enunciado-definicion" id="dde01-error"><p class="enunciado-t"><b>Definición 1.5</b> <span class="nombre">(error experimental)</span></p><p>El <b>error experimental</b> es la variación entre las respuestas de unidades experimentales que recibieron el mismo tratamiento. Su varianza, <span class="math">\sigma^2</span>, es la escala con la que se juzga si una diferencia entre tratamientos es grande.</p></div><div class="prose"><p>Sus fuentes, en la panadería, son cinco: la variación inherente de las unidades (cada masa tiene su humedad); la falta de uniformidad en la conducción (un pan se amasó un minuto más, otro quedó junto a la puerta del horno); el error de medición; las variables perturbadoras no controladas (la humedad del día), y la interacción entre unidad y tratamiento (una masa húmeda puede favorecer más a la integral que a la de fuerza).</p><p>El error experimental es el enemigo, porque tapa las diferencias, y es la vara de medir, porque sin una estimación de <span class="math">\sigma^2</span> no se puede decir si una diferencia es mayor que la que produce el azar. Los tres principios de la última sección atienden los dos papeles: la replicación estima <span class="math">\sigma^2</span>, el bloqueo lo achica y la aleatorización garantiza que la estimación sea honesta.</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 292" role="img" aria-label="Árbol de las fuentes del error experimental: unidades, conducción del experimento, medición, variables perturbadoras e interacción unidad por tratamiento, cada una con lo que la controla." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-3-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-3-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-3-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-3-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="190.0" y="14.0" width="380.0" height="46.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="380.0" y="34.0" class="t t-b" text-anchor="middle">error experimental</text>
+<text x="380.0" y="51.0" class="t t-xs t-m" text-anchor="middle">variación entre panes que recibieron el mismo tratamiento</text>
+<path d="M380.0 60.0 L82.0 108.0" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#d01-3-m)"/>
+<rect x="12.0" y="112.0" width="140.0" height="66.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="82.0" y="130.0" class="t t-s t-b" text-anchor="middle">unidades</text>
+<text x="82.0" y="146.0" class="t t-s" text-anchor="middle">cada masa tiene</text>
+<text x="82.0" y="160.0" class="t t-s" text-anchor="middle">su humedad</text>
+<path d="M82.0 180.0 L82.0 206.0" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<rect x="18.0" y="208.0" width="128.0" height="40.0" rx="6" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="82.0" y="224.0" class="t t-xs t-m" text-anchor="middle">lo controla:</text>
+<text x="82.0" y="239.0" class="t t-xs" text-anchor="middle">técnica uniforme</text>
+<path d="M380.0 60.0 L231.0 108.0" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#d01-3-m)"/>
+<rect x="161.0" y="112.0" width="140.0" height="66.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="231.0" y="130.0" class="t t-s t-b" text-anchor="middle">conducción</text>
+<text x="231.0" y="146.0" class="t t-s" text-anchor="middle">amasado, lugar</text>
+<text x="231.0" y="160.0" class="t t-s" text-anchor="middle">en el horno</text>
+<path d="M231.0 180.0 L231.0 206.0" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<rect x="167.0" y="208.0" width="128.0" height="40.0" rx="6" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="231.0" y="224.0" class="t t-xs t-m" text-anchor="middle">lo controla:</text>
+<text x="231.0" y="239.0" class="t t-xs" text-anchor="middle">protocolo fijo</text>
+<path d="M380.0 60.0 L380.0 108.0" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#d01-3-m)"/>
+<rect x="310.0" y="112.0" width="140.0" height="66.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="380.0" y="130.0" class="t t-s t-b" text-anchor="middle">medición</text>
+<text x="380.0" y="146.0" class="t t-s" text-anchor="middle">la regla,</text>
+<text x="380.0" y="160.0" class="t t-s" text-anchor="middle">quién mide</text>
+<path d="M380.0 180.0 L380.0 206.0" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<rect x="316.0" y="208.0" width="128.0" height="40.0" rx="6" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="380.0" y="224.0" class="t t-xs t-m" text-anchor="middle">lo controla:</text>
+<text x="380.0" y="239.0" class="t t-xs" text-anchor="middle">protocolo de medida</text>
+<path d="M380.0 60.0 L529.0 108.0" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#d01-3-m)"/>
+<rect x="459.0" y="112.0" width="140.0" height="66.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="529.0" y="130.0" class="t t-s t-b" text-anchor="middle">perturbadoras</text>
+<text x="529.0" y="146.0" class="t t-s" text-anchor="middle">humedad del día,</text>
+<text x="529.0" y="160.0" class="t t-s" text-anchor="middle">temperatura cocina</text>
+<path d="M529.0 180.0 L529.0 206.0" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<rect x="465.0" y="208.0" width="128.0" height="40.0" rx="6" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="529.0" y="224.0" class="t t-xs t-m" text-anchor="middle">lo controla:</text>
+<text x="529.0" y="239.0" class="t t-xs" text-anchor="middle">bloquear o aleatorizar</text>
+<path d="M380.0 60.0 L678.0 108.0" style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#d01-3-m)"/>
+<rect x="608.0" y="112.0" width="140.0" height="66.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="678.0" y="130.0" class="t t-s t-b" text-anchor="middle">interacción</text>
+<text x="678.0" y="146.0" class="t t-s" text-anchor="middle">unidad × tratamiento</text>
+<text x="678.0" y="160.0" class="t t-s" text-anchor="middle">(masa × harina)</text>
+<path d="M678.0 180.0 L678.0 206.0" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<rect x="614.0" y="208.0" width="128.0" height="40.0" rx="6" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="678.0" y="224.0" class="t t-xs t-m" text-anchor="middle">lo controla:</text>
+<text x="678.0" y="239.0" class="t t-xs" text-anchor="middle">aleatorizar y replicar</text>
+<text x="380.0" y="278.0" class="t t-s t-b" text-anchor="middle">replicar estima σ² · bloquear lo achica · aleatorizar hace honesta la estimación</text>
+</svg></div><figcaption><b>De dónde sale el error experimental.</b> Un árbol con la raíz «variación entre panes tratados igual» y cinco ramas: unidades (la masa), conducción (amasado, posición en el horno), medición (regla, quien mide), perturbadoras (humedad del día, temperatura de la cocina) e interacción unidad × tratamiento. Al pie de cada rama, en gris, qué la controla: técnica uniforme, protocolo de medición, bloqueo y aleatorización.</figcaption></figure><div class="enunciado enunciado-proposicion" id="dde01-var-dif"><p class="enunciado-t"><b>Proposición 1.6</b> <span class="nombre">(la varianza de la diferencia de medias)</span></p><p>Si cada tratamiento se aplica a <span class="math">r</span> unidades y las respuestas son <span class="math">y_{ij}=\mu+\tau_i+\varepsilon_{ij}</span>, con errores independientes de media cero y varianza <span class="math">\sigma^2</span>, la diferencia de medias de dos tratamientos <span class="math">i\neq k</span> cumple</p><div class="math-display" id="eq:dde01-var">E(\bar y_{i\cdot}-\bar y_{k\cdot})=\tau_i-\tau_k,\qquad \operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{2\sigma^2}{r}.\tag{1.1}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde01-var-dif">Proposición 1.6</a></summary><p>La media del tratamiento <span class="math">i</span> es <span class="math">\bar y_{i\cdot}=\mu+\tau_i+\bar\varepsilon_{i\cdot}</span>, con <span class="math">\bar\varepsilon_{i\cdot}=\frac1r\sum_{j=1}^r\varepsilon_{ij}</span>. Por linealidad, <span class="math">E\bar\varepsilon_{i\cdot}=0</span>, así que <span class="math">E\bar y_{i\cdot}=\mu+\tau_i</span> y la diferencia de esperanzas es <span class="math">\tau_i-\tau_k</span>. Por independencia, <span class="math">\operatorname{Var}\bar\varepsilon_{i\cdot}=\frac1{r^2}\sum_j\operatorname{Var}\varepsilon_{ij}=\frac{r\sigma^2}{r^2}=\frac{\sigma^2}r</span>. Las medias de dos tratamientos distintos usan errores distintos, que son independientes, así que la covarianza es cero y <span class="math">\operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{\sigma^2}r+\frac{\sigma^2}r=\frac{2\sigma^2}r</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La consecuencia práctica está en la raíz: el error estándar de la diferencia es <span class="math">\sigma\sqrt{2/r}</span>, así que <b>para reducir a la mitad el ancho del intervalo hay que cuadruplicar las réplicas</b>. Con <span class="math">\sigma=0{,}5</span> cm y 4 panes por harina, el error estándar es <span class="math">0{,}354</span> cm y el intervalo del 95 % para la diferencia, que usa <span class="math">t_{9;0{,}025}=2{,}262</span> (12 panes menos 3 medias), mide unos <span class="math">\pm0{,}80</span> cm. Con 16 panes por harina, <span class="math">t_{45;0{,}025}=2{,}014</span> y el intervalo baja a <span class="math">\pm0{,}36</span> cm. El <a href="03-completamente-aleatorizado.html">cap. 3</a> convierte esa cuenta en un cálculo de tamaño de muestra con la F no central.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve el número de réplicas y mira cómo se angosta el intervalo de la diferencia entre dos harinas</h3></div><p class="hint">El laboratorio simula, con semilla, 20 experimentos completos de fuerza contra panadera (diferencia verdadera 1,2 cm, <span class="math">\sigma</span> ajustable) con <span class="math">r</span> panes por harina, y dibuja los 20 intervalos del 95 % alrededor de la línea de la verdad. Mueve <span class="math">r</span> de 2 a 40 y <span class="math">\sigma</span> de 0,2 a 1,5 cm. La lectura da el error estándar teórico <span class="math">\sigma\sqrt{2/r}</span>, el ancho medio de los intervalos simulados, cuántos de los 20 contienen la verdad y cuántos excluyen el cero (es decir, cuántos detectan la diferencia). Busca el <span class="math">r</span> con el que el intervalo mide la mitad que con <span class="math">r=4</span>.</p><style>
+[id="01-lab-2"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Panes por harina, r = <output id="e1b-r-o"></output><input id="e1b-r" type="range" min="2" max="40" step="1" value="4"></label>
+  <label class="ctl">Desviación del error, σ = <output id="e1b-s-o"></output> cm<input id="e1b-s" type="range" min="0.2" max="1.5" step="0.05" value="0.5"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e1b-sem">Otra semilla</button>
+  <button type="button" id="e1b-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e1b-r4">r = 4</button>
+  <button type="button" id="e1b-r16">r = 16</button>
+</div>
+<canvas id="e1b-cv" role="img" aria-label="Veinte intervalos de confianza del 95 por ciento para la diferencia fuerza menos panadera, uno por experimento simulado, apilados de arriba abajo; una línea vertical marca la verdad de 1,2 cm y otra el cero. Los intervalos que no contienen la verdad van en rojo. Al subir el número de panes, todos se angostan."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>intervalo que contiene la verdad</span><span><i style="background:var(--warm)"></i>intervalo que la pierde</span><span><i style="background:var(--ink)"></i>verdad 1,2 cm</span><span><i style="background:var(--muted)"></i>cero</span></div>
+<div class="readout texto" id="e1b-out" aria-live="polite"></div></div><div class="prose"><p>Una variable perturbadora que no se controla no desaparece: se mete en el error. Si los panes se hornean a lo largo de cuatro días y la humedad cambia de un día a otro, la variación entre días se suma a la variación entre panes, y el <span class="math">\sigma^2</span> que se estima es más grande que el que habría con humedad fija. El tercer laboratorio lo muestra con números.</p></div><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una variable perturbadora oculta, la humedad del día: sube su efecto y mira cómo infla el error experimental si no se controla y cómo desaparece si se bloquea</h3></div><p class="hint">Se hornean 12 panes en cuatro días, uno de cada harina por día. Cada día tiene una humedad distinta que suma o resta altura; el deslizador fija cuánto (la desviación del efecto del día, de 0 a 1,5 cm). El laboratorio simula con semilla y analiza los mismos datos de dos maneras: ignorando el día (el día se va al error) y con el día como bloque (el día se resta antes de comparar). Las barras comparan el cuadrado medio del error de los dos análisis con la <span class="math">\sigma^2</span> verdadera, y la lectura da la F de las harinas en cada caso. Con el efecto del día en cero, los dos análisis coinciden; súbelo y mira cómo el análisis que ignora el día pierde la diferencia entre harinas.</p><style>
+[id="01-lab-3"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Efecto de la humedad del día (desviación) = <output id="e1c-d-o"></output> cm<input id="e1c-d" type="range" min="0" max="1.5" step="0.05" value="0.8"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e1c-sem">Otra semilla</button>
+  <button type="button" id="e1c-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e1c-cero">Sin humedad</button>
+</div>
+<canvas id="e1c-cv1" role="img" aria-label="Las alturas de los 12 panes por día, de 1 a 4, con un punto de color por harina; cuando el efecto de la humedad crece, los tres panes de cada día suben o bajan juntos."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>panadera</span><span><i style="background:var(--good)"></i>fuerza</span><span><i style="background:var(--warm)"></i>integral</span></div>
+<canvas id="e1c-cv2" role="img" aria-label="Tres barras horizontales: el cuadrado medio del error si se ignora el día, el cuadrado medio del error si el día se usa como bloque y la varianza verdadera del error. La primera crece con la humedad; las otras dos no."></canvas>
+<div class="readout texto" id="e1c-out" aria-live="polite"></div></div></section>
+<section><h2>Clasificación de las variables: de respuesta, de tratamiento, de bloqueo y perturbadoras</h2><div class="prose"><p>Todo lo que puede cambiar en un experimento cae en una de cuatro clases, y el diseño consiste en decidir qué hacer con cada una.</p></div><div class="enunciado enunciado-definicion" id="dde01-variables"><p class="enunciado-t"><b>Definición 1.7</b> <span class="nombre">(clases de variables)</span></p><ul><li>Una <b>variable de respuesta</b> (<i>response variable</i>) es la que se mide para comparar los tratamientos.</li><li>Una <b>variable de tratamiento</b> (<i>treatment variable</i>), o factor de diseño, es la que el investigador fija a propósito para estudiar su efecto.</li><li>Una <b>variable de bloqueo</b> (<i>blocking variable</i>) es una fuente de variación conocida que no interesa estudiar pero que se puede medir o controlar, y que se usa para agrupar unidades parecidas.</li><li>Una <b>variable perturbadora</b> (<i>nuisance variable</i>) es una fuente de variación que no interesa y que no se controla: o no se conoce, o no se puede fijar ni agrupar.</li></ul></div><div class="prose"><p>Una misma variable puede cambiar de clase según el propósito. La temperatura del horno es una variable de tratamiento en el <a href="07-factoriales-de-dos-y-tres-factores.html">cap. 7</a>, donde se estudia su efecto; es una variable de bloqueo si la panadería solo quiere comparar harinas y usa los cuatro hornos como cuatro grupos, y es una perturbadora si nadie la registra. La clasificación es una decisión del diseño, no una propiedad de la variable.</p></div><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 362" role="img" aria-label="Cuatro cajas: respuesta, que se mide (altura del pan); tratamiento, que se fija a propósito (harina, levadura); bloqueo, que se agrupa (horno, día, panadero); perturbadora, que se deja al azar (humedad no medida, orden de horneado). Una nota recuerda que una variable como la temperatura cambia de clase según la pregunta." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-4-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-4-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-4-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-4-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="20.0" y="20.0" width="350.0" height="130.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="195.0" y="46.0" class="t t-b" text-anchor="middle" style="fill:var(--c-red)">RESPUESTA</text>
+<text x="195.0" y="66.0" class="t t-s t-b" text-anchor="middle">se mide en cada unidad</text>
+<text x="195.0" y="96.0" class="t t-s" text-anchor="middle">altura del pan</text>
+<text x="195.0" y="114.0" class="t t-s" text-anchor="middle">volumen, peso al salir</text>
+<rect x="390.0" y="20.0" width="350.0" height="130.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="565.0" y="46.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">TRATAMIENTO</text>
+<text x="565.0" y="66.0" class="t t-s t-b" text-anchor="middle">se fija a propósito</text>
+<text x="565.0" y="96.0" class="t t-s" text-anchor="middle">harina, dosis de levadura</text>
+<text x="565.0" y="114.0" class="t t-s" text-anchor="middle">temperatura (si se estudia)</text>
+<rect x="20.0" y="170.0" width="350.0" height="130.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="195.0" y="196.0" class="t t-b" text-anchor="middle" style="fill:var(--c-fis)">BLOQUEO</text>
+<text x="195.0" y="216.0" class="t t-s t-b" text-anchor="middle">se agrupa y se compara dentro</text>
+<text x="195.0" y="246.0" class="t t-s" text-anchor="middle">horno, día de horneado</text>
+<text x="195.0" y="264.0" class="t t-s" text-anchor="middle">panadero que amasa</text>
+<rect x="390.0" y="170.0" width="350.0" height="130.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="565.0" y="196.0" class="t t-b" text-anchor="middle" style="fill:var(--c-tra)">PERTURBADORA</text>
+<text x="565.0" y="216.0" class="t t-s t-b" text-anchor="middle">se deja al azar</text>
+<text x="565.0" y="246.0" class="t t-s" text-anchor="middle">humedad no medida, orden</text>
+<text x="565.0" y="264.0" class="t t-s" text-anchor="middle">de horneado, temperatura cocina</text>
+<rect x="170.0" y="304.0" width="420.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="380.0" y="323.0" class="t t-xs" text-anchor="middle">la temperatura del horno puede ser tratamiento, bloqueo o perturbadora</text>
+<text x="380.0" y="352.0" class="t t-s t-m" text-anchor="middle">la clase depende de la pregunta, no de la variable</text>
+</svg></div><figcaption><b>Cuatro clases de variables y qué se hace con cada una.</b> Cuatro cajas en una cuadrícula de 2 × 2. Respuesta (altura del pan, volumen): se mide. Tratamiento (harina, levadura, temperatura cuando se estudia): se fija a propósito. Bloqueo (horno, día, panadero que amasa): se agrupa y se compara dentro de cada grupo. Perturbadora (humedad no medida, orden de horneado, temperatura de la cocina): se aleatoriza para que se vuelva ruido parejo. Una flecha cruzada recuerda que una variable puede pasar de una caja a otra según la pregunta.</figcaption></figure><div class="prose"><p>Para cada clase hay una acción. La respuesta se mide con un protocolo fijo. Los tratamientos se asignan con un plan. Las variables de bloqueo se usan para formar grupos homogéneos dentro de los cuales se comparan los tratamientos (<a href="04-bloques-completos-al-azar.html">cap. 4</a> con una variable, <a href="05-cuadrados-latinos.html">cap. 5</a> con dos). Y las perturbadoras se dejan al azar: como no se pueden controlar, se garantiza al menos que no favorezcan sistemáticamente a ningún tratamiento.</p></div><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clasifica las variables: arrastra cada variable de la panadería (harina, horno, humedad, altura del pan…) a respuesta, tratamiento, bloqueo o perturbadora y mira la explicación de cada caso</h3></div><p class="hint">Hay doce tarjetas con variables de la panadería y cuatro cajas. Arrastra cada tarjeta a su caja, o haz clic en la tarjeta y luego en la caja (sirve también con el dedo en el celular). Las tarjetas se colocan sin decir si acertaste; «Comprobar» pinta cada una de verde o de rojo y la lectura explica cada caso, incluidas las que dependen de la pregunta (la temperatura, el panadero). Lleva la cuenta de aciertos.</p><style>
+[id="01-lab-4"] .e1d-bandeja{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:8px;border:1px dashed var(--line);border-radius:10px;background:var(--paper)}
+[id="01-lab-4"] .e1d-cajas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+[id="01-lab-4"] .e1d-caja{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:96px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:6px}
+[id="01-lab-4"] .e1d-caja h4{margin:0;font:700 .8rem var(--f-display);letter-spacing:.04em}
+[id="01-lab-4"] .e1d-caja .e1d-dentro{display:flex;flex-wrap:wrap;gap:6px}
+[id="01-lab-4"] .e1d-caja[data-c="respuesta"]{border-color:var(--c-red)} [id="01-lab-4"] .e1d-caja[data-c="respuesta"] h4{color:var(--c-red)}
+[id="01-lab-4"] .e1d-caja[data-c="tratamiento"]{border-color:var(--good)} [id="01-lab-4"] .e1d-caja[data-c="tratamiento"] h4{color:var(--good)}
+[id="01-lab-4"] .e1d-caja[data-c="bloqueo"]{border-color:var(--c-fis)} [id="01-lab-4"] .e1d-caja[data-c="bloqueo"] h4{color:var(--c-fis)}
+[id="01-lab-4"] .e1d-caja[data-c="perturbadora"]{border-color:var(--c-tra)} [id="01-lab-4"] .e1d-caja[data-c="perturbadora"] h4{color:var(--c-tra)}
+[id="01-lab-4"] .e1d-caja.e1d-meta{box-shadow:0 0 0 3px var(--accent-soft)}
+[id="01-lab-4"] .e1d-tarjeta{font:600 .78rem var(--f-display);padding:6px 10px;border-radius:16px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);cursor:grab;touch-action:none;user-select:none}
+[id="01-lab-4"] .e1d-tarjeta[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="01-lab-4"] .e1d-tarjeta.e1d-bien{border-color:var(--good);background:var(--good-soft)}
+[id="01-lab-4"] .e1d-tarjeta.e1d-mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="01-lab-4"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<p class="hint">Arrastra cada tarjeta a su caja, o toca la tarjeta y después la caja. Para devolver una tarjeta, tócala y toca la bandeja.</p>
+<div class="e1d-bandeja" id="e1d-bandeja" aria-label="Bandeja de tarjetas sin clasificar"></div>
+<div class="e1d-cajas">
+  <div class="e1d-caja" data-c="respuesta" role="button" tabindex="0" aria-label="Caja: variable de respuesta"><h4>RESPUESTA · se mide</h4><div class="e1d-dentro"></div></div>
+  <div class="e1d-caja" data-c="tratamiento" role="button" tabindex="0" aria-label="Caja: variable de tratamiento"><h4>TRATAMIENTO · se fija a propósito</h4><div class="e1d-dentro"></div></div>
+  <div class="e1d-caja" data-c="bloqueo" role="button" tabindex="0" aria-label="Caja: variable de bloqueo"><h4>BLOQUEO · se agrupa</h4><div class="e1d-dentro"></div></div>
+  <div class="e1d-caja" data-c="perturbadora" role="button" tabindex="0" aria-label="Caja: variable perturbadora"><h4>PERTURBADORA · se aleatoriza</h4><div class="e1d-dentro"></div></div>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e1d-comp">Comprobar</button>
+  <button type="button" id="e1d-otra">Empezar de nuevo</button>
+</div>
+<canvas id="e1d-cv" role="img" aria-label="Barras de aciertos por caja: cuántas tarjetas de cada clase quedaron bien clasificadas sobre el total de esa clase."></canvas>
+<div class="readout texto" id="e1d-out" aria-live="polite"></div></div></section>
+<section><h2>Diseño de experimentos y diseño de tratamientos</h2><div class="prose"><p>Planear un experimento tiene dos partes que conviene separar, porque se combinan con libertad.</p></div><div class="enunciado enunciado-definicion" id="dde01-dos-disenos"><p class="enunciado-t"><b>Definición 1.8</b> <span class="nombre">(diseño de tratamientos y diseño del experimento)</span></p><p>El <b>diseño de tratamientos</b> (<i>treatment design</i>) elige qué tratamientos se comparan: los factores, sus niveles y qué combinaciones se prueban. El <b>diseño del experimento</b> (<i>experimental design</i>, también llamado diseño de control del error) decide cómo se asignan esos tratamientos a las unidades: cuántas réplicas, qué agrupación en bloques y qué aleatorización.</p></div><div class="prose"><p>Los caps. 3 a 6 son diseños del experimento: completamente aleatorizado, bloques completos, cuadrados latinos y bloques incompletos. Los caps. 7, 8, 10 y 12 son diseños de tratamientos: factoriales, <span class="math">2^n</span>, fracciones y superficies. Se combinan con libertad: un factorial de harina por levadura puede correrse completamente aleatorizado o en bloques de hornos. Los caps. 9 y 11 viven en la frontera.</p></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 384" role="img" aria-label="Tabla de doble entrada: en las filas, el diseño de tratamientos (un factor, factorial, 2 a la n y 3 a la n, fracción, superficie); en las columnas, el diseño del experimento (completamente aleatorizado, bloques completos, cuadrado latino, bloques incompletos, parcelas divididas). Las celdas marcadas con su capítulo son las combinaciones que usa el curso." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-5-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-5-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-5-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-5-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="470.0" y="18.0" class="t t-s t-b" text-anchor="middle">diseño del experimento: cómo se asignan (columnas)</text>
+<text x="90.0" y="18.0" class="t t-s t-b" text-anchor="middle">diseño de tratamientos</text>
+<text x="90.0" y="32.0" class="t t-xs t-m" text-anchor="middle">qué se compara (filas)</text>
+<rect x="162.0" y="44.0" width="114.0" height="40.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="219.0" y="61.0" class="t t-xs t-b" text-anchor="middle">completam.</text>
+<text x="219.0" y="75.0" class="t t-xs t-b" text-anchor="middle">aleatorizado</text>
+<rect x="280.0" y="44.0" width="114.0" height="40.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="337.0" y="61.0" class="t t-xs t-b" text-anchor="middle">bloques</text>
+<text x="337.0" y="75.0" class="t t-xs t-b" text-anchor="middle">completos</text>
+<rect x="398.0" y="44.0" width="114.0" height="40.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="455.0" y="61.0" class="t t-xs t-b" text-anchor="middle">cuadrado</text>
+<text x="455.0" y="75.0" class="t t-xs t-b" text-anchor="middle">latino</text>
+<rect x="516.0" y="44.0" width="114.0" height="40.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="573.0" y="61.0" class="t t-xs t-b" text-anchor="middle">bloques</text>
+<text x="573.0" y="75.0" class="t t-xs t-b" text-anchor="middle">incompletos</text>
+<rect x="634.0" y="44.0" width="114.0" height="40.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="691.0" y="61.0" class="t t-xs t-b" text-anchor="middle">parcelas</text>
+<text x="691.0" y="75.0" class="t t-xs t-b" text-anchor="middle">divididas</text>
+<rect x="10.0" y="92.0" width="144.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="82.0" y="119.0" class="t t-s t-b" text-anchor="middle">un factor</text>
+<rect x="164.0" y="94.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="219.0" y="120.0" class="t t-s t-b" text-anchor="middle">✓ cap. 3</text>
+<rect x="282.0" y="94.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="337.0" y="120.0" class="t t-s t-b" text-anchor="middle">✓ cap. 4</text>
+<rect x="400.0" y="94.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="455.0" y="120.0" class="t t-s t-b" text-anchor="middle">✓ cap. 5</text>
+<rect x="518.0" y="94.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="573.0" y="120.0" class="t t-s t-b" text-anchor="middle">✓ cap. 6</text>
+<rect x="636.0" y="94.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="10.0" y="142.0" width="144.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="82.0" y="169.0" class="t t-s t-b" text-anchor="middle">factorial</text>
+<rect x="164.0" y="144.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="219.0" y="170.0" class="t t-s t-b" text-anchor="middle">✓ cap. 7</text>
+<rect x="282.0" y="144.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="400.0" y="144.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="518.0" y="144.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="636.0" y="144.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="691.0" y="170.0" class="t t-s t-b" text-anchor="middle">✓ cap. 11</text>
+<rect x="10.0" y="192.0" width="144.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="82.0" y="219.0" class="t t-s t-b" text-anchor="middle">2ⁿ y 3ⁿ</text>
+<rect x="164.0" y="194.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="219.0" y="220.0" class="t t-s t-b" text-anchor="middle">✓ cap. 8</text>
+<rect x="282.0" y="194.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="337.0" y="220.0" class="t t-s t-b" text-anchor="middle">✓ cap. 9</text>
+<rect x="400.0" y="194.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="518.0" y="194.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="636.0" y="194.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="10.0" y="242.0" width="144.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="82.0" y="269.0" class="t t-s t-b" text-anchor="middle">fracción</text>
+<rect x="164.0" y="244.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="219.0" y="270.0" class="t t-s t-b" text-anchor="middle">✓ cap. 10</text>
+<rect x="282.0" y="244.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="400.0" y="244.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="518.0" y="244.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="636.0" y="244.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="10.0" y="292.0" width="144.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="82.0" y="319.0" class="t t-s t-b" text-anchor="middle">superficie</text>
+<rect x="164.0" y="294.0" width="110.0" height="42.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="219.0" y="320.0" class="t t-s t-b" text-anchor="middle">✓ cap. 12</text>
+<rect x="282.0" y="294.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="400.0" y="294.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="518.0" y="294.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="636.0" y="294.0" width="110.0" height="42.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="362.0" class="t t-s t-m" text-anchor="middle">cualquier fila se puede montar sobre cualquier columna</text>
+</svg></div><figcaption><b>Dos decisiones que se cruzan.</b> Una tabla de doble entrada. Filas, el diseño de tratamientos: un factor (cap. 3), factorial (cap. 7), <span class="math">2^n</span> y <span class="math">3^n</span> (cap. 8), fracción (cap. 10), superficie (cap. 12). Columnas, el diseño del experimento: completamente aleatorizado (cap. 3), bloques completos (cap. 4), cuadrado latino (cap. 5), bloques incompletos (cap. 6), parcelas divididas (cap. 11). Las celdas marcadas son combinaciones que el curso usa con la panadería, como «<span class="math">2^3</span> en bloques de hornos» (cap. 9). La lección: la fila y la columna se eligen por separado.</figcaption></figure><div class="prose"><p>Hay una tercera parte, el <b>diseño de la medición</b> (<i>observation design</i>): medir cada pan en tres puntos reduce el error de medición, pero no el error entre unidades, y no convierte las mediciones en réplicas.</p><p>Con las dos decisiones tomadas, todo experimento recorre los mismos pasos. Cada capítulo de diseño del curso tiene su propio diagrama de flujo, que es una especialización de este.</p></div><figure class="fig fig-flujo" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 312" role="img" aria-label="Ciclo de un experimento en seis pasos: planear, aleatorizar, correr, analizar, verificar supuestos y decidir, con una flecha que vuelve de decidir a planear." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-6-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-6-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-6-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-6-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="30.0" y="40.0" width="200.0" height="78.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="130.0" y="58.0" class="t t-s t-b" text-anchor="middle">1 · planear</text>
+<text x="130.0" y="74.0" class="t t-s" text-anchor="middle">pregunta y respuesta,</text>
+<text x="130.0" y="88.0" class="t t-s" text-anchor="middle">factores, unidades, bloques</text>
+<rect x="280.0" y="40.0" width="200.0" height="78.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="380.0" y="58.0" class="t t-s t-b" text-anchor="middle">2 · aleatorizar</text>
+<text x="380.0" y="74.0" class="t t-s" text-anchor="middle">sortear con semilla</text>
+<text x="380.0" y="88.0" class="t t-s" text-anchor="middle">y guardar el plan</text>
+<rect x="530.0" y="40.0" width="200.0" height="78.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="630.0" y="58.0" class="t t-s t-b" text-anchor="middle">3 · correr</text>
+<text x="630.0" y="74.0" class="t t-s" text-anchor="middle">seguir el orden sorteado,</text>
+<text x="630.0" y="88.0" class="t t-s" text-anchor="middle">anotar los desvíos</text>
+<rect x="530.0" y="190.0" width="200.0" height="78.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="630.0" y="208.0" class="t t-s t-b" text-anchor="middle">4 · analizar</text>
+<text x="630.0" y="224.0" class="t t-s" text-anchor="middle">modelo del diseño</text>
+<text x="630.0" y="238.0" class="t t-s" text-anchor="middle">y tabla ANOVA</text>
+<rect x="280.0" y="190.0" width="200.0" height="78.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="380.0" y="208.0" class="t t-s t-b" text-anchor="middle">5 · verificar supuestos</text>
+<text x="380.0" y="224.0" class="t t-s" text-anchor="middle">residuos, varianzas</text>
+<text x="380.0" y="238.0" class="t t-s" text-anchor="middle">e independencia</text>
+<rect x="30.0" y="190.0" width="200.0" height="78.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="130.0" y="208.0" class="t t-s t-b" text-anchor="middle">6 · decidir</text>
+<text x="130.0" y="224.0" class="t t-s" text-anchor="middle">la receta, o un</text>
+<text x="130.0" y="238.0" class="t t-s" text-anchor="middle">experimento nuevo</text>
+<path d="M232.0 79.0 L276.0 79.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-6-m)"/>
+<path d="M482.0 79.0 L526.0 79.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-6-m)"/>
+<path d="M630.0 120.0 L630.0 186.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-6-m)"/>
+<path d="M528.0 229.0 L484.0 229.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-6-m)"/>
+<path d="M278.0 229.0 L234.0 229.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d01-6-m)"/>
+<path d="M30 229 C8 229 8 79 26 79" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:5 4" marker-end="url(#d01-6-mwarm)"/>
+<text x="380.0" y="300.0" class="t t-s t-m" text-anchor="middle">la flecha de vuelta: la experimentación es secuencial (cap. 12)</text>
+</svg></div><figcaption><b>El ciclo de un experimento.</b> Seis pasos de izquierda a derecha y de arriba abajo, unidos por flechas: planear (la pregunta, la respuesta, los factores y sus niveles, las unidades y las variables de bloqueo), aleatorizar (sortear la asignación con semilla y guardarla), correr (seguir el orden sorteado y anotar todo lo que se desvíe), analizar (el modelo del diseño y la tabla de análisis de varianza, ANOVA, <i>analysis of variance</i>), verificar supuestos (residuos, varianzas, independencia) y decidir (la receta, o un experimento nuevo). Una flecha vuelve de «decidir» a «planear»: la experimentación es secuencial.</figcaption></figure></section>
+<section><h2>Replicación, bloqueo y aleatorización: los tres principios, de Rothamsted a las pruebas A/B</h2><div class="prose"><p>En 1919, Ronald A. Fisher entró a trabajar en la estación experimental de Rothamsted, al norte de Londres, donde se cultivaba trigo en las mismas parcelas desde 1843. Lo contrataron para analizar esos registros, y descubrió que décadas de datos observacionales no podían separar el efecto de los abonos del efecto del clima, del suelo y del orden de las parcelas. Su respuesta fue cambiar cómo se planeaban los ensayos. En el artículo «The Arrangement of Field Experiments» (1926) y en el libro <i>The Design of Experiments</i> (1935) fijó los tres principios que siguen vigentes.</p></div><figure class="fig fig-esquema" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="El triángulo de Fisher: replicar (estima el error y lo achica), bloquear (compara dentro de grupos parecidos) y aleatorizar (comparación insesgada y prueba válida), con lo que une cada par en los lados y la idea del capítulo en el centro." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-7-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-7-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-7-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-7-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M380 60 L120 300 L640 300 Z" style="stroke:var(--line);stroke-width:2;fill:none"/>
+<rect x="285.0" y="26.0" width="190.0" height="68.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="44.0" class="t t-s t-b" text-anchor="middle">REPLICAR</text>
+<text x="380.0" y="60.0" class="t t-s" text-anchor="middle">estima σ² y la achica</text>
+<text x="380.0" y="74.0" class="t t-s" text-anchor="middle">como σ√(2/r)</text>
+<rect x="25.0" y="266.0" width="190.0" height="68.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="120.0" y="284.0" class="t t-s t-b" text-anchor="middle">BLOQUEAR</text>
+<text x="120.0" y="300.0" class="t t-s" text-anchor="middle">compara dentro de grupos</text>
+<text x="120.0" y="314.0" class="t t-s" text-anchor="middle">parecidos</text>
+<rect x="545.0" y="266.0" width="190.0" height="68.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="640.0" y="284.0" class="t t-s t-b" text-anchor="middle">ALEATORIZAR</text>
+<text x="640.0" y="300.0" class="t t-s" text-anchor="middle">comparación insesgada</text>
+<text x="640.0" y="314.0" class="t t-s" text-anchor="middle">y prueba válida</text>
+<text x="222.0" y="168.0" class="t t-xs t-m" text-anchor="end">repetir el tratamiento</text>
+<text x="222.0" y="182.0" class="t t-xs t-m" text-anchor="end">en cada bloque</text>
+<text x="540.0" y="168.0" class="t t-xs t-m" text-anchor="start">estimación honesta</text>
+<text x="540.0" y="182.0" class="t t-xs t-m" text-anchor="start">del error</text>
+<text x="380.0" y="326.0" class="t t-xs t-m" text-anchor="middle">sortear dentro de cada bloque</text>
+<text x="380.0" y="208.0" class="t t-s t-b" text-anchor="middle">aleatorizar convierte las causas</text>
+<text x="380.0" y="224.0" class="t t-s t-b" text-anchor="middle">que no se controlan en ruido,</text>
+<text x="380.0" y="240.0" class="t t-s t-b" text-anchor="middle">y el ruido se mide con la replicación</text>
+</svg></div><figcaption><b>El triángulo de Fisher.</b> Un triángulo con un principio en cada vértice. Replicar: estima el error experimental y lo achica con <span class="math">\sigma\sqrt{2/r}</span>. Bloquear: compara dentro de grupos parecidos y saca del error la variación entre grupos. Aleatorizar: hace insesgada la comparación y válida la prueba. En los lados, lo que une cada par: replicar y aleatorizar dan una estimación honesta del error; bloquear y aleatorizar, sortear dentro de cada bloque; replicar y bloquear, repetir el tratamiento en cada bloque. En el centro, la frase del capítulo.</figcaption></figure><div class="prose"><p><b>Replicar</b> es aplicar cada tratamiento a varias unidades independientes. Sin réplicas no hay manera de estimar <span class="math">\sigma^2</span>: con un pan por harina, la diferencia observada puede ser toda error. La replicación da los grados de libertad del error y, por la <a class="ref" href="#dde01-var-dif">Proposición 1.6</a>, achica la varianza de la diferencia como <span class="math">1/r</span>.</p><p><b>Bloquear</b> es agrupar las unidades parecidas y comparar los tratamientos dentro de cada grupo. Si los hornos difieren, hornear las tres harinas en cada horno hace que la diferencia entre hornos se reste antes de comparar. El tercer laboratorio lo mostró: la variación entre bloques sale del error. El lema que el <a href="04-bloques-completos-al-azar.html">cap. 4</a> desarrolla con su eficiencia relativa es «bloquea lo que puedas y aleatoriza lo que no».</p><p><b>Aleatorizar</b> es asignar los tratamientos a las unidades con un mecanismo de azar conocido. Su justificación es un teorema, que se demuestra ahora bajo un supuesto sencillo: cada unidad trae su propio aporte a la respuesta, que no depende del tratamiento que reciba.</p></div><div class="enunciado enunciado-teorema" id="dde01-aleatorizar"><p class="enunciado-t"><b>Teorema 1.9</b> <span class="nombre">(aleatorizar hace insesgada la comparación)</span></p><p>Hay <span class="math">N=ar</span> unidades y <span class="math">a</span> tratamientos. Si la unidad <span class="math">k</span> recibe el tratamiento <span class="math">i</span>, su respuesta es</p><div class="math-display" id="eq:dde01-aditivo">y_k=u_k+\tau_i+e_k,\tag{1.2}</div><p>donde <span class="math">u_k</span> es un número fijo propio de la unidad (su horno, su masa, su humedad) y los <span class="math">e_k</span> son errores independientes, de media cero y varianza <span class="math">\sigma^2</span>, independientes de la asignación. Si la asignación se elige al azar entre las <span class="math">N!/(r!)^a</span> que dan <span class="math">r</span> unidades a cada tratamiento, todas con la misma probabilidad, entonces para dos tratamientos <span class="math">A\neq B</span></p><div class="math-display" id="eq:dde01-insesgado">E(\bar y_A-\bar y_B)=\tau_A-\tau_B,\qquad \operatorname{Var}(\bar y_A-\bar y_B)=\frac{2\,(S_u^2+\sigma^2)}{r},\tag{1.3}</div><p>donde <span class="math">S_u^2=\frac1{N-1}\sum_{k=1}^N(u_k-\bar u)^2</span> es la varianza de los aportes de las unidades. La esperanza se toma sobre las asignaciones y los errores.</p></div><div class="prose"><p>La idea: con el sorteo, cada unidad tiene la misma probabilidad <span class="math">r/N</span> de caer en cualquier tratamiento, así que en promedio cada tratamiento recibe el mismo «horno medio» <span class="math">\bar u</span>. Lo que no se controló no desaparece: se convierte en varianza, <span class="math">2S_u^2/r</span>, que la replicación achica.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde01-aleatorizar">Teorema 1.9</a></summary><p><b>Indicadoras.</b> Sea <span class="math">I_k^A=1</span> si la unidad <span class="math">k</span> recibe <span class="math">A</span> y <span class="math">0</span> si no. Como todas las asignaciones son igualmente probables, la etiqueta de cada unidad es una extracción sin reposición de una urna con <span class="math">r</span> etiquetas de cada tratamiento. Entonces, para <span class="math">k\neq l</span>:</p><div class="math-display">P(I_k^A=1)=\frac rN,\qquad P(I_k^A=I_l^A=1)=\frac{r(r-1)}{N(N-1)},\qquad P(I_k^A=I_l^B=1)=\frac{r^2}{N(N-1)},</div><p>y <span class="math">I_k^AI_k^B=0</span>, porque una unidad recibe un solo tratamiento.</p><p><b>Esperanza.</b> Con <span class="math">d_k=u_k-\bar u</span>, que suman cero, la media del tratamiento <span class="math">A</span> es <span class="math">\bar y_A=\bar u+\tau_A+\frac1r\sum_kI_k^Ad_k+\frac1r\sum_kI_k^Ae_k</span>. El tercer término tiene esperanza <span class="math">\frac1r\sum_k\frac rNd_k=\frac1N\sum_kd_k=0</span>. El cuarto tiene esperanza cero condicionada a cualquier asignación, porque los errores son independientes de ella y de media cero. Luego <span class="math">E\bar y_A=\bar u+\tau_A</span> y <span class="math">E(\bar y_A-\bar y_B)=\tau_A-\tau_B</span>.</p><p><b>Varianza de la parte de las unidades.</b> Sea <span class="math">D=\sum_kd_k^2=(N-1)S_u^2</span>. Como <span class="math">\sum_kd_k=0</span>, <span class="math">\sum_{k\neq l}d_kd_l=\bigl(\sum_kd_k\bigr)^2-D=-D</span>. Entonces</p><div class="math-display">E\Bigl(\sum_kI_k^Ad_k\Bigr)^2=\frac rND+\frac{r(r-1)}{N(N-1)}(-D)=\frac{r(N-r)}{N(N-1)}D,\qquad
+E\Bigl(\sum_kI_k^Ad_k\Bigr)\Bigl(\sum_lI_l^Bd_l\Bigr)=\frac{r^2}{N(N-1)}(-D).</div><p>Con <span class="math">U_A=\frac1r\sum_kI_k^Ad_k</span>, que tiene media cero,</p><div class="math-display">\operatorname{Var}(U_A-U_B)=\frac1{r^2}\Bigl[2\,\frac{r(N-r)}{N(N-1)}D+2\,\frac{r^2}{N(N-1)}D\Bigr]=\frac{2D}{r(N-1)}=\frac{2S_u^2}r.</div><p><b>Varianza total.</b> Condicionada a la asignación, la parte de los errores, <span class="math">\bar e_A-\bar e_B</span>, tiene media cero y varianza <span class="math">2\sigma^2/r</span> (la <a class="ref" href="#dde01-var-dif">Proposición 1.6</a>), sin importar cuál sea la asignación. Por la fórmula de la varianza total, <span class="math">\operatorname{Var}(\bar y_A-\bar y_B)=\operatorname{Var}(U_A-U_B)+E\bigl[\operatorname{Var}(\bar e_A-\bar e_B\mid\text{asignación})\bigr]=\frac{2S_u^2}r+\frac{2\sigma^2}r</span>, porque la esperanza condicional de la parte de los errores es cero y no aporta a la varianza. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Tres lecturas. <b>Sin conocer los <span class="math">u_k</span>, el sorteo garantiza que no sesgan la comparación</b>: el horno, la humedad o lo que el panadero ni sospecha están dentro de los <span class="math">u_k</span>. El precio de no controlarlos es varianza, <span class="math">2S_u^2/r</span>, y si se agrupan en bloques, <span class="math">S_u^2</span> se reduce a la variación dentro de cada bloque. Y la insesgadez es un promedio sobre las asignaciones, no una propiedad de cada una: una asignación concreta puede salir desequilibrada.</p></div><div class="enunciado enunciado-ejemplo" id="dde01-ej-horno"><p class="enunciado-t"><b>Ejemplo 1.10</b> <span class="nombre">(el horno que suma 2 cm)</span></p><p>Los 12 panes se reparten 4 por harina y el horno suma 2 cm a los seis primeros: <span class="math">u_k=2</span> para <span class="math">k\le6</span> y <span class="math">u_k=0</span> para <span class="math">k&gt;6</span>, con <span class="math">\bar u=1</span>, <span class="math">D=12</span> y <span class="math">S_u^2=12/11=1{,}0909</span>. Hay <span class="math">12!/(4!)^3=34\,650</span> asignaciones posibles. En cada una, el sesgo del horno en la diferencia fuerza − panadera es <span class="math">2\,(k_F-k_P)/4</span>, donde <span class="math">k_F</span> y <span class="math">k_P</span> son los panes de fuerza y de panadera que cayeron en el horno caliente. Contando las asignaciones por <span class="math">(k_F,k_P)</span>, el sesgo toma los valores <span class="math">-2;\,-1{,}5;\,\dots;\,2</span> cm con frecuencias <span class="math">225</span>, <span class="math">1200</span>, <span class="math">4050</span>, <span class="math">7200</span>, <span class="math">9300</span>, <span class="math">7200</span>, <span class="math">4050</span>, <span class="math">1200</span> y <span class="math">225</span>: es simétrico, su media es cero y su varianza es <span class="math">2S_u^2/4=6/11=0{,}5455</span>, como dice el teorema. Con <span class="math">\sigma=0{,}5</span> cm, la desviación de la diferencia es <span class="math">\sqrt{2(1{,}0909+0{,}25)/4}=0{,}819</span> cm, más del doble de los <span class="math">0{,}354</span> cm que tendría sin el horno. Y en el <span class="math">31{,}6\,\%</span> de las asignaciones el sesgo es de 1 cm o más en valor absoluto: el sorteo no sesga en promedio, pero una sola asignación puede salir mal. Por eso, si se sabe del horno, conviene hacerlo bloque.</p></div><figure class="fig fig-esquema" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 310" role="img" aria-label="Dos mesas de 12 moldes en dos filas, la del horno que suma 2 cm y la del otro horno. A la izquierda, la asignación del panadero pone los cuatro panes de fuerza en el horno caliente y tiene un sesgo de más 1 cm en la diferencia fuerza menos panadera. A la derecha, una asignación sorteada con dos de fuerza y dos de panadera en cada horno, sin sesgo." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-8-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-8-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-8-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-8-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="190.0" y="22.0" class="t t-b" text-anchor="middle">asignación del panadero</text>
+<rect x="15.0" y="40.0" width="350.0" height="64.0" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="23.0" y="54.0" class="t t-xs" text-anchor="start" style="fill:var(--c-apl)">horno +2 cm</text>
+<rect x="27.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="51.0" y="84.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="83.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="107.0" y="84.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="139.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="163.0" y="84.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="195.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="219.0" y="84.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="251.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="275.0" y="84.0" class="t t-b" text-anchor="middle">P</text>
+<rect x="307.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="331.0" y="84.0" class="t t-b" text-anchor="middle">P</text>
+<rect x="15.0" y="114.0" width="350.0" height="64.0" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="23.0" y="128.0" class="t t-xs" text-anchor="start" style="fill:var(--c-enl)">sin efecto</text>
+<rect x="27.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="51.0" y="158.0" class="t t-b" text-anchor="middle">P</text>
+<rect x="83.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="107.0" y="158.0" class="t t-b" text-anchor="middle">P</text>
+<rect x="139.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="163.0" y="158.0" class="t t-b" text-anchor="middle">I</text>
+<rect x="195.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="219.0" y="158.0" class="t t-b" text-anchor="middle">I</text>
+<rect x="251.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="275.0" y="158.0" class="t t-b" text-anchor="middle">I</text>
+<rect x="307.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="331.0" y="158.0" class="t t-b" text-anchor="middle">I</text>
+<text x="190.0" y="210.0" class="t t-s" text-anchor="middle">arriba: 4 de fuerza y 2 de panadera</text>
+<text x="190.0" y="230.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">sesgo en fuerza − panadera = 2(4 − 2)/4 = +1 cm</text>
+<text x="570.0" y="22.0" class="t t-b" text-anchor="middle">una asignación sorteada</text>
+<rect x="395.0" y="40.0" width="350.0" height="64.0" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="403.0" y="54.0" class="t t-xs" text-anchor="start" style="fill:var(--c-apl)">horno +2 cm</text>
+<rect x="407.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="431.0" y="84.0" class="t t-b" text-anchor="middle">P</text>
+<rect x="463.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="487.0" y="84.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="519.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="543.0" y="84.0" class="t t-b" text-anchor="middle">I</text>
+<rect x="575.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="599.0" y="84.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="631.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="655.0" y="84.0" class="t t-b" text-anchor="middle">P</text>
+<rect x="687.0" y="60.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="711.0" y="84.0" class="t t-b" text-anchor="middle">I</text>
+<rect x="395.0" y="114.0" width="350.0" height="64.0" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="403.0" y="128.0" class="t t-xs" text-anchor="start" style="fill:var(--c-enl)">sin efecto</text>
+<rect x="407.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="431.0" y="158.0" class="t t-b" text-anchor="middle">I</text>
+<rect x="463.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="487.0" y="158.0" class="t t-b" text-anchor="middle">P</text>
+<rect x="519.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="543.0" y="158.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="575.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="599.0" y="158.0" class="t t-b" text-anchor="middle">I</text>
+<rect x="631.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="655.0" y="158.0" class="t t-b" text-anchor="middle">F</text>
+<rect x="687.0" y="134.0" width="48.0" height="38.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="711.0" y="158.0" class="t t-b" text-anchor="middle">P</text>
+<text x="570.0" y="210.0" class="t t-s" text-anchor="middle">arriba: 2 de fuerza y 2 de panadera</text>
+<text x="570.0" y="230.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sesgo en fuerza − panadera = 2(2 − 2)/4 = 0 cm</text>
+<rect x="345.0" y="248.0" width="34.0" height="34.0" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="355" cy="258" r="2.6" style="fill:var(--ink)"/>
+<circle cx="369" cy="272" r="2.6" style="fill:var(--ink)"/>
+<circle cx="362" cy="265" r="2.6" style="fill:var(--ink)"/>
+<circle cx="355" cy="272" r="2.6" style="fill:var(--ink)"/>
+<circle cx="369" cy="258" r="2.6" style="fill:var(--ink)"/>
+<text x="390.0" y="270.0" class="t t-s" text-anchor="start">el sorteo, con semilla 2026</text>
+<text x="160.0" y="300.0" class="t t-xs t-m" text-anchor="middle">P panadera · F fuerza · I integral</text>
+</svg></div><figcaption><b>La mesa de los 12 panes.</b> Dos filas de seis moldes: arriba, el horno que suma 2 cm (en el color del horno 1), y abajo, el otro (en el del horno 4). A la izquierda, la asignación del panadero: los cuatro moldes de fuerza (verde) en el horno caliente, panadera (azul) repartida, integral (roja) toda en el frío; el sesgo en fuerza − panadera es +1 cm. A la derecha, una asignación sorteada: los colores mezclados entre las dos filas, con dos panes de fuerza y dos de panadera arriba; el sesgo es 0. Debajo, el dado del sorteo con su semilla, 2026.</figcaption></figure><figure class="fig fig-comparacion" id="01-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Distribución exacta del sesgo del horno en la diferencia fuerza menos panadera sobre las 34 650 asignaciones: nueve barras de menos 2 a 2 centímetros con frecuencias 225, 1200, 4050, 7200, 9300, 7200, 4050, 1200 y 225; media cero, varianza 6/11, y sesgo de al menos 1 cm en el 31,6 por ciento. La asignación del panadero cae en más 1 cm." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-9-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-9-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-9-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-9-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-9-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M80.0 290.0 L720.0 290.0" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M80.0 290.0 L80.0 30.0" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M76.0 290.0 L720.0 290.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="294.0" class="t t-xs t-m" text-anchor="end">0</text>
+<path d="M76.0 240.0 L720.0 240.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="244.0" class="t t-xs t-m" text-anchor="end">2 000</text>
+<path d="M76.0 190.0 L720.0 190.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="194.0" class="t t-xs t-m" text-anchor="end">4 000</text>
+<path d="M76.0 140.0 L720.0 140.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="144.0" class="t t-xs t-m" text-anchor="end">6 000</text>
+<path d="M76.0 90.0 L720.0 90.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="94.0" class="t t-xs t-m" text-anchor="end">8 000</text>
+<path d="M76.0 40.0 L720.0 40.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="44.0" class="t t-xs t-m" text-anchor="end">10 000</text>
+<rect x="88.0" y="284.4" width="55.1" height="5.6" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="115.6" y="278.4" class="t t-xs" text-anchor="middle">225</text>
+<text x="115.6" y="306.0" class="t t-xs" text-anchor="middle">−2,0</text>
+<rect x="159.1" y="260.0" width="55.1" height="30.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="186.7" y="254.0" class="t t-xs" text-anchor="middle">1 200</text>
+<text x="186.7" y="306.0" class="t t-xs" text-anchor="middle">−1,5</text>
+<rect x="230.2" y="188.8" width="55.1" height="101.2" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="257.8" y="182.8" class="t t-xs" text-anchor="middle">4 050</text>
+<text x="257.8" y="306.0" class="t t-xs" text-anchor="middle">−1,0</text>
+<rect x="301.3" y="110.0" width="55.1" height="180.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="328.9" y="104.0" class="t t-xs" text-anchor="middle">7 200</text>
+<text x="328.9" y="306.0" class="t t-xs" text-anchor="middle">−0,5</text>
+<rect x="372.4" y="57.5" width="55.1" height="232.5" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="400.0" y="51.5" class="t t-xs" text-anchor="middle">9 300</text>
+<text x="400.0" y="306.0" class="t t-xs" text-anchor="middle">0</text>
+<rect x="443.6" y="110.0" width="55.1" height="180.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="471.1" y="104.0" class="t t-xs" text-anchor="middle">7 200</text>
+<text x="471.1" y="306.0" class="t t-xs" text-anchor="middle">+0,5</text>
+<rect x="514.7" y="188.8" width="55.1" height="101.2" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="542.2" y="182.8" class="t t-xs" text-anchor="middle">4 050</text>
+<text x="542.2" y="306.0" class="t t-xs" text-anchor="middle">+1,0</text>
+<rect x="585.8" y="260.0" width="55.1" height="30.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="613.3" y="254.0" class="t t-xs" text-anchor="middle">1 200</text>
+<text x="613.3" y="306.0" class="t t-xs" text-anchor="middle">+1,5</text>
+<rect x="656.9" y="284.4" width="55.1" height="5.6" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="684.4" y="278.4" class="t t-xs" text-anchor="middle">225</text>
+<text x="684.4" y="306.0" class="t t-xs" text-anchor="middle">+2,0</text>
+<text x="400.0" y="324.0" class="t t-s" text-anchor="middle">sesgo del horno en fuerza − panadera, 2(k_F − k_P)/4 (cm)</text>
+<text x="30.0" y="30.0" class="t t-xs t-m" text-anchor="start">asignaciones</text>
+<path d="M572.2 60.0 L546.2 166.8" style="stroke:var(--ink);stroke-width:1.2;fill:none" marker-end="url(#d01-9-mink)"/>
+<text x="576.2" y="56.0" class="t t-xs" text-anchor="start">aquí cae la del panadero</text>
+<rect x="84.0" y="50.0" width="205.0" height="64.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="186.0" y="70.0" class="t t-xs t-b" text-anchor="middle">34 650 asignaciones posibles</text>
+<text x="186.0" y="86.0" class="t t-xs" text-anchor="middle">media 0 · varianza 6/11 = 0,5455</text>
+<text x="186.0" y="102.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">|sesgo| ≥ 1 cm en el 31,6 % (rojo)</text>
+</svg></div><figcaption><b>El sesgo del horno en las 34 650 asignaciones.</b> Barras verticales de la distribución exacta del sesgo <span class="math">2(k_F-k_P)/4</span> en la diferencia fuerza − panadera: nueve valores, de −2 a 2 cm, con alturas 225, 1200, 4050, 7200, 9300, 7200, 4050, 1200 y 225 asignaciones. La barra del cero, la más alta, en verde; las de <span class="math">|{\text{sesgo}}|\ge1</span> cm sombreadas en rojo, con su proporción, 31,6 %. Una marca en +1 cm señala dónde cae la asignación del panadero. Rótulos: media 0, varianza 6/11.</figcaption></figure><div class="prose"><p>La aleatorización tiene una segunda virtud: hace válida la prueba. Si las harinas no tuvieran efecto, cada pan habría dado la misma altura con cualquier harina, y las diferencias entre grupos vendrían solo del sorteo. Repetir el sorteo en la computadora da la distribución exacta de cualquier estadístico bajo esa hipótesis, sin suponer normalidad: es la <b>prueba de aleatorización</b> (<i>randomization test</i>), que el <a href="03-completamente-aleatorizado.html">cap. 3</a> compara con la F. Fisher la ilustró en 1935 con la dama que decía distinguir si se había servido primero la leche o el té: ocho tazas, cuatro de cada clase, en orden al azar, y solo una de las <span class="math">\binom84=70</span> maneras de elegir cuatro tazas acierta todas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Prepara la carpeta del curso y aleatoriza 3 harinas en 12 panes</h3></div><p>Vas a crear la carpeta de prácticas del curso, <code>diseno-de-experimentos</code>, con su entorno virtual y el programa de los datos de la panadería, y a simular el horno que suma 2 cm. Necesitas Python 3.10 o más reciente. Estos comandos crean la carpeta, que usan todas las prácticas, e instalan NumPy, SciPy, pandas, statsmodels, Matplotlib y pyDOE3.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy scipy pandas statsmodels matplotlib pyDOE3</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy scipy pandas statsmodels matplotlib pyDOE3</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>panaderia.py</code> dentro de <code>diseno-de-experimentos</code>. Es el que generó los datos del curso; los demás capítulos lo importan con <code>from panaderia import cargar</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Los experimentos de la panadería del curso «Diseño de experimentos».</span>
+<span class="ln"></span>
+<span class="ln">Datos ficticios, generados con NumPy y semilla 2026 (cada experimento empieza su</span>
+<span class="ln">propio generador con esa semilla, así no depende del orden en que se llamen).</span>
+<span class="ln">La respuesta es la altura del pan en centímetros. En los 2^k, las columnas a, b, c…</span>
+<span class="ln">son los niveles codificados (−1 y +1) de los factores A, B, C… (en minúscula para que</span>
+<span class="ln">no choquen con C() de las fórmulas de statsmodels).</span>
+<span class="ln"></span>
+<span class="ln">Uso:</span>
+<span class="ln">    python panaderia.py            # escribe los doce CSV en la carpeta actual</span>
+<span class="ln">    from panaderia import cargar   # cargar("dca") devuelve un DataFrame</span>
+<span class="ln"></span>
+<span class="ln">Experimentos (nombre → capítulo donde se usa):</span>
+<span class="ln">    dca         3 harinas, 6 panes cada una (cap. 3)</span>
+<span class="ln">    levadura    4 dosis de levadura, 5 panes cada una (cap. 3)</span>
+<span class="ln">    bloques     3 harinas en 4 hornos, un pan por celda (cap. 4)</span>
+<span class="ln">    latino      4 recetas en un cuadrado latino 4 x 4 de días y hornos (cap. 5)</span>
+<span class="ln">    incompleto  7 recetas en 7 hornadas de 3 bandejas, plano de Fano (cap. 6)</span>
+<span class="ln">    factorial   3 harinas x 3 dosis de levadura, 3 réplicas (cap. 7)</span>
+<span class="ln">    f2a3        2^3: harina, levadura y temperatura, 2 réplicas (caps. 7 y 8)</span>
+<span class="ln">    f2a4        2^4 de una réplica: + tiempo de fermentación (cap. 8)</span>
+<span class="ln">    confundido  2^3 en dos hornos por réplica, ABC y luego AB confundidos (cap. 9)</span>
+<span class="ln">    fraccion    2^(7-4) de resolución III y su plegado (cap. 10)</span>
+<span class="ln">    parcelas    parcelas divididas: temperatura por hornada, harina por bandeja (cap. 11)</span>
+<span class="ln">    superficie  levadura (g/kg) y temperatura (°C): 2^2 con centros, máximo ascenso y central compuesto (cap. 12)</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln">from pathlib import Path</span>
+<span class="ln"></span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln"></span>
+<span class="ln">SEMILLA = 2026</span>
+<span class="ln">HARINAS = ["panadera", "fuerza", "integral"]</span>
+<span class="ln">EF_HARINA = {"panadera": 0.0, "fuerza": 1.2, "integral": -0.8, "mezcla": 0.4}</span>
+<span class="ln">EF_HORNO = {1: 1.5, 2: 0.3, 3: -0.6, 4: -1.2}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def _rng():</span>
+<span class="ln">    return np.random.default_rng(SEMILLA)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def dca():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    harina = np.repeat(HARINAS, 6)</span>
+<span class="ln">    orden = rng.permutation(18) + 1</span>
+<span class="ln">    altura = 10.0 + np.array([EF_HARINA[h] for h in harina]) + rng.normal(0, 0.7, 18)</span>
+<span class="ln">    return pd.DataFrame({"pan": range(1, 19), "orden": orden, "harina": harina,</span>
+<span class="ln">                         "altura": altura.round(2)})</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def levadura():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    dosis = np.repeat([10, 15, 20, 25], 5)</span>
+<span class="ln">    media = 7.0 + 0.30 * (dosis - 10) - 0.010 * (dosis - 10) ** 2</span>
+<span class="ln">    altura = media + rng.normal(0, 0.5, 20)</span>
+<span class="ln">    return pd.DataFrame({"pan": range(1, 21), "levadura": dosis, "altura": altura.round(2)})</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def bloques():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for horno in [1, 2, 3, 4]:</span>
+<span class="ln">        orden = rng.permutation(HARINAS)</span>
+<span class="ln">        for k, h in enumerate(orden, start=1):</span>
+<span class="ln">            y = 10.0 + 0.75 * EF_HARINA[h] + EF_HORNO[horno] + rng.normal(0, 0.35)</span>
+<span class="ln">            filas.append({"horno": horno, "bandeja": k, "harina": h, "altura": round(y, 2)})</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def _cuadrado_latino(n, rng):</span>
+<span class="ln">    base = np.add.outer(np.arange(n), np.arange(n)) % n</span>
+<span class="ln">    base = base[rng.permutation(n)][:, rng.permutation(n)]</span>
+<span class="ln">    return rng.permutation(n)[base]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def latino():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    recetas = ["panadera", "fuerza", "integral", "mezcla"]</span>
+<span class="ln">    cuadro = _cuadrado_latino(4, rng)</span>
+<span class="ln">    ef_dia = {1: 0.4, 2: -0.2, 3: 0.1, 4: -0.3}</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for i, j in product(range(4), range(4)):</span>
+<span class="ln">        r = recetas[cuadro[i, j]]</span>
+<span class="ln">        y = 10.0 + 0.75 * EF_HARINA[r] + ef_dia[i + 1] + EF_HORNO[j + 1] + rng.normal(0, 0.3)</span>
+<span class="ln">        filas.append({"dia": i + 1, "horno": j + 1, "receta": r, "altura": round(y, 2)})</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def incompleto():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    ef_receta = [0.0, 0.5, -0.3, 0.8, 0.2, -0.6, 0.4]</span>
+<span class="ln">    ef_hornada = rng.normal(0, 0.8, 7)</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for b in range(7):</span>
+<span class="ln">        bloque = [(d + b) % 7 for d in (0, 1, 3)]</span>
+<span class="ln">        for k, t in enumerate(rng.permutation(bloque), start=1):</span>
+<span class="ln">            y = 10.0 + ef_receta[t] + ef_hornada[b] + rng.normal(0, 0.3)</span>
+<span class="ln">            filas.append({"hornada": b + 1, "bandeja": k, "receta": int(t) + 1, "altura": round(y, 2)})</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def factorial():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for h, lev, rep in product(HARINAS, [15, 20, 25], range(1, 4)):</span>
+<span class="ln">        x = (lev - 20) / 5</span>
+<span class="ln">        pend = {"panadera": 0.5, "fuerza": 1.2, "integral": 0.0}[h]</span>
+<span class="ln">        y = 10.0 + EF_HARINA[h] + pend * x - 0.3 * x ** 2 + rng.normal(0, 0.4)</span>
+<span class="ln">        filas.append({"harina": h, "levadura": lev, "replica": rep, "altura": round(y, 2)})</span>
+<span class="ln">    df = pd.DataFrame(filas)</span>
+<span class="ln">    df.insert(0, "orden", rng.permutation(len(df)) + 1)</span>
+<span class="ln">    return df</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># Efectos del 2^3 (cada efecto es el doble del coeficiente en la escala ±1).</span>
+<span class="ln">EFECTOS_2A3 = {"A": 1.2, "B": 0.8, "C": -0.6, "AB": 0.5, "AC": 0.0, "BC": 0.4, "ABC": 0.0}</span>
+<span class="ln">NIVELES = {"A": ("panadera", "fuerza"), "B": (15, 25), "C": (180, 220), "D": (60, 90)}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def _signos(k):</span>
+<span class="ln">    return np.array(list(product([-1, 1], repeat=k)))[:, ::-1]  # orden estándar de Yates</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def _respuesta(x, efectos, base=10.0):</span>
+<span class="ln">    letras = "ABCDEFG"</span>
+<span class="ln">    y = base</span>
+<span class="ln">    for nombre, ef in efectos.items():</span>
+<span class="ln">        s = np.prod([x[letras.index(c)] for c in nombre])</span>
+<span class="ln">        y += ef / 2 * s</span>
+<span class="ln">    return y</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def _etiqueta(x):</span>
+<span class="ln">    t = "".join(c.lower() for c, s in zip("ABCDEFG", x) if s &gt; 0)</span>
+<span class="ln">    return t or "(1)"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def f2a3():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for rep in (1, 2):</span>
+<span class="ln">        for x in _signos(3):</span>
+<span class="ln">            y = _respuesta(x, EFECTOS_2A3) + rng.normal(0, 0.4)</span>
+<span class="ln">            filas.append({"replica": rep, "tratamiento": _etiqueta(x), "a": x[0], "b": x[1], "c": x[2],</span>
+<span class="ln">                          "harina": NIVELES["A"][int(x[0] &gt; 0)], "levadura": NIVELES["B"][int(x[1] &gt; 0)],</span>
+<span class="ln">                          "temperatura": NIVELES["C"][int(x[2] &gt; 0)], "altura": round(y, 2)})</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">EFECTOS_2A4 = {"A": 1.2, "C": 0.9, "D": 1.0, "AD": 0.7}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def f2a4():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for x in _signos(4):</span>
+<span class="ln">        y = _respuesta(x, EFECTOS_2A4) + rng.normal(0, 0.25)</span>
+<span class="ln">        filas.append({"tratamiento": _etiqueta(x), "a": x[0], "b": x[1], "c": x[2], "d": x[3],</span>
+<span class="ln">                      "harina": NIVELES["A"][int(x[0] &gt; 0)], "levadura": NIVELES["B"][int(x[1] &gt; 0)],</span>
+<span class="ln">                      "temperatura": NIVELES["C"][int(x[2] &gt; 0)], "fermentacion": NIVELES["D"][int(x[3] &gt; 0)],</span>
+<span class="ln">                      "altura": round(y, 2)})</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def confundido():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    ef_horno = {1: 1.5, 2: 0.3, 3: -0.6, 4: -1.2}</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for rep, confundir, hornos in ((1, "ABC", (1, 2)), (2, "AB", (3, 4))):</span>
+<span class="ln">        for x in _signos(3):</span>
+<span class="ln">            s = np.prod([x["ABC".index(c)] for c in confundir])</span>
+<span class="ln">            horno = hornos[0] if s &lt; 0 else hornos[1]</span>
+<span class="ln">            y = _respuesta(x, EFECTOS_2A3) + ef_horno[horno] + rng.normal(0, 0.4)</span>
+<span class="ln">            filas.append({"replica": rep, "horno": horno, "tratamiento": _etiqueta(x),</span>
+<span class="ln">                          "a": x[0], "b": x[1], "c": x[2], "altura": round(y, 2)})</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">EFECTOS_FRACCION = {"A": 1.2, "D": 1.0, "G": 0.8, "AD": 0.6}</span>
+<span class="ln">FACTORES_FRACCION = {</span>
+<span class="ln">    "A": ("harina", "panadera", "fuerza"), "B": ("levadura (g/kg)", 15, 25),</span>
+<span class="ln">    "C": ("temperatura (°C)", 180, 220), "D": ("fermentación (min)", 60, 90),</span>
+<span class="ln">    "E": ("sal (%)", 1.5, 2.5), "F": ("azúcar (%)", 2, 6), "G": ("hidratación (%)", 60, 70),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def fraccion():</span>
+<span class="ln">    """2^(7-4) con D = AB, E = AC, F = BC, G = ABC (corridas 1-8) y su plegado completo (9-16)."""</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for parte, signo in (("original", 1), ("plegado", -1)):</span>
+<span class="ln">        for x3 in _signos(3):</span>
+<span class="ln">            a, b, c = x3</span>
+<span class="ln">            x = signo * np.array([a, b, c, a * b, a * c, b * c, a * b * c])</span>
+<span class="ln">            y = _respuesta(x, EFECTOS_FRACCION) + rng.normal(0, 0.25)</span>
+<span class="ln">            fila = {"corrida": len(filas) + 1, "parte": parte}</span>
+<span class="ln">            fila.update({k: int(v) for k, v in zip("abcdefg", x)})</span>
+<span class="ln">            fila["altura"] = round(y, 2)</span>
+<span class="ln">            filas.append(fila)</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def parcelas():</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    temps = [180, 200, 220]</span>
+<span class="ln">    ef_temp = {180: -0.5, 200: 0.3, 220: 0.2}</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for dia in range(1, 5):</span>
+<span class="ln">        ef_dia = rng.normal(0, 0.3)</span>
+<span class="ln">        for hornada, t in enumerate(rng.permutation(temps), start=1):</span>
+<span class="ln">            ef_hornada = rng.normal(0, 0.5)</span>
+<span class="ln">            for bandeja, h in enumerate(rng.permutation(HARINAS), start=1):</span>
+<span class="ln">                inter = 0.3 if (h == "fuerza" and t == 220) else 0.0</span>
+<span class="ln">                y = 10.0 + ef_dia + ef_temp[t] + EF_HARINA[h] + inter + ef_hornada + rng.normal(0, 0.3)</span>
+<span class="ln">                filas.append({"dia": dia, "hornada": f"{dia}-{hornada}", "temperatura": int(t),</span>
+<span class="ln">                              "bandeja": bandeja, "harina": h, "altura": round(y, 2)})</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def altura_verdadera(lev, temp):</span>
+<span class="ln">    """La superficie que la panadería no conoce: máximo cerca de 22 g/kg y 205 °C."""</span>
+<span class="ln">    u, v = lev - 22.0, temp - 205.0</span>
+<span class="ln">    q = 0.012 * u ** 2 + 0.0012 * v ** 2 - 0.0005 * u * v</span>
+<span class="ln">    return 11.5 - 1.5 * (1 - np.exp(-q / 1.5))  # cerca del máximo es casi 11,5 − q</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def superficie():</span>
+<span class="ln">    """Etapa 1: 2^2 con 4 centros en (12 g/kg, 180 °C), pasos de 2 g/kg y 10 °C.</span>
+<span class="ln">    Etapa 2: máximo ascenso desde el centro (8 corridas).</span>
+<span class="ln">    Etapa 3: central compuesto rotable (alfa = raíz de 2, 5 centros) en el mejor punto del camino."""</span>
+<span class="ln">    rng = _rng()</span>
+<span class="ln">    filas = []</span>
+<span class="ln"></span>
+<span class="ln">    def correr(etapa, lev, temp):</span>
+<span class="ln">        y = altura_verdadera(lev, temp) + rng.normal(0, 0.15)</span>
+<span class="ln">        filas.append({"corrida": len(filas) + 1, "etapa": etapa, "levadura": round(float(lev), 2),</span>
+<span class="ln">                      "temperatura": round(float(temp), 1), "altura": round(float(y), 2)})</span>
+<span class="ln"></span>
+<span class="ln">    c1, d1 = np.array([12.0, 180.0]), np.array([2.0, 10.0])</span>
+<span class="ln">    pts = [(-1, -1), (1, -1), (-1, 1), (1, 1), (0, 0), (0, 0), (0, 0), (0, 0)]</span>
+<span class="ln">    for x1, x2 in pts:</span>
+<span class="ln">        correr("factorial", *(c1 + d1 * [x1, x2]))</span>
+<span class="ln">    e1 = pd.DataFrame(filas)</span>
+<span class="ln">    X = np.column_stack([np.ones(8), [p[0] for p in pts], [p[1] for p in pts]])</span>
+<span class="ln">    b = np.linalg.lstsq(X, e1["altura"].to_numpy(), rcond=None)[0]</span>
+<span class="ln">    paso = b[1:] / abs(b[1])  # un paso codificado en la levadura</span>
+<span class="ln">    for k in range(1, 9):</span>
+<span class="ln">        correr("ascenso", *(c1 + d1 * paso * k))</span>
+<span class="ln">    asc = pd.DataFrame(filas[8:])</span>
+<span class="ln">    mejor = asc.loc[asc["altura"].idxmax()]</span>
+<span class="ln">    c3 = np.array([round(mejor["levadura"]), round(mejor["temperatura"] / 5) * 5])</span>
+<span class="ln">    a = np.sqrt(2)</span>
+<span class="ln">    ccd = [(-1, -1), (1, -1), (-1, 1), (1, 1), (-a, 0), (a, 0), (0, -a), (0, a)] + [(0, 0)] * 5</span>
+<span class="ln">    for x1, x2 in ccd:</span>
+<span class="ln">        correr("central compuesto", *(c3 + d1 * [x1, x2]))</span>
+<span class="ln">    return pd.DataFrame(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">EXPERIMENTOS = {f.__name__: f for f in (dca, levadura, bloques, latino, incompleto, factorial, f2a3,</span>
+<span class="ln">                                        f2a4, confundido, fraccion, parcelas, superficie)}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def cargar(nombre):</span>
+<span class="ln">    """Devuelve el experimento como DataFrame (lo genera; no hace falta el CSV)."""</span>
+<span class="ln">    return EXPERIMENTOS[nombre]()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def guardar(carpeta="."):</span>
+<span class="ln">    for nombre, f in EXPERIMENTOS.items():</span>
+<span class="ln">        f().to_csv(Path(carpeta) / f"{nombre}.csv", index=False)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    guardar()</span>
+<span class="ln">    print("Escritos:", ", ".join(f"{n}.csv" for n in EXPERIMENTOS))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 276 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo una vez: escribe los doce archivos CSV (<i>comma-separated values</i>, texto separado por comas) que usan las prácticas en R (<code>dca.csv</code>, <code>bloques.csv</code>, …).</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python panaderia.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Guarda este programa como <code>asignar_harinas.py</code>. Sortea las 3 harinas en los 12 panes con <code>permutation</code>, simula 10 000 experimentos al azar y con la asignación del panadero, y cuenta las 34 650 asignaciones para el sesgo exacto.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Asignar al azar 3 harinas a 12 panes con un horno que suma 2 cm a los primeros seis.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python asignar_harinas.py   (en la carpeta diseno-de-experimentos)</span>
+<span class="ln">Datos simulados: la panadería no conoce los efectos verdaderos de EFECTO.</span>
+<span class="ln">"""</span>
+<span class="ln">from math import factorial as fac</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">HARINAS = ["panadera", "fuerza", "integral"]</span>
+<span class="ln">EFECTO = {"panadera": 0.0, "fuerza": 1.2, "integral": -0.8}   # la verdad, en cm</span>
+<span class="ln">HORNO = np.where(np.arange(12) &lt; 6, 2.0, 0.0)                 # panes 1 a 6: el horno que suma 2 cm</span>
+<span class="ln">base = np.repeat(HARINAS, 4)                                  # 4 panes de cada harina</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def hornear(asignacion):</span>
+<span class="ln">    efecto = np.array([EFECTO[h] for h in asignacion])</span>
+<span class="ln">    return 10.0 + efecto + HORNO + rng.normal(0, 0.5, 12)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def diferencia(asignacion, altura):</span>
+<span class="ln">    """Media de fuerza menos media de panadera (la verdad es 1,2 cm)."""</span>
+<span class="ln">    return altura[asignacion == "fuerza"].mean() - altura[asignacion == "panadera"].mean()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">una = rng.permutation(base)</span>
+<span class="ln">print("Una asignacion al azar, pan 1 a 12:")</span>
+<span class="ln">print(" ", " ".join(h[:3] for h in una))</span>
+<span class="ln"></span>
+<span class="ln"># Sin azar: el panadero llena los primeros cuatro moldes con fuerza, luego panadera y al final integral</span>
+<span class="ln">sistematica = np.repeat(["fuerza", "panadera", "integral"], 4)</span>
+<span class="ln"></span>
+<span class="ln">R = 10_000</span>
+<span class="ln">azar = np.empty(R)</span>
+<span class="ln">sesgada = np.empty(R)</span>
+<span class="ln">for k in range(R):</span>
+<span class="ln">    a = rng.permutation(base)</span>
+<span class="ln">    azar[k] = diferencia(a, hornear(a))</span>
+<span class="ln">    sesgada[k] = diferencia(sistematica, hornear(sistematica))</span>
+<span class="ln"></span>
+<span class="ln">print(f"\nDiferencia fuerza - panadera (verdad 1,20 cm), {R} experimentos:")</span>
+<span class="ln">print(f"  al azar:      media {azar.mean():.3f}  desviacion {azar.std():.3f}")</span>
+<span class="ln">print(f"  sistematica:  media {sesgada.mean():.3f}  desviacion {sesgada.std():.3f}")</span>
+<span class="ln">print(f"  sin el horno: raiz(2 x 0,5^2 / 4) = {np.sqrt(2 * 0.25 / 4):.3f}")</span>
+<span class="ln"></span>
+<span class="ln"># Exacto: cuántas de las 34 650 asignaciones posibles ponen k panes de fuerza y m de panadera en el horno</span>
+<span class="ln">total, sesgo_medio = 0, 0.0</span>
+<span class="ln">for kf in range(5):</span>
+<span class="ln">    for kp in range(5):</span>
+<span class="ln">        ki = 6 - kf - kp</span>
+<span class="ln">        if 0 &lt;= ki &lt;= 4:</span>
+<span class="ln">            # maneras de repartir las etiquetas en los panes 1 a 6 y en los panes 7 a 12</span>
+<span class="ln">            n = (fac(6) // (fac(kf) * fac(kp) * fac(ki))) * (fac(6) // (fac(4 - kf) * fac(4 - kp) * fac(4 - ki)))</span>
+<span class="ln">            total += n</span>
+<span class="ln">            sesgo_medio += n * 2.0 * (kf - kp) / 4</span>
+<span class="ln">print(f"\nAsignaciones posibles: {total}; sesgo del horno promediado sobre todas: {sesgo_medio / total:.3f} cm")</span>
+<span class="ln"></span>
+<span class="ln">plt.hist(azar, bins=50, alpha=0.7, label="al azar")</span>
+<span class="ln">plt.hist(sesgada, bins=50, alpha=0.7, label="sistemática")</span>
+<span class="ln">plt.axvline(1.2, color="k", ls="--", label="verdad: 1,2 cm")</span>
+<span class="ln">plt.xlabel("fuerza - panadera (cm)")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.savefig("asignar_harinas.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 66 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python asignar_harinas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="5" style="counter-reset:st 4"><li><span>Ahora en R, con <code>sample</code>. Si no tienes R instalado, abre webR en el navegador (https://webr.r-wasm.org/latest/) y pega el guion en la consola; no necesita ningún archivo. Con R instalado, guárdalo como <code>asignar_harinas.R</code> en la misma carpeta y córrelo con <code>Rscript asignar_harinas.R</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">set.seed(2026)</span>
+<span class="ln">harinas &lt;- rep(c("panadera", "fuerza", "integral"), each = 4)</span>
+<span class="ln">efecto &lt;- c(panadera = 0, fuerza = 1.2, integral = -0.8)</span>
+<span class="ln">horno &lt;- ifelse(1:12 &lt;= 6, 2, 0)</span>
+<span class="ln">hornear &lt;- function(asig) 10 + efecto[asig] + horno + rnorm(12, 0, 0.5)</span>
+<span class="ln">dif &lt;- function(asig, y) mean(y[asig == "fuerza"]) - mean(y[asig == "panadera"])</span>
+<span class="ln">print(sample(harinas))</span>
+<span class="ln">sistematica &lt;- rep(c("fuerza", "panadera", "integral"), each = 4)</span>
+<span class="ln">azar &lt;- replicate(10000, {a &lt;- sample(harinas); dif(a, hornear(a))})</span>
+<span class="ln">sesgada &lt;- replicate(10000, dif(sistematica, hornear(sistematica)))</span>
+<span class="ln">cat("al azar:     media", round(mean(azar), 3), " desviacion", round(sd(azar), 3), "\n")</span>
+<span class="ln">cat("sistematica: media", round(mean(sesgada), 3), " desviacion", round(sd(sesgada), 3), "\n")</span>
+<span class="ln">hist(azar, breaks = 50, col = rgb(0, 0, 1, 0.4), main = "fuerza - panadera", xlab = "cm")</span>
+<span class="ln">hist(sesgada, breaks = 50, col = rgb(1, 0, 0, 0.4), add = TRUE)</span>
+<span class="ln">abline(v = 1.2, lty = 2)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> con la semilla 2026, Python da para las 10 000 asignaciones al azar una diferencia media de <span class="math">1{,}199</span> cm, casi exactamente la verdad (<span class="math">1{,}2</span>), con desviación <span class="math">0{,}821</span> cm; la asignación del panadero da <span class="math">2{,}202</span> cm, con el sesgo de 1 cm del horno, y desviación <span class="math">0{,}351</span>. La desviación del azar supera los <span class="math">0{,}354</span> cm de un experimento sin horno: es el <span class="math">0{,}819</span> del teorema. La cuenta exacta da 34 650 asignaciones y sesgo medio <span class="math">0{,}000</span>. R usa otro generador y sus decimales cambian (en webR, <span class="math">1{,}19</span> y <span class="math">0{,}818</span> al azar; <span class="math">2{,}193</span> y <span class="math">0{,}352</span> la del panadero), pero la historia es la misma: promediado sobre muchas aleatorizaciones, el horno no sesga la comparación; solo la hace más ruidosa.</p></div><div class="prose"><h3>De Rothamsted a las pruebas A/B</h3><p>Los tres principios salieron del campo y llegaron a todas partes: Frank Yates, sucesor de Fisher en Rothamsted, desarrolló los factoriales y la confusión (<a href="09-confusion.html">cap. 9</a>); George Box llevó el diseño a la industria química en los años 1950 (<a href="12-superficies-de-respuesta.html">cap. 12</a>); Genichi Taguchi y luego el movimiento Six Sigma lo hicieron parte de la mejora de procesos, y en medicina los ensayos aleatorizados se registran antes de empezar en bases públicas como ClinicalTrials.gov.</p><p>La versión más masiva es digital. Una <b>prueba A/B</b> (<i>A/B test</i>) muestra a cada usuario una de dos versiones de un sitio, elegida al azar, y compara una métrica: es un experimento completamente aleatorizado con dos tratamientos y millones de unidades. Ron Kohavi y sus colegas documentaron cómo se hacen bien en artículos públicos y en el libro <i>Trustworthy Online Controlled Experiments</i> (2020). La replicación es el tamaño de la muestra; la aleatorización, un sorteo por usuario, y el bloqueo aparece como estratificación o como el ajuste por una covariable previa (la técnica CUPED, <i>controlled-experiment using pre-experiment data</i>). El curso de <a href="https://aaramirez.github.io/analitica-de-negocio/12-experimentos-ab.html" target="_blank" rel="noopener">Analítica de datos para el negocio</a> cuenta las pruebas A/B desde el negocio, y el de agentes de inteligencia artificial (<i>artificial intelligence</i>, IA), <a href="https://aaramirez.github.io/agentes-de-ia-para-operadores/13-experimentos-y-atribucion.html" target="_blank" rel="noopener">Agentes de IA para operadores</a>, el grupo de control en una campaña.</p></div><figure class="fig fig-esquema" id="01-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 304" role="img" aria-label="Línea de tiempo de 1843 a 2013: los ensayos de Rothamsted, la llegada de Fisher en 1919, el artículo de 1926, el libro de 1935 con la dama del té, el ensayo de la estreptomicina en 1948, las superficies de respuesta de Box y Wilson en 1951, Taguchi en los años 1980, las pruebas A/B en los años 2000 y CUPED en 2013, con colores por campo: agronomía, estadística, medicina, industria y digital." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d01-10-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d01-10-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d01-10-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d01-10-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d01-10-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M30.0 160.0 L730.0 160.0" style="stroke:var(--ink);stroke-width:2;fill:none"/>
+<text x="730.0" y="290.0" class="t t-xs t-m" text-anchor="end">hitos en orden, sin escala de tiempo</text>
+<circle cx="75.0" cy="160.0" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<path d="M75.0 152.0 L75.0 102.0" style="stroke:var(--good);stroke-width:1;fill:none"/>
+<text x="75.0" y="70.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1843</text>
+<text x="75.0" y="85.0" class="t t-xs" text-anchor="middle">empiezan los ensayos</text>
+<text x="75.0" y="98.0" class="t t-xs" text-anchor="middle">de Rothamsted</text>
+<circle cx="151.2" cy="160.0" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M151.2 168.0 L151.2 198.0" style="stroke:var(--accent);stroke-width:1;fill:none"/>
+<text x="151.2" y="214.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">1919</text>
+<text x="151.2" y="229.0" class="t t-xs" text-anchor="middle">Fisher llega</text>
+<text x="151.2" y="242.0" class="t t-xs" text-anchor="middle">a Rothamsted</text>
+<circle cx="227.5" cy="160.0" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M227.5 152.0 L227.5 102.0" style="stroke:var(--accent);stroke-width:1;fill:none"/>
+<text x="227.5" y="70.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">1926</text>
+<text x="227.5" y="85.0" class="t t-xs" text-anchor="middle">«The Arrangement of</text>
+<text x="227.5" y="98.0" class="t t-xs" text-anchor="middle">Field Experiments»</text>
+<circle cx="303.8" cy="160.0" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M303.8 168.0 L303.8 198.0" style="stroke:var(--accent);stroke-width:1;fill:none"/>
+<text x="303.8" y="214.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">1935</text>
+<text x="303.8" y="229.0" class="t t-xs" text-anchor="middle">The Design of Experiments</text>
+<text x="303.8" y="242.0" class="t t-xs" text-anchor="middle">y la dama del té</text>
+<circle cx="380.0" cy="160.0" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<path d="M380.0 152.0 L380.0 102.0" style="stroke:var(--warm);stroke-width:1;fill:none"/>
+<text x="380.0" y="70.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">1948</text>
+<text x="380.0" y="85.0" class="t t-xs" text-anchor="middle">ensayo aleatorizado</text>
+<text x="380.0" y="98.0" class="t t-xs" text-anchor="middle">de la estreptomicina</text>
+<circle cx="456.2" cy="160.0" r="6" style="fill:var(--c-fis);stroke:var(--c-fis);stroke-width:1.4"/>
+<path d="M456.2 168.0 L456.2 198.0" style="stroke:var(--c-fis);stroke-width:1;fill:none"/>
+<text x="456.2" y="214.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-fis)">1951</text>
+<text x="456.2" y="229.0" class="t t-xs" text-anchor="middle">Box y Wilson:</text>
+<text x="456.2" y="242.0" class="t t-xs" text-anchor="middle">superficies de respuesta</text>
+<circle cx="532.5" cy="160.0" r="6" style="fill:var(--c-fis);stroke:var(--c-fis);stroke-width:1.4"/>
+<path d="M532.5 152.0 L532.5 102.0" style="stroke:var(--c-fis);stroke-width:1;fill:none"/>
+<text x="532.5" y="70.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-fis)">años 1980</text>
+<text x="532.5" y="85.0" class="t t-xs" text-anchor="middle">Taguchi y el diseño</text>
+<text x="532.5" y="98.0" class="t t-xs" text-anchor="middle">en la manufactura</text>
+<circle cx="608.8" cy="160.0" r="6" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1.4"/>
+<path d="M608.8 168.0 L608.8 198.0" style="stroke:var(--c-tra);stroke-width:1;fill:none"/>
+<text x="608.8" y="214.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">años 2000</text>
+<text x="608.8" y="229.0" class="t t-xs" text-anchor="middle">pruebas A/B en los</text>
+<text x="608.8" y="242.0" class="t t-xs" text-anchor="middle">productos digitales</text>
+<circle cx="685.0" cy="160.0" r="6" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1.4"/>
+<path d="M685.0 152.0 L685.0 102.0" style="stroke:var(--c-tra);stroke-width:1;fill:none"/>
+<text x="685.0" y="70.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">2013</text>
+<text x="685.0" y="85.0" class="t t-xs" text-anchor="middle">CUPED: ajustar por</text>
+<text x="685.0" y="98.0" class="t t-xs" text-anchor="middle">datos previos</text>
+<circle cx="40.0" cy="290.0" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<text x="52.0" y="294.0" class="t t-xs" text-anchor="start">agronomía</text>
+<circle cx="150.0" cy="290.0" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<text x="162.0" y="294.0" class="t t-xs" text-anchor="start">estadística</text>
+<circle cx="260.0" cy="290.0" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="272.0" y="294.0" class="t t-xs" text-anchor="start">medicina</text>
+<circle cx="370.0" cy="290.0" r="6" style="fill:var(--c-fis);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="382.0" y="294.0" class="t t-xs" text-anchor="start">industria</text>
+<circle cx="480.0" cy="290.0" r="6" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="492.0" y="294.0" class="t t-xs" text-anchor="start">digital</text>
+</svg></div><figcaption><b>De Rothamsted a las pruebas A/B.</b> Una línea de tiempo horizontal con hitos: 1843, empiezan los ensayos de Rothamsted; 1919, Fisher llega a Rothamsted; 1926, «The Arrangement of Field Experiments»; 1935, <i>The Design of Experiments</i> y la dama del té; 1948, el ensayo aleatorizado de la estreptomicina; 1951, Box y Wilson, superficies de respuesta; años 1980, Taguchi y el diseño en la manufactura; años 2000, las pruebas A/B en los productos digitales; 2013, CUPED. Cada hito lleva el color de su campo: agronomía, estadística, medicina, industria o el mundo digital.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Dónde viven los tres principios hoy.</b> Las plataformas de experimentación de los productos digitales asignan a cada usuario con un hash de su identificador más una sal por experimento, que hace de semilla: la misma persona ve siempre la misma versión. Vigilan el <b>desbalance en la muestra</b> (<i>sample ratio mismatch</i>): si se pidió mitad y mitad y llegan 50,6 % contra 49,4 % con millones de usuarios, algo rompió la aleatorización. En los ensayos clínicos, la asignación la hace un sistema central, oculto para el médico. En la industria, programas comerciales como Minitab y bibliotecas abiertas como <code>pyDOE3</code> en Python o <code>agricolae</code> y <code>FrF2</code> en R generan el plan con su orden aleatorio.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Una cadena de cafeterías prueba dos recetas de pan en 10 sucursales: cada sucursal hornea las dos recetas cada día durante una semana, y un cliente al azar califica cada pan. Identifica la unidad experimental, el factor, sus niveles, la respuesta y una variable de bloqueo.</p></div><details class="pista"><summary>Pista</summary><p>Pregúntate a qué porción de material se le asigna la receta de manera independiente.</p></details><details class="solucion"><summary>Solución</summary><p>La unidad experimental es cada hornada de un pan (una receta, una sucursal, un día). El factor es la receta, con dos niveles. La respuesta es la calificación. La sucursal es una variable de bloqueo natural, y el día también: cada sucursal y cada día reciben las dos recetas, así que las dos se comparan en las mismas condiciones.</p></details><div class="ejercicio" id="dde01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">\sigma=0{,}7</span> cm, ¿cuántos panes por harina hacen falta para que el error estándar de la diferencia entre dos harinas sea a lo sumo <span class="math">0{,}25</span> cm?</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">\sigma\sqrt{2/r}\le0{,}25</span> y despeja <span class="math">r</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">r\ge2\sigma^2/0{,}25^2=2\cdot0{,}49/0{,}0625=15{,}68</span>, así que <span class="math">r=16</span> panes por harina.</p></details><div class="ejercicio" id="dde01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un ensayo compara dos variedades de trigo en 20 parcelas en fila; las parcelas del norte reciben más agua. El agrónomo pone la variedad A en las 10 del norte «para no mezclar». Usa el modelo <a class="ref" href="#eq:dde01-aditivo">(1.2)</a> para escribir el sesgo de la diferencia <span class="math">\bar y_A-\bar y_B</span> en función de los <span class="math">u_k</span> y explica qué cambia si sortea.</p></div><details class="pista"><summary>Pista</summary><p>Con la asignación fija, <span class="math">\bar y_A-\bar y_B=\tau_A-\tau_B+(\bar u_{\text{norte}}-\bar u_{\text{sur}})+\text{error}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con A en el norte, <span class="math">E(\bar y_A-\bar y_B)=\tau_A-\tau_B+\bar u_{\text{norte}}-\bar u_{\text{sur}}</span>: el sesgo es la diferencia de agua, inseparable del efecto de la variedad. Si sortea, por el <a class="ref" href="#dde01-aleatorizar">Teorema 1.9</a> el sesgo promedio es cero y la diferencia pasa a la varianza, <span class="math">2S_u^2/10</span>. Mejor aún: bloques de dos parcelas vecinas, con sorteo dentro de cada par.</p></details><div class="ejercicio" id="dde01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En el ejemplo del horno que suma 2 cm, verifica que 4050 de las 34 650 asignaciones dan un sesgo de <span class="math">+1</span> cm en la diferencia fuerza − panadera.</p></div><details class="pista"><summary>Pista</summary><p>El sesgo es <span class="math">(k_F-k_P)/2</span>: vale <span class="math">+1</span> cuando <span class="math">k_F-k_P=2</span>. Para cada caso, cuenta las maneras de ordenar las etiquetas en los panes 1 a 6 y en los panes 7 a 12.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">k_F-k_P=2</span> y <span class="math">k_F+k_P+k_I=6</span> hay tres casos. <span class="math">(k_F,k_P,k_I)=(3,1,2)</span>: en el horno caliente <span class="math">\frac{6!}{3!\,1!\,2!}=60</span> órdenes y en el frío, con <span class="math">(1,3,2)</span>, otros <span class="math">60</span>: <span class="math">3600</span>. <span class="math">(4,2,0)</span>: <span class="math">\frac{6!}{4!\,2!}=15</span> arriba y, con <span class="math">(0,2,4)</span>, <span class="math">15</span> abajo: <span class="math">225</span>. <span class="math">(2,0,4)</span>: <span class="math">15\cdot15=225</span>. Total <span class="math">3600+225+225=4050</span>, la frecuencia de la tabla.</p></details><div class="ejercicio" id="dde01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que, en el <a class="ref" href="#dde01-aleatorizar">Teorema 1.9</a>, <span class="math">\operatorname{Var}(U_A)=\frac{S_u^2}r\bigl(1-\frac rN\bigr)</span>, la fórmula del muestreo sin reposición, y que la covarianza de <span class="math">U_A</span> y <span class="math">U_B</span> es <span class="math">-S_u^2/N</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa las dos esperanzas de la demostración y divide entre <span class="math">r^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Var}(U_A)=\frac1{r^2}\frac{r(N-r)}{N(N-1)}D=\frac{N-r}{rN}\cdot\frac{D}{N-1}=\frac{S_u^2}r\cdot\frac{N-r}N</span>. <span class="math">\operatorname{Cov}(U_A,U_B)=\frac1{r^2}\cdot\frac{-r^2D}{N(N-1)}=-\frac{S_u^2}N</span>. Entonces <span class="math">\operatorname{Var}(U_A-U_B)=2\frac{S_u^2}r\frac{N-r}N+2\frac{S_u^2}N=\frac{2S_u^2}r</span>.</p></details><div class="ejercicio" id="dde01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Supón que el aporte de cada unidad depende del tratamiento: <span class="math">y_k=u_k+\tau_i+\gamma_{ik}</span>, con <span class="math">\sum_k\gamma_{ik}=0</span> para cada <span class="math">i</span>. Demuestra que la aleatorización sigue haciendo insesgada la diferencia <span class="math">\bar y_A-\bar y_B</span> como estimador de <span class="math">\tau_A-\tau_B</span> (el efecto promedio sobre las <span class="math">N</span> unidades).</p></div><details class="pista"><summary>Pista</summary><p>Repite el paso de la esperanza con <span class="math">d_k+\gamma_{Ak}</span> en lugar de <span class="math">d_k</span> para el tratamiento <span class="math">A</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\bar y_A=\bar u+\tau_A+\frac1r\sum_kI_k^A(d_k+\gamma_{Ak})</span> (sin errores, o sumándolos aparte como antes). La esperanza del último término es <span class="math">\frac1r\cdot\frac rN\sum_k(d_k+\gamma_{Ak})=0</span>. Lo mismo con <span class="math">B</span>. Luego <span class="math">E(\bar y_A-\bar y_B)=\tau_A-\tau_B</span>, donde <span class="math">\tau_A-\tau_B</span> es la diferencia de los promedios de <span class="math">u_k+\tau_i+\gamma_{ik}</span> sobre todas las unidades: el efecto causal promedio. La varianza sí cambia, porque ya no hay un solo <span class="math">S_u^2</span>.</p></details><div class="ejercicio" id="dde01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En la prueba de la dama del té, con ocho tazas y cuatro de cada clase, calcula la probabilidad de acertar exactamente 3 de las 4 tazas con leche primero si la dama adivina al azar, y explica por qué Fisher no habría rechazado con 3 aciertos al 5 %.</p></div><details class="pista"><summary>Pista</summary><p>Elegir 4 tazas de 8 es elegir cuántas de las 4 correctas entran: es una hipergeométrica.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(3)=\binom43\binom41/\binom84=16/70=0{,}229</span>, y la de 3 o más aciertos, <span class="math">17/70=0{,}243</span>, muy por encima de 0,05: solo el acierto perfecto (<span class="math">1/70=0{,}014</span>) es raro bajo el azar.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Diseña conmigo un experimento</h3></div><div class="code-copia"><pre><code>Quiero comparar tres recetas de algo que hago en casa. Pregúntame cuál es la respuesta, qué es la unidad experimental y qué fuentes de variación conozco; luego ayúdame a clasificar las variables, a decidir las réplicas y a escribir el plan con su aleatorización. Corrígeme en cada paso, sin darme el plan entero.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Te voy a pasar mi demostración de que aleatorizar hace insesgada la diferencia de medias en el modelo $y_k=u_k+\tau_i+e_k$. Revisa en particular las probabilidades conjuntas de las indicadoras, el uso de que los $u_k-\bar u$ suman cero y cómo separo la parte de los errores. Señala el primer paso flojo sin darme la demostración correcta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un estudio observacional mezcla el efecto del tratamiento con todo lo que decidió quién recibe qué; un experimento lo separa porque es el investigador quien decide. Para decidir bien, el diseño fija qué es la unidad, qué se mide, qué factores se varían y qué hacer con cada fuente de variación: las que se conocen se bloquean y las que no, se dejan al azar. El teorema del capítulo dice el precio exacto: con un sorteo, cualquier causa no controlada deja de sesgar la comparación y aparece como varianza, <span class="math">2(S_u^2+\sigma^2)/r</span>, que la replicación divide entre <span class="math">r</span> y el bloqueo achica. <b>Aleatorizar convierte las causas que no se controlan en ruido, y el ruido se mide con la replicación.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un estudio observacional no prueba que la harina de fuerza da panes más altos?</summary><p>Porque lo que decidió la harina (el horno, el día) también puede afectar la altura, y los dos efectos quedan confundidos.</p></details><details><summary>¿Qué es la unidad experimental cuando una masa se divide en cuatro panes después de elegir la harina?</summary><p>La masa: la harina se asignó a ella, y los cuatro panes son unidades observacionales, no réplicas.</p></details><details><summary>¿Cuántas veces hay que multiplicar las réplicas para dividir a la mitad el error estándar de una diferencia?</summary><p>Cuatro, porque el error estándar es <span class="math">\sigma\sqrt{2/r}</span>.</p></details><details><summary>¿Qué le pasa a una variable perturbadora no controlada si se aleatoriza?</summary><p>No sesga la comparación en promedio, pero se suma a la varianza del error.</p></details><details><summary>¿Por qué se bloquea una variable conocida en lugar de solo aleatorizar?</summary><p>Porque el sorteo solo garantiza insesgadez en promedio; el bloqueo además quita esa variación del error y evita asignaciones desequilibradas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el modelo de resultados potenciales de Neyman y Rubin, y cómo se relaciona con el supuesto de aditividad de unidad y tratamiento de este capítulo?<small>Pista: busca «potential outcomes framework Neyman 1923 Rubin causal model».</small></li><li>¿Qué es el supuesto SUTVA (<i>stable unit treatment value assumption</i>) y por qué falla en una prueba A/B de una red social?<small>Pista: busca «SUTVA interference network experiments».</small></li><li>¿Qué métodos usan los estudios observacionales para acercarse a conclusiones causales, como el puntaje de propensión o las variables instrumentales, y qué suponen?<small>Pista: busca «propensity score matching assumptions».</small></li><li>¿Qué es la aleatorización por bloques permutados en un ensayo clínico y por qué se oculta el tamaño del bloque al médico?<small>Pista: busca «permuted block randomization allocation concealment».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Design_of_experiments" target="_blank" rel="noopener">Design of experiments <small>panorama del diseño de experimentos y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/The_Design_of_Experiments" target="_blank" rel="noopener">The Design of Experiments <small>el libro de Fisher de 1935 y sus ideas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Lady_tasting_tea" target="_blank" rel="noopener">Lady tasting tea <small>el experimento de la dama del té y la prueba exacta, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Rothamsted_Research" target="_blank" rel="noopener">Rothamsted Research <small>la estación agrícola donde Fisher fijó los principios, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pri/pri.htm" target="_blank" rel="noopener">NIST/SEMATECH e-Handbook: Process Improvement <small>el diseño de experimentos en la industria, del instituto de normas de Estados Unidos, en inglés</small></a><a class="vid" href="https://experimentguide.com/" target="_blank" rel="noopener">Trustworthy Online Controlled Experiments <small>el sitio del libro de Kohavi, Tang y Xu sobre pruebas A/B, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const s=v.toFixed(d);return (/^-0[.]?0*$/.test(s)?s.slice(1):s).replace('.',',').replace('-','−');};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const H=['panadera','fuerza','integral'],EF={panadera:0,fuerza:1.2,integral:-0.8},CORTO={panadera:'panad.',fuerza:'fuerza',integral:'integ.'};
+  const HORNO=i=>i<6?2:0,SIGMA=0.5;
+  let asig=['fuerza','fuerza','fuerza','fuerza','panadera','panadera','panadera','panadera','integral','integral','integral','integral'];
+  let semilla=2026,rng=mulberry32(semilla),hAzar=null,hTuya=null,ultima=null;
+  const botones=[];
+  for(let i=0;i<12;i++){const b=document.createElement('button');b.type='button';b.className='e1a-molde';b.addEventListener('click',()=>{asig[i]=H[(H.indexOf(asig[i])+1)%3];hTuya=null;ultima=null;pintar();leer();});botones.push(b);(i<6?$('#e1a-f1'):$('#e1a-f2')).appendChild(b);}
+  function pintar(){botones.forEach((b,i)=>{b.dataset.h=asig[i];b.innerHTML=CORTO[asig[i]]+'<span>pan '+(i+1)+'</span>';b.setAttribute('aria-label','Pan '+(i+1)+', '+(i<6?'horno que suma 2 cm':'horno sin efecto')+': '+asig[i]);});}
+  const cuenta=a=>H.map(h=>a.filter(x=>x===h).length);
+  const valida=a=>cuenta(a).every(c=>c===4);
+  function sesgo(a){let kf=0,kp=0;for(let i=0;i<6;i++){if(a[i]==='fuerza')kf++;if(a[i]==='panadera')kp++;}return 2*(kf-kp)/4;}
+  function hornear(a,r){const y=a.map((h,i)=>10+EF[h]+HORNO(i)+SIGMA*normal(r));let sf=0,sp=0;a.forEach((h,i)=>{if(h==='fuerza')sf+=y[i];if(h==='panadera')sp+=y[i];});return sf/4-sp/4;}
+  function permutar(r){const a=H.flatMap(h=>[h,h,h,h]);for(let i=11;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function hist(v){const lo=-1.5,hi=4.5,n=48,c=new Array(n).fill(0);v.forEach(x=>{const k=Math.floor((x-lo)/(hi-lo)*n);if(k>=0&&k<n)c[k]++;});return {lo,hi,n,c};}
+  const dib=canvasWidget($('#e1a-cv'),w=>w<520?0.75:0.42,(ctx,w,h)=>{
+    let ymax=60;[hAzar,hTuya].forEach(H=>{if(H)ymax=Math.max(ymax,...H.c);});
+    const F=frame(ctx,w,h,{x0:-1.5,x1:4.5,y0:0,y1:ymax*1.1,sx:w<520?1:0.5,etiqueta:v=>Number.isInteger(v)?String(v).replace('-','−'):coma(v,1)});
+    const barras=(Hh,col)=>{if(!Hh)return;const bw=(Hh.hi-Hh.lo)/Hh.n;ctx.globalAlpha=0.55;ctx.fillStyle=col;Hh.c.forEach((c,k)=>{if(!c)return;const x0=F.X(Hh.lo+k*bw),x1=F.X(Hh.lo+(k+1)*bw);ctx.fillRect(x0,F.Y(c),x1-x0-1,F.Y(0)-F.Y(c));});ctx.globalAlpha=1;};
+    barras(hAzar,tok('--accent'));barras(hTuya,tok('--warm'));
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(F.X(1.2),F.Y(0));ctx.lineTo(F.X(1.2),F.Y(ymax*1.1));ctx.stroke();ctx.setLineDash([]);
+    if(ultima!==null){ctx.fillStyle=tok('--good');ctx.beginPath();ctx.moveTo(F.X(ultima),F.Y(0)-2);ctx.lineTo(F.X(ultima)-7,F.Y(0)-14);ctx.lineTo(F.X(ultima)+7,F.Y(0)-14);ctx.closePath();ctx.fill();}
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('fuerza − panadera (cm)',w-12,16);
+  });
+  const media=v=>v.reduce((s,x)=>s+x,0)/v.length;
+  const desv=v=>{const m=media(v);return Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/(v.length-1));};
+  let vAzar=null,vTuya=null;
+  function leer(){
+    const c=cuenta(asig);let h='';
+    if(!valida(asig)){h+='<span class="warn">Faltan o sobran moldes: panadera '+c[0]+', fuerza '+c[1]+', integral '+c[2]+'. Deja cuatro de cada harina para hornear.</span>';}
+    else{const s=sesgo(asig);h+='<span class="big">Sesgo del horno en tu asignación: '+(s>=0?'+':'')+coma(s,1)+' cm</span>';
+      h+='<span>En el horno que suma 2 cm hay '+asig.slice(0,6).filter(x=>x==='fuerza').length+' panes de fuerza y '+asig.slice(0,6).filter(x=>x==='panadera').length+' de panadera: la diferencia fuerza − panadera estima 1,2 cm '+(s===0?'sin sesgo.':(s>0?'más ':'menos ')+coma(Math.abs(s),1)+' cm de horno.')+'</span>';}
+    if(ultima!==null)h+='<span>Una hornada con tu asignación: fuerza − panadera = '+coma(ultima,2)+' cm (verdad 1,2; ruido σ = 0,5 cm).</span>';
+    if(vAzar){h+='<span>1000 asignaciones al azar: media '+coma(media(vAzar),3)+' cm, desviación '+coma(desv(vAzar),3)+' (el teorema da 0,819).</span>';}
+    if(vTuya){h+='<span>Tu asignación repetida 1000 veces: media '+coma(media(vTuya),3)+' cm, desviación '+coma(desv(vTuya),3)+'.</span>';
+      const s=sesgo(asig);h+=Math.abs(s)<1e-9?'<span class="ok">Tu asignación está equilibrada respecto del horno: tampoco sesga. Pero eso lo sabes porque conoces el horno; el azar protege también de lo que no conoces.</span>':'<span class="warn">Tu histograma está corrido '+coma(s,1)+' cm: ninguna repetición lo corrige, porque el sesgo viene de la asignación, no del ruido.</span>';}
+    h+='<span>Semilla '+semilla+'.</span>';
+    $('#e1a-out').innerHTML=h;dib();
+  }
+  $('#e1a-pan').addEventListener('click',()=>{asig=['fuerza','fuerza','fuerza','fuerza','panadera','panadera','panadera','panadera','integral','integral','integral','integral'];hTuya=null;vTuya=null;ultima=null;pintar();leer();});
+  $('#e1a-sort').addEventListener('click',()=>{asig=permutar(rng);hTuya=null;vTuya=null;ultima=null;pintar();leer();});
+  $('#e1a-horn').addEventListener('click',()=>{if(!valida(asig)){leer();return;}ultima=hornear(asig,rng);leer();});
+  $('#e1a-mil').addEventListener('click',()=>{if(!valida(asig)){leer();return;}vAzar=[];vTuya=[];for(let k=0;k<1000;k++){const a=permutar(rng);vAzar.push(hornear(a,rng));vTuya.push(hornear(asig,rng));}hAzar=hist(vAzar);hTuya=hist(vTuya);leer();});
+  const reiniciar=()=>{rng=mulberry32(semilla);hAzar=hTuya=null;vAzar=vTuya=null;ultima=null;leer();};
+  $('#e1a-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);reiniciar();});
+  $('#e1a-reset').addEventListener('click',()=>{semilla=2026;reiniciar();});
+  pintar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const s=v.toFixed(d);return (/^-0[.]?0*$/.test(s)?s.slice(1):s).replace('.',',').replace('-','−');};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+  const tsf2=(t,v)=>betai(v/2,0.5,v/(v+t*t));            // P(|T|>|t|)
+  function tq(v){let lo=0,hi=50;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(tsf2(m,v)>0.05)lo=m;else hi=m;}return (lo+hi)/2;}
+  let semilla=2026,I=[];
+  const VERDAD=1.2,K=20;
+  function simular(){const r=+$('#e1b-r').value,s=+$('#e1b-s').value,R=mulberry32(semilla),gl=2*(r-1),t=tq(gl);I=[];
+    for(let k=0;k<K;k++){const f=[],p=[];for(let j=0;j<r;j++){f.push(10+VERDAD+s*normal(R));p.push(10+s*normal(R));}
+      const mf=f.reduce((a,b)=>a+b)/r,mp=p.reduce((a,b)=>a+b)/r;
+      const sc=f.reduce((a,x)=>a+(x-mf)**2,0)+p.reduce((a,x)=>a+(x-mp)**2,0);const sp=Math.sqrt(sc/gl);const se=sp*Math.sqrt(2/r);
+      I.push({d:mf-mp,lo:mf-mp-t*se,hi:mf-mp+t*se});}
+    return {r,s,gl,t};}
+  const dib=canvasWidget($('#e1b-cv'),w=>w<520?0.95:0.55,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-1.5,x1:4,y0:0,y1:K+1,sx:w<520?1:0.5,sy:5,etiqueta:v=>Number.isInteger(v)?String(v).replace('-','−'):coma(v,1)});
+    const lin=(x,col,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(F.X(x),F.Y(0));ctx.lineTo(F.X(x),F.Y(K+1));ctx.stroke();ctx.setLineDash([]);};
+    lin(0,tok('--muted'),[3,4]);lin(VERDAD,tok('--ink'),[6,4]);
+    F.clip();
+    I.forEach((iv,k)=>{const y=F.Y(K-k),ok=iv.lo<=VERDAD&&VERDAD<=iv.hi,col=ok?tok('--accent'):tok('--warm');
+      ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(F.X(iv.lo),y);ctx.lineTo(F.X(iv.hi),y);ctx.stroke();dot(ctx,F.X(iv.d),y,col,4);});
+    ctx.restore();
+  });
+  function leer(){
+    const o=simular();$('#e1b-r-o').textContent=o.r;$('#e1b-s-o').textContent=coma(o.s,2);
+    const se=o.s*Math.sqrt(2/o.r),ancho=I.reduce((a,iv)=>a+(iv.hi-iv.lo)/2,0)/K;
+    const cont=I.filter(iv=>iv.lo<=VERDAD&&VERDAD<=iv.hi).length,detect=I.filter(iv=>iv.lo>0).length;
+    let h='<span class="big">Error estándar σ√(2/r) = '+coma(se,3)+' cm · semiancho medio ±'+coma(ancho,3)+' cm</span>';
+    h+='<span>Con '+o.r+' panes por harina, cada intervalo usa t con '+o.gl+' grados de libertad ('+coma(o.t,3)+'). De los 20 intervalos, '+cont+' contienen la verdad (se esperan 19) y '+detect+' excluyen el cero, es decir, detectan que la de fuerza sube el pan. Semilla '+semilla+'.</span>';
+    const se4=o.s*Math.sqrt(2/4);
+    if(o.r===16)h+='<span class="ok">Con r = 16, el error estándar es la mitad que con r = 4 ('+coma(se4,3)+' cm): cuatro veces las réplicas, la mitad del ancho.</span>';
+    else if(o.r<4)h+='<span class="warn">Con tan pocos panes, el error tiene muy pocos grados de libertad: la t es grande y los intervalos, muy anchos.</span>';
+    else h+='<span>Para la mitad del error estándar de r = '+o.r+' harían falta r = '+(4*o.r)+' panes por harina.</span>';
+    $('#e1b-out').innerHTML=h;dib();
+  }
+  ['#e1b-r','#e1b-s'].forEach(x=>$(x).addEventListener('input',leer));
+  $('#e1b-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);leer();});
+  $('#e1b-reset').addEventListener('click',()=>{semilla=2026;leer();});
+  $('#e1b-r4').addEventListener('click',()=>{$('#e1b-r').value=4;leer();});
+  $('#e1b-r16').addEventListener('click',()=>{$('#e1b-r').value=16;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const s=v.toFixed(d);return (/^-0[.]?0*$/.test(s)?s.slice(1):s).replace('.',',').replace('-','−');};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+  const fsf=(x,a,b)=>x<=0?1:1-betai(a/2,b/2,a*x/(a*x+b));
+  const pfmt=p=>p<0.0001?'< 0,0001':coma(p,4);
+  const H=['panadera','fuerza','integral'],EF=[0,0.6,-0.4],SIG=0.4,COL=['--accent','--good','--warm'];
+  let semilla=2026,Y=[],ef=[];
+  function simular(){const d=+$('#e1c-d').value,r=mulberry32(semilla);ef=[];Y=[];
+    for(let j=0;j<4;j++)ef.push(normal(r));
+    const m=ef.reduce((a,b)=>a+b)/4,sd=Math.sqrt(ef.reduce((a,x)=>a+(x-m)**2,0)/3)||1;ef=ef.map(x=>d*(x-m)/sd); // efecto del día con la desviación pedida
+    for(let j=0;j<4;j++){Y.push(H.map((_,i)=>10+EF[i]+ef[j]+SIG*normal(r)));}}
+  function anova(){const a=3,b=4,N=12;let G=0;Y.forEach(f=>f.forEach(v=>G+=v));const g=G/N;
+    const mi=H.map((_,i)=>Y.reduce((s,f)=>s+f[i],0)/b),mj=Y.map(f=>f.reduce((s,v)=>s+v,0)/a);
+    let sct=0;Y.forEach(f=>f.forEach(v=>sct+=(v-g)**2));
+    const sctr=b*mi.reduce((s,x)=>s+(x-g)**2,0),scb=a*mj.reduce((s,x)=>s+(x-g)**2,0);
+    const sce1=sct-sctr,cme1=sce1/(N-a),F1=(sctr/(a-1))/cme1;
+    const sce2=sct-sctr-scb,cme2=sce2/((a-1)*(b-1)),F2=(sctr/(a-1))/cme2;
+    return {sctr,scb,cme1,F1,p1:fsf(F1,2,9),cme2,F2,p2:fsf(F2,2,6),mi};}
+  const dib1=canvasWidget($('#e1c-cv1'),w=>w<520?0.7:0.4,(ctx,w,h)=>{
+    let lo=1e9,hi=-1e9;Y.forEach(f=>f.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v);}));lo=Math.min(7,Math.floor(lo));hi=Math.max(13,Math.ceil(hi));
+    const F=frame(ctx,w,h,{x0:0.4,x1:4.6,y0:lo,y1:hi,sx:1,sy:1,etiqueta:v=>Number.isInteger(v)?String(v):''});
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1;
+    Y.forEach((f,j)=>{const m=f.reduce((a,b)=>a+b)/3;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(F.X(j+1-0.3),F.Y(m));ctx.lineTo(F.X(j+1+0.3),F.Y(m));ctx.stroke();ctx.setLineDash([]);
+      f.forEach((v,i)=>dot(ctx,F.X(j+1+(i-1)*0.15),F.Y(v),tok(COL[i]),5));});
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('altura (cm) por día',w-12,16);
+  });
+  const dib2=canvasWidget($('#e1c-cv2'),w=>w<520?0.5:0.22,(ctx,w,h)=>{
+    const A=anova(),filas=[['sin bloque (día al error)',A.cme1,'--warm'],['con el día como bloque',A.cme2,'--good'],['σ² verdadera',SIG*SIG,'--muted']];
+    ctx.clearRect(0,0,w,h);const L=w<520?120:190,R=w-70,top=10,alto=(h-20)/3,max=Math.max(0.5,...filas.map(f=>f[1]))*1.05;
+    ctx.font='12px '+tok('--f-display');ctx.textBaseline='middle';
+    filas.forEach(([t,v,c],k)=>{const y=top+k*alto+alto/2;ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.fillText(t,L-8,y);
+      ctx.fillStyle=tok(c);ctx.globalAlpha=0.8;ctx.fillRect(L,y-alto*0.3,(R-L)*v/max,alto*0.6);ctx.globalAlpha=1;
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.font='11px '+tok('--f-mono');ctx.fillText(coma(v,3),L+(R-L)*v/max+6,y);ctx.font='12px '+tok('--f-display');});
+  });
+  function leer(){const d=+$('#e1c-d').value;$('#e1c-d-o').textContent=coma(d,2);simular();const A=anova();
+    let h='<span class="big">CME sin bloque '+coma(A.cme1,3)+' · CME con bloque '+coma(A.cme2,3)+' · σ² = '+coma(SIG*SIG,2)+'</span>';
+    h+='<span>Harinas, ignorando el día: F = '+coma(A.F1,2)+' con 2 y 9 gl, p = '+pfmt(A.p1)+'. Con el día como bloque: F = '+coma(A.F2,2)+' con 2 y 6 gl, p = '+pfmt(A.p2)+'. Suma de cuadrados de los días: '+coma(A.scb,3)+'.</span>';
+    h+='<span>Medias por harina: panadera '+coma(A.mi[0],2)+', fuerza '+coma(A.mi[1],2)+', integral '+coma(A.mi[2],2)+' cm (verdad 10; 10,6; 9,6). Semilla '+semilla+'.</span>';
+    if(d<0.05)h+='<span class="ok">Sin humedad, los días no difieren y los dos análisis dicen casi lo mismo (el de bloques gasta 3 grados de libertad en los días).</span>';
+    else if(A.p1>0.05&&A.p2<0.05)h+='<span class="warn">La humedad del día se metió en el error: ignorándola, la diferencia de harinas no se ve; con el día como bloque, sí.</span>';
+    else h+='<span>Las medias por harina son las mismas en los dos análisis: lo que cambia es contra qué error se comparan.</span>';
+    $('#e1c-out').innerHTML=h;dib1();dib2();}
+  $('#e1c-d').addEventListener('input',leer);
+  $('#e1c-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);leer();});
+  $('#e1c-reset').addEventListener('click',()=>{semilla=2026;leer();});
+  $('#e1c-cero').addEventListener('click',()=>{$('#e1c-d').value=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const raiz=document.getElementById('01-lab-4');
+  const T=[
+    ['altura del pan','respuesta','Es lo que se mide en cada pan para comparar las harinas: la respuesta del curso.'],
+    ['volumen del pan','respuesta','También se mide en cada pan; un experimento puede tener varias respuestas.'],
+    ['peso del pan al salir','respuesta','Se mide al final, en cada unidad: es otra respuesta posible (o una covariable si se mide antes de aplicar el tratamiento, como el peso de la masa).'],
+    ['harina','tratamiento','Es lo que la panadería quiere comparar y fija a propósito en cada pan.'],
+    ['dosis de levadura (en el estudio de levadura)','tratamiento','En el experimento de levadura del cap. 3 se fijan cuatro dosis a propósito: es un factor cuantitativo.'],
+    ['temperatura del horno (en el estudio de temperatura)','tratamiento','Cuando la pregunta es la temperatura, se fija a propósito. Si solo se comparan harinas y la temperatura de cada horno es la que es, el horno pasa a ser bloqueo.'],
+    ['horno','bloqueo','Los cuatro hornos difieren y se conocen: se hornean todas las harinas en cada horno y se compara dentro de cada uno (cap. 4).'],
+    ['día de horneado','bloqueo','Cada día tiene su humedad y su temperatura ambiente. Se conoce y se puede agrupar: es un bloque (el cuadrado latino del cap. 5 bloquea día y horno a la vez).'],
+    ['panadero que amasa','bloqueo','Si son dos panaderos, cada uno amasa todas las harinas y se compara dentro de cada uno. Si nadie anota quién amasó cada pan, pasa a ser perturbadora.'],
+    ['humedad del ambiente (no se mide)','perturbadora','Influye en la altura, pero no se mide ni se controla: se deja al azar para que no favorezca a ninguna harina. Si se agrupa por día, una parte entra al bloque.'],
+    ['orden de horneado dentro del día','perturbadora','El horno se calienta y se enfría con el uso. No interesa, y se sortea el orden para que no se confunda con la harina.'],
+    ['temperatura de la cocina','perturbadora','Afecta la fermentación, no se fija ni se registra: se aleatoriza. Si se midiera, podría entrar al análisis como covariable.']
+  ];
+  const CL=['respuesta','tratamiento','bloqueo','perturbadora'],COL={respuesta:'--c-red',tratamiento:'--good',bloqueo:'--c-fis',perturbadora:'--c-tra'};
+  let lugar={},sel=null,revisado=false,intentos=0;
+  const tarjetas=T.map((t,k)=>{const b=document.createElement('button');b.type='button';b.className='e1d-tarjeta';b.textContent=t[0];b.dataset.k=k;b.setAttribute('aria-pressed','false');return b;});
+  function colocar(){const band=$('#e1d-bandeja');
+    tarjetas.forEach((b,k)=>{b.classList.remove('e1d-bien','e1d-mal');const c=lugar[k];
+      const dest=c?raiz.querySelector('.e1d-caja[data-c="'+c+'"] .e1d-dentro'):band;dest.appendChild(b);
+      if(revisado&&c)b.classList.add(c===T[k][1]?'e1d-bien':'e1d-mal');b.setAttribute('aria-pressed',sel===k?'true':'false');});
+    raiz.querySelectorAll('.e1d-caja').forEach(c=>c.classList.toggle('e1d-meta',sel!==null));}
+  function mover(k,c){if(c)lugar[k]=c;else delete lugar[k];sel=null;revisado=false;colocar();leer();}
+  // Arrastre con puntero (ratón y dedo) y selección con clic
+  let arr=null;
+  tarjetas.forEach(b=>{
+    b.addEventListener('pointerdown',e=>{arr={k:+b.dataset.k,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId);}catch(_){}});
+    b.addEventListener('pointerup',e=>{if(!arr)return;const k=arr.k,mov=Math.hypot(e.clientX-arr.x,e.clientY-arr.y);arr=null;
+      if(mov>8){const el=document.elementFromPoint(e.clientX,e.clientY);const caja=el&&el.closest('[id="01-lab-4"] .e1d-caja');const band=el&&el.closest('#e1d-bandeja');if(caja)mover(k,caja.dataset.c);else if(band)mover(k,null);return;}
+      sel=sel===k?null:k;colocar();leer();});
+    b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const k=+b.dataset.k;sel=sel===k?null:k;colocar();leer();}});
+  });
+  raiz.querySelectorAll('.e1d-caja').forEach(c=>{const ir=e=>{if(e.target.closest('.e1d-tarjeta'))return;if(sel!==null)mover(sel,c.dataset.c);};c.addEventListener('click',ir);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir(e);}});});
+  $('#e1d-bandeja').addEventListener('click',e=>{if(e.target.closest('.e1d-tarjeta'))return;if(sel!==null)mover(sel,null);});
+  const dib=canvasWidget($('#e1d-cv'),w=>w<520?0.55:0.25,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);
+    const L=w<520?92:120,R=w-60,alto=(h-10)/4;ctx.font='12px '+tok('--f-display');ctx.textBaseline='middle';
+    CL.forEach((c,i)=>{const y=5+i*alto+alto/2,tot=T.filter(t=>t[1]===c).length,bien=T.filter((t,k)=>t[1]===c&&lugar[k]===c).length,puestas=T.filter((t,k)=>lugar[k]===c).length;
+      ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.fillText(c,L-8,y);
+      ctx.strokeStyle=tok('--line');ctx.strokeRect(L,y-alto*0.3,R-L,alto*0.6);
+      ctx.fillStyle=tok(COL[c]);ctx.globalAlpha=revisado?0.85:0.35;ctx.fillRect(L,y-alto*0.3,(R-L)*(revisado?bien:puestas)/tot,alto*0.6);ctx.globalAlpha=1;
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.font='11px '+tok('--f-mono');ctx.fillText(revisado?bien+'/'+tot:puestas+' puestas',R+6,y);ctx.font='12px '+tok('--f-display');});
+  });
+  function leer(){const n=Object.keys(lugar).length;let h='';
+    if(!revisado){h+='<span class="big">'+n+' de '+T.length+' tarjetas colocadas</span>';
+      h+=sel!==null?'<span>Elegiste «'+T[sel][0]+'»: toca una caja para ponerla ahí.</span>':'<span>Coloca las tarjetas y pulsa «Comprobar». Las barras muestran cuántas pusiste en cada caja.</span>';}
+    else{const bien=T.filter((t,k)=>lugar[k]===t[1]).length;h+='<span class="big">'+bien+' de '+T.length+' bien clasificadas (intento '+intentos+')</span>';
+      T.forEach((t,k)=>{if(!lugar[k])return;const ok=lugar[k]===t[1];h+='<span class="'+(ok?'ok':'warn')+'">'+(ok?'✓ ':'✗ ')+t[0]+(ok?'':' (la pusiste en '+lugar[k]+'; es '+t[1]+')')+': '+t[2]+'</span>';});
+      if(n<T.length)h+='<span>Quedan '+(T.length-n)+' tarjetas en la bandeja.</span>';}
+    $('#e1d-out').innerHTML=h;dib();}
+  $('#e1d-comp').addEventListener('click',()=>{revisado=true;intentos++;sel=null;colocar();leer();});
+  $('#e1d-otra').addEventListener('click',()=>{lugar={};sel=null;revisado=false;colocar();leer();});
+  colocar();leer();
+})();
+</script>
+</body>
+</html>

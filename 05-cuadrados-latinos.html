@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuadrados latinos · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cuadrados-latinos">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>El diseño en cuadrados latinos y sus generalizaciones</h1><p class="lede">Los hornos de la panadería no calientan igual y, además, cada día la humedad cambia. Bloquear solo por horno deja el día en el error; bloquear por horno y por día con un diseño en bloques pediría 16 bloques. El cuadrado latino lo resuelve con 16 panes: cuatro recetas en una cuadrícula de días por hornos, donde cada receta aparece una vez en cada fila y una vez en cada columna. Este capítulo lo construye con aritmética modular, cuenta cuántos hay, lo aleatoriza, lo analiza con tres sumas de cuadrados que se demuestran perpendiculares, estima una observación perdida y llega a los cuadrados ortogonales y grecolatinos: los que existen para todo orden salvo 2 y 6, como no supo Euler con sus 36 oficiales.</p><p class="descargas"><a href="05-cuadrados-latinos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="04-bloques-completos-al-azar.html">cap. 4</a> quitó del error la variación de los hornos. Pero la masa también leuda distinto un día húmedo que uno seco. Este capítulo bloquea horno y día a la vez, con el mínimo de panes. Usa el modelo de rango incompleto y las funciones estimables del <a href="02-modelo-de-rango-incompleto.html">cap. 2</a>, la F del <a href="03-completamente-aleatorizado.html">cap. 3</a>, el teorema de Cochran de <a href="https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html" target="_blank" rel="noopener">Modelos lineales</a> y la aritmética módulo <span class="math">p</span> de <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a>.</p></div></section>
+<section><h2>Descripción y condiciones para su uso: horno y día a la vez</h2><div class="analogia"><b>Imagínalo así</b><p>Un sudoku de 4 × 4 sin las cajas: en cada fila y cada columna van los números del 1 al 4, sin repetir. Si las filas son los días, las columnas los hornos y los números las recetas, cada receta pasa una vez por cada horno y una vez por cada día: si el horno 1 calienta de más o el martes fue húmedo, todas las recetas lo sufren una vez, y al compararlas se cancela.</p></div><div class="enunciado enunciado-observacion" id="dde05-panaderia"><p class="enunciado-t"><b>Observación 5.1</b> <span class="nombre">(La panadería)</span></p><p>La panadería del curso tiene cuatro hornos (el 1 calienta más, el 4 menos) y quiere el pan más alto. En este capítulo compara <b>cuatro recetas</b>: las harinas panadera, de fuerza e integral y una cuarta, la <b>mezcla</b>. Hornea durante cuatro días, un pan por horno y por día: 16 panes. Los datos son ficticios; los genera <code>panaderia.py</code> del <a href="01-metodo-experimental.html">cap. 1</a> con semilla 2026 (<code>cargar("latino")</code>). La altura del pan, en centímetros:</p><div class="tbl"><table><thead><tr><th>día</th><th>horno 1</th><th>horno 2</th><th>horno 3</th><th>horno 4</th></tr></thead><tbody><tr><td>1</td><td>mezcla 12,11</td><td>panadera 10,61</td><td>fuerza 10,79</td><td>integral 8,52</td></tr><tr><td>2</td><td>fuerza 12,13</td><td>integral 9,72</td><td>mezcla 9,65</td><td>panadera 8,58</td></tr><tr><td>3</td><td>panadera 11,57</td><td>fuerza 11,35</td><td>integral 8,72</td><td>mezcla 9,08</td></tr><tr><td>4</td><td>integral 10,76</td><td>mezcla 10,26</td><td>panadera 8,69</td><td>fuerza 9,26</td></tr></tbody></table></div></div><div class="enunciado enunciado-definicion" id="dde05-latino"><p class="enunciado-t"><b>Definición 5.2</b> <span class="nombre">(cuadrado latino)</span></p><p>Un <b>cuadrado latino</b> (<i>Latin square</i>) de orden <span class="math">p</span> es una matriz de <span class="math">p\times p</span> con entradas en un conjunto de <span class="math">p</span> símbolos tal que cada símbolo aparece exactamente una vez en cada fila y exactamente una vez en cada columna.</p></div><div class="prose"><p>El nombre viene de Euler, que usaba letras latinas. La matriz de recetas de la tabla es un cuadrado latino de orden 4. Un contraejemplo: con filas ABCD, BADC, CDAB y DCAB, la columna 3 tiene dos A y deja de serlo.</p></div><div class="enunciado enunciado-definicion" id="dde05-disenolatino"><p class="enunciado-t"><b>Definición 5.3</b> <span class="nombre">(diseño en cuadrado latino)</span></p><p>Un <b>diseño en cuadrado latino</b> (<i>Latin square design</i>) asigna <span class="math">p</span> tratamientos a <span class="math">p^2</span> unidades clasificadas por dos factores de bloqueo de <span class="math">p</span> niveles cada uno, las <b>filas</b> y las <b>columnas</b>, según un cuadrado latino elegido al azar: la unidad de la fila <span class="math">i</span> y la columna <span class="math">k</span> recibe el tratamiento que está en esa celda.</p></div><div class="prose"><p>Cuándo conviene:</p><ul><li>Hay <b>dos fuentes de variación cruzadas</b>: cualquier día se puede usar cualquier horno. En el campo, la fertilidad que cambia en dos direcciones; en un laboratorio, el analista y el aparato.</li><li>Las dos tienen <b>tantos niveles como tratamientos</b>: cuatro recetas, cuatro días y cuatro hornos.</li><li>Ni el día ni el horno <b>interactúan</b> con el tratamiento: el horno 1 suma lo mismo a todas las recetas.</li><li>El orden es moderado: con <span class="math">p=3</span> el error tiene 2 grados de libertad y con <span class="math">p</span> mayor que 8 cuesta hallar tantos días y hornos.</li></ul></div><figure class="fig fig-flujo" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Diagrama de flujo para elegir el diseño según las fuentes de variación: si las unidades son homogéneas, completamente aleatorizado; si hay una fuente de variación, bloques completos al azar; si hay dos fuentes cruzadas, como el horno y el día, cuadrado latino; si hay tres, grecolatino; si el bloque no tiene lugar para todos los tratamientos, bloques incompletos.">
+<defs><marker id="d505-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="14.0" width="260.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="33.5" class="t t-s t-b" text-anchor="middle">¿Qué varía además de la receta?</text>
+<text x="380.0" y="52.5" class="t t-s" text-anchor="middle">las fuentes de variación ajenas</text>
+<path d="M380.0 64.0 L380.0 84.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<rect x="250.0" y="86.0" width="260.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="115.0" class="t t-s t-b" text-anchor="middle">¿Las unidades son parecidas?</text>
+<path d="M250.0 111.0 L180.0 111.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<text x="214.0" y="104.0" class="t t-xs t-m" text-anchor="middle">sí</text>
+<rect x="14.0" y="86.0" width="164.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="96.0" y="105.5" class="t t-s t-b" text-anchor="middle">Completamente</text>
+<text x="96.0" y="124.5" class="t t-s" text-anchor="middle">aleatorizado (cap. 3)</text>
+<path d="M380.0 136.0 L380.0 156.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<text x="392.0" y="150.0" class="t t-xs t-m" text-anchor="start">no</text>
+<rect x="250.0" y="158.0" width="260.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="177.5" class="t t-s t-b" text-anchor="middle">¿Cabe la receta completa</text>
+<text x="380.0" y="196.5" class="t t-s" text-anchor="middle">en cada grupo?</text>
+<path d="M510.0 183.0 L580.0 183.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<text x="546.0" y="176.0" class="t t-xs t-m" text-anchor="middle">no</text>
+<rect x="582.0" y="158.0" width="164.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="664.0" y="177.5" class="t t-s t-b" text-anchor="middle">Bloques incompletos</text>
+<text x="664.0" y="196.5" class="t t-s" text-anchor="middle">(cap. 6)</text>
+<path d="M380.0 208.0 L380.0 228.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<text x="392.0" y="222.0" class="t t-xs t-m" text-anchor="start">sí</text>
+<rect x="250.0" y="230.0" width="260.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="249.5" class="t t-s t-b" text-anchor="middle">¿Cuántas fuentes de</text>
+<text x="380.0" y="268.5" class="t t-s" text-anchor="middle">variación cruzadas?</text>
+<path d="M380 280 L380 300 L130 300 L130 330" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<text x="130.0" y="322.0" class="t t-xs" text-anchor="middle"></text>
+<rect x="40.0" y="332.0" width="180.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="130.0" y="354.5" class="t t-s t-b" text-anchor="middle">Bloques completos (cap. 4)</text>
+<text x="130.0" y="373.5" class="t t-s" text-anchor="middle">una: el horno</text>
+<path d="M380 280 L380 300 L380 300 L380 330" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<text x="380.0" y="322.0" class="t t-xs" text-anchor="middle"></text>
+<rect x="290.0" y="332.0" width="180.0" height="56.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="380.0" y="354.5" class="t t-s t-b" text-anchor="middle">Cuadrado latino</text>
+<text x="380.0" y="373.5" class="t t-s" text-anchor="middle">dos: horno y día</text>
+<path d="M380 280 L380 300 L630 300 L630 330" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505-m)"/>
+<text x="630.0" y="322.0" class="t t-xs" text-anchor="middle"></text>
+<rect x="540.0" y="332.0" width="180.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="630.0" y="354.5" class="t t-s t-b" text-anchor="middle">Grecolatino</text>
+<text x="630.0" y="373.5" class="t t-s" text-anchor="middle">tres: + el panadero</text>
+<rect x="150.0" y="404.0" width="460.0" height="52.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="426.0" class="t t-s" text-anchor="middle">Condición del latino: tantas filas y columnas como tratamientos (p × p)</text>
+<text x="380.0" y="444.0" class="t t-s t-m" text-anchor="middle">y que horno y día no interactúen con la receta</text>
+</svg></div><figcaption><b>Qué diseño elegir según las fuentes de variación.</b> Un árbol de decisión que empieza en «¿qué varía además de la receta?». Si las unidades son parecidas, completamente aleatorizado (<a href="03-completamente-aleatorizado.html">cap. 3</a>). Si no caben todas las recetas en un grupo, bloques incompletos (<a href="06-bloques-incompletos.html">cap. 6</a>). Si caben, se cuentan las fuentes cruzadas: una (el horno), bloques completos; dos (horno y día), cuadrado latino, resaltado; tres (más el panadero), grecolatino. Abajo, la condición del latino: <span class="math">p\times p</span> y sin interacción con la receta.</figcaption></figure><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 480" role="img" aria-label="El cuadrado latino de la panadería: cuatro días en las filas y cuatro hornos en las columnas; cada celda tiene el color de su receta y la altura del pan. Cada receta aparece una vez en cada fila y una vez en cada columna. A la derecha y abajo, las medias de cada día y de cada horno: el horno 1 da 11,64 cm y el 4, 8,86.">
+<defs><marker id="d505b-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="114.0" y="24.0" width="88.0" height="26.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="158.0" y="42.0" class="t t-s t-b" text-anchor="middle">horno 1</text>
+<rect x="210.0" y="24.0" width="88.0" height="26.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="254.0" y="42.0" class="t t-s t-b" text-anchor="middle">horno 2</text>
+<rect x="306.0" y="24.0" width="88.0" height="26.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="350.0" y="42.0" class="t t-s t-b" text-anchor="middle">horno 3</text>
+<rect x="402.0" y="24.0" width="88.0" height="26.0" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="446.0" y="42.0" class="t t-s t-b" text-anchor="middle">horno 4</text>
+<text x="98.0" y="112.0" class="t t-s t-b" text-anchor="end">día 1</text>
+<rect x="113.0" y="63.0" width="90.0" height="90.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2"/>
+<text x="158.0" y="100.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">mezcla</text>
+<text x="158.0" y="122.0" class="t t-s" text-anchor="middle">12,11 cm</text>
+<rect x="209.0" y="63.0" width="90.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="254.0" y="100.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<text x="254.0" y="122.0" class="t t-s" text-anchor="middle">10,61 cm</text>
+<rect x="305.0" y="63.0" width="90.0" height="90.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="350.0" y="100.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<text x="350.0" y="122.0" class="t t-s" text-anchor="middle">10,79 cm</text>
+<rect x="401.0" y="63.0" width="90.0" height="90.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="446.0" y="100.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<text x="446.0" y="122.0" class="t t-s" text-anchor="middle">8,52 cm</text>
+<text x="508.0" y="112.0" class="t t-s t-mono" text-anchor="start">10,51</text>
+<text x="98.0" y="208.0" class="t t-s t-b" text-anchor="end">día 2</text>
+<rect x="113.0" y="159.0" width="90.0" height="90.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="158.0" y="196.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<text x="158.0" y="218.0" class="t t-s" text-anchor="middle">12,13 cm</text>
+<rect x="209.0" y="159.0" width="90.0" height="90.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="254.0" y="196.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<text x="254.0" y="218.0" class="t t-s" text-anchor="middle">9,72 cm</text>
+<rect x="305.0" y="159.0" width="90.0" height="90.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2"/>
+<text x="350.0" y="196.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">mezcla</text>
+<text x="350.0" y="218.0" class="t t-s" text-anchor="middle">9,65 cm</text>
+<rect x="401.0" y="159.0" width="90.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="446.0" y="196.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<text x="446.0" y="218.0" class="t t-s" text-anchor="middle">8,58 cm</text>
+<text x="508.0" y="208.0" class="t t-s t-mono" text-anchor="start">10,02</text>
+<text x="98.0" y="304.0" class="t t-s t-b" text-anchor="end">día 3</text>
+<rect x="113.0" y="255.0" width="90.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="158.0" y="292.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<text x="158.0" y="314.0" class="t t-s" text-anchor="middle">11,57 cm</text>
+<rect x="209.0" y="255.0" width="90.0" height="90.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="254.0" y="292.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<text x="254.0" y="314.0" class="t t-s" text-anchor="middle">11,35 cm</text>
+<rect x="305.0" y="255.0" width="90.0" height="90.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="350.0" y="292.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<text x="350.0" y="314.0" class="t t-s" text-anchor="middle">8,72 cm</text>
+<rect x="401.0" y="255.0" width="90.0" height="90.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2"/>
+<text x="446.0" y="292.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">mezcla</text>
+<text x="446.0" y="314.0" class="t t-s" text-anchor="middle">9,08 cm</text>
+<text x="508.0" y="304.0" class="t t-s t-mono" text-anchor="start">10,18</text>
+<text x="98.0" y="400.0" class="t t-s t-b" text-anchor="end">día 4</text>
+<rect x="113.0" y="351.0" width="90.0" height="90.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="158.0" y="388.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<text x="158.0" y="410.0" class="t t-s" text-anchor="middle">10,76 cm</text>
+<rect x="209.0" y="351.0" width="90.0" height="90.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2"/>
+<text x="254.0" y="388.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">mezcla</text>
+<text x="254.0" y="410.0" class="t t-s" text-anchor="middle">10,26 cm</text>
+<rect x="305.0" y="351.0" width="90.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="350.0" y="388.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<text x="350.0" y="410.0" class="t t-s" text-anchor="middle">8,69 cm</text>
+<rect x="401.0" y="351.0" width="90.0" height="90.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="446.0" y="388.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<text x="446.0" y="410.0" class="t t-s" text-anchor="middle">9,26 cm</text>
+<text x="508.0" y="400.0" class="t t-s t-mono" text-anchor="start">9,74</text>
+<text x="508.0" y="48.0" class="t t-xs t-m" text-anchor="start">media</text>
+<text x="158.0" y="464.0" class="t t-s t-mono" text-anchor="middle">11,64</text>
+<text x="254.0" y="464.0" class="t t-s t-mono" text-anchor="middle">10,48</text>
+<text x="350.0" y="464.0" class="t t-s t-mono" text-anchor="middle">9,46</text>
+<text x="446.0" y="464.0" class="t t-s t-mono" text-anchor="middle">8,86</text>
+<text x="98.0" y="464.0" class="t t-xs t-m" text-anchor="end">media</text>
+</svg></div><figcaption><b>El cuadrado latino de la panadería.</b> Cuatro filas (días) por cuatro columnas (hornos, con su color). Cada celda tiene el color de su receta (panadera azul, fuerza verde, integral roja, mezcla violeta) y la altura del pan. A la derecha, la media de cada día; abajo, la de cada horno: 11,64; 10,49; 9,46 y 8,86 cm. Se ve a simple vista que el horno pesa más que la receta, y que cada color aparece una vez por fila y por columna.</figcaption></figure><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma un cuadrado latino de 4 × 4 arrastrando letras: el laboratorio marca las repeticiones en filas y columnas</h3></div><p class="hint">Arrastra las recetas (o toca una y luego la celda) para llenar la cuadrícula de días por hornos. Si activas «Marcar repeticiones», el laboratorio pinta en rojo cada celda que repite su receta en la fila o en la columna; si no, arma primero y pulsa «Comprobar». La lectura cuenta celdas llenas, repeticiones y, si el cuadrado está completo y es latino, dice si es el cíclico, si es reducido y en qué clase de las dos de orden 4 cae.</p><style>
+[id="05-lab-1"] .e5a-zona{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+[id="05-lab-1"] .e5a-piezas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+[id="05-lab-1"] .e5a-pieza{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 .88rem var(--f-display)}
+[id="05-lab-1"] .e5a-pieza b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;color:#fff;font-size:.95rem}
+[id="05-lab-1"] .e5a-pieza[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--accent-soft)}
+[id="05-lab-1"] .e5a-tab{display:grid;grid-template-columns:auto repeat(4,minmax(0,64px));gap:4px;align-items:center;width:100%;max-width:340px}
+[id="05-lab-1"] .e5a-cab{font:600 .72rem var(--f-display);color:var(--muted);text-align:center}
+[id="05-lab-1"] .e5a-cel{aspect-ratio:1;border-radius:8px;border:2px dashed var(--line);background:var(--paper);display:grid;place-items:center;font:700 1.3rem var(--f-display);color:var(--ink);cursor:pointer;padding:0;min-width:0}
+[id="05-lab-1"] .e5a-cel.e5a-llena{border-style:solid}
+[id="05-lab-1"] .e5a-cel.e5a-mal{outline:3px solid var(--warm);outline-offset:-1px}
+[id="05-lab-1"] .e5a-fant{position:fixed;pointer-events:none;z-index:50;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 1.2rem var(--f-display);opacity:.85}
+</style>
+<div class="e5a-zona">
+  <div class="e5a-piezas" id="e5a-piezas" role="group" aria-label="Piezas: elige una receta"></div>
+  <div class="e5a-tab" id="e5a-tab"></div>
+</div>
+<div class="ctls">
+  <label class="ctl"><span><input type="checkbox" id="e5a-marcar"> Marcar repeticiones mientras armo</span></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e5a-comp">Comprobar</button>
+  <button type="button" id="e5a-vaciar">Vaciar</button>
+  <button type="button" id="e5a-ciclico">Llenar con el cíclico</button>
+  <button type="button" id="e5a-pan">El de la panadería</button>
+  <button type="button" id="e5a-error">Uno con un error</button>
+</div>
+<p class="hint">Arrastra una receta a una celda, o tócala y luego toca la celda. La goma borra. Filas: días; columnas: hornos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>A panadera</span><span><i style="background:var(--good)"></i>B fuerza</span><span><i style="background:var(--warm)"></i>C integral</span><span><i style="background:var(--c-tra)"></i>D mezcla</span><span><i style="background:var(--warm);opacity:.5"></i>borde rojo: repetida</span></div>
+<div class="readout texto" id="e5a-out" aria-live="polite"></div></div></section>
+<section><h2>Construcción y propiedades combinatorias de los cuadrados latinos</h2><div class="prose"><p>Siempre hay al menos un cuadrado latino de cada orden, y la aritmética módulo <span class="math">n</span> lo da.</p></div><div class="enunciado enunciado-proposicion" id="dde05-ciclico"><p class="enunciado-t"><b>Proposición 5.4</b> <span class="nombre">(el cuadrado cíclico)</span></p><p>Para todo <span class="math">n\ge1</span>, la matriz <span class="math">L(i,j)=(i+j)\bmod n</span>, con <span class="math">i,j\in\{0,\dots,n-1\}</span>, es un cuadrado latino de orden <span class="math">n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-ciclico">Proposición 5.4</a></summary><p>Fija la fila <span class="math">i</span>. Si <span class="math">L(i,j)=L(i,j')</span>, entonces <span class="math">i+j\equiv i+j'\pmod n</span>, y restando <span class="math">i</span>, <span class="math">j\equiv j'</span>; como <span class="math">0\le j,j'&lt;n</span>, <span class="math">j=j'</span>. Así, los <span class="math">n</span> valores de la fila son distintos y, al ser <span class="math">n</span> valores en un conjunto de <span class="math">n</span> símbolos, aparecen todos una vez. El mismo argumento, restando <span class="math">j</span>, vale para cada columna. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Cada fila del cíclico es la anterior corrida un lugar. Para contar todos los cuadrados conviene fijar una forma normal.</p></div><div class="enunciado enunciado-definicion" id="dde05-reducido"><p class="enunciado-t"><b>Definición 5.5</b> <span class="nombre">(cuadrado reducido)</span></p><p>Con los símbolos ordenados, un cuadrado latino es <b>reducido</b> (o estándar, <i>reduced</i> o <i>standard</i>) si su primera fila y su primera columna están en el orden natural.</p></div><div class="enunciado enunciado-proposicion" id="dde05-conteo"><p class="enunciado-t"><b>Proposición 5.6</b> <span class="nombre">(cuántos cuadrados hay)</span></p><p>Si <span class="math">R(n)</span> es el número de cuadrados reducidos de orden <span class="math">n</span>, el número total de cuadrados latinos de orden <span class="math">n</span> es</p><div class="math-display" id="eq:dde05-conteo">L(n)=n!\,(n-1)!\,R(n).\tag{5.1}</div></div><div class="prose"><p>La idea: todo cuadrado se lleva a uno reducido de una sola manera, ordenando primero las columnas y luego las filas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-conteo">Proposición 5.6</a></summary><p>Sea <span class="math">S</span> un cuadrado de orden <span class="math">n</span>. Hay una única permutación <span class="math">\pi</span> de las columnas que deja su primera fila en orden natural; después, la primera columna empieza con el primer símbolo y hay una única permutación <span class="math">\sigma</span> de las filas <span class="math">2,\dots,n</span> que la ordena sin tocar la primera fila. Permutar no crea repeticiones (<a class="ref" href="#dde05-permutar">Proposición 5.7</a>), así que el resultado <span class="math">R_S</span> es reducido. La función <span class="math">S\mapsto(R_S,\pi,\sigma)</span> es una biyección entre los cuadrados de orden <span class="math">n</span> y las ternas (reducido, permutación de <span class="math">n</span> columnas, permutación de <span class="math">n-1</span> filas): su inversa aplica <span class="math">\sigma^{-1}</span> y luego <span class="math">\pi^{-1}</span> a cualquier reducido, y da un cuadrado latino cuya terna es la original por la unicidad de <span class="math">\pi</span> y <span class="math">\sigma</span>. Contando ternas, <span class="math">L(n)=R(n)\cdot n!\cdot(n-1)!</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">n=4</span> hay 4 reducidos y <span class="math">4!\cdot3!\cdot4=576</span> cuadrados; con <span class="math">n=5</span>, 56 y 161 280. No hay fórmula cerrada para <span class="math">R(n)</span>: se cuentan por computadora (<a href="https://aaramirez.github.io/matematicas-discretas/02-conteo.html" target="_blank" rel="noopener">Matemáticas discretas, cap. 2</a> tiene el conteo de permutaciones).</p></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 740 400" role="img" aria-label="Construcción de cuadrados latinos. A la izquierda, el cuadrado cíclico de orden 4, L(i, j) = i + j módulo 4: cada fila es la anterior corrida un lugar. Al centro, los cuatro cuadrados reducidos de orden 4, con la primera fila y la primera columna en orden; dos vienen de la suma módulo 4 y dos del grupo de Klein. A la derecha, una tabla con la cantidad de cuadrados reducidos y totales de orden 2 a 6: 1 y 2; 1 y 12; 4 y 576; 56 y 161 280; 9408 y 812 851 200.">
+<defs><marker id="d505c-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="90.0" y="24.0" class="t t-s t-b" text-anchor="middle">cíclico: i + j mód 4</text>
+<rect x="20.0" y="40.0" width="33.0" height="33.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="36.5" y="60.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="56.0" y="40.0" width="33.0" height="33.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="72.5" y="60.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="92.0" y="40.0" width="33.0" height="33.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="108.5" y="60.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="128.0" y="40.0" width="33.0" height="33.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="144.5" y="60.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="20.0" y="76.0" width="33.0" height="33.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="36.5" y="96.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="56.0" y="76.0" width="33.0" height="33.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="72.5" y="96.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="92.0" y="76.0" width="33.0" height="33.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="108.5" y="96.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="128.0" y="76.0" width="33.0" height="33.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="144.5" y="96.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="20.0" y="112.0" width="33.0" height="33.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="36.5" y="132.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="56.0" y="112.0" width="33.0" height="33.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="72.5" y="132.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="92.0" y="112.0" width="33.0" height="33.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="108.5" y="132.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="128.0" y="112.0" width="33.0" height="33.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="144.5" y="132.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="20.0" y="148.0" width="33.0" height="33.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="36.5" y="168.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="56.0" y="148.0" width="33.0" height="33.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="72.5" y="168.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="92.0" y="148.0" width="33.0" height="33.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="108.5" y="168.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="128.0" y="148.0" width="33.0" height="33.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="144.5" y="168.5" class="t t-s t-b" text-anchor="middle">C</text>
+<path d="M170 57 q 14 18 0 36" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505c-m)"/>
+<path d="M170 93 q 14 18 0 36" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505c-m)"/>
+<path d="M170 129 q 14 18 0 36" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505c-m)"/>
+<text x="90.0" y="200.0" class="t t-xs t-m" text-anchor="middle">cada fila: la de arriba</text>
+<text x="90.0" y="214.0" class="t t-xs t-m" text-anchor="middle">corrida un lugar</text>
+<text x="330.0" y="24.0" class="t t-s t-b" text-anchor="middle">los 4 reducidos de orden 4</text>
+<rect x="220.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="231.5" y="55.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="246.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="257.5" y="55.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="272.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="283.5" y="55.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="298.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="309.5" y="55.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="220.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="231.5" y="81.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="246.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="257.5" y="81.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="272.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="283.5" y="81.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="298.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="309.5" y="81.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="220.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="231.5" y="107.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="246.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="257.5" y="107.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="272.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="283.5" y="107.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="298.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="309.5" y="107.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="220.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="231.5" y="133.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="246.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="257.5" y="133.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="272.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="283.5" y="133.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="298.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="309.5" y="133.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="336.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="347.5" y="55.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="362.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="373.5" y="55.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="388.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="399.5" y="55.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="414.0" y="40.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="425.5" y="55.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="336.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="347.5" y="81.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="362.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="373.5" y="81.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="388.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="399.5" y="81.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="414.0" y="66.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="425.5" y="81.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="336.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="347.5" y="107.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="362.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="373.5" y="107.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="388.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="399.5" y="107.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="414.0" y="92.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="425.5" y="107.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="336.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="347.5" y="133.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="362.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="373.5" y="133.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="388.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="399.5" y="133.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="414.0" y="118.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="425.5" y="133.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="220.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="231.5" y="171.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="246.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="257.5" y="171.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="272.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="283.5" y="171.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="298.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="309.5" y="171.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="220.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="231.5" y="197.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="246.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="257.5" y="197.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="272.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="283.5" y="197.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="298.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="309.5" y="197.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="220.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="231.5" y="223.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="246.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="257.5" y="223.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="272.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="283.5" y="223.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="298.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="309.5" y="223.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="220.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="231.5" y="249.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="246.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="257.5" y="249.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="272.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="283.5" y="249.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="298.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="309.5" y="249.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="336.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="347.5" y="171.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="362.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="373.5" y="171.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="388.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="399.5" y="171.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="414.0" y="156.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="425.5" y="171.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="336.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="347.5" y="197.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="362.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="373.5" y="197.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="388.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="399.5" y="197.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="414.0" y="182.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="425.5" y="197.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="336.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="347.5" y="223.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="362.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="373.5" y="223.5" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="388.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="399.5" y="223.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="414.0" y="208.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="425.5" y="223.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="336.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="347.5" y="249.5" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="362.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="373.5" y="249.5" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="388.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="399.5" y="249.5" class="t t-s t-b" text-anchor="middle">B</text>
+<rect x="414.0" y="234.0" width="23.0" height="23.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="425.5" y="249.5" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="330.0" y="280.0" class="t t-xs t-m" text-anchor="middle">Klein (arriba izq.) y tres cíclicos:</text>
+<text x="330.0" y="294.0" class="t t-xs t-m" text-anchor="middle">dos clases que no se convierten</text>
+<text x="330.0" y="308.0" class="t t-xs t-m" text-anchor="middle">una en otra permutando</text>
+<text x="600.0" y="24.0" class="t t-s t-b" text-anchor="middle">cuántos hay</text>
+<rect x="470.0" y="34.0" width="260.0" height="26.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="494.0" y="52.0" class="t t-s t-b" text-anchor="middle">n</text>
+<text x="570.0" y="52.0" class="t t-s t-b" text-anchor="middle">reducidos</text>
+<text x="670.0" y="52.0" class="t t-s t-b" text-anchor="middle">totales</text>
+<text x="494.0" y="82.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="570.0" y="82.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="670.0" y="82.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="494.0" y="112.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="570.0" y="112.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="670.0" y="112.0" class="t t-s t-mono" text-anchor="middle">12</text>
+<text x="494.0" y="142.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="570.0" y="142.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="670.0" y="142.0" class="t t-s t-mono" text-anchor="middle">576</text>
+<text x="494.0" y="172.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="570.0" y="172.0" class="t t-s t-mono" text-anchor="middle">56</text>
+<text x="670.0" y="172.0" class="t t-s t-mono" text-anchor="middle">161 280</text>
+<text x="494.0" y="202.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="570.0" y="202.0" class="t t-s t-mono" text-anchor="middle">9408</text>
+<text x="670.0" y="202.0" class="t t-s t-mono" text-anchor="middle">812 851 200</text>
+<text x="600.0" y="250.0" class="t t-s" text-anchor="middle">totales = n! (n − 1)! × reducidos</text>
+<text x="600.0" y="272.0" class="t t-xs t-m" text-anchor="middle">(permutar columnas y luego</text>
+<text x="600.0" y="286.0" class="t t-xs t-m" text-anchor="middle">las filas 2 a n de un reducido)</text>
+<rect x="20.0" y="330.0" width="700.0" height="56.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="370.0" y="352.0" class="t t-s" text-anchor="middle">Un cuadrado de orden n existe siempre (el cíclico), pero su número crece más rápido que n!:</text>
+<text x="370.0" y="372.0" class="t t-s t-m" text-anchor="middle">con 6 hay 9408 reducidos, los casos que Tarry tuvo que revisar por clases en 1900.</text>
+</svg></div><figcaption><b>Construcción y conteo.</b> A la izquierda, el cíclico <span class="math">i+j</span> módulo 4, con flechas que muestran cada fila corrida un lugar. Al centro, los cuatro cuadrados reducidos de orden 4, uno con la tabla del grupo de Klein y tres con la estructura cíclica. A la derecha, la tabla de reducidos y totales de orden 2 a 6 y la fórmula <span class="math">n!(n-1)!R(n)</span>. Abajo, la nota: los 9408 reducidos de orden 6 son los casos que hubo que revisar para resolver el problema de Euler.</figcaption></figure><div class="prose"><p>Tres de los reducidos de orden 4 tienen la estructura de la suma módulo 4; el cuarto es la tabla del <b>grupo de Klein</b> (suma de pares de bits sin acarreo), y ninguna permutación de filas, columnas y símbolos lo lleva a los otros: hay dos <b>clases de isotopía</b> (<i>isotopy classes</i>). La tabla de todo grupo finito es un cuadrado latino (<a href="https://aaramirez.github.io/mate-algebra/01-grupos.html" target="_blank" rel="noopener">Álgebra, cap. 1</a>).</p></div></section>
+<section><h2>Aleatorización: permutar filas, columnas y símbolos</h2><div class="prose"><p>El cuadrado no se elige a mano. El cíclico pone la misma receta en toda la diagonal: si algo creciera a lo largo de esa diagonal, esa receta quedaría favorecida sin que nadie lo notara. Aleatorizar protege contra lo que no se conoce, como en el <a href="01-metodo-experimental.html">cap. 1</a>.</p></div><div class="enunciado enunciado-proposicion" id="dde05-permutar"><p class="enunciado-t"><b>Proposición 5.7</b> <span class="nombre">(permutar conserva lo latino)</span></p><p>Si <span class="math">S</span> es un cuadrado latino, también lo son el que resulta de permutar sus filas, el de permutar sus columnas y el de aplicar una biyección a sus símbolos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-permutar">Proposición 5.7</a></summary><p>Permutar las filas cambia el orden de las filas pero no su contenido: cada fila sigue teniendo los <span class="math">p</span> símbolos una vez; cada columna sigue teniendo las mismas entradas en otro orden, de nuevo todos los símbolos una vez. Lo mismo, cambiando los papeles, al permutar columnas. Una biyección <span class="math">\phi</span> de los símbolos manda <span class="math">p</span> símbolos distintos de una fila a <span class="math">p</span> símbolos distintos, y lo mismo en cada columna. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La receta clásica, con las tablas de cuadrados de las <i>Statistical Tables</i> de Fisher y Yates (1938), es tomar un cuadrado y permutar al azar sus filas, sus columnas y los símbolos. Pero desde un solo cuadrado no se alcanzan todos: desde el cíclico de orden 4 se llega a 432 de los 576. La biyección de <a class="ref" href="#dde05-conteo">Proposición 5.6</a> da la manera correcta.</p></div><div class="enunciado enunciado-corolario" id="dde05-uniforme"><p class="enunciado-t"><b>Corolario 5.8</b> <span class="nombre">(un cuadrado al azar, con todos igual de probables)</span></p><p>Si se eligen al azar, independientes y uniformes, un cuadrado reducido, una permutación de las <span class="math">p</span> columnas y otra de las filas <span class="math">2,\dots,p</span>, el cuadrado resultante es uniforme entre los <span class="math">L(p)</span> de orden <span class="math">p</span>, y sigue siéndolo si además se permutan los símbolos al azar.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-uniforme">Corolario 5.8</a></summary><p>Por la biyección de <a class="ref" href="#dde05-conteo">Proposición 5.6</a>, cada cuadrado corresponde a una sola terna (reducido, <span class="math">\pi</span>, <span class="math">\sigma</span>), y la terna es uniforme entre las <span class="math">R(p)\,p!\,(p-1)!</span>. Si <span class="math">U</span> es uniforme y <span class="math">\phi</span> permuta los símbolos, <span class="math">\phi(U)</span> es uniforme porque <span class="math">\phi</span> es una biyección del conjunto de cuadrados; promediando sobre <span class="math">\phi</span> independiente de <span class="math">U</span>, también. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la práctica, la diferencia entre 432 y 576 casi nunca importa: permutar filas y columnas ya rompe la asociación con cualquier patrón. <code>panaderia.py</code> hace la receta simple con semilla 2026: el azar dio las filas en el orden 4, 2, 1, 3 y dejó columnas y símbolos como estaban (0 panadera, 1 fuerza, 2 integral, 3 mezcla). Que una permutación salga igual a la identidad tiene probabilidad <span class="math">1/24</span>; prohibirlo sesgaría el sorteo.</p></div><figure class="fig fig-esquema" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Aleatorización del cuadrado latino de la panadería en tres pasos. Se parte del cíclico de orden 4 con símbolos 0 a 3; se permutan las filas al azar (el orden quedó 4, 2, 1, 3); se permutan las columnas (el azar dejó el orden igual); se asignan los símbolos a las recetas al azar: 0 panadera, 1 fuerza, 2 integral y 3 mezcla. Cada paso conserva la propiedad latina.">
+<defs><marker id="d505d-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="86.0" y="30.0" class="t t-s t-b" text-anchor="middle">cíclico</text>
+<rect x="18.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="33.5" y="64.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="52.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="67.5" y="64.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="86.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="101.5" y="64.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="120.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="135.5" y="64.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="18.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="33.5" y="98.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="52.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="67.5" y="98.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="86.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="101.5" y="98.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="120.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="135.5" y="98.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="18.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="33.5" y="132.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="52.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="67.5" y="132.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="86.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="101.5" y="132.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="120.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="135.5" y="132.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="18.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="33.5" y="166.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="52.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="67.5" y="166.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="86.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="101.5" y="166.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="120.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="135.5" y="166.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M160.0 112.0 L200.0 112.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505d-m)"/>
+<text x="276.0" y="30.0" class="t t-s t-b" text-anchor="middle">filas: 4, 2, 1, 3</text>
+<rect x="208.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="223.5" y="64.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="242.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="257.5" y="64.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="276.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="291.5" y="64.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="310.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="325.5" y="64.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="208.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="223.5" y="98.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="242.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="257.5" y="98.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="276.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="291.5" y="98.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="310.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="325.5" y="98.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="208.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="223.5" y="132.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="242.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="257.5" y="132.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="276.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="291.5" y="132.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="310.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="325.5" y="132.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="208.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="223.5" y="166.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="242.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="257.5" y="166.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="276.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="291.5" y="166.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="310.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="325.5" y="166.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M350.0 112.0 L390.0 112.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505d-m)"/>
+<text x="466.0" y="30.0" class="t t-s t-b" text-anchor="middle">columnas: igual</text>
+<rect x="398.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="413.5" y="64.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="432.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="447.5" y="64.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="466.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="481.5" y="64.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="500.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="515.5" y="64.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="398.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="413.5" y="98.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="432.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="447.5" y="98.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="466.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="481.5" y="98.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="500.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="515.5" y="98.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="398.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="413.5" y="132.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="432.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="447.5" y="132.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="466.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="481.5" y="132.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="500.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="515.5" y="132.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="398.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="413.5" y="166.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="432.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="447.5" y="166.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="466.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="481.5" y="166.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="500.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="515.5" y="166.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M540.0 112.0 L580.0 112.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505d-m)"/>
+<text x="656.0" y="30.0" class="t t-s t-b" text-anchor="middle">símbolos → recetas</text>
+<rect x="588.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="603.5" y="64.0" class="t t-xs t-b" text-anchor="middle">mez</text>
+<rect x="622.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="637.5" y="64.0" class="t t-xs t-b" text-anchor="middle">pan</text>
+<rect x="656.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="671.5" y="64.0" class="t t-xs t-b" text-anchor="middle">fue</text>
+<rect x="690.0" y="44.0" width="31.0" height="31.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="705.5" y="64.0" class="t t-xs t-b" text-anchor="middle">int</text>
+<rect x="588.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="603.5" y="98.0" class="t t-xs t-b" text-anchor="middle">fue</text>
+<rect x="622.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="637.5" y="98.0" class="t t-xs t-b" text-anchor="middle">int</text>
+<rect x="656.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="671.5" y="98.0" class="t t-xs t-b" text-anchor="middle">mez</text>
+<rect x="690.0" y="78.0" width="31.0" height="31.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="705.5" y="98.0" class="t t-xs t-b" text-anchor="middle">pan</text>
+<rect x="588.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="603.5" y="132.0" class="t t-xs t-b" text-anchor="middle">pan</text>
+<rect x="622.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="637.5" y="132.0" class="t t-xs t-b" text-anchor="middle">fue</text>
+<rect x="656.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="671.5" y="132.0" class="t t-xs t-b" text-anchor="middle">int</text>
+<rect x="690.0" y="112.0" width="31.0" height="31.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="705.5" y="132.0" class="t t-xs t-b" text-anchor="middle">mez</text>
+<rect x="588.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="603.5" y="166.0" class="t t-xs t-b" text-anchor="middle">int</text>
+<rect x="622.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="637.5" y="166.0" class="t t-xs t-b" text-anchor="middle">mez</text>
+<rect x="656.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="671.5" y="166.0" class="t t-xs t-b" text-anchor="middle">pan</text>
+<rect x="690.0" y="146.0" width="31.0" height="31.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="705.5" y="166.0" class="t t-xs t-b" text-anchor="middle">fue</text>
+<rect x="80.0" y="214.0" width="14.0" height="14.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="100.0" y="226.0" class="t t-s" text-anchor="start">0 → panadera</text>
+<rect x="240.0" y="214.0" width="14.0" height="14.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="260.0" y="226.0" class="t t-s" text-anchor="start">1 → fuerza</text>
+<rect x="400.0" y="214.0" width="14.0" height="14.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="420.0" y="226.0" class="t t-s" text-anchor="start">2 → integral</text>
+<rect x="560.0" y="214.0" width="14.0" height="14.0" rx="3" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="580.0" y="226.0" class="t t-s" text-anchor="start">3 → mezcla</text>
+<rect x="18.0" y="252.0" width="724.0" height="64.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="276.0" class="t t-s" text-anchor="middle">Permutar filas, columnas o símbolos nunca crea una repetición: solo cambia de lugar las que no había.</text>
+<text x="380.0" y="298.0" class="t t-s t-m" text-anchor="middle">Desde el cíclico se alcanzan 432 de los 576 cuadrados de orden 4; los otros 144 piden partir del de Klein.</text>
+</svg></div><figcaption><b>De cíclico a cuadrado de la panadería.</b> Cuatro cuadrículas de izquierda a derecha unidas por flechas: el cíclico con símbolos 0 a 3; el mismo con las filas en el orden 4, 2, 1, 3; las columnas, que el azar dejó en su orden; y los símbolos convertidos en recetas, coloreadas (0 panadera, 1 fuerza, 2 integral, 3 mezcla). Abajo, la nota: permutar nunca crea repeticiones, y desde el cíclico se alcanzan 432 de los 576 cuadrados de orden 4.</figcaption></figure><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Aleatoriza un cuadrado latino: permuta filas, columnas y letras con la animación y mira que sigue siendo latino</h3></div><p class="hint">Pulsa «Permutar filas», «Permutar columnas» o «Permutar letras» y mira moverse las celdas; «Las tres» hace la receta completa. Todas las permutaciones salen de un generador con semilla 2026 y «Otra semilla» cambia la tanda. La lectura dice qué permutación se aplicó, comprueba que el cuadrado sigue siendo latino y cuenta cuántos cuadrados distintos llevas, con una barra que los compara con los 432 que se alcanzan desde el cíclico y los 576 que hay. «Partir del de Klein» cambia el cuadrado de partida: mira qué pasa con el contador.</p><style>
+[id="05-lab-3"] .e5c-caja{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto}
+[id="05-lab-3"] .e5c-c{position:absolute;width:23%;height:23%;border-radius:8px;border:2px solid;display:grid;place-items:center;font:700 1.15rem var(--f-display);transition:left .6s ease,top .6s ease,background-color .4s,color .4s,border-color .4s}
+@media (prefers-reduced-motion: reduce){[id="05-lab-3"] .e5c-c{transition:none}}
+[id="05-lab-3"] canvas{max-width:560px;margin:0 auto;display:block}
+</style>
+<div class="e5c-caja" id="e5c-caja" role="img" aria-label="Cuadrado latino de 4 por 4 cuyas celdas se mueven al permutar filas y columnas y cambian de letra al permutar los símbolos."></div>
+<div class="btns">
+  <button type="button" id="e5c-f">Permutar filas</button>
+  <button type="button" id="e5c-c">Permutar columnas</button>
+  <button type="button" id="e5c-s">Permutar letras</button>
+  <button type="button" class="primary" id="e5c-t">Las tres</button>
+</div>
+<div class="btns">
+  <button type="button" id="e5c-200">Sortear 200 veces</button>
+  <button type="button" id="e5c-sem">Otra semilla</button>
+  <button type="button" id="e5c-cic">Partir del cíclico</button>
+  <button type="button" id="e5c-kle">Partir del de Klein</button>
+</div>
+<canvas id="e5c-cv" role="img" aria-label="Barras que cuentan los cuadrados distintos alcanzados de cada clase: la del cíclico, con tope 432, y la del grupo de Klein, con tope 144; una marca en 576, el total de cuadrados de orden 4."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>clase del cíclico (432)</span><span><i style="background:var(--warm)"></i>clase de Klein (144)</span></div>
+<div class="readout texto" id="e5c-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 540" role="img" aria-label="Diagrama de flujo del cuadrado latino de la panadería en seis pasos: planear con 4 recetas, 4 días y 4 hornos; aleatorizar permutando filas, columnas y símbolos; correr un horno por receta cada día; analizar con la ANOVA de tres factores y Tukey; verificar los supuestos con los residuos; decidir: la de fuerza es la más alta y la eficiencia frente al completamente aleatorizado es 44,7.">
+<defs><marker id="d505p-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="380.0" y="24.0" class="t t-b" text-anchor="middle">El cuadrado latino de la panadería, de principio a fin</text>
+<rect x="30.0" y="40.0" width="210.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="135.0" y="70.0" class="t t-s t-b" text-anchor="middle">1. Planear</text>
+<rect x="250.0" y="40.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="62.0" class="t t-s" text-anchor="start">4 recetas, 4 días (filas) y 4 hornos (columnas): p = 4, 16 panes.</text>
+<text x="266.0" y="81.0" class="t t-s" text-anchor="start">Supuesto: ni el día ni el horno interactúan con la receta.</text>
+<path d="M135.0 110.0 L135.0 126.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505p-m)"/>
+<rect x="30.0" y="126.0" width="210.0" height="70.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="135.0" y="156.0" class="t t-s t-b" text-anchor="middle">2. Aleatorizar</text>
+<rect x="250.0" y="126.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="148.0" class="t t-s" text-anchor="start">Elegir un cuadrado al azar: permutar filas, columnas y</text>
+<text x="266.0" y="167.0" class="t t-s" text-anchor="start">asignar las recetas a los símbolos con una semilla anotada.</text>
+<path d="M135.0 196.0 L135.0 212.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505p-m)"/>
+<rect x="30.0" y="212.0" width="210.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="135.0" y="242.0" class="t t-s t-b" text-anchor="middle">3. Correr</text>
+<rect x="250.0" y="212.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="234.0" class="t t-s" text-anchor="start">Cada día, hornear las cuatro recetas en su horno; medir la altura</text>
+<text x="266.0" y="253.0" class="t t-s" text-anchor="start">sin saber la receta, si se puede (medición ciega).</text>
+<path d="M135.0 282.0 L135.0 298.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505p-m)"/>
+<rect x="30.0" y="298.0" width="210.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="135.0" y="328.0" class="t t-s t-b" text-anchor="middle">4. Analizar</text>
+<rect x="250.0" y="298.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="320.0" class="t t-s" text-anchor="start">ANOVA con día, horno y receta: F = CM receta / CME con 3 y 6 gl;</text>
+<text x="266.0" y="339.0" class="t t-s" text-anchor="start">Tukey con el CME del cuadrado para comparar recetas.</text>
+<path d="M135.0 368.0 L135.0 384.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505p-m)"/>
+<rect x="30.0" y="384.0" width="210.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="135.0" y="414.0" class="t t-s t-b" text-anchor="middle">5. Verificar supuestos</text>
+<rect x="250.0" y="384.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="406.0" class="t t-s" text-anchor="start">Residuos contra ajustados, gráfico normal y residuos por fila</text>
+<text x="266.0" y="425.0" class="t t-s" text-anchor="start">y columna: buscar interacción con el horno o el día.</text>
+<path d="M135.0 454.0 L135.0 470.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505p-m)"/>
+<rect x="30.0" y="470.0" width="210.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="135.0" y="500.0" class="t t-s t-b" text-anchor="middle">6. Decidir</text>
+<rect x="250.0" y="470.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="492.0" class="t t-s" text-anchor="start">La de fuerza es la más alta (10,88 cm); la eficiencia frente al</text>
+<text x="266.0" y="511.0" class="t t-s" text-anchor="start">completamente aleatorizado, 44,7: cada pan valió por 45.</text>
+</svg></div><figcaption><b>El cuadrado latino de la panadería, de principio a fin.</b> Seis pasos en columna, cada uno con su detalle a la derecha. Planear: 4 recetas, 4 días, 4 hornos, 16 panes, sin interacción con la receta. Aleatorizar: permutar filas, columnas y símbolos con una semilla anotada. Correr: cada día, cada receta en su horno, midiendo sin saber la receta si se puede. Analizar: ANOVA con día, horno y receta, F con 3 y 6 grados de libertad, Tukey con el CME del cuadrado. Verificar supuestos: residuos contra ajustados, gráfico normal, residuos por fila y columna. Decidir: la de fuerza es la más alta y la eficiencia frente al completamente aleatorizado es 44,7.</figcaption></figure></section>
+<section><h2>Análisis confirmatorio: estimación y pruebas</h2><div class="prose"><p>En la notación del curso, la fila es <span class="math">i</span>, el tratamiento <span class="math">j</span> y la columna <span class="math">k</span>, todos de 1 a <span class="math">p</span>. Solo hay <span class="math">p^2</span> observaciones: en la celda <span class="math">(i,k)</span> está el tratamiento <span class="math">j=L(i,k)</span> que dice el cuadrado, así que la terna <span class="math">(i,j,k)</span> queda determinada por dos de sus índices.</p></div><div class="enunciado enunciado-definicion" id="dde05-modelo"><p class="enunciado-t"><b>Definición 5.9</b> <span class="nombre">(modelo del cuadrado latino)</span></p><div class="math-display" id="eq:dde05-modelo">y_{ijk}=\mu+\alpha_i+\tau_j+\beta_k+\varepsilon_{ijk},\qquad \varepsilon_{ijk}\sim N(0,\sigma^2)\ \text{independientes},\tag{5.2}</div><p>para las <span class="math">p^2</span> ternas del cuadrado, con <span class="math">\alpha_i</span> el efecto de la fila (el día), <span class="math">\tau_j</span> el del tratamiento (la receta) y <span class="math">\beta_k</span> el de la columna (el horno).</p></div><div class="prose"><p>Tiene <span class="math">1+3p</span> parámetros y rango <span class="math">1+3(p-1)</span>, porque las indicadoras de cada factor suman la columna de unos. Por el <a href="02-modelo-de-rango-incompleto.html">cap. 2</a>, lo estimable son los contrastes dentro de cada factor; con las restricciones <span class="math">\sum\alpha_i=\sum\tau_j=\sum\beta_k=0</span>, que no cambian lo estimable, los estimadores son las medias marginales menos la media general: <span class="math">\hat\mu=\bar y_{\cdot\cdot\cdot}</span>, <span class="math">\hat\alpha_i=\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot}</span>, <span class="math">\hat\tau_j=\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot}</span> y <span class="math">\hat\beta_k=\bar y_{\cdot\cdot k}-\bar y_{\cdot\cdot\cdot}</span>. Cada media marginal promedia <span class="math">p</span> observaciones.</p><p>La pieza clave es que las tres clasificaciones son <b>ortogonales</b>: lo que una fila suma o resta se reparte por igual entre todos los tratamientos.</p></div><div class="enunciado enunciado-teorema" id="dde05-anova"><p class="enunciado-t"><b>Teorema 5.10</b> <span class="nombre">(la descomposición del cuadrado latino)</span></p><p>En <a class="ref" href="#eq:dde05-modelo">(5.2)</a>, la suma de cuadrados total se parte en</p><div class="math-display" id="eq:dde05-sc">\text{SCT}=\text{SC}_{\text{fila}}+\text{SC}_{\text{trat}}+\text{SC}_{\text{col}}+\text{SCE},\tag{5.3}</div><p>con <span class="math">\text{SC}_{\text{trat}}=p\sum_j(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})^2</span>, y análogas para filas y columnas, con <span class="math">p-1</span> grados de libertad cada una, y <span class="math">\text{SCE}=\sum(y_{ijk}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot k}+2\bar y_{\cdot\cdot\cdot})^2</span> con <span class="math">(p-1)(p-2)</span>. Las cuatro, divididas por <span class="math">\sigma^2</span>, son independientes; <span class="math">\text{SCE}/\sigma^2\sim\chi^2_{(p-1)(p-2)}</span>,</p><div class="math-display" id="eq:dde05-ecm">E\,\text{CM}_{\text{trat}}=\sigma^2+\frac{p\sum_j\tau_j^2}{p-1},\tag{5.4}</div><p>y bajo <span class="math">H_0:\tau_1=\dots=\tau_p</span>, <span class="math">F=\text{CM}_{\text{trat}}/\text{CME}\sim F_{p-1,(p-1)(p-2)}</span>.</p></div><div class="prose"><p>La idea: las indicadoras centradas de filas, tratamientos y columnas generan tres subespacios perpendiculares entre sí y a la constante, porque cada par de factores está balanceado; las sumas de cuadrados son las normas de las proyecciones sobre ellos y Cochran hace el resto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-anova">Teorema 5.10</a></summary><p>Mira el vector <span class="math">y\in\mathbb R^{p^2}</span>, con una coordenada por celda. Sea <span class="math">W_F</span> el conjunto de vectores de la forma <span class="math">(a_i)</span> (el valor depende solo de la fila) con <span class="math">\sum_ia_i=0</span>; <span class="math">W_T</span> y <span class="math">W_C</span> se definen igual con el tratamiento y la columna, y <span class="math">V_0=\operatorname{span}(\mathbf 1)</span>. Cada uno de <span class="math">W_F,W_T,W_C</span> tiene dimensión <span class="math">p-1</span>.</p><p><b>Perpendicularidad.</b> Sean <span class="math">a\in W_F</span> y <span class="math">t\in W_T</span>. En la fila <span class="math">i</span> aparecen todos los tratamientos una vez, así que</p><div class="math-display">\langle a,t\rangle=\sum_i\sum_k a_i\,t_{L(i,k)}=\sum_ia_i\sum_jt_j=0.</div><p>El mismo argumento, con «en cada columna aparecen todos los tratamientos una vez» y «cada fila cruza cada columna una vez», da <span class="math">W_T\perp W_C</span> y <span class="math">W_F\perp W_C</span>. Además cada <span class="math">W</span> es perpendicular a <span class="math">\mathbf 1</span> porque sus coordenadas suman <span class="math">p\sum a_i=0</span>. El espacio columna de la matriz de diseño es <span class="math">V_0\oplus W_F\oplus W_T\oplus W_C</span>, de dimensión <span class="math">1+3(p-1)</span>.</p><p><b>Proyecciones.</b> Proyectar <span class="math">y</span> sobre las funciones de la fila da las medias de fila; restando la proyección sobre <span class="math">\mathbf 1</span> queda <span class="math">P_{W_F}y=(\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot})</span>, de norma al cuadrado <span class="math">\text{SC}_{\text{fila}}</span>, y lo mismo con tratamientos y columnas. Como los subespacios son perpendiculares, la proyección sobre su suma es la suma de las proyecciones: el ajustado es <span class="math">\bar y_{\cdot\cdot\cdot}+\hat\alpha_i+\hat\tau_j+\hat\beta_k</span> y Pitágoras da <a class="ref" href="#eq:dde05-sc">(5.3)</a>. El residuo vive en el complemento, de dimensión <span class="math">p^2-1-3(p-1)=(p-1)(p-2)</span>.</p><p><b>Distribución.</b> La media <span class="math">E\,y</span> está en <span class="math">V_0\oplus W_F\oplus W_T\oplus W_C</span>, así que <span class="math">P_{W^\perp}y=P_{W^\perp}\varepsilon</span> y, por el teorema de Cochran (<a href="https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html" target="_blank" rel="noopener">Modelos lineales, cap. 3</a>), las normas al cuadrado de las proyecciones de <span class="math">\varepsilon</span> sobre subespacios perpendiculares, divididas por <span class="math">\sigma^2</span>, son χ² independientes con las dimensiones como grados de libertad. Para el tratamiento, <span class="math">P_{W_T}y=P_{W_T}Ey+P_{W_T}\varepsilon</span>, y <span class="math">P_{W_T}Ey</span> es el vector <span class="math">(\tau_j-\bar\tau)</span>, que con la restricción vale <span class="math">(\tau_j)</span> y tiene norma al cuadrado <span class="math">p\sum\tau_j^2</span> (cada tratamiento ocupa <span class="math">p</span> celdas). Como <span class="math">E\|P_{W_T}\varepsilon\|^2=(p-1)\sigma^2</span> y el término cruzado tiene media cero, <span class="math">E\,\text{SC}_{\text{trat}}=p\sum\tau_j^2+(p-1)\sigma^2</span>, que dividido entre <span class="math">p-1</span> es <a class="ref" href="#eq:dde05-ecm">(5.4)</a>. Bajo <span class="math">H_0</span>, <span class="math">P_{W_T}y=P_{W_T}\varepsilon</span> y el cociente de las dos χ² independientes divididas por sus grados de libertad es <span class="math">F_{p-1,(p-1)(p-2)}</span> (<a href="https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html" target="_blank" rel="noopener">Probabilidad, cap. 15</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 740 300" role="img" aria-label="Partición del espacio de las 16 alturas en subespacios perpendiculares: la media general (1 dimensión), los días (3), los hornos (3), las recetas (3) y el error (6). Por qué el error tiene (p − 1)(p − 2) grados de libertad: p al cuadrado menos 1 menos 3 veces p − 1. Las tres familias de indicadoras centradas son perpendiculares porque cada par de factores aparece balanceado: cada día con cada horno una vez, cada día con cada receta una vez y cada horno con cada receta una vez.">
+<defs><marker id="d505f-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="370.0" y="26.0" class="t t-b" text-anchor="middle">ℝ¹⁶ = V₀ ⊕ W_día ⊕ W_horno ⊕ W_receta ⊕ error</text>
+<rect x="30.0" y="44.0" width="40.5" height="48.0" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="51.2" y="66.0" class="t t-s t-b" text-anchor="middle">media</text>
+<text x="51.2" y="84.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="72.5" y="44.0" width="125.5" height="48.0" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="136.2" y="66.0" class="t t-s t-b" text-anchor="middle">días</text>
+<text x="136.2" y="84.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="200.0" y="44.0" width="125.5" height="48.0" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="263.8" y="66.0" class="t t-s t-b" text-anchor="middle">hornos</text>
+<text x="263.8" y="84.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="327.5" y="44.0" width="125.5" height="48.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="391.2" y="66.0" class="t t-s t-b" text-anchor="middle">recetas</text>
+<text x="391.2" y="84.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="455.0" y="44.0" width="253.0" height="48.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="582.5" y="66.0" class="t t-s t-b" text-anchor="middle">error</text>
+<text x="582.5" y="84.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="370.0" y="120.0" class="t t-s" text-anchor="middle">p² − 1 − 3(p − 1) = (p − 1)(p − 2): con p = 4, 16 − 1 − 9 = 6</text>
+<rect x="40.0" y="146.0" width="210.0" height="64.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="145.0" y="172.0" class="t t-s t-b" text-anchor="middle">día × horno</text>
+<text x="145.0" y="192.0" class="t t-s t-m" text-anchor="middle">cada celda una vez</text>
+<rect x="270.0" y="146.0" width="210.0" height="64.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="375.0" y="172.0" class="t t-s t-b" text-anchor="middle">día × receta</text>
+<text x="375.0" y="192.0" class="t t-s t-m" text-anchor="middle">cada receta una vez por día</text>
+<rect x="500.0" y="146.0" width="210.0" height="64.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="605.0" y="172.0" class="t t-s t-b" text-anchor="middle">horno × receta</text>
+<text x="605.0" y="192.0" class="t t-s t-m" text-anchor="middle">cada receta una vez por horno</text>
+<text x="370.0" y="240.0" class="t t-s" text-anchor="middle">Cada par de factores está balanceado ⇒ sus indicadoras centradas son perpendiculares</text>
+<text x="370.0" y="262.0" class="t t-s t-m" text-anchor="middle">⇒ las sumas de cuadrados no dependen del orden y Cochran da tres F independientes del error.</text>
+<text x="370.0" y="284.0" class="t t-s t-m" text-anchor="middle">Con p = 3 el error tiene 2 gl; con p = 2, ninguno: el 2 × 2 no se puede analizar.</text>
+</svg></div><figcaption><b>Por qué el error tiene <span class="math">(p-1)(p-2)</span> grados de libertad.</b> Una barra de 16 unidades partida en la media (1), los días (3), los hornos (3), las recetas (3) y el error (6). Debajo, la cuenta <span class="math">p^2-1-3(p-1)=(p-1)(p-2)</span> y tres cajas con los tres balances que dan la perpendicularidad: cada día cruza cada horno una vez, cada receta aparece una vez por día y una vez por horno. Al pie: con <span class="math">p=3</span> quedan 2 grados de libertad y con <span class="math">p=2</span>, ninguno.</figcaption></figure><div class="prose"><p>Con <a class="ref" href="#eq:dde05-ecm">(5.4)</a>, el parámetro de no centralidad de la F es <span class="math">\lambda=p\sum\tau_j^2/\sigma^2</span>, el mismo del diseño de un factor del <a href="03-completamente-aleatorizado.html">cap. 3</a> con <span class="math">p</span> réplicas: lo que cambia es el <span class="math">\sigma^2</span>, que ya no lleva la variación de días ni de hornos. La diferencia de dos tratamientos se estima con <span class="math">\hat\tau_j-\hat\tau_{j'}=\bar y_{\cdot j\cdot}-\bar y_{\cdot j'\cdot}</span>, de varianza <span class="math">2\sigma^2/p</span>.</p></div><div class="enunciado enunciado-ejemplo" id="dde05-ej-anova"><p class="enunciado-t"><b>Ejemplo 5.11</b> <span class="nombre">(la ANOVA de la panadería)</span></p><div class="tbl"><table><thead><tr><th>Fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr></thead><tbody><tr><td>Días</td><td>3</td><td>1,2242</td><td>0,4081</td><td>14,13</td><td>0,0040</td></tr><tr><td>Hornos</td><td>3</td><td>17,8837</td><td>5,9612</td><td>206,4</td><td><span class="math">&lt;10^{-5}</span></td></tr><tr><td>Recetas</td><td>3</td><td>4,5904</td><td>1,5301</td><td>52,99</td><td>0,0001</td></tr><tr><td>Error</td><td>6</td><td>0,1733</td><td>0,0289</td><td></td><td></td></tr><tr><td>Total</td><td>15</td><td>23,8716</td><td></td><td></td><td></td></tr></tbody></table></div><p>Medias: fuerza <span class="math">10{,}8825</span>, mezcla <span class="math">10{,}275</span>, panadera <span class="math">9{,}8625</span> e integral <span class="math">9{,}43</span>. El error estándar de una diferencia es <span class="math">\sqrt{2\cdot0{,}028875/4}=0{,}120</span> cm. Con el método de Tukey (<a href="https://aaramirez.github.io/mate-modelos-lineales/06-comparaciones-multiples.html" target="_blank" rel="noopener">Modelos lineales, cap. 6</a>) y el CME del cuadrado, la diferencia honestamente significativa al 5 % es <span class="math">q_{4,6;0{,}05}\sqrt{\text{CME}/p}=4{,}896\cdot0{,}085=0{,}416</span> cm: todas las parejas difieren salvo mezcla contra panadera (<span class="math">0{,}4125</span>, <span class="math">p=0{,}052</span>). La de fuerza es la más alta.</p></div><figure class="fig fig-comparacion" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 740 330" role="img" aria-label="La tabla ANOVA del cuadrado latino como barras. La suma de cuadrados total, 23,87, se reparte en hornos 17,88 con 3 grados de libertad, recetas 4,59 con 3, días 1,22 con 3 y error 0,17 con 6. Abajo, los cuadrados medios en escala logarítmica: hornos 5,96, recetas 1,53, días 0,41 y error 0,0289; la F de recetas es 1,53 entre 0,0289, igual a 52,99.">
+<defs><marker id="d505e-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="370.0" y="24.0" class="t t-s t-b" text-anchor="middle">SC total = 23,87 con 15 gl, repartida como Pitágoras</text>
+<rect x="30.0" y="36.0" width="509.4" height="40.0" rx="3" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="284.7" y="54.0" class="t t-s t-b" text-anchor="middle">hornos</text>
+<text x="284.7" y="70.0" class="t t-xs" text-anchor="middle">17,88 · 3 gl</text>
+<rect x="539.4" y="36.0" width="130.8" height="40.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="604.8" y="54.0" class="t t-s t-b" text-anchor="middle">recetas</text>
+<text x="604.8" y="70.0" class="t t-xs" text-anchor="middle">4,59 · 3 gl</text>
+<rect x="670.2" y="36.0" width="34.9" height="40.0" rx="3" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<rect x="705.1" y="36.0" width="4.9" height="40.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="706.0" y="96.0" class="t t-xs t-m" text-anchor="end">días 1,22 · error 0,17 (6 gl)</text>
+<text x="370.0" y="136.0" class="t t-s t-b" text-anchor="middle">Cuadrados medios (escala logarítmica)</text>
+<text x="100.0" y="167.0" class="t t-s" text-anchor="end">hornos</text>
+<rect x="110.0" y="150.0" width="481.1" height="22.0" rx="3" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="599.1" y="166.0" class="t t-s t-mono" text-anchor="start">5,96</text>
+<text x="100.0" y="199.0" class="t t-s" text-anchor="end">recetas</text>
+<rect x="110.0" y="182.0" width="378.7" height="22.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="496.7" y="198.0" class="t t-s t-mono" text-anchor="start">1,53</text>
+<text x="100.0" y="231.0" class="t t-s" text-anchor="end">días</text>
+<rect x="110.0" y="214.0" width="279.2" height="22.0" rx="3" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="397.2" y="230.0" class="t t-s t-mono" text-anchor="start">0,41</text>
+<text x="100.0" y="263.0" class="t t-s" text-anchor="end">error</text>
+<rect x="110.0" y="246.0" width="79.8" height="22.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="197.8" y="262.0" class="t t-s t-mono" text-anchor="start">0,0289</text>
+<rect x="30.0" y="288.0" width="680.0" height="32.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="370.0" y="309.0" class="t t-s" text-anchor="middle">F recetas = 1,5301 / 0,0289 = 52,99 · F días = 14,13 · F hornos = 206,4 (cada una con 3 y 6 gl)</text>
+</svg></div><figcaption><b>La tabla ANOVA como barras.</b> Arriba, la suma de cuadrados total, 23,87 con 15 grados de libertad, partida en tramos proporcionales: hornos 17,88, recetas 4,59, días 1,22 y error 0,17. Abajo, los cuatro cuadrados medios en escala logarítmica: hornos 5,96, recetas 1,53, días 0,41 y error 0,0289. Al pie, las tres F con 3 y 6 grados de libertad: recetas 52,99, días 14,13 y hornos 206,4.</figcaption></figure><div class="prose"><p>¿Cuánto ganó la panadería? Sin bloquear nada, la F de recetas con los mismos 16 panes es <span class="math">0{,}95</span> (<span class="math">p=0{,}45</span>); bloqueando solo por horno, <span class="math">9{,}86</span>. La <b>eficiencia relativa</b> del <a href="04-bloques-completos-al-azar.html">cap. 4</a> se adapta así: un diseño completamente aleatorizado habría juntado en su error los días, los hornos y el error, con cuadrado medio estimado</p><div class="math-display">\hat\sigma^2_{\text{DCA}}=\frac{\text{CM}_{\text{fila}}+\text{CM}_{\text{col}}+(p-1)\,\text{CME}}{p+1}=\frac{0{,}4081+5{,}9612+3\cdot0{,}0289}{5}=1{,}291,</div><p>(se suman las sumas de cuadrados de filas, columnas, error y tratamientos, estos con su esperanza bajo <span class="math">H_0</span>, y se divide entre <span class="math">p^2-1</span>). La eficiencia es <span class="math">1{,}291/0{,}0289=44{,}7</span>: cada pan del cuadrado valió por casi 45. Frente a bloques solo por horno, la cuenta es <span class="math">(\text{CM}_{\text{fila}}+(p-1)\text{CME})/(p\,\text{CME})=4{,}28</span>.</p><p>El precio es la aditividad: si la integral sufriera más en el horno frío, esa interacción no tiene fila en la tabla y se mezcla con el error y con la receta. Antes de creerle a la F se miran los residuos por fila y columna (<a href="https://aaramirez.github.io/mate-modelos-lineales/07-diagnostico.html" target="_blank" rel="noopener">Modelos lineales, cap. 7</a>); la prueba de Tukey del <a href="04-bloques-completos-al-azar.html">cap. 4</a> se adapta al cuadrado.</p></div></section>
+<section><h2>Estimación de observaciones perdidas</h2><div class="prose"><p>Supón que el primer día se cae la bandeja del horno 1 y se pierde el pan de mezcla. El cuadrado deja de ser balanceado y la tabla del teorema ya no vale tal cual. La solución clásica, de Yates (1933), es rellenar la celda con el valor que <b>menos</b> desajusta el modelo.</p></div><div class="enunciado enunciado-teorema" id="dde05-perdida"><p class="enunciado-t"><b>Teorema 5.12</b> <span class="nombre">(la observación perdida en un cuadrado latino)</span></p><p>Si falta la observación de la fila <span class="math">i</span>, la columna <span class="math">k</span> y el tratamiento <span class="math">j</span>, y <span class="math">R</span>, <span class="math">C</span> y <span class="math">T</span> son los totales observados de esa fila, esa columna y ese tratamiento y <span class="math">G</span> el total general observado, el valor <span class="math">x</span> que minimiza la SCE del cuadrado completado es</p><div class="math-display" id="eq:dde05-perdida">\hat x=\frac{p\,(R+C+T)-2G}{(p-1)(p-2)}.\tag{5.5}</div><p>Con él, la SCE es la de mínimos cuadrados con los <span class="math">p^2-1</span> datos, con <span class="math">(p-1)(p-2)-1</span> grados de libertad.</p></div><div class="prose"><p>La idea: la SCE es una parábola en <span class="math">x</span>; se deriva y se iguala a cero. Y como el valor que minimiza queda exactamente sobre el ajuste, no aporta residuo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-perdida">Teorema 5.12</a></summary><p>Por <a class="ref" href="#eq:dde05-sc">(5.3)</a>, con los totales <span class="math">Y_{i\cdot\cdot}</span>, <span class="math">Y_{\cdot j\cdot}</span> y <span class="math">Y_{\cdot\cdot k}</span> y el total general <span class="math">Y</span> del cuadrado completo,</p><div class="math-display">\text{SCE}=\sum y^2-\frac1p\sum_iY_{i\cdot\cdot}^2-\frac1p\sum_jY_{\cdot j\cdot}^2-\frac1p\sum_kY_{\cdot\cdot k}^2+\frac{2Y^2}{p^2},</div><p>porque <span class="math">\text{SC}_{\text{fila}}=\frac1p\sum Y_{i\cdot\cdot}^2-Y^2/p^2</span> y análogas, y <span class="math">\text{SCT}=\sum y^2-Y^2/p^2</span>. Con el valor <span class="math">x</span> en la celda, solo dependen de <span class="math">x</span> los términos con <span class="math">x^2</span>, <span class="math">(R+x)^2</span>, <span class="math">(C+x)^2</span>, <span class="math">(T+x)^2</span> y <span class="math">(G+x)^2</span>. Derivando,</p><div class="math-display">\frac{d\,\text{SCE}}{dx}=2x-\frac2p(R+x)-\frac2p(C+x)-\frac2p(T+x)+\frac4{p^2}(G+x).</div><p>Igualar a cero y multiplicar por <span class="math">p^2/2</span> da <span class="math">x\,(p^2-3p+2)=p(R+C+T)-2G</span>, y <span class="math">p^2-3p+2=(p-1)(p-2)&gt;0</span> para <span class="math">p\ge3</span>. El coeficiente de <span class="math">x^2</span> en SCE es <span class="math">1-3/p+2/p^2=(p-1)(p-2)/p^2&gt;0</span>, así que es un mínimo.</p><p>Para cada <span class="math">x</span>, <span class="math">\text{SCE}(x)=\min_\theta\|y(x)-X\theta\|^2</span>, donde <span class="math">y(x)</span> es el vector completado. Entonces <span class="math">\min_x\text{SCE}(x)=\min_\theta\min_x\|y(x)-X\theta\|^2</span>, y para <span class="math">\theta</span> fijo el mínimo en <span class="math">x</span> se alcanza con <span class="math">x</span> igual al ajustado <span class="math">(X\theta)_{\text{celda}}</span>, que anula ese sumando. Queda <span class="math">\min_\theta\sum_{\text{observadas}}(y-X\theta)^2</span>, la SCE con los <span class="math">p^2-1</span> datos, con un grado de libertad menos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde05-ej-perdida"><p class="enunciado-t"><b>Ejemplo 5.13</b> <span class="nombre">(el pan de mezcla del día 1)</span></p><p>Sin el pan del día 1 en el horno 1 (mezcla, 12,11 cm): el día 1 suma <span class="math">R=29{,}92</span>, el horno 1 <span class="math">C=34{,}46</span>, la mezcla <span class="math">T=28{,}99</span> y los 15 panes <span class="math">G=149{,}69</span>. Entonces</p><div class="math-display">\hat x=\frac{4\,(29{,}92+34{,}46+28{,}99)-2\cdot149{,}69}{3\cdot2}=\frac{373{,}48-299{,}38}{6}=12{,}35.</div><p>El real era 12,11. Con el cuadrado rellenado, la SCE es <span class="math">0{,}1516</span> y el error tiene 5 grados de libertad; la F de recetas sale <span class="math">51{,}43</span>. La prueba exacta, que compara el modelo con y sin recetas sobre los 15 datos, da <span class="math">F=50{,}58</span> (<span class="math">p=0{,}0004</span>).</p></div><div class="prose"><p>La F con el valor rellenado sale un poco <b>inflada</b>: la SCE es correcta, pero la de tratamientos se calcula como si la tabla estuviera completa. Lo directo es comparar el modelo completo con el reducido sobre los datos que hay, como en <a href="https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html" target="_blank" rel="noopener">Modelos lineales, cap. 5</a>; con varias faltantes, igual.</p></div><figure class="fig fig-flujo" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="Qué hacer si falta una observación en un cuadrado latino. Primero, averiguar por qué falta: si la causa tiene que ver con el tratamiento, no se estima, se informa. Si es accidental, se estima el valor con la fórmula que minimiza la suma de cuadrados del error, se le resta un grado de libertad al error, y la F de tratamientos con el valor estimado queda un poco inflada: la prueba exacta compara el modelo completo con el reducido sin rellenar nada. Con varias faltantes, se ajusta el modelo lineal a los datos que hay.">
+<defs><marker id="d505g-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="14.0" width="260.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="33.5" class="t t-s t-b" text-anchor="middle">Falta el pan del día i, horno k</text>
+<text x="380.0" y="52.5" class="t t-s" text-anchor="middle">(se cayó, se quemó la bandeja…)</text>
+<path d="M380.0 64.0 L380.0 84.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505g-m)"/>
+<rect x="250.0" y="86.0" width="260.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="105.5" class="t t-s t-b" text-anchor="middle">¿La falta depende</text>
+<text x="380.0" y="124.5" class="t t-s" text-anchor="middle">de la receta?</text>
+<path d="M510.0 111.0 L570.0 111.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505g-m)"/>
+<text x="540.0" y="104.0" class="t t-xs t-m" text-anchor="middle">sí</text>
+<rect x="572.0" y="86.0" width="176.0" height="50.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="660.0" y="105.5" class="t t-s t-b" text-anchor="middle">No se estima: es</text>
+<text x="660.0" y="124.5" class="t t-s" text-anchor="middle">un resultado, se informa</text>
+<path d="M380.0 136.0 L380.0 156.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505g-m)"/>
+<text x="392.0" y="150.0" class="t t-xs t-m" text-anchor="start">no</text>
+<rect x="220.0" y="158.0" width="320.0" height="56.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="380.0" y="180.5" class="t t-s t-b" text-anchor="middle">Estimar: y = [p(R + C + T) − 2G]</text>
+<text x="380.0" y="199.5" class="t t-s" text-anchor="middle">/ [(p − 1)(p − 2)]</text>
+<path d="M380.0 214.0 L380.0 234.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505g-m)"/>
+<rect x="220.0" y="236.0" width="320.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="255.5" class="t t-s t-b" text-anchor="middle">Análisis habitual con el valor estimado</text>
+<text x="380.0" y="274.5" class="t t-s" text-anchor="middle">error con (p − 1)(p − 2) − 1 gl</text>
+<path d="M380.0 286.0 L380.0 306.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505g-m)"/>
+<rect x="220.0" y="308.0" width="320.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="330.5" class="t t-s t-b" text-anchor="middle">F de recetas aproximada (algo inflada)</text>
+<text x="380.0" y="349.5" class="t t-s" text-anchor="middle">o exacta: completo contra reducido</text>
+<path d="M220.0 336.0 L150.0 336.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d505g-m)"/>
+<rect x="14.0" y="300.0" width="134.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="81.0" y="321.0" class="t t-s t-b" text-anchor="middle">¿Faltan varias?</text>
+<text x="81.0" y="340.0" class="t t-s" text-anchor="middle">ajustar el modelo</text>
+<text x="81.0" y="359.0" class="t t-s" text-anchor="middle">a lo que hay (lm)</text>
+<rect x="220.0" y="384.0" width="320.0" height="54.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="406.0" class="t t-s" text-anchor="middle">Panadería: falta día 1, horno 1 (12,11)</text>
+<text x="380.0" y="426.0" class="t t-s t-m" text-anchor="middle">estimado 12,35; F 51,43 aprox., 50,58 exacta</text>
+</svg></div><figcaption><b>Qué hacer si falta una observación.</b> Un flujo de arriba abajo. «Falta el pan del día <span class="math">i</span>, horno <span class="math">k</span>». ¿La falta depende de la receta (por ejemplo, la masa integral se pega y se rompe)? Si sí, no se estima: es un resultado y se informa. Si no, se estima con <a class="ref" href="#eq:dde05-perdida">(5.5)</a>, se analiza con el error de <span class="math">(p-1)(p-2)-1</span> grados de libertad y la F queda algo inflada, o se usa la exacta del modelo completo contra el reducido. Al costado: si faltan varias, ajustar el modelo a lo que hay. Al pie, el ejemplo: estimado 12,35, F 51,43 aproximada y 50,58 exacta.</figcaption></figure><div class="prose"><p>La primera pregunta del diagrama es la importante: si la mezcla se derrumba en el horno caliente, el pan perdido dice algo de la mezcla, y rellenarlo borra justo lo que había que ver.</p></div></section>
+<section><h2>Cuadrados latinos ortogonales y grecolatinos (y el problema de los 36 oficiales de Euler)</h2><div class="prose"><p>La panadería tiene cuatro panaderos que amasan distinto. Para bloquear también por panadero sin más panes, hace falta un segundo cuadrado, el de panaderos, en el que cada receta caiga una vez con cada panadero.</p></div><div class="enunciado enunciado-definicion" id="dde05-ortogonales"><p class="enunciado-t"><b>Definición 5.14</b> <span class="nombre">(cuadrados ortogonales y grecolatinos)</span></p><p>Dos cuadrados latinos <span class="math">L_1</span> y <span class="math">L_2</span> de orden <span class="math">n</span> son <b>ortogonales</b> (<i>orthogonal</i>) si, al superponerlos, cada uno de los <span class="math">n^2</span> pares ordenados de símbolos <span class="math">(L_1(i,j),L_2(i,j))</span> aparece exactamente una vez. Un conjunto de cuadrados es <b>mutuamente ortogonal</b> (<i>mutually orthogonal Latin squares</i>, MOLS) si lo son de dos en dos. Dos cuadrados ortogonales superpuestos, con letras latinas y griegas, forman un <b>cuadrado grecolatino</b> (<i>Graeco-Latin square</i>).</p></div><div class="prose"><p>El <b>diseño grecolatino</b> agrega al modelo <a class="ref" href="#eq:dde05-modelo">(5.2)</a> un cuarto factor, <span class="math">y=\mu+\alpha_i+\tau_j+\beta_k+\gamma_l+\varepsilon</span>, con <span class="math">p-1</span> grados de libertad propios: al error le quedan <span class="math">(p-1)(p-3)</span>, que con <span class="math">p=4</span> son solo 3. La demostración del <a class="ref" href="#dde05-anova">Teorema 5.10</a> vale palabra por palabra, porque la ortogonalidad de los cuadrados es exactamente el balance entre el factor griego y el latino. Un contraejemplo de orden 4: el cíclico <span class="math">i+j</span> y <span class="math">i+3j</span> módulo 4 son latinos los dos, pero no ortogonales: en la celda <span class="math">(0,0)</span> y en la <span class="math">(2,2)</span> los dos dan <span class="math">(0,0)</span>.</p><p>Para órdenes primos hay una construcción explícita.</p></div><div class="enunciado enunciado-teorema" id="dde05-modp"><p class="enunciado-t"><b>Teorema 5.15</b> <span class="nombre">(cuadrados ortogonales módulo un primo)</span></p><p>Sea <span class="math">p</span> primo y, para <span class="math">k\in\{1,\dots,p-1\}</span>, <span class="math">L_k(i,j)=(i+kj)\bmod p</span> con <span class="math">i,j\in\{0,\dots,p-1\}</span>. Entonces cada <span class="math">L_k</span> es un cuadrado latino y, si <span class="math">k\ne m</span>, <span class="math">L_k</span> y <span class="math">L_m</span> son ortogonales. Hay así <span class="math">p-1</span> cuadrados latinos mutuamente ortogonales de orden <span class="math">p</span>. Lo mismo vale para un orden <span class="math">q=p^n</span>, potencia de primo, reemplazando la aritmética módulo <span class="math">p</span> por la del cuerpo finito de <span class="math">q</span> elementos.</p></div><div class="prose"><p>La idea: lo único que se usa es que cada número no nulo tiene inverso. Con eso, las ecuaciones lineales que definen «la misma entrada dos veces» tienen solución única.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-modp">Teorema 5.15</a></summary><p>Como <span class="math">p</span> es primo, todo <span class="math">c\not\equiv0</span> tiene inverso módulo <span class="math">p</span> (<a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas, cap. 13</a>).</p><p><b>Latino.</b> En la fila <span class="math">i</span>, si <span class="math">i+kj\equiv i+kj'</span>, entonces <span class="math">k(j-j')\equiv0</span>, y multiplicando por <span class="math">k^{-1}</span>, <span class="math">j\equiv j'</span>: los valores de la fila son distintos. En la columna <span class="math">j</span>, si <span class="math">i+kj\equiv i'+kj</span>, entonces <span class="math">i\equiv i'</span>. Cada fila y cada columna tienen <span class="math">p</span> valores distintos de <span class="math">p</span> posibles: todos, una vez.</p><p><b>Ortogonales.</b> Fija un par <span class="math">(a,b)</span> y busca las celdas con <span class="math">L_k(i,j)=a</span> y <span class="math">L_m(i,j)=b</span>:</p><div class="math-display">i+kj\equiv a,\qquad i+mj\equiv b\pmod p.</div><p>Restando, <span class="math">(k-m)j\equiv a-b</span>, y como <span class="math">k\ne m</span> son distintos módulo <span class="math">p</span>, <span class="math">k-m</span> tiene inverso: <span class="math">j\equiv(k-m)^{-1}(a-b)</span>, único, y luego <span class="math">i\equiv a-kj</span>, único. Cada par aparece exactamente una vez.</p><p><b>Potencias de primo.</b> Todo el argumento usa solo que los elementos no nulos tienen inverso para la multiplicación y las reglas de la suma y el producto: vale en cualquier cuerpo. El cuerpo finito <span class="math">\mathrm{GF}(q)</span> tiene <span class="math">q</span> elementos (<a href="https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html" target="_blank" rel="noopener">Álgebra, cap. 12</a>); se numeran sus elementos de <span class="math">0</span> a <span class="math">q-1</span> y se toma <span class="math">L_k(i,j)=i+k\cdot j</span> en el cuerpo, con <span class="math">k</span> recorriendo los <span class="math">q-1</span> elementos no nulos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">q=4</span> no sirve la aritmética módulo 4: el 2 no tiene inverso, y <span class="math">i+2j</span> ni siquiera es latino (en la fila 0, <span class="math">j=0</span> y <span class="math">j=2</span> dan lo mismo). El cuerpo de cuatro elementos es <span class="math">\{0,1,x,x+1\}</span> con <span class="math">x^2=x+1</span>, donde la suma es el «o exclusivo» de dos bits y el producto se reduce con esa regla. Sus tres elementos no nulos dan los tres cuadrados mutuamente ortogonales de orden 4.</p></div><figure class="fig fig-esquema" id="05-diagrama-9"><div class="lienzo"><svg viewBox="0 0 740 360" role="img" aria-label="Un cuadrado grecolatino de orden 4 construido con el cuerpo de cuatro elementos. A la izquierda, el cuadrado latino de las recetas (letras latinas A a D); al centro, el de los panaderos (letras griegas α a δ), y a la derecha, los dos superpuestos: cada una de las 16 parejas de letra latina y letra griega aparece exactamente una vez, y eso es ser ortogonales.">
+<defs><marker id="d505h-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="100.0" y="26.0" class="t t-s t-b" text-anchor="middle">L₁ = i + j (recetas)</text>
+<text x="350.0" y="26.0" class="t t-s t-b" text-anchor="middle">L₂ = i + x·j (panaderos)</text>
+<text x="610.0" y="26.0" class="t t-s t-b" text-anchor="middle">superpuestos</text>
+<rect x="10.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="31.0" y="67.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="260.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="281.0" y="67.0" class="t t-b" text-anchor="middle">α</text>
+<rect x="520.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="541.0" y="67.0" class="t t-b" text-anchor="middle">Aα</text>
+<rect x="56.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="77.0" y="67.0" class="t t-b" text-anchor="middle">B</text>
+<rect x="306.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="327.0" y="67.0" class="t t-b" text-anchor="middle">γ</text>
+<rect x="566.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="587.0" y="67.0" class="t t-b" text-anchor="middle">Bγ</text>
+<rect x="102.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="123.0" y="67.0" class="t t-b" text-anchor="middle">C</text>
+<rect x="352.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="373.0" y="67.0" class="t t-b" text-anchor="middle">δ</text>
+<rect x="612.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="633.0" y="67.0" class="t t-b" text-anchor="middle">Cδ</text>
+<rect x="148.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="169.0" y="67.0" class="t t-b" text-anchor="middle">D</text>
+<rect x="398.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="419.0" y="67.0" class="t t-b" text-anchor="middle">β</text>
+<rect x="658.0" y="40.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="679.0" y="67.0" class="t t-b" text-anchor="middle">Dβ</text>
+<rect x="10.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="31.0" y="113.0" class="t t-b" text-anchor="middle">B</text>
+<rect x="260.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="281.0" y="113.0" class="t t-b" text-anchor="middle">β</text>
+<rect x="520.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="541.0" y="113.0" class="t t-b" text-anchor="middle">Bβ</text>
+<rect x="56.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="77.0" y="113.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="306.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="327.0" y="113.0" class="t t-b" text-anchor="middle">δ</text>
+<rect x="566.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="587.0" y="113.0" class="t t-b" text-anchor="middle">Aδ</text>
+<rect x="102.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="123.0" y="113.0" class="t t-b" text-anchor="middle">D</text>
+<rect x="352.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="373.0" y="113.0" class="t t-b" text-anchor="middle">γ</text>
+<rect x="612.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="633.0" y="113.0" class="t t-b" text-anchor="middle">Dγ</text>
+<rect x="148.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="169.0" y="113.0" class="t t-b" text-anchor="middle">C</text>
+<rect x="398.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="419.0" y="113.0" class="t t-b" text-anchor="middle">α</text>
+<rect x="658.0" y="86.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="679.0" y="113.0" class="t t-b" text-anchor="middle">Cα</text>
+<rect x="10.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="31.0" y="159.0" class="t t-b" text-anchor="middle">C</text>
+<rect x="260.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="281.0" y="159.0" class="t t-b" text-anchor="middle">γ</text>
+<rect x="520.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="541.0" y="159.0" class="t t-b" text-anchor="middle">Cγ</text>
+<rect x="56.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="77.0" y="159.0" class="t t-b" text-anchor="middle">D</text>
+<rect x="306.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="327.0" y="159.0" class="t t-b" text-anchor="middle">α</text>
+<rect x="566.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="587.0" y="159.0" class="t t-b" text-anchor="middle">Dα</text>
+<rect x="102.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="123.0" y="159.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="352.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="373.0" y="159.0" class="t t-b" text-anchor="middle">β</text>
+<rect x="612.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="633.0" y="159.0" class="t t-b" text-anchor="middle">Aβ</text>
+<rect x="148.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="169.0" y="159.0" class="t t-b" text-anchor="middle">B</text>
+<rect x="398.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="419.0" y="159.0" class="t t-b" text-anchor="middle">δ</text>
+<rect x="658.0" y="132.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="679.0" y="159.0" class="t t-b" text-anchor="middle">Bδ</text>
+<rect x="10.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="31.0" y="205.0" class="t t-b" text-anchor="middle">D</text>
+<rect x="260.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="281.0" y="205.0" class="t t-b" text-anchor="middle">δ</text>
+<rect x="520.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="541.0" y="205.0" class="t t-b" text-anchor="middle">Dδ</text>
+<rect x="56.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="77.0" y="205.0" class="t t-b" text-anchor="middle">C</text>
+<rect x="306.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="327.0" y="205.0" class="t t-b" text-anchor="middle">β</text>
+<rect x="566.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="587.0" y="205.0" class="t t-b" text-anchor="middle">Cβ</text>
+<rect x="102.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="123.0" y="205.0" class="t t-b" text-anchor="middle">B</text>
+<rect x="352.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="373.0" y="205.0" class="t t-b" text-anchor="middle">α</text>
+<rect x="612.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="633.0" y="205.0" class="t t-b" text-anchor="middle">Bα</text>
+<rect x="148.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="169.0" y="205.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="398.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="419.0" y="205.0" class="t t-b" text-anchor="middle">γ</text>
+<rect x="658.0" y="178.0" width="42.0" height="42.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="679.0" y="205.0" class="t t-b" text-anchor="middle">Aγ</text>
+<text x="225.0" y="132.0" class="t t-b" text-anchor="middle">+</text>
+<text x="492.0" y="132.0" class="t t-b" text-anchor="middle">=</text>
+<rect x="10.0" y="240.0" width="720.0" height="106.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="370.0" y="264.0" class="t t-s" text-anchor="middle">Cuerpo de 4 elementos {0, 1, x, x + 1} con x² = x + 1; la suma es «o exclusivo» de los bits.</text>
+<text x="370.0" y="286.0" class="t t-s" text-anchor="middle">Con i + j módulo 4 no se puede: 2 no tiene inverso módulo 4 y i + 2j no es latino.</text>
+<text x="370.0" y="308.0" class="t t-s t-b" text-anchor="middle">Las 16 parejas Aα, Aβ, …, Dδ aparecen una vez cada una: los cuadrados son ortogonales.</text>
+<text x="370.0" y="330.0" class="t t-s t-m" text-anchor="middle">Un tercero, i + (x + 1)·j, completa los 3 = n − 1 mutuamente ortogonales de orden 4.</text>
+</svg></div><figcaption><b>Un grecolatino de orden 4 con el cuerpo de cuatro elementos.</b> Tres cuadrículas: a la izquierda, <span class="math">L_1=i+j</span> con las recetas A a D coloreadas; al centro, <span class="math">L_2=i+x\cdot j</span> con los panaderos α a δ; a la derecha, los dos superpuestos, con las 16 parejas Aα, …, Dδ, cada una una vez. Abajo, el cuerpo <span class="math">\{0,1,x,x+1\}</span> con <span class="math">x^2=x+1</span>, por qué falla el módulo 4 y el tercer cuadrado, <span class="math">i+(x+1)j</span>, que completa los <span class="math">n-1=3</span> ortogonales.</figcaption></figure><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Superpón dos cuadrados latinos y mira si son ortogonales: cada par de letras debe aparecer una sola vez</h3></div><p class="hint">Elige el orden y los dos cuadrados: los de la forma <span class="math">i+kj</span> módulo <span class="math">p</span>, los del cuerpo de cuatro elementos y el de la panadería. La cuadrícula muestra los dos superpuestos, letra latina y letra griega, y al lado una tabla de <span class="math">n\times n</span> cuenta cuántas veces sale cada pareja: si todas valen 1, son ortogonales. Toca una celda de la tabla para ver dónde cae esa pareja. La lectura dice si los dos son latinos, si son ortogonales y, si no, qué pareja se repite.</p><style>
+[id="05-lab-2"] .e5b-vista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-items:start}
+[id="05-lab-2"] .e5b-tit{font:600 .78rem var(--f-display);color:var(--muted);text-align:center;margin-bottom:4px}
+[id="05-lab-2"] .e5b-g{display:grid;gap:3px;margin:0 auto;max-width:300px}
+[id="05-lab-2"] .e5b-c{aspect-ratio:1;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font:700 .95rem var(--f-display);min-width:0;transition:transform .2s}
+[id="05-lab-2"] .e5b-c i{font-style:normal;color:var(--ink);font-weight:600}
+[id="05-lab-2"] .e5b-c.e5b-luz{transform:scale(1.08);box-shadow:0 0 0 3px var(--ink)}
+[id="05-lab-2"] .e5b-p{aspect-ratio:1;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font:600 .8rem var(--f-mono);cursor:pointer;background:var(--card);color:var(--ink);padding:0;min-width:0}
+[id="05-lab-2"] .e5b-p.e5b-uno{background:var(--good-soft);border-color:var(--good)}
+[id="05-lab-2"] .e5b-p.e5b-cero{background:var(--paper);color:var(--muted)}
+[id="05-lab-2"] .e5b-p.e5b-mas{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+[id="05-lab-2"] .e5b-cab{font:600 .72rem var(--f-display);color:var(--muted);display:grid;place-items:center}
+</style>
+<div class="opciones">
+  <label>Orden n
+    <select id="e5b-n"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label>
+  <label>Cuadrado de letras latinas
+    <select id="e5b-a"></select></label>
+  <label>Cuadrado de letras griegas
+    <select id="e5b-b"></select></label>
+</div>
+<div class="e5b-vista">
+  <div><div class="e5b-tit">Los dos superpuestos (latina y griega)</div><div class="e5b-g" id="e5b-sup"></div></div>
+  <div><div class="e5b-tit">Cuántas veces sale cada pareja (toca una)</div><div class="e5b-g" id="e5b-par"></div></div>
+</div>
+<p class="hint">Ortogonales = cada casilla de la tabla vale 1. Las letras griegas α, β, γ, δ, ε son los símbolos del segundo cuadrado; en la panadería serían los panaderos.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>pareja una vez</span><span><i style="background:var(--warm)"></i>repetida</span><span><i style="background:var(--muted)"></i>no aparece</span></div>
+<div class="readout texto" id="e5b-out" aria-live="polite"></div></div><div class="prose"><p>¿Hasta cuántos se puede llegar? El teorema dice que con <span class="math">p</span> primo hay <span class="math">p-1</span>, y no se puede más.</p></div><div class="enunciado enunciado-teorema" id="dde05-cota"><p class="enunciado-t"><b>Teorema 5.16</b> <span class="nombre">(a lo sumo n − 1 cuadrados mutuamente ortogonales)</span></p><p>Si <span class="math">L_1,\dots,L_m</span> son cuadrados latinos de orden <span class="math">n\ge2</span> mutuamente ortogonales, entonces <span class="math">m\le n-1</span>.</p></div><div class="prose"><p>La idea: se renombran los símbolos para que todos tengan la misma primera fila; entonces la celda debajo de la esquina obliga a usar un símbolo distinto en cada cuadrado, y no hay suficientes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde05-cota">Teorema 5.16</a></summary><p>Renombrar los símbolos de un cuadrado no cambia que sea latino (<a class="ref" href="#dde05-permutar">Proposición 5.7</a>) ni que sea ortogonal a otro: una biyección de los símbolos de <span class="math">L_1</span> manda pares distintos a pares distintos. Renombra los de cada <span class="math">L_s</span> para que su primera fila sea <span class="math">0,1,\dots,n-1</span>. Mira la celda <span class="math">(2,1)</span>, en la segunda fila y la primera columna. Su símbolo <span class="math">c_s=L_s(2,1)</span> no es 0, porque la primera columna de <span class="math">L_s</span> ya tiene un 0 en la fila 1. Si dos cuadrados distintos tuvieran <span class="math">c_s=c_t=c</span>, el par <span class="math">(c,c)</span> aparecería en la celda <span class="math">(2,1)</span> y también en la celda <span class="math">(1,c+1)</span> de la primera fila, donde los dos valen <span class="math">c</span>: dos veces, contra la ortogonalidad de <span class="math">L_s</span> y <span class="math">L_t</span>. Así, los <span class="math">c_s</span> son <span class="math">m</span> símbolos distintos entre los <span class="math">n-1</span> no nulos, y <span class="math">m\le n-1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un conjunto de <span class="math">n-1</span> cuadrados mutuamente ortogonales es <b>completo</b> y existe exactamente cuando existe un <b>plano proyectivo</b> (<i>projective plane</i>) de orden <span class="math">n</span>, la estructura del <a href="06-bloques-incompletos.html">cap. 6</a>. Con potencias de primo siempre existe; el orden 10 se descartó en 1989 con una búsqueda por computadora y el 12 sigue abierto.</p></div><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Busca un grecolatino de orden 2 y mira por qué es imposible; para 3, 4 y 5 el laboratorio lo construye con aritmética modular, y para 6 cuenta el problema de los 36 oficiales</h3></div><p class="hint">Elige el orden y apuesta primero: «Creo que existe» o «Creo que no existe». Después pulsa «Revelar». Con 2, el laboratorio prueba los dos únicos cuadrados de orden 2 y muestra la pareja que se repite; con 3 y 5, construye <span class="math">L_1</span> y <span class="math">L_2</span> módulo <span class="math">p</span>; con 4, con el cuerpo de cuatro elementos, y con 6 cuenta la historia: Euler, Tarry y los 9408 reducidos. La lectura lleva tu marcador de aciertos.</p><style>
+[id="05-lab-4"] .e5d-g{display:grid;gap:3px;margin:0 auto;max-width:330px}
+[id="05-lab-4"] .e5d-c{aspect-ratio:1;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font:700 .9rem var(--f-display);min-width:0;background:var(--paper);color:var(--muted)}
+[id="05-lab-4"] .e5d-c i{font-style:normal;color:var(--ink);font-weight:600}
+[id="05-lab-4"] .e5d-c.e5d-rep{box-shadow:0 0 0 3px var(--warm)}
+[id="05-lab-4"] .e5d-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+[id="05-lab-4"] .e5d-sub{font:600 .76rem var(--f-display);color:var(--muted);text-align:center;margin:4px 0}
+</style>
+<div class="opciones">
+  <label>Orden n
+    <select id="e5d-n"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+</div>
+<div class="btns" role="group" aria-label="Tu apuesta">
+  <button type="button" id="e5d-si" aria-pressed="false">Creo que existe</button>
+  <button type="button" id="e5d-no" aria-pressed="false">Creo que no existe</button>
+  <button type="button" class="primary" id="e5d-rev">Revelar</button>
+</div>
+<div id="e5d-vista" aria-live="polite"></div>
+<p class="hint">Un grecolatino de orden n: dos cuadrados latinos superpuestos en los que cada pareja de letra latina y letra griega aparece una sola vez.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>parejas distintas</span><span><i style="background:var(--warm)"></i>pareja repetida</span></div>
+<div class="readout texto" id="e5d-out" aria-live="polite"></div></div><div class="prose"><p>Euler publicó en 1782 un trabajo sobre una «nueva especie de cuadrados mágicos» con el problema de los <b>36 oficiales</b>: seis regimientos, seis grados, un oficial de cada combinación; ¿se pueden formar en un cuadro de <span class="math">6\times6</span> sin repetir regimiento ni grado en ninguna fila ni columna? Es pedir un grecolatino de orden 6. Euler conjeturó que no existen para ningún orden <span class="math">4k+2</span>. Para 6 tenía razón: Gaston Tarry lo demostró en 1900 revisando por clases todos los cuadrados de orden 6. Para los demás se equivocó.</p></div><div class="enunciado enunciado-teorema" id="dde05-bsp"><p class="enunciado-t"><b>Teorema 5.17</b> <span class="nombre">(Bose, Shrikhande y Parker)</span></p><p>Existe un cuadrado grecolatino de orden <span class="math">n</span> para todo <span class="math">n\ge3</span> salvo <span class="math">n=6</span>. Para <span class="math">n=2</span> y <span class="math">n=6</span> no existe.</p></div><div class="prose"><p>No se demuestra aquí. Las potencias de primo están en el <a class="ref" href="#dde05-modp">Teorema 5.15</a>, y el producto de dos grecolatinos da uno del orden producto (ejercicio): eso cubre todo <span class="math">n\not\equiv2\pmod4</span>. Para los órdenes <span class="math">4k+2</span>, Bose y Shrikhande construyeron uno de orden 22, Parker uno de orden 10 con una computadora, y los tres anunciaron en 1959 la demostración para todo <span class="math">n\ge10</span> (el artículo salió en 1960). En 2022, un grupo de físicos resolvió una versión cuántica del problema de 6, con oficiales «entrelazados».</p></div><figure class="fig fig-esquema" id="05-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Línea de tiempo del problema de los 36 oficiales: Euler lo publica en 1782 y conjetura que no hay grecolatinos de orden 2 módulo 4; Bose construye en 1938 los ortogonales con cuerpos finitos; Tarry prueba en 1900 que no hay de orden 6; Bose, Shrikhande y Parker refutan la conjetura en 1959 y muestran grecolatinos para todo orden salvo 2 y 6; en 2022 se publica una solución cuántica del problema de 36.">
+<defs><marker id="d505h2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M50.0 150.0 L710.0 150.0" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<circle cx="50.0" cy="150.0" r="8" style="fill:var(--c-apl);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="50.0" y="136.0" class="t t-b" text-anchor="middle">1782</text>
+<rect x="-20.0" y="176.0" width="140.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="50.0" y="198.0" class="t t-s t-b" text-anchor="middle">Euler</text>
+<text x="50.0" y="216.0" class="t t-xs" text-anchor="middle">36 oficiales: conjetura</text>
+<text x="50.0" y="232.0" class="t t-xs t-m" text-anchor="middle">no hay si n = 4k + 2</text>
+<circle cx="215.0" cy="150.0" r="8" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="215.0" y="136.0" class="t t-b" text-anchor="middle">1900</text>
+<rect x="145.0" y="176.0" width="140.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="215.0" y="198.0" class="t t-s t-b" text-anchor="middle">Tarry</text>
+<text x="215.0" y="216.0" class="t t-xs" text-anchor="middle">no hay de orden 6</text>
+<text x="215.0" y="232.0" class="t t-xs t-m" text-anchor="middle">revisando casos a mano</text>
+<circle cx="380.0" cy="150.0" r="8" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="136.0" class="t t-b" text-anchor="middle">1938</text>
+<rect x="310.0" y="176.0" width="140.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="198.0" class="t t-s t-b" text-anchor="middle">Bose</text>
+<text x="380.0" y="216.0" class="t t-xs" text-anchor="middle">n − 1 ortogonales</text>
+<text x="380.0" y="232.0" class="t t-xs t-m" text-anchor="middle">con cuerpos finitos</text>
+<circle cx="545.0" cy="150.0" r="8" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<text x="545.0" y="136.0" class="t t-b" text-anchor="middle">1959</text>
+<rect x="475.0" y="176.0" width="140.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="545.0" y="198.0" class="t t-s t-b" text-anchor="middle">Bose, Shrikhande</text>
+<text x="545.0" y="216.0" class="t t-xs" text-anchor="middle">y Parker: hay para</text>
+<text x="545.0" y="232.0" class="t t-xs t-m" text-anchor="middle">todo n salvo 2 y 6</text>
+<circle cx="710.0" cy="150.0" r="8" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="710.0" y="136.0" class="t t-b" text-anchor="middle">2022</text>
+<rect x="640.0" y="176.0" width="140.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="710.0" y="198.0" class="t t-s t-b" text-anchor="middle">versión cuántica</text>
+<text x="710.0" y="216.0" class="t t-xs" text-anchor="middle">36 oficiales</text>
+<text x="710.0" y="232.0" class="t t-xs t-m" text-anchor="middle">«entrelazados»</text>
+<text x="380.0" y="40.0" class="t t-s" text-anchor="middle">¿Se pueden formar 36 oficiales, 6 grados × 6 regimientos, en un cuadro de 6 × 6</text>
+<text x="380.0" y="60.0" class="t t-s" text-anchor="middle">sin repetir grado ni regimiento en ninguna fila ni columna?</text>
+<text x="380.0" y="88.0" class="t t-s t-b" text-anchor="middle">Es pedir un grecolatino de orden 6: no existe.</text>
+<text x="380.0" y="278.0" class="t t-s t-m" text-anchor="middle">Euler acertó en 2 y en 6 y se equivocó en 10, 14, 18, …</text>
+</svg></div><figcaption><b>El problema de los 36 oficiales en el tiempo.</b> Arriba, la pregunta: 36 oficiales, 6 grados por 6 regimientos, en un cuadro de 6 × 6 sin repetir grado ni regimiento en filas ni columnas. Una línea de tiempo con cinco hitos: 1782, Euler plantea el problema y conjetura que no hay grecolatinos de orden <span class="math">4k+2</span>; 1900, Tarry prueba que no hay de orden 6; 1938, Bose construye <span class="math">n-1</span> ortogonales con cuerpos finitos; 1959, Bose, Shrikhande y Parker muestran que hay para todo <span class="math">n</span> salvo 2 y 6; 2022, la versión cuántica. Al pie: Euler acertó en 2 y en 6 y se equivocó en 10, 14, 18…</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuadrados latinos con aritmética modular y la ANOVA de la panadería</h3></div><p>Vas a construir los cuadrados <span class="math">(i+kj)\bmod n</span> para varios órdenes, comprobar cuáles son latinos y cuáles mutuamente ortogonales, y analizar el cuadrado de la panadería. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>cuadrados_latinos.py</code> dentro de <code>diseno-de-experimentos</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cuadrados latinos cíclicos y de la forma (i + k j) mod p: ¿son latinos?, ¿son ortogonales?</span>
+<span class="ln">Al final, el análisis del cuadrado latino de la panadería.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python cuadrados_latinos.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py)</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import statsmodels.formula.api as smf</span>
+<span class="ln">from scipy import stats</span>
+<span class="ln">from statsmodels.stats.anova import anova_lm</span>
+<span class="ln"></span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def cuadrado(n, k):</span>
+<span class="ln">    """L_k(i, j) = (i + k j) mod n."""</span>
+<span class="ln">    i, j = np.indices((n, n))</span>
+<span class="ln">    return (i + k * j) % n</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_latino(L):</span>
+<span class="ln">    n = len(L)</span>
+<span class="ln">    filas = all(len(set(f)) == n for f in L)</span>
+<span class="ln">    columnas = all(len(set(c)) == n for c in L.T)</span>
+<span class="ln">    return filas and columnas</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def ortogonales(L, M):</span>
+<span class="ln">    """Cada par (L[i, j], M[i, j]) aparece una sola vez."""</span>
+<span class="ln">    pares = set(zip(L.ravel(), M.ravel()))</span>
+<span class="ln">    return len(pares) == L.size</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for n in (4, 5, 6, 7):</span>
+<span class="ln">    latinos = [k for k in range(1, n) if es_latino(cuadrado(n, k))]</span>
+<span class="ln">    familia = [cuadrado(n, k) for k in latinos]</span>
+<span class="ln">    orto = all(ortogonales(A, B) for A, B in combinations(familia, 2))</span>
+<span class="ln">    print(f"n = {n}: k que dan latino = {latinos};"</span>
+<span class="ln">          f" mutuamente ortogonales: {orto} ({len(latinos)} cuadrados)")</span>
+<span class="ln"></span>
+<span class="ln">print("\nEl cíclico de orden 5 (k = 1) superpuesto con el de k = 2:")</span>
+<span class="ln">L1, L2 = cuadrado(5, 1), cuadrado(5, 2)</span>
+<span class="ln">for f1, f2 in zip(L1, L2):</span>
+<span class="ln">    print("  ".join(f"{'ABCDE'[a]}{'abcde'[b]}" for a, b in zip(f1, f2)))</span>
+<span class="ln"></span>
+<span class="ln"># El cuadrado latino de la panadería: días en filas, hornos en columnas</span>
+<span class="ln">d = cargar("latino")</span>
+<span class="ln">print("\n", d.pivot(index="dia", columns="horno", values="receta"))</span>
+<span class="ln">m = smf.ols("altura ~ C(dia) + C(horno) + C(receta)", data=d).fit()</span>
+<span class="ln">print(anova_lm(m).round(4))</span>
+<span class="ln">print(d.groupby("receta")["altura"].mean().sort_values(ascending=False).round(4))</span>
+<span class="ln"></span>
+<span class="ln"># Tukey con el error del cuadrado latino: (p - 1)(p - 2) = 6 gl</span>
+<span class="ln">p, cme = 4, m.mse_resid</span>
+<span class="ln">medias = d.groupby("receta")["altura"].mean()</span>
+<span class="ln">for a, b in combinations(medias.index, 2):</span>
+<span class="ln">    dif = medias[a] - medias[b]</span>
+<span class="ln">    q = abs(dif) / np.sqrt(cme / p)</span>
+<span class="ln">    print(f"{a:&gt;8} - {b:&lt;8} {dif:+.4f}  p Tukey = {stats.studentized_range.sf(q, p, m.df_resid):.4f}")</span>
+<span class="ln"></span>
+<span class="ln">fig, ax = plt.subplots(figsize=(5, 4))</span>
+<span class="ln">for r, g in d.groupby("receta"):</span>
+<span class="ln">    ax.plot(g["horno"], g["altura"], "o-", label=r)</span>
+<span class="ln">ax.set_xlabel("horno"); ax.set_ylabel("altura (cm)"); ax.set_xticks([1, 2, 3, 4]); ax.legend()</span>
+<span class="ln">ax.set_title("Cada receta pasa una vez por cada horno")</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("cuadrados_latinos.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 70 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cuadrados_latinos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia la lista <code>(4, 5, 6, 7)</code> por <code>(8, 9, 11, 13)</code> y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> con <span class="math">n=5</span> y <span class="math">n=7</span> todos los <span class="math">k</span> dan cuadrados latinos mutuamente ortogonales: 4 y 6, la cota <span class="math">n-1</span> del <a class="ref" href="#dde05-cota">Teorema 5.16</a>. Con <span class="math">n=4</span> solo <span class="math">k=1</span> y <span class="math">k=3</span> dan latinos, y no ortogonales; con <span class="math">n=6</span>, solo <span class="math">k=1</span> y <span class="math">k=5</span>: módulo un compuesto la construcción falla. Las 25 parejas de orden 5 (Aa, Bc, Ce, …) son distintas. La ANOVA da recetas <span class="math">F=52{,}99</span>, días <span class="math">14{,}13</span> y hornos <span class="math">206{,}45</span>, y Tukey separa todas las parejas salvo mezcla contra panadera (<span class="math">p=0{,}0517</span>). En la gráfica las cuatro líneas bajan juntas del horno 1 al 4.</p></div></section>
+<section><h2>Ventajas y desventajas</h2><div class="prose"><p><b>Ventajas.</b> Bloquea <b>dos fuentes de variación</b> con <span class="math">p^2</span> unidades, las mismas que pide un diseño en bloques de <span class="math">p</span> bloques que bloquea una sola: en la panadería, eficiencia 44,7 frente al diseño sin bloques. El análisis es tan simple como el de bloques, con sumas de cuadrados que no dependen del orden. Y se generaliza: el grecolatino bloquea tres fuentes.</p><p><b>Desventajas.</b></p><ul><li><b>Pocos grados de libertad del error</b> con <span class="math">p</span> chico (6 con <span class="math">p=4</span>). La solución es <b>replicar el cuadrado</b> con otros días y sumar los errores.</li><li>Exige <b>tantos niveles</b> de fila y de columna como tratamientos. Con cuatro hornos y siete recetas no hay cuadrado: hay un <b>rectángulo de Youden</b>, incompleto por un lado y completo por el otro (<a href="06-bloques-incompletos.html">cap. 6</a>).</li><li>Supone <b>aditividad</b>: una interacción con la fila o la columna sesga la comparación sin poder verse.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>Cuadrados latinos fuera de la panadería.</b> El cuadrado latino nació en los ensayos de campo de Rothamsted. En los <b>ensayos clínicos cruzados</b> (<i>crossover trials</i>) paciente y periodo son las filas y las columnas, y los <b>diseños de Williams</b> eligen el cuadrado para que el efecto que arrastra el tratamiento anterior no sesgue la comparación. En la simulación por computadora, el <b>hipercubo latino</b> (<i>Latin hypercube sampling</i>), de McKay, Beckman y Conover (1979), reparte puntos en muchas dimensiones con la idea de «una vez por fila y por columna»; está en <code>scipy.stats.qmc.LatinHypercube</code> y <code>pyDOE3.lhs</code> y elige corridas de simuladores e hiperparámetros. En R, <code>agricolae::design.lsd</code> y <code>design.graeco</code> generan el cuadrado aleatorizado y <code>aov</code> lo analiza; en Python, <code>statsmodels</code>. Y todo sudoku resuelto es un cuadrado latino de orden 9.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde05-ejr-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe un cuadrado latino de orden 5 y comprueba que es latino. ¿Cuántos cuadrados latinos de orden 3 hay? Escríbelos todos en forma reducida.</p></div><details class="pista"><summary>Pista</summary><p>Para el de orden 3, la primera fila y la primera columna son <span class="math">0,1,2</span>; mira qué queda para la celda <span class="math">(1,1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El cíclico <span class="math">(i+j)\bmod5</span> sirve: cada fila es la anterior corrida un lugar. En un reducido de orden 3, la segunda fila empieza con 1, así que su segunda celda no es 1; si fuera 0, la fila sería <span class="math">1,0,2</span> y la tercera columna tendría dos 2. Debe ser 2, y lo demás queda forzado: el único reducido es <span class="math">\begin{smallmatrix}0&amp;1&amp;2\\1&amp;2&amp;0\\2&amp;0&amp;1\end{smallmatrix}</span>. Por <a class="ref" href="#eq:dde05-conteo">(5.1)</a>, hay <span class="math">3!\cdot2!\cdot1=12</span> cuadrados de orden 3.</p></details><div class="ejercicio" id="dde05-ejr-3"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Si el pan del día 3 en el horno 2 (fuerza, 11,35) se hubiera perdido, estima su valor con <a class="ref" href="#eq:dde05-perdida">(5.5)</a>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula los totales sin ese pan: el día 3 suma <span class="math">40{,}72</span> con él; el horno 2, <span class="math">41{,}94</span>; la fuerza, <span class="math">43{,}53</span>; el total, <span class="math">161{,}8</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">R=40{,}72-11{,}35=29{,}37</span>, <span class="math">C=41{,}94-11{,}35=30{,}59</span>, <span class="math">T=43{,}53-11{,}35=32{,}18</span> y <span class="math">G=161{,}8-11{,}35=150{,}45</span>. Entonces <span class="math">\hat x=[4(29{,}37+30{,}59+32{,}18)-2\cdot150{,}45]/6=(368{,}56-300{,}9)/6=11{,}28</span>, cerca del real 11,35.</p></details><div class="ejercicio" id="dde05-ejr-4"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en el cuadrado latino <span class="math">\operatorname{Var}(\bar y_{\cdot j\cdot}-\bar y_{\cdot j'\cdot})=2\sigma^2/p</span> y que su esperanza es <span class="math">\tau_j-\tau_{j'}</span>, sin restricciones sobre los parámetros. ¿Por qué no aparecen los <span class="math">\alpha_i</span> ni los <span class="math">\beta_k</span>?</p></div><details class="pista"><summary>Pista</summary><p>El tratamiento <span class="math">j</span> aparece una vez en cada fila y una vez en cada columna: escribe <span class="math">\bar y_{\cdot j\cdot}</span> con el modelo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\bar y_{\cdot j\cdot}=\mu+\bar\alpha+\tau_j+\bar\beta+\bar\varepsilon_{\cdot j\cdot}</span>, con <span class="math">\bar\alpha</span> y <span class="math">\bar\beta</span> las medias de todos los efectos de fila y de columna. En la diferencia, <span class="math">\mu</span>, <span class="math">\bar\alpha</span> y <span class="math">\bar\beta</span> se cancelan y queda <span class="math">\tau_j-\tau_{j'}+\bar\varepsilon_{\cdot j\cdot}-\bar\varepsilon_{\cdot j'\cdot}</span>. Las dos medias de error promedian <span class="math">p</span> errores distintos e independientes: varianza <span class="math">\sigma^2/p+\sigma^2/p</span>.</p></details><div class="ejercicio" id="dde05-ejr-5"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Construye un cuadrado grecolatino de orden 3 con <a class="ref" href="#dde05-modp">Teorema 5.15</a> y escribe sus nueve parejas.</p></div><details class="pista"><summary>Pista</summary><p>Toma <span class="math">L_1=i+j</span> y <span class="math">L_2=i+2j</span> módulo 3.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">L_1</span> tiene filas <span class="math">012</span>, <span class="math">120</span>, <span class="math">201</span> y <span class="math">L_2</span>, <span class="math">021</span>, <span class="math">102</span>, <span class="math">210</span>. Superpuestos: <span class="math">(0,0)(1,2)(2,1)</span>; <span class="math">(1,1)(2,0)(0,2)</span>; <span class="math">(2,2)(0,1)(1,0)</span>. Las nueve parejas son distintas.</p></details><div class="ejercicio" id="dde05-ejr-6"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que no hay un cuadrado grecolatino de orden 2.</p></div><details class="pista"><summary>Pista</summary><p>¿Cuántos cuadrados latinos de orden 2 hay?</p></details><details class="solucion"><summary>Solución</summary><p>Solo dos: <span class="math">\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}</span> y <span class="math">\begin{smallmatrix}1&amp;0\\0&amp;1\end{smallmatrix}</span>. Un cuadrado con sí mismo repite <span class="math">(0,0)</span> en la diagonal. Los dos distintos dan <span class="math">(0,1)</span> en las celdas <span class="math">(1,1)</span> y <span class="math">(2,2)</span>: repetido. También sale del <a class="ref" href="#dde05-cota">Teorema 5.16</a>: con <span class="math">n=2</span>, a lo sumo <span class="math">n-1=1</span> cuadrado.</p></details><div class="ejercicio" id="dde05-ejr-7"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si existen dos cuadrados ortogonales de orden <span class="math">a</span> y dos de orden <span class="math">b</span>, existen dos de orden <span class="math">ab</span>. Con eso y <a class="ref" href="#dde05-modp">Teorema 5.15</a>, muestra que hay grecolatinos de todo orden <span class="math">n\not\equiv2\pmod4</span>, <span class="math">n\ge3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Indexa las filas de orden <span class="math">ab</span> con pares <span class="math">(i,i')</span> y las columnas con <span class="math">(j,j')</span>, y define <span class="math">L((i,i'),(j,j'))=(A(i,j),B(i',j'))</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">A_1\perp A_2</span> de orden <span class="math">a</span> y <span class="math">B_1\perp B_2</span> de orden <span class="math">b</span>. Define <span class="math">L_s((i,i'),(j,j'))=(A_s(i,j),B_s(i',j'))</span>, con símbolos en pares. <span class="math">L_s</span> es latino: en la fila <span class="math">(i,i')</span>, si <span class="math">(j,j')</span> y <span class="math">(k,k')</span> dan lo mismo, <span class="math">j=k</span> y <span class="math">j'=k'</span> porque <span class="math">A_s</span> y <span class="math">B_s</span> son latinos; igual por columnas. Ortogonales: un par de símbolos <span class="math">((x,y),(x',y'))</span> pide <span class="math">A_1(i,j)=x</span>, <span class="math">A_2(i,j)=x'</span>, con <span class="math">(i,j)</span> única por la ortogonalidad de los <span class="math">A</span>, y <span class="math">(i',j')</span> única por la de los <span class="math">B</span>. Si <span class="math">n\not\equiv2\pmod4</span>, cada potencia de primo de su factorización es impar o al menos 4, y tiene grecolatino por <a class="ref" href="#dde05-modp">Teorema 5.15</a>; multiplicándolas, hay de orden <span class="math">n</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi cuadrado latino</h3></div><div class="code-copia"><pre><code>Te pego un cuadrado latino que armé para un experimento. Revisa que sea latino, dime de qué reducido sale y propón cómo aleatorizarlo con una semilla. Antes de analizarlo, pregúntame si filas y columnas pueden interactuar con los tratamientos.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de la cota n − 1</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que hay a lo sumo n − 1 cuadrados latinos mutuamente ortogonales de orden n. Revisa dónde uso que renombrar conserva la ortogonalidad y por qué dos cuadrados no comparten el símbolo de la celda (2,1). Señala el primer paso flojo sin corregirlo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un cuadrado latino pone cada tratamiento una vez en cada fila y en cada columna, y con eso las tres clasificaciones quedan perpendiculares: la suma de cuadrados se parte en filas, columnas, tratamientos y un error de <span class="math">(p-1)(p-2)</span> grados de libertad, y la F de tratamientos no ve ni el día ni el horno. La aritmética de los cuerpos finitos construye los cuadrados y sus familias ortogonales, que nunca pasan de <span class="math">n-1</span>; los grecolatinos existen para todo orden salvo 2 y 6. <b>Un cuadrado latino bloquea dos fuentes de variación con tantas unidades como tratamientos al cuadrado.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuántas unidades pide un cuadrado latino con 5 tratamientos, y cuántos grados de libertad tiene su error?</summary><p>25 unidades; el error tiene <span class="math">(5-1)(5-2)=12</span> grados de libertad.</p></details><details><summary>¿Por qué la suma de cuadrados de tratamientos no depende de si se ajustan antes las filas o las columnas?</summary><p>Porque cada tratamiento aparece una vez en cada fila y en cada columna: los tres subespacios centrados son perpendiculares.</p></details><details><summary>¿Por qué no se puede usar <span class="math">i+2j</span> módulo 4 para construir un cuadrado latino?</summary><p>Porque 2 no tiene inverso módulo 4: en una fila, <span class="math">j</span> y <span class="math">j+2</span> dan el mismo símbolo.</p></details><details><summary>¿Qué supone el modelo del cuadrado latino sobre el horno y la receta?</summary><p>Que no interactúan: el horno suma lo mismo a todas las recetas.</p></details><details><summary>¿Para qué órdenes no existe un cuadrado grecolatino?</summary><p>Solo para 2 y 6.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un diseño de Williams para ensayos cruzados y cómo se construye para un número par de tratamientos?<small>Pista: busca «Williams design crossover balanced for first-order carryover».</small></li><li>¿Qué es un rectángulo de Youden y en qué se diferencia de un cuadrado latino incompleto?<small>Pista: busca «Youden square design».</small></li><li>¿Cómo se demostró en 1989 que no existe un plano proyectivo de orden 10, y por qué hizo falta una computadora?<small>Pista: busca «Lam projective plane of order 10».</small></li><li>¿Cuántos cuadrados latinos reducidos de orden 11 se conocen, y con qué método se contaron?<small>Pista: busca «number of reduced Latin squares order 11 McKay Wanless».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Latin_square" target="_blank" rel="noopener">Latin square <small>definición, conteo, clases y aplicaciones de los cuadrados latinos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Mutually_orthogonal_Latin_squares" target="_blank" rel="noopener">Mutually orthogonal Latin squares <small>cuadrados ortogonales, grecolatinos y el problema de Euler, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri3321.htm" target="_blank" rel="noopener">Latin squares, NIST/SEMATECH e-Handbook <small>el diseño en cuadrado latino en el manual de estadística de ingeniería del NIST, en inglés</small></a><a class="vid" href="https://mathworld.wolfram.com/36OfficerProblem.html" target="_blank" rel="noopener">Thirty-six officers problem, MathWorld <small>el problema de los 36 oficiales y sus referencias, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.LatinHypercube.html" target="_blank" rel="noopener">Latin hypercube sampling en SciPy <small>el hipercubo latino para simulación, en inglés</small></a><a class="vid" href="https://rdrr.io/cran/agricolae/man/design.lsd.html" target="_blank" rel="noopener">design.lsd en agricolae <small>cómo genera R un cuadrado latino aleatorizado, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.getElementById('05-lab-1')||document;
+  const L='ABCD',NOM=['panadera','fuerza','integral','mezcla'],COL=['--accent','--good','--warm','--c-tra'],SOFT=['--accent-soft','--good-soft','--warm-soft','--c-tra-s'];
+  let M=Array.from({length:4},()=>[-1,-1,-1,-1]),sel=0,comprobado=false;
+  const piezas=$('#e5a-piezas'),tab=$('#e5a-tab');
+  // piezas
+  const ps=[];
+  for(let s=0;s<5;s++){const b=document.createElement('button');b.type='button';b.className='e5a-pieza';b.dataset.s=s<4?s:-1;
+    b.innerHTML=s<4?'<b style="background:var('+COL[s]+')">'+L[s]+'</b>'+NOM[s]:'<b style="background:var(--muted)">×</b>goma';
+    b.setAttribute('aria-pressed',s===0?'true':'false');piezas.appendChild(b);ps.push(b);}
+  // tabla
+  const cel=[];
+  tab.appendChild(document.createElement('span'));
+  for(let k=0;k<4;k++){const h=document.createElement('span');h.className='e5a-cab';h.textContent='horno '+(k+1);tab.appendChild(h);}
+  for(let i=0;i<4;i++){const r=document.createElement('span');r.className='e5a-cab';r.textContent='día '+(i+1);tab.appendChild(r);cel.push([]);
+    for(let k=0;k<4;k++){const c=document.createElement('button');c.type='button';c.className='e5a-cel';c.dataset.i=i;c.dataset.k=k;c.setAttribute('aria-label','día '+(i+1)+', horno '+(k+1)+': vacía');tab.appendChild(c);cel[i].push(c);}}
+  function elegir(s){sel=s;ps.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s?'true':'false'));}
+  function poner(i,k,s){M[i][k]=s;dibujar();}
+  // clase de isotopía: las 432 del cíclico, por fuerza bruta (24³ combinaciones)
+  let CIC=null;
+  function perms(n){if(n===1)return [[0]];const out=[];perms(n-1).forEach(p=>{for(let k=0;k<=p.length;k++){const q=p.slice();q.splice(k,0,n-1);out.push(q);}});return out;}
+  function claseCiclica(){if(CIC)return CIC;CIC=new Set();const P=perms(4);
+    for(const a of P)for(const b of P)for(const c of P){let s='';for(let i=0;i<4;i++)for(let k=0;k<4;k++)s+=c[(a[i]+b[k])%4];CIC.add(s);}return CIC;}
+  function conflictos(){const mal=new Set();let n=0;
+    for(let i=0;i<4;i++)for(let k=0;k<4;k++){const s=M[i][k];if(s<0)continue;
+      for(let k2=0;k2<4;k2++)if(k2!==k&&M[i][k2]===s){mal.add(i*4+k);}
+      for(let i2=0;i2<4;i2++)if(i2!==i&&M[i2][k]===s){mal.add(i*4+k);}}
+    // pares repetidos: contar repeticiones por fila y columna
+    for(let i=0;i<4;i++){const c=[0,0,0,0];M[i].forEach(s=>{if(s>=0)c[s]++;});c.forEach(v=>{if(v>1)n+=v-1;});}
+    for(let k=0;k<4;k++){const c=[0,0,0,0];for(let i=0;i<4;i++)if(M[i][k]>=0)c[M[i][k]]++;c.forEach(v=>{if(v>1)n+=v-1;});}
+    return {mal,n};}
+  function dibujar(){
+    const marcar=$('#e5a-marcar').checked||comprobado;const {mal,n}=conflictos();let llenas=0;
+    for(let i=0;i<4;i++)for(let k=0;k<4;k++){const c=cel[i][k],s=M[i][k];
+      c.classList.toggle('e5a-llena',s>=0);c.classList.toggle('e5a-mal',marcar&&mal.has(i*4+k));
+      if(s>=0){llenas++;c.textContent=L[s];c.style.background='var('+SOFT[s]+')';c.style.borderColor='var('+COL[s]+')';c.style.color='var('+COL[s]+')';c.setAttribute('aria-label','día '+(i+1)+', horno '+(k+1)+': '+NOM[s]);}
+      else{c.textContent='';c.style.background='';c.style.borderColor='';c.style.color='';c.setAttribute('aria-label','día '+(i+1)+', horno '+(k+1)+': vacía');}}
+    let h='<span class="big">'+llenas+' de 16 celdas llenas</span>';
+    if(!marcar){h+='<span>Las repeticiones están ocultas: arma el cuadrado y pulsa «Comprobar», o activa «Marcar repeticiones».</span>';}
+    else if(n>0){h+='<span class="warn">'+n+' repetición'+(n>1?'es':'')+' en filas o columnas (celdas con borde rojo). Un cuadrado latino no tiene ninguna.</span>';}
+    else if(llenas<16){h+='<span>Sin repeticiones por ahora. Faltan '+(16-llenas)+' celdas.</span>';}
+    else{const key=M.map(f=>f.join('')).join('');const red=M[0].join('')==='0123'&&M.map(f=>f[0]).join('')==='0123';
+      const cic=claseCiclica().has(key);const esCic=M.every((f,i)=>f.every((s,k)=>s===(i+k)%4));
+      h+='<span class="ok">¡Es un cuadrado latino! Cada receta aparece una vez por día y una vez por horno.</span>';
+      h+='<span>'+(esCic?'Es el cíclico (i + j) mód 4. ':'')+(red?'Es reducido: primera fila y primera columna en orden. ':'No es reducido. ')+'Cae en la clase '+(cic?'del cíclico (432 de los 576 cuadrados de orden 4)':'del grupo de Klein (144 de los 576)')+'.</span>';}
+    $('#e5a-out').innerHTML=h;}
+  // clic
+  piezas.addEventListener('click',e=>{const b=e.target.closest('.e5a-pieza');if(b)elegir(+b.dataset.s);});
+  tab.addEventListener('click',e=>{const c=e.target.closest('.e5a-cel');if(c)poner(+c.dataset.i,+c.dataset.k,sel);});
+  // arrastre con el ratón o con el dedo
+  let fant=null,arr=null;
+  piezas.addEventListener('pointerdown',e=>{const b=e.target.closest('.e5a-pieza');if(!b)return;const s=+b.dataset.s;elegir(s);arr={s,x:e.clientX,y:e.clientY,mov:false};});
+  window.addEventListener('pointermove',e=>{if(!arr)return;if(!arr.mov&&Math.hypot(e.clientX-arr.x,e.clientY-arr.y)<6)return;arr.mov=true;
+    if(!fant){fant=document.createElement('div');fant.className='e5a-fant';fant.style.background=arr.s>=0?'var('+COL[arr.s]+')':'var(--muted)';fant.textContent=arr.s>=0?L[arr.s]:'×';document.body.appendChild(fant);}
+    fant.style.left=(e.clientX-20)+'px';fant.style.top=(e.clientY-20)+'px';});
+  window.addEventListener('pointerup',e=>{if(!arr)return;if(arr.mov){const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest&&el.closest('[id="05-lab-1"] .e5a-cel');if(c)poner(+c.dataset.i,+c.dataset.k,arr.s);}
+    if(fant){fant.remove();fant=null;}arr=null;});
+  window.addEventListener('pointercancel',()=>{if(fant){fant.remove();fant=null;}arr=null;});
+  $('#e5a-marcar').addEventListener('change',dibujar);
+  $('#e5a-comp').addEventListener('click',()=>{comprobado=true;dibujar();});
+  $('#e5a-vaciar').addEventListener('click',()=>{M=M.map(()=>[-1,-1,-1,-1]);comprobado=false;dibujar();});
+  $('#e5a-ciclico').addEventListener('click',()=>{M=[0,1,2,3].map(i=>[0,1,2,3].map(k=>(i+k)%4));dibujar();});
+  $('#e5a-pan').addEventListener('click',()=>{M=[[3,0,1,2],[1,2,3,0],[0,1,2,3],[2,3,0,1]];dibujar();});
+  $('#e5a-error').addEventListener('click',()=>{M=[[0,1,2,3],[1,0,3,2],[2,3,0,1],[3,2,0,1]];dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const L='ABCD',COL=['--accent','--good','--warm','--c-tra'],SOFT=['--accent-soft','--good-soft','--warm-soft','--c-tra-s'];
+  const CIC=[0,1,2,3].map(i=>[0,1,2,3].map(k=>(i+k)%4)),KLE=[0,1,2,3].map(i=>[0,1,2,3].map(k=>i^k));
+  let semilla=2026,rng=mulberry32(semilla),base=CIC,M=CIC.map(f=>f.slice()),ultimo='',vistos=new Set();
+  // la clase del cíclico: 432 cuadrados (fuerza bruta sobre 24³ permutaciones)
+  function perms(n){if(n===1)return [[0]];const out=[];perms(n-1).forEach(p=>{for(let k=0;k<=p.length;k++){const q=p.slice();q.splice(k,0,n-1);out.push(q);}});return out;}
+  const P=perms(4),CLASE=new Set();
+  for(const a of P)for(const b of P)for(const c of P){let s='';for(let i=0;i<4;i++)for(let k=0;k<4;k++)s+=c[(a[i]+b[k])%4];CLASE.add(s);}
+  const clave=X=>X.map(f=>f.join('')).join('');
+  const azar=()=>{const p=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;};
+  // celdas: cada una recuerda su fila y columna lógicas
+  const caja=$('#e5c-caja'),cel=[];let filaDe=[],colDe=[];
+  for(let i=0;i<4;i++)for(let k=0;k<4;k++){const d=document.createElement('div');d.className='e5c-c';caja.appendChild(d);cel.push(d);filaDe.push(i);colDe.push(k);}
+  function pintar(){cel.forEach((d,id)=>{const i=filaDe[id],k=colDe[id],s=M[i][k];d.style.left=(k*25+1)+'%';d.style.top=(i*25+1)+'%';
+    d.style.background='var('+SOFT[s]+')';d.style.borderColor='var('+COL[s]+')';d.style.color='var('+COL[s]+')';d.textContent=L[s];});}
+  const fmtP=p=>p.map(v=>v+1).join(', ');
+  function filas(p){// la fila i pasa a la posición p[i]
+    const N=[];for(let i=0;i<4;i++)N[p[i]]=M[i];M=N;filaDe=filaDe.map(i=>p[i]);return 'filas: la fila 1 va a '+(p[0]+1)+', la 2 a '+(p[1]+1)+', la 3 a '+(p[2]+1)+' y la 4 a '+(p[3]+1);}
+  function cols(p){const N=M.map(f=>{const g=[];for(let k=0;k<4;k++)g[p[k]]=f[k];return g;});M=N;colDe=colDe.map(k=>p[k]);return 'columnas: '+fmtP(p);}
+  function simb(p){M=M.map(f=>f.map(s=>p[s]));return 'letras: A→'+L[p[0]]+', B→'+L[p[1]]+', C→'+L[p[2]]+', D→'+L[p[3]];}
+  function esLatino(X){for(let i=0;i<4;i++){if(new Set(X[i]).size<4||new Set(X.map(f=>f[i])).size<4)return false;}return true;}
+  const dib=canvasWidget($('#e5c-cv'),w=>w<420?0.42:0.3,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);let nc=0,nk=0;vistos.forEach(k=>{if(CLASE.has(k))nc++;else nk++;});
+    const x0=70,W=w-x0-60,y=[h*0.22,h*0.58],bh=h*0.22,esc=v=>x0+W*v/576;
+    ctx.font='12px '+tok('--f-display');ctx.textBaseline='middle';
+    [[nc,432,'--accent','cíclico'],[nk,144,'--warm','Klein']].forEach(([v,tope,c,n],q)=>{
+      ctx.fillStyle=tok('--line');ctx.fillRect(x0,y[q],esc(tope)-x0,bh);ctx.fillStyle=tok(c);ctx.fillRect(x0,y[q],esc(v)-x0,bh);
+      ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.fillText(n,x0-6,y[q]+bh/2);ctx.textAlign='left';ctx.fillText(v+' / '+tope,esc(tope)+6,y[q]+bh/2);});
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(esc(576),4);ctx.lineTo(esc(576),h-4);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('576',esc(576)-4,h-8);});
+  function leer(acc){
+    pintar();vistos.add(clave(M));dib();
+    const lat=esLatino(M),nc=[...vistos].filter(k=>CLASE.has(k)).length,nk=vistos.size-nc;
+    let h='<span class="big">'+(lat?'Sigue siendo latino':'¡No es latino!')+' · '+vistos.size+' cuadrados distintos vistos</span>';
+    if(acc)h+='<span>Última permutación: '+acc+'.</span>';
+    h+='<span>De la clase del cíclico: '+nc+' de 432; de la de Klein: '+nk+' de 144. Semilla '+semilla+'; se parte del '+(base===CIC?'cíclico':'de Klein')+'.</span>';
+    if(base===CIC&&nc>=300&&nk===0)h+='<span class="ok">Desde el cíclico nunca aparece uno de la clase de Klein: permutar filas, columnas y letras no cambia la clase. Pulsa «Partir del de Klein».</span>';
+    else if(nk>0&&nc>0)h+='<span class="ok">Con los dos puntos de partida se alcanzan las dos clases: por eso la receta uniforme elige primero un reducido al azar.</span>';
+    $('#e5c-out').innerHTML=h;}
+  $('#e5c-f').addEventListener('click',()=>leer(filas(azar())));
+  $('#e5c-c').addEventListener('click',()=>leer(cols(azar())));
+  $('#e5c-s').addEventListener('click',()=>leer(simb(azar())));
+  $('#e5c-t').addEventListener('click',()=>{const a=filas(azar()),b=cols(azar()),c=simb(azar());leer(a+'; '+b+'; '+c);});
+  $('#e5c-200').addEventListener('click',()=>{for(let r=0;r<200;r++){filas(azar());cols(azar());simb(azar());vistos.add(clave(M));}leer('200 tandas de las tres');});
+  function reiniciar(b){base=b;M=b.map(f=>f.slice());filaDe=filaDe.map((_,id)=>Math.floor(id/4));colDe=colDe.map((_,id)=>id%4);rng=mulberry32(semilla);leer('');}
+  $('#e5c-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);vistos=new Set();reiniciar(base);});
+  $('#e5c-cic').addEventListener('click',()=>reiniciar(CIC));
+  $('#e5c-kle').addEventListener('click',()=>reiniciar(KLE));
+  leer('');
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const COL=['--accent','--good','--warm','--c-tra','--c-apl'],SOFT=['--accent-soft','--good-soft','--warm-soft','--c-tra-s','--c-apl-s'];
+  const LAT='ABCDE',GR='αβγδε';
+  // cuerpo de 4 elementos: 0, 1, 2 = x, 3 = x + 1; suma = xor
+  const MUL4=[[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]];
+  const mod=(n,k)=>(i,j)=>(i+k*j)%n;
+  const gf=k=>(i,j)=>i^MUL4[k][j];
+  const PAN=[[3,0,1,2],[1,2,3,0],[0,1,2,3],[2,3,0,1]];
+  const OPC={
+    3:[['i + j mód 3',mod(3,1)],['i + 2j mód 3',mod(3,2)]],
+    4:[['i + j mód 4',mod(4,1)],['i + 3j mód 4',mod(4,3)],['i + 2j mód 4 (¿latino?)',mod(4,2)],['cuerpo de 4: i + j',gf(1)],['cuerpo de 4: i + x·j',gf(2)],['cuerpo de 4: i + (x+1)·j',gf(3)],['el de la panadería (recetas)',(i,j)=>PAN[i][j]]],
+    5:[['i + j mód 5',mod(5,1)],['i + 2j mód 5',mod(5,2)],['i + 3j mód 5',mod(5,3)],['i + 4j mód 5',mod(5,4)]]};
+  const DEF={3:[0,1],4:[3,4],5:[0,1]};
+  let luz=null;
+  function llenar(){const n=+$('#e5b-n').value;['#e5b-a','#e5b-b'].forEach((id,t)=>{const s=$(id);s.innerHTML='';OPC[n].forEach((o,q)=>{const op=document.createElement('option');op.value=q;op.textContent=o[0];s.appendChild(op);});s.value=DEF[n][t];});}
+  function mat(n,q){const f=OPC[n][q][1];return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>f(i,j)));}
+  function esLatino(M){const n=M.length;for(let i=0;i<n;i++){if(new Set(M[i]).size<n)return false;if(new Set(M.map(f=>f[i])).size<n)return false;}return true;}
+  function dibujar(){
+    const n=+$('#e5b-n').value,A=mat(n,+$('#e5b-a').value),B=mat(n,+$('#e5b-b').value);
+    const cnt=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<n;j++)cnt[A[i][j]][B[i][j]]++;
+    const sup=$('#e5b-sup');sup.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';sup.innerHTML='';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=A[i][j],b=B[i][j],d=document.createElement('div');d.className='e5b-c';
+      d.style.background='var('+SOFT[a]+')';d.style.borderColor='var('+COL[a]+')';d.style.color='var('+COL[a]+')';
+      d.innerHTML=LAT[a]+'<i>'+GR[b]+'</i>';if(luz&&luz[0]===a&&luz[1]===b)d.classList.add('e5b-luz');sup.appendChild(d);}
+    const par=$('#e5b-par');par.style.gridTemplateColumns='repeat('+(n+1)+',minmax(0,1fr))';par.innerHTML='<span class="e5b-cab"></span>';
+    for(let b=0;b<n;b++){const h=document.createElement('span');h.className='e5b-cab';h.textContent=GR[b];par.appendChild(h);}
+    let rep=null,falt=0;
+    for(let a=0;a<n;a++){const h=document.createElement('span');h.className='e5b-cab';h.textContent=LAT[a];par.appendChild(h);
+      for(let b=0;b<n;b++){const v=cnt[a][b],c=document.createElement('button');c.type='button';c.className='e5b-p '+(v===1?'e5b-uno':v===0?'e5b-cero':'e5b-mas');c.textContent=v;
+        c.setAttribute('aria-label','pareja '+LAT[a]+GR[b]+': '+v+' veces');c.addEventListener('click',()=>{luz=[a,b];dibujar();});par.appendChild(c);
+        if(v>1&&!rep)rep=[a,b,v];if(v===0)falt++;}}
+    const la=esLatino(A),lb=esLatino(B),orto=!rep&&falt===0;
+    let h='<span class="big">'+(orto?'Ortogonales: las '+n*n+' parejas aparecen una vez cada una':'No son ortogonales')+'</span>';
+    h+='<span>Latinas: '+(la?'sí':'no')+' · Griegas: '+(lb?'sí':'no')+(!la||!lb?' (un cuadrado que no es latino ni siquiera sirve de bloque).':'.')+'</span>';
+    if(rep)h+='<span class="warn">La pareja '+LAT[rep[0]]+GR[rep[1]]+' sale '+rep[2]+' veces y '+falt+' parejas no salen nunca. Tócala en la tabla para ver dónde cae.</span>';
+    if($('#e5b-a').value===$('#e5b-b').value)h+='<span>Un cuadrado consigo mismo solo produce las parejas de la diagonal (Aα, Bβ, …): nunca es ortogonal.</span>';
+    if(luz)h+='<span>Resaltada la pareja '+LAT[luz[0]]+GR[luz[1]]+': aparece en '+cnt[luz[0]][luz[1]]+' celda'+(cnt[luz[0]][luz[1]]===1?'':'s')+'.</span>';
+    if(n===4&&orto)h+='<span class="ok">Con el cuerpo de 4 elementos sí se puede: en él, x tiene inverso. Módulo 4, el 2 no lo tiene.</span>';
+    $('#e5b-out').innerHTML=h;}
+  $('#e5b-n').addEventListener('change',()=>{luz=null;llenar();dibujar();});
+  ['#e5b-a','#e5b-b'].forEach(id=>$(id).addEventListener('change',()=>{luz=null;dibujar();}));
+  llenar();dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const COL=['--accent','--good','--warm','--c-tra','--c-apl','--c-fis'],SOFT=['--accent-soft','--good-soft','--warm-soft','--c-tra-s','--c-apl-s','--c-fis-s'];
+  const LAT='ABCDEF',GR='αβγδεζ',MUL4=[[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]];
+  const EXISTE={2:false,3:true,4:true,5:true,6:false};
+  let apuesta=null,revelado=false,aciertos=0,intentos=0;
+  function cuadros(n){
+    if(n===4)return [(i,j)=>i^j,(i,j)=>i^MUL4[2][j]];
+    if(n===6)return [(i,j)=>(i+j)%6,(i,j)=>(i+5*j)%6];
+    return [(i,j)=>(i+j)%n,(i,j)=>(i+2*j)%n];}
+  function grilla(n,A,B,tit){
+    const cnt={};for(let i=0;i<n;i++)for(let j=0;j<n;j++){const k=A(i,j)+','+B(i,j);cnt[k]=(cnt[k]||0)+1;}
+    let h='<div><div class="e5d-sub">'+tit+'</div><div class="e5d-g" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=A(i,j),b=B(i,j),r=cnt[a+','+b]>1;
+      h+='<div class="e5d-c'+(r?' e5d-rep':'')+'" style="background:var('+SOFT[a]+');border-color:var('+COL[a]+');color:var('+COL[a]+')">'+LAT[a]+'<i>'+GR[b]+'</i></div>';}
+    const dist=Object.keys(cnt).length;
+    return {html:h+'</div></div>',dist};}
+  function dibujar(){
+    const n=+$('#e5d-n').value;const v=$('#e5d-vista');
+    ['#e5d-si','#e5d-no'].forEach((id,q)=>$(id).setAttribute('aria-pressed',apuesta===(q===0)?'true':'false'));
+    if(!revelado){
+      const vacio=(t)=>'<div><div class="e5d-sub">'+t+'</div><div class="e5d-g" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'+'<div class="e5d-c">?</div>'.repeat(n*n)+'</div></div>';
+      v.innerHTML='<div class="e5d-par">'+vacio('orden '+n+': ¿hay dos cuadrados ortogonales?')+'</div>';
+      $('#e5d-out').innerHTML='<span class="big">Orden '+n+'</span><span>'+(apuesta===null?'Apuesta primero: ¿existe un grecolatino de orden '+n+'? Después pulsa «Revelar».':'Apostaste que '+(apuesta?'sí':'no')+' existe. Pulsa «Revelar».')+'</span><span>Marcador: '+aciertos+' de '+intentos+'.</span>';
+      return;}
+    let h='',txt='';
+    if(n===2){
+      const S=[(i,j)=>(i+j)%2,(i,j)=>(i+j+1)%2];
+      const g1=grilla(2,S[0],S[0],'el primero consigo mismo'),g2=grilla(2,S[0],S[1],'el primero con el segundo');
+      h='<div class="e5d-par">'+g1.html+g2.html+'</div>';
+      txt='Solo hay dos cuadrados latinos de orden 2. Con sí mismo se repite la pareja de la diagonal; con el otro, también: Aβ cae en dos celdas. A lo sumo hay n − 1 = 1 cuadrado ortogonal de orden 2: ninguna pareja.';}
+    else if(n===6){
+      const [A,B]=cuadros(6),g=grilla(6,A,B,'un intento: i + j y i + 5j mód 6');
+      h='<div class="e5d-par">'+g.html+'</div>';
+      txt='Este intento da solo '+g.dist+' parejas distintas de 36. Euler planteó en 1782 los 36 oficiales (6 regimientos × 6 grados) y no los pudo formar; conjeturó que no hay grecolatinos de orden 4k + 2. Tarry probó en 1900 que para 6 no hay, revisando por clases los cuadrados de orden 6 (hay 9408 reducidos). Para 10, 14, 18… Euler se equivocó: Bose, Shrikhande y Parker los construyeron en 1959.';}
+    else{
+      const [A,B]=cuadros(n),g=grilla(n,A,B,n===4?'cuerpo de 4: i + j e i + x·j':'i + j e i + 2j mód '+n);
+      h='<div class="e5d-par">'+g.html+'</div>';
+      txt=(n===4?'Con el cuerpo de cuatro elementos {0, 1, x, x + 1}, x² = x + 1: módulo 4 fallaría porque 2 no tiene inverso.':'Con aritmética módulo '+n+', que es primo: (1 − 2)·j tiene solución única, así que cada pareja sale una vez.')+' Las '+n*n+' parejas son distintas ('+g.dist+').';}
+    v.innerHTML=h;
+    const ok=apuesta===EXISTE[n];
+    $('#e5d-out').innerHTML='<span class="big">Orden '+n+': '+(EXISTE[n]?'existe':'no existe')+'</span>'+(apuesta===null?'<span>No apostaste esta vez.</span>':'<span class="'+(ok?'ok':'warn')+'">'+(ok?'Acertaste.':'No acertaste.')+'</span>')+'<span>'+txt+'</span><span>Marcador: '+aciertos+' de '+intentos+'.</span>';}
+  $('#e5d-n').addEventListener('change',()=>{apuesta=null;revelado=false;dibujar();});
+  $('#e5d-si').addEventListener('click',()=>{if(revelado)return;apuesta=true;dibujar();});
+  $('#e5d-no').addEventListener('click',()=>{if(revelado)return;apuesta=false;dibujar();});
+  $('#e5d-rev').addEventListener('click',()=>{if(revelado)return;revelado=true;if(apuesta!==null){intentos++;if(apuesta===EXISTE[+$('#e5d-n').value])aciertos++;}dibujar();});
+  dibujar();
+})();
+</script>
+</body>
+</html>

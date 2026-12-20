@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Completamente aleatorizado · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="completamente-aleatorizado">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>El diseño completamente aleatorizado</h1><p class="lede">La panadería hornea 18 panes, seis de cada harina, en un orden sorteado, y la de fuerza sale 1,14 cm más alta que la panadera. ¿Es la harina o es el azar? Este capítulo arma el diseño más simple que existe, el completamente aleatorizado: cómo se sortea, el modelo de un factor, la partición de la suma de cuadrados y la prueba F con sus demostraciones, los polinomios ortogonales que dicen si la levadura sube en recta o en curva, la F no central que decide cuántos panes hornear y la prueba de aleatorización que respalda a la F sin suponer normalidad.</p><p class="descargas"><a href="03-completamente-aleatorizado.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="01-metodo-experimental.html">cap. 1</a> dio los tres principios de Fisher (replicar, bloquear y aleatorizar) y el <a href="02-modelo-de-rango-incompleto.html">cap. 2</a>, el modelo de rango incompleto con sus funciones estimables. Este capítulo usa solo dos de los principios, replicar y aleatorizar, en el diseño más simple: cada tratamiento se asigna al azar a unidades que se suponen iguales. Lo que se gana en simplicidad se paga si las unidades no son iguales; el <a href="04-bloques-completos-al-azar.html">cap. 4</a> trata ese caso.</p></div></section>
+<section><h2>Descripción y condiciones para su uso</h2><div class="analogia"><b>Imagínalo así</b><p>Una profesora quiere saber cuál de tres métodos de estudio funciona mejor. Tiene 18 estudiantes parecidos: misma edad, mismo curso, mismas notas previas. Escribe seis veces cada método en papelitos, los mete en una bolsa y cada estudiante saca uno. Si al final un método gana, no puede ser porque ella eligió a los mejores para su favorito: eligió la bolsa. Y si los estudiantes no fueran parecidos (unos de primer año y otros de último), la bolsa seguiría siendo justa, pero las diferencias entre ellos ensuciarían la comparación.</p></div><div class="enunciado enunciado-observacion" id="dde03-panaderia"><p class="enunciado-t"><b>Observación 3.1</b> <span class="nombre">(La panadería)</span></p><p>Los datos de este capítulo son ficticios y salen de <code>panaderia.py</code> con semilla 2026 (el <a href="01-metodo-experimental.html">cap. 1</a> lo escribe). El experimento <code>dca</code> compara tres harinas, <b>panadera</b> (la de siempre), <b>de fuerza</b> e <b>integral</b>, con seis panes de cada una, horneados en un mismo horno en un orden sorteado; la respuesta es la altura del pan en centímetros. El experimento <code>levadura</code> prueba 10, 15, 20 y 25 g de levadura por kilo de harina, con cinco panes en cada dosis.</p></div><div class="enunciado enunciado-definicion" id="dde03-dca"><p class="enunciado-t"><b>Definición 3.2</b> <span class="nombre">(diseño completamente aleatorizado)</span></p><p>Un <b>diseño completamente aleatorizado</b> (<i>completely randomized design</i>, DCA) asigna <span class="math">a</span> tratamientos a <span class="math">N</span> unidades experimentales de modo que el tratamiento <span class="math">i</span> recibe <span class="math">n_i</span> unidades (<span class="math">\sum_i n_i=N</span>) y <b>todas</b> las asignaciones posibles con esos tamaños son igual de probables. Es <b>balanceado</b> (<i>balanced</i>) si <span class="math">n_i=r</span> para todo <span class="math">i</span>, con <span class="math">N=ar</span>.</p></div><div class="prose"><p>El número de asignaciones posibles es el coeficiente multinomial <span class="math">N!/(n_1!\cdots n_a!)</span>. Con tres harinas y seis panes de cada una son <span class="math">18!/(6!)^3=17\,153\,136</span>: el sorteo elige una de ellas.</p><p>¿Cuándo sirve? Cuando las unidades son <b>homogéneas</b> (<i>homogeneous</i>): ninguna fuente de variación conocida las separa en grupos. Los 18 turnos de un mismo horno en una misma mañana, con la masa preparada igual, son un buen ejemplo; 18 turnos repartidos en cuatro hornos que no calientan igual, no. También sirve cuando la heterogeneidad existe pero no se puede medir ni agrupar antes: entonces el azar la reparte, y aunque infla el error no sesga la comparación. Las <b>pruebas A/B</b> (<i>A/B tests</i>) de los productos digitales son diseños completamente aleatorizados con <span class="math">a=2</span> y <span class="math">N</span> de millones: cada usuario que llega es una unidad y un sorteo le asigna la versión (<a href="https://aaramirez.github.io/analitica-de-negocio/12-experimentos-ab.html" target="_blank" rel="noopener">Analítica de negocio</a>).</p></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Asignación al azar de las 18 hornadas. Arriba, la lista: seis panes de cada harina, panadera en azul, de fuerza en verde e integral en naranja, numerados del 1 al 18. En medio, el sorteo: una permutación al azar de los números 1 a 18 da a cada pan su turno en el horno. Abajo, los 18 turnos en orden, de dos filas de nueve, con el color de la harina y la altura obtenida: las tres harinas quedan mezcladas a lo largo del día, sin que ninguna se quede con las primeras ni con las últimas hornadas.">
+<defs><marker id="d03f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="28.0" class="t t-s t-b" text-anchor="start">1. la lista: 6 panes de cada harina</text>
+<text x="110.0" y="57.0" class="t t-s" text-anchor="end" style="fill:var(--accent)">panadera</text>
+<circle cx="140.0" cy="52.0" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="140.0" y="56.0" class="t t-xs t-b" text-anchor="middle">1</text>
+<circle cx="184.0" cy="52.0" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="184.0" y="56.0" class="t t-xs t-b" text-anchor="middle">2</text>
+<circle cx="228.0" cy="52.0" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="228.0" y="56.0" class="t t-xs t-b" text-anchor="middle">3</text>
+<circle cx="272.0" cy="52.0" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="272.0" y="56.0" class="t t-xs t-b" text-anchor="middle">4</text>
+<circle cx="316.0" cy="52.0" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="316.0" y="56.0" class="t t-xs t-b" text-anchor="middle">5</text>
+<circle cx="360.0" cy="52.0" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="360.0" y="56.0" class="t t-xs t-b" text-anchor="middle">6</text>
+<text x="110.0" y="97.0" class="t t-s" text-anchor="end" style="fill:var(--good)">fuerza</text>
+<circle cx="140.0" cy="92.0" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="140.0" y="96.0" class="t t-xs t-b" text-anchor="middle">7</text>
+<circle cx="184.0" cy="92.0" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="184.0" y="96.0" class="t t-xs t-b" text-anchor="middle">8</text>
+<circle cx="228.0" cy="92.0" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="228.0" y="96.0" class="t t-xs t-b" text-anchor="middle">9</text>
+<circle cx="272.0" cy="92.0" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="272.0" y="96.0" class="t t-xs t-b" text-anchor="middle">10</text>
+<circle cx="316.0" cy="92.0" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="316.0" y="96.0" class="t t-xs t-b" text-anchor="middle">11</text>
+<circle cx="360.0" cy="92.0" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="360.0" y="96.0" class="t t-xs t-b" text-anchor="middle">12</text>
+<text x="110.0" y="137.0" class="t t-s" text-anchor="end" style="fill:var(--warm)">integral</text>
+<circle cx="140.0" cy="132.0" r="15" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="140.0" y="136.0" class="t t-xs t-b" text-anchor="middle">13</text>
+<circle cx="184.0" cy="132.0" r="15" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="184.0" y="136.0" class="t t-xs t-b" text-anchor="middle">14</text>
+<circle cx="228.0" cy="132.0" r="15" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="228.0" y="136.0" class="t t-xs t-b" text-anchor="middle">15</text>
+<circle cx="272.0" cy="132.0" r="15" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="272.0" y="136.0" class="t t-xs t-b" text-anchor="middle">16</text>
+<circle cx="316.0" cy="132.0" r="15" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="316.0" y="136.0" class="t t-xs t-b" text-anchor="middle">17</text>
+<circle cx="360.0" cy="132.0" r="15" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="360.0" y="136.0" class="t t-xs t-b" text-anchor="middle">18</text>
+<rect x="450.0" y="40.0" width="290.0" height="110.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="595.0" y="66.0" class="t t-s t-b" text-anchor="middle">2. el sorteo</text>
+<text x="595.0" y="88.0" class="t t-s" text-anchor="middle">una permutación al azar de 1…18</text>
+<text x="595.0" y="108.0" class="t t-s" text-anchor="middle">(semilla 2026): el pan i se hornea</text>
+<text x="595.0" y="128.0" class="t t-s" text-anchor="middle">en el turno que le toca</text>
+<path d="M595.0 152.0 L595.0 186.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d03f1-muted)"/>
+<text x="20.0" y="206.0" class="t t-s t-b" text-anchor="start">3. el orden de horneado (turno, harina y altura en cm)</text>
+<rect x="24.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="59.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 1</text>
+<text x="59.0" y="262.0" class="t t-xs" text-anchor="middle">pan 6</text>
+<text x="59.0" y="284.0" class="t t-s t-b" text-anchor="middle">9,72</text>
+<rect x="104.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="139.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 2</text>
+<text x="139.0" y="262.0" class="t t-xs" text-anchor="middle">pan 4</text>
+<text x="139.0" y="284.0" class="t t-s t-b" text-anchor="middle">10,11</text>
+<rect x="184.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="219.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 3</text>
+<text x="219.0" y="262.0" class="t t-xs" text-anchor="middle">pan 5</text>
+<text x="219.0" y="284.0" class="t t-s t-b" text-anchor="middle">9,57</text>
+<rect x="264.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="299.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 4</text>
+<text x="299.0" y="262.0" class="t t-xs" text-anchor="middle">pan 12</text>
+<text x="299.0" y="284.0" class="t t-s t-b" text-anchor="middle">11,04</text>
+<rect x="344.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="379.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 5</text>
+<text x="379.0" y="262.0" class="t t-xs" text-anchor="middle">pan 17</text>
+<text x="379.0" y="284.0" class="t t-s t-b" text-anchor="middle">10,14</text>
+<rect x="424.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="459.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 6</text>
+<text x="459.0" y="262.0" class="t t-xs" text-anchor="middle">pan 13</text>
+<text x="459.0" y="284.0" class="t t-s t-b" text-anchor="middle">9,10</text>
+<rect x="504.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="539.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 7</text>
+<text x="539.0" y="262.0" class="t t-xs" text-anchor="middle">pan 3</text>
+<text x="539.0" y="284.0" class="t t-s t-b" text-anchor="middle">9,94</text>
+<rect x="584.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="619.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 8</text>
+<text x="619.0" y="262.0" class="t t-xs" text-anchor="middle">pan 15</text>
+<text x="619.0" y="284.0" class="t t-s t-b" text-anchor="middle">10,48</text>
+<rect x="664.0" y="222.0" width="70.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="699.0" y="242.0" class="t t-xs t-b" text-anchor="middle">turno 9</text>
+<text x="699.0" y="262.0" class="t t-xs" text-anchor="middle">pan 9</text>
+<text x="699.0" y="284.0" class="t t-s t-b" text-anchor="middle">10,24</text>
+<rect x="24.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="59.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 10</text>
+<text x="59.0" y="358.0" class="t t-xs" text-anchor="middle">pan 7</text>
+<text x="59.0" y="380.0" class="t t-s t-b" text-anchor="middle">11,58</text>
+<rect x="104.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="139.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 11</text>
+<text x="139.0" y="358.0" class="t t-xs" text-anchor="middle">pan 18</text>
+<text x="139.0" y="380.0" class="t t-s t-b" text-anchor="middle">8,34</text>
+<rect x="184.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="219.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 12</text>
+<text x="219.0" y="358.0" class="t t-xs" text-anchor="middle">pan 2</text>
+<text x="219.0" y="380.0" class="t t-s t-b" text-anchor="middle">9,96</text>
+<rect x="264.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="299.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 13</text>
+<text x="299.0" y="358.0" class="t t-xs" text-anchor="middle">pan 1</text>
+<text x="299.0" y="380.0" class="t t-s t-b" text-anchor="middle">10,36</text>
+<rect x="344.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="379.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 14</text>
+<text x="379.0" y="358.0" class="t t-xs" text-anchor="middle">pan 11</text>
+<text x="379.0" y="380.0" class="t t-s t-b" text-anchor="middle">11,66</text>
+<rect x="424.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="459.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 15</text>
+<text x="459.0" y="358.0" class="t t-xs" text-anchor="middle">pan 10</text>
+<text x="459.0" y="380.0" class="t t-s t-b" text-anchor="middle">10,87</text>
+<rect x="504.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="539.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 16</text>
+<text x="539.0" y="358.0" class="t t-xs" text-anchor="middle">pan 16</text>
+<text x="539.0" y="380.0" class="t t-s t-b" text-anchor="middle">8,70</text>
+<rect x="584.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="619.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 17</text>
+<text x="619.0" y="358.0" class="t t-xs" text-anchor="middle">pan 8</text>
+<text x="619.0" y="380.0" class="t t-s t-b" text-anchor="middle">11,11</text>
+<rect x="664.0" y="318.0" width="70.0" height="78.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="699.0" y="338.0" class="t t-xs t-b" text-anchor="middle">turno 18</text>
+<text x="699.0" y="358.0" class="t t-xs" text-anchor="middle">pan 14</text>
+<text x="699.0" y="380.0" class="t t-s t-b" text-anchor="middle">9,65</text>
+<text x="380.0" y="424.0" class="t t-s t-m" text-anchor="middle">el azar decidió los turnos: aquí tocaron tres panaderas al empezar, y ninguna persona lo eligió</text>
+</svg></div><figcaption><b>La mesa de panes y el sorteo.</b> Arriba, los 18 panes de la lista, seis por harina con su color: panadera en azul, de fuerza en verde e integral en naranja. A la derecha, el sorteo: una permutación al azar de 1 a 18 da a cada pan su turno de horneado. Abajo, los 18 turnos en orden, con el pan, la harina y la altura que salió. Fíjate en que el azar puso tres panaderas seguidas al empezar: puede pasar, y lo que protege la comparación no es que el orden se vea mezclado, sino que nadie lo eligió.</figcaption></figure><figure class="fig fig-flujo" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 560" role="img" aria-label="Diagrama de flujo del diseño completamente aleatorizado, de arriba abajo: planear (la pregunta, unidades homogéneas, a tratamientos y r réplicas por potencia), aleatorizar (una permutación de los N turnos), correr (hornear en ese orden y anotar todo), analizar (tabla ANOVA y prueba F), verificar supuestos (residuos, varianzas, prueba de aleatorización) y decidir (comparaciones de Tukey o contrastes, o un experimento nuevo). Una flecha punteada vuelve de verificar a planear si las unidades no eran homogéneas: entonces conviene bloquear, capítulo 4.">
+<defs><marker id="d03f2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d03f2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="60.0" y="16.0" width="400.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="260.0" y="40.0" class="t t-s t-b" text-anchor="middle">1. planear</text>
+<text x="260.0" y="58.0" class="t t-s" text-anchor="middle">pregunta, a = 3 harinas, unidades homogéneas</text>
+<text x="260.0" y="75.0" class="t t-s" text-anchor="middle">r por potencia: 6 panes por harina</text>
+<path d="M260.0 88.0 L260.0 104.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d03f2-muted)"/>
+<rect x="60.0" y="106.0" width="400.0" height="72.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="260.0" y="130.0" class="t t-s t-b" text-anchor="middle">2. aleatorizar</text>
+<text x="260.0" y="148.0" class="t t-s" text-anchor="middle">una permutación de los N = 18 turnos</text>
+<text x="260.0" y="165.0" class="t t-s" text-anchor="middle">cada asignación es igual de probable</text>
+<path d="M260.0 178.0 L260.0 194.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d03f2-muted)"/>
+<rect x="60.0" y="196.0" width="400.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="260.0" y="220.0" class="t t-s t-b" text-anchor="middle">3. correr</text>
+<text x="260.0" y="238.0" class="t t-s" text-anchor="middle">hornear en ese orden</text>
+<text x="260.0" y="255.0" class="t t-s" text-anchor="middle">anotar altura, turno y cualquier incidente</text>
+<path d="M260.0 268.0 L260.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d03f2-muted)"/>
+<rect x="60.0" y="286.0" width="400.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="260.0" y="310.0" class="t t-s t-b" text-anchor="middle">4. analizar</text>
+<text x="260.0" y="328.0" class="t t-s" text-anchor="middle">modelo yᵢⱼ = μ + τᵢ + εᵢⱼ</text>
+<text x="260.0" y="345.0" class="t t-s" text-anchor="middle">tabla ANOVA: F = 12,73, p = 0,0006</text>
+<path d="M260.0 358.0 L260.0 374.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d03f2-muted)"/>
+<rect x="60.0" y="376.0" width="400.0" height="72.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="260.0" y="400.0" class="t t-s t-b" text-anchor="middle">5. verificar supuestos</text>
+<text x="260.0" y="418.0" class="t t-s" text-anchor="middle">residuos, varianzas por grupo</text>
+<text x="260.0" y="435.0" class="t t-s" text-anchor="middle">prueba de aleatorización: p = 0,0002</text>
+<path d="M260.0 448.0 L260.0 464.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d03f2-muted)"/>
+<rect x="60.0" y="466.0" width="400.0" height="72.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="260.0" y="490.0" class="t t-s t-b" text-anchor="middle">6. decidir</text>
+<text x="260.0" y="508.0" class="t t-s" text-anchor="middle">Tukey: la de fuerza es la más alta</text>
+<text x="260.0" y="525.0" class="t t-s" text-anchor="middle">integral y panadera no se distinguen</text>
+<path d="M460.0 412.0 L560.0 412.0 L560.0 52.0 L464.0 52.0" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<path d="M470.0 52.0 L462.0 52.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none" marker-end="url(#d03f2-warm)"/>
+<rect x="575.0" y="210.0" width="175.0" height="110.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="662.0" y="236.0" class="t t-s t-b" text-anchor="middle">¿unidades distintas?</text>
+<text x="662.0" y="258.0" class="t t-s" text-anchor="middle">hornos que no calientan</text>
+<text x="662.0" y="277.0" class="t t-s" text-anchor="middle">igual: volver a planear</text>
+<text x="662.0" y="300.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">y bloquear (cap. 4)</text>
+</svg></div><figcaption><b>El diseño completamente aleatorizado, paso a paso.</b> Un flujo de arriba abajo: planear (la pregunta, las unidades homogéneas, cuántas réplicas), aleatorizar (una permutación de los turnos), correr (hornear en ese orden y anotar todo), analizar (la tabla del análisis de la varianza y la F), verificar supuestos (residuos, varianzas por grupo y la prueba de aleatorización) y decidir (qué harinas difieren). La flecha punteada vuelve a planear si al verificar aparece que las unidades no eran homogéneas: entonces toca bloquear.</figcaption></figure></section>
+<section><h2>Aleatorización y el modelo de un factor</h2><div class="prose"><p>Aleatorizar un diseño completamente aleatorizado es sortear una permutación. Se escribe la lista de los <span class="math">N</span> tratamientos (seis «panadera», seis «fuerza», seis «integral»), se baraja con un generador con semilla anotada y se le da el elemento <span class="math">k</span> de la lista barajada a la unidad <span class="math">k</span>. En Python, <code>rng.permutation(lista)</code> con <code>rng = np.random.default_rng(2026)</code>; en R, <code>sample(lista)</code> después de <code>set.seed(2026)</code>. La semilla anotada no es un detalle: permite que otra persona reconstruya el sorteo y compruebe que no se repitió hasta que diera algo cómodo.</p></div><div class="enunciado enunciado-definicion" id="dde03-modelo"><p class="enunciado-t"><b>Definición 3.3</b> <span class="nombre">(modelo de un factor)</span></p><p>El <b>modelo de un factor</b> (<i>one-way model</i>) de efectos fijos es</p><div class="math-display" id="eq:dde03-modelo">y_{ij}=\mu+\tau_i+\varepsilon_{ij},\qquad i=1,\dots,a,\quad j=1,\dots,n_i,\tag{3.1}</div><p>donde <span class="math">y_{ij}</span> es la respuesta de la unidad <span class="math">j</span> del tratamiento <span class="math">i</span>, <span class="math">\mu</span> es una media general, <span class="math">\tau_i</span> es el <b>efecto del tratamiento</b> (<i>treatment effect</i>) <span class="math">i</span> y los errores <span class="math">\varepsilon_{ij}</span> son independientes con media 0 y varianza <span class="math">\sigma^2</span>. Para las pruebas exactas se agrega <span class="math">\varepsilon_{ij}\sim N(0,\sigma^2)</span>.</p></div><div class="prose"><p>En forma matricial, <span class="math">y=X\beta+\varepsilon</span> con <span class="math">\beta=(\mu,\tau_1,\dots,\tau_a)^\top</span> y <span class="math">X=[\mathbf 1\ \ D]</span>, donde <span class="math">D</span> tiene una columna indicadora por tratamiento. Las columnas de <span class="math">D</span> suman <span class="math">\mathbf 1</span>, así que <span class="math">X</span> tiene <span class="math">a+1</span> columnas y rango <span class="math">a</span>: es el modelo de rango incompleto del <a href="02-modelo-de-rango-incompleto.html">cap. 2</a>. Ni <span class="math">\mu</span> ni cada <span class="math">\tau_i</span> son estimables, pero sí lo son las <b>medias de tratamiento</b> <span class="math">\mu_i=\mu+\tau_i</span> y todo <b>contraste</b> <span class="math">\sum c_i\tau_i</span> con <span class="math">\sum c_i=0</span>. Para tener números concretos se impone una restricción de identificación; aquí, <span class="math">\sum_i n_i\tau_i=0</span>, que en el caso balanceado es <span class="math">\sum_i\tau_i=0</span>.</p><p>¿Qué tiene que ver el sorteo con el modelo? El <a href="01-metodo-experimental.html">cap. 1</a> demostró que aleatorizar hace insesgada la diferencia de medias, promediando sobre las asignaciones posibles. El modelo agrega una hipótesis más fuerte, la de errores independientes con la misma varianza, y la aleatorización es lo que la vuelve razonable: si los turnos difieren por causas que nadie controla, el sorteo convierte esas diferencias en algo que se comporta como ruido independiente del tratamiento. Sin sorteo, un turno caliente que siempre le toca a la misma harina se volvería parte de su <span class="math">\tau_i</span>.</p></div><div class="enunciado enunciado-proposicion" id="dde03-estimadores"><p class="enunciado-t"><b>Proposición 3.4</b> <span class="nombre">(estimadores de mínimos cuadrados)</span></p><p>En el modelo <a class="ref" href="#eq:dde03-modelo">(3.1)</a>, la media de tratamiento <span class="math">\mu_i</span> se estima con <span class="math">\hat\mu_i=\bar y_{i\cdot}</span>, la media de su grupo. Con la restricción <span class="math">\sum_i n_i\tau_i=0</span>, los estimadores son <span class="math">\hat\mu=\bar y_{\cdot\cdot}</span> y <span class="math">\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde03-estimadores">Proposición 3.4</a></summary><p>La suma de cuadrados es <span class="math">Q(\mu,\tau)=\sum_i\sum_j(y_{ij}-\mu-\tau_i)^2</span> y depende de <span class="math">\mu</span> y <span class="math">\tau_i</span> solo a través de <span class="math">m_i=\mu+\tau_i</span>. Se separa en <span class="math">a</span> sumas, una por grupo, y cada <span class="math">\sum_j(y_{ij}-m_i)^2</span> se minimiza en la media del grupo: al derivar, <span class="math">-2\sum_j(y_{ij}-m_i)=0</span>, es decir, <span class="math">m_i=\bar y_{i\cdot}</span>. Ese mínimo es único en las <span class="math">m_i</span> (por eso <span class="math">\mu_i</span> es estimable) y es el mismo para todas las soluciones de las ecuaciones normales. Si además <span class="math">\sum_in_i\tau_i=0</span>, entonces <span class="math">\sum_i n_i m_i=N\mu</span>, es decir, <span class="math">\hat\mu=\sum_i n_i\bar y_{i\cdot}/N=\bar y_{\cdot\cdot}</span>, y <span class="math">\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde03-ej-estim"><p class="enunciado-t"><b>Ejemplo 3.5</b> <span class="nombre">(las tres harinas)</span></p><p>Las medias de grupo son panadera <span class="math">9{,}9433</span> (desviación estándar <span class="math">0{,}2796</span>), fuerza <span class="math">11{,}0833</span> (<span class="math">0{,}5174</span>) e integral <span class="math">9{,}4017</span> (<span class="math">0{,}8343</span>), y la media general, <span class="math">\bar y_{\cdot\cdot}=10{,}1428</span>. Los efectos estimados son <span class="math">\hat\tau_{\text{pan}}=-0{,}1994</span>, <span class="math">\hat\tau_{\text{fue}}=0{,}9406</span> y <span class="math">\hat\tau_{\text{int}}=-0{,}7411</span>, que suman cero. Los contrastes no dependen de la restricción: <span class="math">\hat\tau_{\text{fue}}-\hat\tau_{\text{pan}}=1{,}14</span> cm con cualquiera.</p></div><figure class="fig fig-comparacion" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Las 18 alturas del experimento, en tres columnas, una por harina: panadera, de fuerza e integral, de 8 a 12 centímetros. Cada punto es un pan; una raya horizontal marca la media de cada harina: 9,94, 11,08 y 9,40. Una línea punteada gris marca la media general, 10,14. La de fuerza queda arriba; la integral es la más dispersa.">
+<path d="M90.0 320.0 L650.0 320.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="83.0" y="324.0" class="t t-xs t-m" text-anchor="end">8</text>
+<path d="M90.0 247.5 L650.0 247.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="83.0" y="251.5" class="t t-xs t-m" text-anchor="end">9</text>
+<path d="M90.0 175.0 L650.0 175.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="83.0" y="179.0" class="t t-xs t-m" text-anchor="end">10</text>
+<path d="M90.0 102.5 L650.0 102.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="83.0" y="106.5" class="t t-xs t-m" text-anchor="end">11</text>
+<path d="M90.0 30.0 L650.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="83.0" y="34.0" class="t t-xs t-m" text-anchor="end">12</text>
+<path d="M90.0 320.0 L650.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M90.0 320.0 L90.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="90.0" y="20.0" class="t t-s t-m" text-anchor="start">altura (cm)</text>
+<circle cx="170.3" cy="206.2" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="183.3" cy="195.3" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="196.4" cy="179.4" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="170.3" cy="177.9" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="183.3" cy="167.0" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="196.4" cy="148.9" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1;fill-opacity:0.75"/>
+<path d="M136.7 179.1 L230.0 179.1" class="ln" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="235.6" y="183.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">9,94</text>
+<text x="183.3" y="350.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<circle cx="356.9" cy="157.6" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="370.0" cy="111.9" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="383.1" cy="99.6" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="356.9" cy="94.5" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="370.0" cy="60.4" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="383.1" cy="54.6" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1;fill-opacity:0.75"/>
+<path d="M323.3 96.5 L416.7 96.5" class="ln" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="422.3" y="100.5" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">11,08</text>
+<text x="370.0" y="350.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<circle cx="543.6" cy="295.4" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="556.7" cy="269.3" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="569.7" cy="240.3" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="543.6" cy="200.4" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="556.7" cy="164.8" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<circle cx="569.7" cy="140.2" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1;fill-opacity:0.75"/>
+<path d="M510.0 218.4 L603.3 218.4" class="ln" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="608.9" y="222.4" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">9,40</text>
+<text x="556.7" y="350.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<path d="M90.0 164.6 L650.0 164.6" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:6 4"/>
+<text x="656.0" y="168.6" class="t t-xs t-m" text-anchor="start">media 10,14</text>
+</svg></div><figcaption><b>Las 18 alturas por harina.</b> Tres columnas de puntos, una por harina, de 8 a 12 cm, con una raya en la media de cada grupo (9,94; 11,08; 9,40) y una línea punteada en la media general, 10,14. La de fuerza está arriba de las otras dos; la integral es la más dispersa, con un pan de 8,34 y otro de 10,48.</figcaption></figure></section>
+<section><h2>Análisis confirmatorio: estimación de parámetros y prueba F</h2><div class="prose"><p>La pregunta del experimento es <span class="math">H_0:\tau_1=\dots=\tau_a</span>, que con la restricción equivale a que todos los <span class="math">\tau_i</span> sean cero. La respuesta sale de partir la variación total en dos pedazos: la suma de cuadrados total (SCT), la suma de cuadrados (SC) de los tratamientos y la suma de cuadrados del error (SCE). Cada una dividida entre sus grados de libertad es un cuadrado medio (CM); el del error es el cuadrado medio del error (CME), y la tabla que los reúne es la del análisis de la varianza (ANOVA, <i>analysis of variance</i>).</p></div><div class="enunciado enunciado-teorema" id="dde03-particion"><p class="enunciado-t"><b>Teorema 3.6</b> <span class="nombre">(partición de la suma de cuadrados)</span></p><p>Sean <span class="math">\text{SCT}=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2</span>, <span class="math">\text{SC}_{\text{trat}}=\sum_i n_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2</span> y <span class="math">\text{SCE}=\sum_i\sum_j(y_{ij}-\bar y_{i\cdot})^2</span>. Entonces</p><div class="math-display" id="eq:dde03-particion">\text{SCT}=\text{SC}_{\text{trat}}+\text{SCE}.\tag{3.2}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde03-particion">Teorema 3.6</a></summary><p>Escribe <span class="math">y_{ij}-\bar y_{\cdot\cdot}=(\bar y_{i\cdot}-\bar y_{\cdot\cdot})+(y_{ij}-\bar y_{i\cdot})</span>, eleva al cuadrado y suma. El término cruzado es</p><div class="math-display">2\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})\sum_j(y_{ij}-\bar y_{i\cdot})=0,</div><p>porque dentro de cada grupo las desviaciones respecto de su media suman cero. Lo que queda son los dos cuadrados: <span class="math">\sum_i\sum_j(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2=\text{SC}_{\text{trat}}</span>, porque el sumando no depende de <span class="math">j</span>, y <span class="math">\text{SCE}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Geométricamente es Pitágoras: el vector de las desviaciones <span class="math">y-\bar y_{\cdot\cdot}\mathbf 1</span> se parte en el vector de las medias de grupo centradas, que vive en <span class="math">\operatorname{col}(X)</span>, y el residuo, perpendicular a <span class="math">\operatorname{col}(X)</span>. Es la tabla del análisis de la varianza de <a href="https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html" target="_blank" rel="noopener">Modelos lineales</a> en el caso en que las únicas columnas son las indicadoras de los grupos.</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Izquierda: la altura del pan 7, de fuerza, 11,58 centímetros, partida en tres tramos sobre un eje vertical: la media general 10,14, el efecto de la harina de fuerza, más 0,94, y el residuo del pan, más 0,50. Derecha: un triángulo rectángulo con la suma de cuadrados total, 14,05, como hipotenusa al cuadrado y los catetos al cuadrado 8,84 (entre harinas) y 5,21 (dentro de harinas): las 18 descomposiciones juntas cumplen Pitágoras porque los dos vectores son perpendiculares.">
+<path d="M80.0 340.0 L220.0 340.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="344.0" class="t t-xs t-m" text-anchor="end">9,5</text>
+<path d="M80.0 278.0 L220.0 278.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="282.0" class="t t-xs t-m" text-anchor="end">10,0</text>
+<path d="M80.0 216.0 L220.0 216.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="220.0" class="t t-xs t-m" text-anchor="end">10,5</text>
+<path d="M80.0 154.0 L220.0 154.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="158.0" class="t t-xs t-m" text-anchor="end">11,0</text>
+<path d="M80.0 92.0 L220.0 92.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="96.0" class="t t-xs t-m" text-anchor="end">11,5</text>
+<path d="M80.0 30.0 L220.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="34.0" class="t t-xs t-m" text-anchor="end">12,0</text>
+<path d="M80.0 340.0 L220.0 340.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 340.0 L80.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="80.0" y="20.0" class="t t-s t-m" text-anchor="start">altura (cm)</text>
+<path d="M150.0 340.0 L150.0 260.3" class="ln" style="stroke:var(--muted);stroke-width:6;fill:none"/>
+<path d="M150.0 260.3 L150.0 143.7" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M150.0 143.7 L150.0 82.1" class="ln" style="stroke:var(--warm);stroke-width:6;fill:none"/>
+<circle cx="150.0" cy="82.1" r="7" style="fill:var(--ink);stroke:none;stroke-width:2"/>
+<text x="168.0" y="264.3" class="t t-s" text-anchor="start">ȳ.. = 10,14</text>
+<text x="168.0" y="206.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">+ 0,94 harina</text>
+<text x="168.0" y="116.9" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">+ 0,50 residuo</text>
+<text x="164.0" y="74.1" class="t t-s t-b" text-anchor="start">pan 7: 11,58</text>
+<text x="150.0" y="390.0" class="t t-s t-b" text-anchor="middle">yᵢⱼ = ȳ.. + (ȳᵢ. − ȳ..) + (yᵢⱼ − ȳᵢ.)</text>
+<path d="M400.0 320.0 L614.1 320.0 L614.1 155.7 Z" style="stroke:var(--muted);stroke-width:1.6;fill:var(--paper)"/>
+<path d="M400.0 320.0 L614.1 320.0" class="ln" style="stroke:var(--good);stroke-width:4;fill:none"/>
+<path d="M614.1 320.0 L614.1 155.7" class="ln" style="stroke:var(--warm);stroke-width:4;fill:none"/>
+<path d="M400.0 320.0 L614.1 155.7" class="ln" style="stroke:var(--accent);stroke-width:4;fill:none"/>
+<path d="M600.1 320.0 L600.1 306.0 L614.1 306.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="507.0" y="342.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">entre harinas: SCTr = 8,84 (2 gl)</text>
+<text x="624.1" y="237.8" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">dentro:</text>
+<text x="624.1" y="255.8" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">SCE = 5,21</text>
+<text x="624.1" y="273.8" class="t t-s" text-anchor="start" style="fill:var(--warm)">(15 gl)</text>
+<text x="491.0" y="227.8" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">SCT = 14,05 (17 gl)</text>
+<text x="560.0" y="380.0" class="t t-s t-m" text-anchor="middle">Pitágoras con las 18 piezas: 14,05 = 8,84 + 5,21</text>
+</svg></div><figcaption><b>Una altura en tres pedazos.</b> A la izquierda, el pan 7, de fuerza, que midió 11,58 cm, partido sobre un eje vertical en la media general (10,14), el efecto de su harina (+0,94) y su residuo (+0,50). A la derecha, las 18 descomposiciones juntas forman un triángulo rectángulo: la hipotenusa al cuadrado es SCT = 14,05 y los catetos al cuadrado son 8,84 (entre harinas) y 5,21 (dentro de cada harina).</figcaption></figure><div class="enunciado enunciado-teorema" id="dde03-ecm"><p class="enunciado-t"><b>Teorema 3.7</b> <span class="nombre">(esperanza de los cuadrados medios)</span></p><p>En el modelo <a class="ref" href="#eq:dde03-modelo">(3.1)</a> con <span class="math">\sum_in_i\tau_i=0</span>, sean <span class="math">\text{CM}_{\text{trat}}=\text{SC}_{\text{trat}}/(a-1)</span> y <span class="math">\text{CME}=\text{SCE}/(N-a)</span>. Entonces</p><div class="math-display" id="eq:dde03-ecm">E(\text{CME})=\sigma^2,\qquad E(\text{CM}_{\text{trat}})=\sigma^2+\frac{\sum_i n_i\tau_i^2}{a-1}.\tag{3.3}</div><p>En el caso balanceado, <span class="math">E(\text{CM}_{\text{trat}})=\sigma^2+r\sum_i\tau_i^2/(a-1)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde03-ecm">Teorema 3.7</a></summary><p><b>El error.</b> Dentro del grupo <span class="math">i</span>, <span class="math">y_{ij}-\bar y_{i\cdot}=\varepsilon_{ij}-\bar\varepsilon_{i\cdot}</span>, porque <span class="math">\mu+\tau_i</span> se cancela. La suma <span class="math">\sum_j(\varepsilon_{ij}-\bar\varepsilon_{i\cdot})^2</span> es <span class="math">n_i-1</span> veces la varianza muestral de <span class="math">n_i</span> variables independientes de varianza <span class="math">\sigma^2</span>, así que su esperanza es <span class="math">(n_i-1)\sigma^2</span>. Sumando en <span class="math">i</span>, <span class="math">E(\text{SCE})=(N-a)\sigma^2</span>.</p><p><b>Los tratamientos.</b> Como <span class="math">\sum_i n_i\tau_i=0</span>, <span class="math">\bar y_{\cdot\cdot}=\mu+\bar\varepsilon_{\cdot\cdot}</span> y <span class="math">\bar y_{i\cdot}-\bar y_{\cdot\cdot}=\tau_i+(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})</span>. Entonces</p><div class="math-display">\text{SC}_{\text{trat}}=\sum_i n_i\tau_i^2+2\sum_i n_i\tau_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})+\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2.</div><p>El término del medio tiene esperanza cero. Para el último, <span class="math">\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2=\sum_i n_i\bar\varepsilon_{i\cdot}^2-N\bar\varepsilon_{\cdot\cdot}^2</span>, porque <span class="math">\sum_i n_i\bar\varepsilon_{i\cdot}=N\bar\varepsilon_{\cdot\cdot}</span>. Con <span class="math">E(\bar\varepsilon_{i\cdot}^2)=\sigma^2/n_i</span> y <span class="math">E(\bar\varepsilon_{\cdot\cdot}^2)=\sigma^2/N</span>, su esperanza es <span class="math">a\sigma^2-\sigma^2=(a-1)\sigma^2</span>. Dividiendo entre <span class="math">a-1</span> sale <a class="ref" href="#eq:dde03-ecm">(3.3)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema dice por qué la F tiene sentido: el CME estima <span class="math">\sigma^2</span> pase lo que pase, y el <span class="math">\text{CM}_{\text{trat}}</span> estima lo mismo solo si los tratamientos no importan. Su cociente ronda 1 bajo <span class="math">H_0</span> y crece cuando los <span class="math">\tau_i</span> se alejan de cero. Para pasar de «ronda 1» a un valor p hace falta la normalidad.</p></div><div class="enunciado enunciado-teorema" id="dde03-f"><p class="enunciado-t"><b>Teorema 3.8</b> <span class="nombre">(la prueba F de un factor)</span></p><p>Si los errores son <span class="math">N(0,\sigma^2)</span> independientes y <span class="math">H_0:\tau_1=\dots=\tau_a=0</span> es cierta, entonces <span class="math">\text{SC}_{\text{trat}}/\sigma^2\sim\chi^2_{a-1}</span> y <span class="math">\text{SCE}/\sigma^2\sim\chi^2_{N-a}</span> son independientes, y</p><div class="math-display" id="eq:dde03-F">F=\frac{\text{CM}_{\text{trat}}}{\text{CME}}\sim F_{a-1,\,N-a}.\tag{3.4}</div><p>Se rechaza <span class="math">H_0</span> al nivel <span class="math">\alpha</span> si <span class="math">F&gt;F_{a-1,N-a;\alpha}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde03-f">Teorema 3.8</a></summary><p>Sea <span class="math">V=\operatorname{col}(X)</span>, el espacio de los vectores constantes dentro de cada grupo, de dimensión <span class="math">a</span>, que contiene a <span class="math">\mathbf 1</span>. Descompón <span class="math">\mathbb R^N=\operatorname{span}(\mathbf 1)\oplus W\oplus V^\perp</span>, con <span class="math">W=V\ominus\operatorname{span}(\mathbf 1)</span> de dimensión <span class="math">a-1</span> y <span class="math">V^\perp</span> de dimensión <span class="math">N-a</span>. La proyección sobre <span class="math">V</span> reemplaza cada <span class="math">y_{ij}</span> por <span class="math">\bar y_{i\cdot}</span>; la proyección sobre <span class="math">\operatorname{span}(\mathbf 1)</span>, por <span class="math">\bar y_{\cdot\cdot}</span>. Por tanto <span class="math">P_Wy</span> tiene entradas <span class="math">\bar y_{i\cdot}-\bar y_{\cdot\cdot}</span> y <span class="math">\|P_Wy\|^2=\text{SC}_{\text{trat}}</span>, y <span class="math">P_{V^\perp}y</span> tiene entradas <span class="math">y_{ij}-\bar y_{i\cdot}</span> y <span class="math">\|P_{V^\perp}y\|^2=\text{SCE}</span>. La media <span class="math">E(y)=X\beta</span> está en <span class="math">V</span>, así que <span class="math">P_{V^\perp}y=P_{V^\perp}\varepsilon</span>. Bajo <span class="math">H_0</span>, <span class="math">X\beta=\mu\mathbf 1</span> y también <span class="math">P_Wy=P_W\varepsilon</span>. Como <span class="math">\varepsilon\sim N_N(0,\sigma^2I)</span> y <span class="math">W\perp V^\perp</span>, el teorema de Cochran (<a href="https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html" target="_blank" rel="noopener">Modelos lineales, cap. 3</a>) da que <span class="math">\|P_W\varepsilon\|^2/\sigma^2\sim\chi^2_{a-1}</span> y <span class="math">\|P_{V^\perp}\varepsilon\|^2/\sigma^2\sim\chi^2_{N-a}</span> son independientes. El cociente de las dos, cada una entre sus grados de libertad, es <span class="math">F_{a-1,N-a}</span>, y <span class="math">\sigma^2</span> se cancela. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde03-ej-anova"><p class="enunciado-t"><b>Ejemplo 3.9</b> <span class="nombre">(la tabla de las tres harinas)</span></p><div class="tbl"><table><thead><tr><th>Fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr></thead><tbody><tr><td>Harina</td><td>2</td><td>8,8420</td><td>4,4210</td><td>12,73</td><td>0,0006</td></tr><tr><td>Error</td><td>15</td><td>5,2096</td><td>0,3473</td><td></td><td></td></tr><tr><td>Total</td><td>17</td><td>14,0516</td><td></td><td></td><td></td></tr></tbody></table></div><p>El valor crítico al 5 % es <span class="math">F_{2,15;0{,}05}=3{,}68</span>, así que se rechaza: las harinas no dan la misma altura. El CME, <span class="math">0{,}3473</span>, estima <span class="math">\sigma^2</span>; su raíz, <span class="math">0{,}589</span> cm, es la dispersión típica de un pan alrededor de la media de su harina. Un intervalo del 95 % para una media de harina es <span class="math">\bar y_{i\cdot}\pm t_{15;0{,}025}\sqrt{\text{CME}/6}=\bar y_{i\cdot}\pm0{,}513</span>: para la de fuerza, <span class="math">(10{,}57;\ 11{,}60)</span>.</p></div><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="La tabla del análisis de la varianza de las tres harinas como diagrama. Arriba, una barra de largo SCT igual a 14,05 partida en SC harina 8,84 (63 por ciento, 2 grados de libertad) y SCE 5,21 (37 por ciento, 15 grados de libertad). Abajo, los cuadrados medios: CM harina 4,421 y CME 0,3473, y su cociente F igual a 12,73, con valor p 0,0006 frente al valor crítico 3,68 de la F con 2 y 15 grados de libertad.">
+<text x="60.0" y="36.0" class="t t-s t-b" text-anchor="start">sumas de cuadrados (se suman)</text>
+<rect x="60.0" y="50.0" width="402.7" height="46.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<rect x="462.7" y="50.0" width="237.3" height="46.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="261.4" y="78.0" class="t t-s t-b" text-anchor="middle">SC harina = 8,842 (63 %)</text>
+<text x="581.4" y="78.0" class="t t-s t-b" text-anchor="middle">SCE = 5,210 (37 %)</text>
+<text x="261.4" y="116.0" class="t t-xs t-m" text-anchor="middle">a − 1 = 2 gl</text>
+<text x="581.4" y="116.0" class="t t-xs t-m" text-anchor="middle">N − a = 15 gl</text>
+<path d="M60.0 130.0 L700.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="700.0" y="148.0" class="t t-xs t-m" text-anchor="end">SCT = 14,052 · 17 gl</text>
+<text x="60.0" y="190.0" class="t t-s t-b" text-anchor="start">cuadrados medios = SC ÷ gl (se comparan)</text>
+<rect x="60.0" y="204.0" width="230.0" height="34.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="298.0" y="226.0" class="t t-s t-b" text-anchor="start">CM harina = 4,421</text>
+<rect x="60.0" y="250.0" width="18.1" height="34.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="86.1" y="272.0" class="t t-s t-b" text-anchor="start">CME = 0,3473 (estima σ²)</text>
+<rect x="520.0" y="196.0" width="210.0" height="96.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="625.0" y="222.0" class="t t-s t-b" text-anchor="middle">F = 4,421 / 0,3473</text>
+<text x="625.0" y="244.0" class="t t-b" text-anchor="middle">= 12,73</text>
+<text x="625.0" y="268.0" class="t t-s" text-anchor="middle">p = 0,0006 (crítico 3,68)</text>
+<text x="380.0" y="340.0" class="t t-s t-m" text-anchor="middle">si las harinas no importaran, los dos cuadrados medios estimarían el mismo σ²</text>
+<text x="380.0" y="362.0" class="t t-s t-m" text-anchor="middle">y la F rondaría 1; aquí el de harina es casi 13 veces el del error</text>
+</svg></div><figcaption><b>La tabla del análisis de la varianza como diagrama.</b> Arriba, la barra de SCT = 14,05 partida en SC harina = 8,84 (63 %, 2 grados de libertad) y SCE = 5,21 (37 %, 15 grados de libertad). Abajo, los cuadrados medios: 4,421 y 0,3473. A la derecha, su cociente: F = 12,73, con valor p 0,0006 y crítico 3,68. Las sumas se reparten; la F compara promedios por grado de libertad.</figcaption></figure><div class="prose"><p>La F dice que alguna harina difiere, no cuál. Para eso se comparan los pares con el método de Tukey, que <a href="https://aaramirez.github.io/mate-modelos-lineales/06-comparaciones-multiples.html" target="_blank" rel="noopener">Modelos lineales</a> demuestra y el <a href="02-modelo-de-rango-incompleto.html">cap. 2</a> lleva al diseño: dos medias difieren si su distancia supera <span class="math">q_{3,15;0{,}05}\sqrt{\text{CME}/6}=3{,}673\cdot0{,}2406=0{,}884</span>. Fuerza contra integral, <span class="math">1{,}6817</span> (<span class="math">p=0{,}0005</span>), y fuerza contra panadera, <span class="math">1{,}14</span> (<span class="math">p=0{,}0115</span>), la superan; integral contra panadera, <span class="math">0{,}5417</span> (<span class="math">p=0{,}28</span>), no. La de fuerza da el pan más alto y las otras dos no se distinguen con 18 panes.</p><p>Si el diseño no es balanceado, todo vale con las <span class="math">n_i</span>: los estimadores, la partición y la F, con los mismos grados de libertad. Lo que se pierde es robustez: con grupos de tamaños muy distintos, una varianza mayor en el grupo chico infla la F, y el valor p deja de ser confiable.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tres harinas: mueve la diferencia entre medias y la varianza dentro de grupos y mira la tabla ANOVA, la F y su valor p</h3></div><p class="hint">El laboratorio simula, con semilla fija, seis panes de cada harina: la de fuerza y la integral se separan de la panadera según el deslizador «Diferencia entre harinas» y cada pan se aleja de la media de su harina según «σ dentro de las harinas». La gráfica muestra los puntos por harina, sus medias y, abajo, la densidad <span class="math">F_{2,15}</span> con el valor crítico y la F observada. La lectura da la tabla completa y el valor p. El botón «Los datos de la panadería» carga las 18 alturas del experimento: la F debe dar 12,73. Busca una combinación de diferencia y σ que deje la F justo en el valor crítico.</p><style>
+[id="03-lab-1"] canvas{max-width:640px;margin:0 auto;display:block}
+[id="03-lab-1"] .e3a-tab{border-collapse:collapse;font-family:var(--f-mono);font-size:.82rem;margin:4px 0}
+[id="03-lab-1"] .e3a-tab td,[id="03-lab-1"] .e3a-tab th{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line)}
+[id="03-lab-1"] .e3a-tab th{color:var(--muted);font-weight:500}
+[id="03-lab-1"] .e3a-tab td:first-child,[id="03-lab-1"] .e3a-tab th:first-child{text-align:left}
+</style>
+<div class="ctls">
+  <label class="ctl">Diferencia entre harinas (cm) = <output id="e3a-d-o"></output><input id="e3a-d" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label class="ctl">σ dentro de las harinas (cm) = <output id="e3a-s-o"></output><input id="e3a-s" type="range" min="0.1" max="1.5" step="0.05" value="0.6"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e3a-sem">Otra semilla</button>
+  <button type="button" id="e3a-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e3a-real" aria-pressed="false">Los datos de la panadería</button>
+</div>
+<canvas id="e3a-cv" role="img" aria-label="Alturas de seis panes por harina en tres columnas, panadera, de fuerza e integral, con una raya en la media de cada harina y una línea punteada en la media general."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>panadera</span><span><i style="background:var(--good)"></i>de fuerza</span><span><i style="background:var(--warm)"></i>integral (arriba); abajo, la densidad F₂,₁₅ y el crítico en naranja</span></div>
+<canvas id="e3a-cf" role="img" aria-label="Densidad de la F con 2 y 15 grados de libertad, con la región de rechazo al 5 por ciento a la derecha del valor crítico 3,68 y una línea vertical en la F observada."></canvas>
+<p class="hint">Simulación: la de fuerza está «diferencia» cm arriba de la panadera y la integral, la mitad de esa diferencia abajo. Con la misma semilla, los 18 ruidos son los mismos: al mover un deslizador cambia solo la escala, no el azar.</p>
+<div class="readout texto" id="e3a-out" aria-live="polite"></div></div></section>
+<section><h2>Curvas de respuesta con polinomios ortogonales para factores cuantitativos</h2><div class="prose"><p>Las harinas son categorías: no tiene sentido preguntar por la «pendiente» de la altura en la harina. La levadura es distinta: 10, 15, 20 y 25 g/kg están en una escala, y la pregunta natural no es solo si las dosis difieren, sino <b>cómo</b> cambia la altura con la dosis. ¿Sube en recta? ¿Sube y se aplana? Los polinomios ortogonales responden partiendo la suma de cuadrados de la levadura en piezas con un grado de libertad cada una.</p></div><div class="enunciado enunciado-definicion" id="dde03-contraste"><p class="enunciado-t"><b>Definición 3.10</b> <span class="nombre">(contrastes ortogonales y polinomios ortogonales)</span></p><p>En un diseño balanceado, un contraste <span class="math">L=\sum_i c_i\mu_i</span> con <span class="math">\sum_ic_i=0</span> se estima con <span class="math">\hat L=\sum_ic_i\bar y_{i\cdot}</span> y tiene <b>suma de cuadrados</b> <span class="math">\text{SC}_L=r\hat L^2/\sum_ic_i^2</span>, con un grado de libertad. Dos contrastes <span class="math">c</span> y <span class="math">d</span> son <b>ortogonales</b> si <span class="math">\sum_ic_id_i=0</span>. Con <span class="math">a</span> niveles igualmente espaciados, los <b>polinomios ortogonales</b> (<i>orthogonal polynomials</i>) son los <span class="math">a-1</span> contrastes cuyos coeficientes son los valores en los niveles de polinomios de grado <span class="math">1,2,\dots,a-1</span> ortogonales entre sí. Para <span class="math">a=4</span>: lineal <span class="math">(-3,-1,1,3)</span>, cuadrático <span class="math">(1,-1,-1,1)</span> y cúbico <span class="math">(-1,3,-3,1)</span>.</p></div><div class="prose"><p>Los coeficientes salen de Gram-Schmidt aplicado a <span class="math">1,x,x^2,x^3</span> en los niveles codificados <span class="math">x=-3,-1,1,3</span>, y escalados a enteros: el lineal es <span class="math">x</span>; el cuadrático, <span class="math">x^2-5</span>, dividido entre 4; el cúbico, <span class="math">(x^3-\tfrac{41}{5}x)</span> multiplicado por <span class="math">\tfrac{5}{12}</span>. Las tablas clásicas los dan hasta <span class="math">a=10</span> o más; <code>numpy</code> los calcula con la factorización QR (ortogonal por triangular) de la matriz de Vandermonde. La suma de cuadrados de un contraste dividida por <span class="math">\sigma^2</span> es <span class="math">\chi^2_1</span> si el contraste vale cero, y su F, <span class="math">\text{SC}_L/\text{CME}</span>, se compara con <span class="math">F_{1,N-a}</span>.</p></div><div class="enunciado enunciado-proposicion" id="dde03-partcontr"><p class="enunciado-t"><b>Proposición 3.11</b> <span class="nombre">(la partición de la suma de cuadrados en contrastes ortogonales)</span></p><p>En un diseño balanceado con <span class="math">a</span> tratamientos, si <span class="math">c_1,\dots,c_{a-1}</span> son contrastes ortogonales dos a dos y ninguno es nulo, entonces</p><div class="math-display" id="eq:dde03-partcontr">\text{SC}_{\text{trat}}=\sum_{k=1}^{a-1}\text{SC}_{c_k},\tag{3.5}</div><p>y bajo normalidad, si todos los contrastes valen cero, las <span class="math">\text{SC}_{c_k}/\sigma^2</span> son <span class="math">\chi^2_1</span> independientes entre sí y del SCE.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde03-partcontr">Proposición 3.11</a></summary><p>Sea <span class="math">m=(\bar y_{1\cdot},\dots,\bar y_{a\cdot})^\top\in\mathbb R^a</span>. Los vectores <span class="math">u_k=c_k/\|c_k\|</span>, <span class="math">k=1,\dots,a-1</span>, son unitarios y perpendiculares entre sí; también lo son a <span class="math">u_0=\mathbf 1/\sqrt a</span>, porque cada <span class="math">c_k</span> suma cero. Son <span class="math">a</span> vectores ortonormales en <span class="math">\mathbb R^a</span>: una base. Por Parseval, <span class="math">\|m\|^2=\sum_{k=0}^{a-1}(u_k^\top m)^2</span>. El primer término es <span class="math">(u_0^\top m)^2=(\sum_i\bar y_{i\cdot})^2/a=a\bar y_{\cdot\cdot}^2</span>, así que</p><div class="math-display">\sum_{k=1}^{a-1}(u_k^\top m)^2=\sum_i\bar y_{i\cdot}^2-a\bar y_{\cdot\cdot}^2=\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2.</div><p>Multiplica por <span class="math">r</span>: a la derecha queda <span class="math">\text{SC}_{\text{trat}}</span>, y a la izquierda cada término es <span class="math">r(c_k^\top m)^2/\|c_k\|^2=\text{SC}_{c_k}</span>. Para la distribución, cada <span class="math">\text{SC}_{c_k}</span> es el cuadrado de la proyección de <span class="math">y</span> sobre un vector de <span class="math">W</span> (el que vale <span class="math">c_{ki}</span> en las unidades del grupo <span class="math">i</span>); esos <span class="math">a-1</span> vectores son perpendiculares entre sí, y Cochran da <span class="math">\chi^2_1</span> independientes, como en <a class="ref" href="#dde03-f">Teorema 3.8</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde03-ej-levadura"><p class="enunciado-t"><b>Ejemplo 3.12</b> <span class="nombre">(la levadura sube y se aplana)</span></p><p>Las medias por dosis son <span class="math">6{,}958</span>; <span class="math">8{,}170</span>; <span class="math">9{,}126</span> y <span class="math">9{,}050</span>. El análisis de la varianza da SC levadura <span class="math">15{,}2997</span> (3 gl), SCE <span class="math">2{,}3448</span> (16 gl), <span class="math">\text{CME}=0{,}1465</span> y <span class="math">F=34{,}80</span>. El contraste lineal vale <span class="math">\hat L_1=-3(6{,}958)-8{,}170+9{,}126+3(9{,}050)=7{,}232</span>, con <span class="math">\text{SC}=5\cdot7{,}232^2/20=13{,}0755</span> y <span class="math">F=89{,}2</span>. El cuadrático, <span class="math">\hat L_2=-1{,}288</span>, da SC <span class="math">2{,}0737</span> y <span class="math">F=14{,}15</span> (<span class="math">p=0{,}0017</span>). El cúbico, <span class="math">\hat L_3=-0{,}776</span>, da SC <span class="math">0{,}1505</span> y <span class="math">F=1{,}03</span> (<span class="math">p=0{,}33</span>). Las tres suman <span class="math">15{,}2997</span>. La curva es una parábola: sube con la dosis, pero cada vez menos, y el cúbico no aporta. La parábola ajustada tiene su vértice cerca de 23 g/kg, entre las dos dosis más altas: el <a href="12-superficies-de-respuesta.html">cap. 12</a> vuelve a buscar ese máximo con más cuidado.</p></div><figure class="fig fig-esquema" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Los coeficientes de los polinomios ortogonales para cuatro niveles igualmente espaciados, en tres paneles: lineal (−3, −1, 1, 3), una recta que sube; cuadrático (1, −1, −1, 1), una U; cúbico (−1, 3, −3, 1), una S. Debajo de cada panel, la suma de los coeficientes, cero, y la suma de sus cuadrados: 20, 4 y 20. Los tres son perpendiculares entre sí: el producto punto de cualquier par es cero.">
+<path d="M50.0 207.1 L240.0 207.1" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="43.0" y="211.1" class="t t-xs t-m" text-anchor="end">−3</text>
+<path d="M50.0 130.0 L240.0 130.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="43.0" y="134.0" class="t t-xs t-m" text-anchor="end">0</text>
+<path d="M50.0 52.9 L240.0 52.9" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="43.0" y="56.9" class="t t-xs t-m" text-anchor="end">3</text>
+<path d="M73.8 220.0 L73.8 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="73.8" y="237.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M121.2 220.0 L121.2 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="121.2" y="237.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<path d="M168.8 220.0 L168.8 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="168.8" y="237.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<path d="M216.2 220.0 L216.2 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="216.2" y="237.0" class="t t-xs t-m" text-anchor="middle">25</text>
+<path d="M50.0 220.0 L240.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M50.0 220.0 L50.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M50.0 130.0 L240.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M73.8 207.1 L121.2 155.7 L168.8 104.3 L216.2 52.9" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<circle cx="73.8" cy="207.1" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="121.2" cy="155.7" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="168.8" cy="104.3" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="216.2" cy="52.9" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<text x="145.0" y="30.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">lineal</text>
+<text x="145.0" y="270.0" class="t t-s t-mono" text-anchor="middle">(−3, −1, 1, 3)</text>
+<text x="145.0" y="290.0" class="t t-xs t-m" text-anchor="middle">Σc = 0 · Σc² = 20</text>
+<path d="M290.0 207.1 L480.0 207.1" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="283.0" y="211.1" class="t t-xs t-m" text-anchor="end">−3</text>
+<path d="M290.0 130.0 L480.0 130.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="283.0" y="134.0" class="t t-xs t-m" text-anchor="end">0</text>
+<path d="M290.0 52.9 L480.0 52.9" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="283.0" y="56.9" class="t t-xs t-m" text-anchor="end">3</text>
+<path d="M313.8 220.0 L313.8 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="313.8" y="237.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M361.2 220.0 L361.2 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="361.2" y="237.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<path d="M408.8 220.0 L408.8 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="408.8" y="237.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<path d="M456.2 220.0 L456.2 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="456.2" y="237.0" class="t t-xs t-m" text-anchor="middle">25</text>
+<path d="M290.0 220.0 L480.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M290.0 220.0 L290.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M290.0 130.0 L480.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M313.8 104.3 L361.2 155.7 L408.8 155.7 L456.2 104.3" style="stroke:var(--good);stroke-width:2.4;fill:none"/>
+<circle cx="313.8" cy="104.3" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="361.2" cy="155.7" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="408.8" cy="155.7" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="456.2" cy="104.3" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<text x="385.0" y="30.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">cuadrático</text>
+<text x="385.0" y="270.0" class="t t-s t-mono" text-anchor="middle">(1, −1, −1, 1)</text>
+<text x="385.0" y="290.0" class="t t-xs t-m" text-anchor="middle">Σc = 0 · Σc² = 4</text>
+<path d="M530.0 207.1 L720.0 207.1" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="523.0" y="211.1" class="t t-xs t-m" text-anchor="end">−3</text>
+<path d="M530.0 130.0 L720.0 130.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="523.0" y="134.0" class="t t-xs t-m" text-anchor="end">0</text>
+<path d="M530.0 52.9 L720.0 52.9" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="523.0" y="56.9" class="t t-xs t-m" text-anchor="end">3</text>
+<path d="M553.8 220.0 L553.8 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="553.8" y="237.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M601.2 220.0 L601.2 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="601.2" y="237.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<path d="M648.8 220.0 L648.8 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="648.8" y="237.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<path d="M696.2 220.0 L696.2 224.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="696.2" y="237.0" class="t t-xs t-m" text-anchor="middle">25</text>
+<path d="M530.0 220.0 L720.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M530.0 220.0 L530.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M530.0 130.0 L720.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M553.8 155.7 L601.2 52.9 L648.8 207.1 L696.2 104.3" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<circle cx="553.8" cy="155.7" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="601.2" cy="52.9" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="648.8" cy="207.1" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="696.2" cy="104.3" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="625.0" y="30.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">cúbico</text>
+<text x="625.0" y="270.0" class="t t-s t-mono" text-anchor="middle">(−1, 3, −3, 1)</text>
+<text x="625.0" y="290.0" class="t t-xs t-m" text-anchor="middle">Σc = 0 · Σc² = 20</text>
+<text x="380.0" y="320.0" class="t t-xs t-m" text-anchor="middle">levadura (g/kg) en el eje: niveles 10, 15, 20 y 25; los tres vectores son perpendiculares dos a dos</text>
+</svg></div><figcaption><b>Los polinomios ortogonales para cuatro niveles.</b> Tres paneles sobre las dosis 10, 15, 20 y 25 g/kg: el lineal <span class="math">(-3,-1,1,3)</span> es una recta, el cuadrático <span class="math">(1,-1,-1,1)</span> una U y el cúbico <span class="math">(-1,3,-3,1)</span> una S. Debajo de cada uno, sus coeficientes suman cero y la suma de sus cuadrados es 20, 4 y 20. Cualquier par tiene producto punto cero: por eso sus sumas de cuadrados no se pisan.</figcaption></figure><figure class="fig fig-comparacion" id="03-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Izquierda: las 20 alturas contra la levadura (10, 15, 20 y 25 gramos por kilo), con las cuatro medias 6,96, 8,17, 9,13 y 9,05 unidas por una parábola ajustada, que sube y se aplana, y la recta ajustada punteada. Derecha: una barra con la suma de cuadrados de la levadura, 15,30, partida en lineal 13,08 (F 89,2), cuadrático 2,07 (F 14,15, p 0,0017) y cúbico 0,15 (F 1,03, p 0,33): la curva es una parábola.">
+<path d="M70.0 287.8 L400.0 287.8" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="291.8" class="t t-xs t-m" text-anchor="end">6</text>
+<path d="M70.0 223.3 L400.0 223.3" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="227.3" class="t t-xs t-m" text-anchor="end">7</text>
+<path d="M70.0 158.9 L400.0 158.9" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="162.9" class="t t-xs t-m" text-anchor="end">8</text>
+<path d="M70.0 94.4 L400.0 94.4" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="98.4" class="t t-xs t-m" text-anchor="end">9</text>
+<path d="M70.0 30.0 L400.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="34.0" class="t t-xs t-m" text-anchor="end">10</text>
+<path d="M111.2 320.0 L111.2 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="111.2" y="337.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M193.8 320.0 L193.8 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="193.8" y="337.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<path d="M276.2 320.0 L276.2 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="276.2" y="337.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<path d="M358.8 320.0 L358.8 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="358.8" y="337.0" class="t t-xs t-m" text-anchor="middle">25</text>
+<path d="M70.0 320.0 L400.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 320.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="400.0" y="358.0" class="t t-s t-m" text-anchor="end">levadura (g/kg)</text>
+<text x="70.0" y="20.0" class="t t-s t-m" text-anchor="start">altura (cm)</text>
+<path d="M86.5 221.8 L88.0 220.9 L89.5 220.1 L91.0 219.3 L92.4 218.4 L93.9 217.6 L95.4 216.7 L96.9 215.9 L98.4 215.1 L99.9 214.2 L101.4 213.4 L102.8 212.5 L104.3 211.7 L105.8 210.9 L107.3 210.0 L108.8 209.2 L110.3 208.3 L111.7 207.5 L113.2 206.7 L114.7 205.8 L116.2 205.0 L117.7 204.2 L119.2 203.3 L120.7 202.5 L122.1 201.6 L123.6 200.8 L125.1 200.0 L126.6 199.1 L128.1 198.3 L129.6 197.4 L131.0 196.6 L132.5 195.8 L134.0 194.9 L135.5 194.1 L137.0 193.2 L138.5 192.4 L140.0 191.6 L141.4 190.7 L142.9 189.9 L144.4 189.1 L145.9 188.2 L147.4 187.4 L148.9 186.5 L150.4 185.7 L151.8 184.9 L153.3 184.0 L154.8 183.2 L156.3 182.3 L157.8 181.5 L159.3 180.7 L160.8 179.8 L162.2 179.0 L163.7 178.1 L165.2 177.3 L166.7 176.5 L168.2 175.6 L169.7 174.8 L171.1 174.0 L172.6 173.1 L174.1 172.3 L175.6 171.4 L177.1 170.6 L178.6 169.8 L180.1 168.9 L181.5 168.1 L183.0 167.2 L184.5 166.4 L186.0 165.6 L187.5 164.7 L189.0 163.9 L190.5 163.0 L191.9 162.2 L193.4 161.4 L194.9 160.5 L196.4 159.7 L197.9 158.9 L199.4 158.0 L200.8 157.2 L202.3 156.3 L203.8 155.5 L205.3 154.7 L206.8 153.8 L208.3 153.0 L209.8 152.1 L211.2 151.3 L212.7 150.5 L214.2 149.6 L215.7 148.8 L217.2 147.9 L218.7 147.1 L220.2 146.3 L221.6 145.4 L223.1 144.6 L224.6 143.8 L226.1 142.9 L227.6 142.1 L229.1 141.2 L230.5 140.4 L232.0 139.6 L233.5 138.7 L235.0 137.9 L236.5 137.0 L238.0 136.2 L239.5 135.4 L240.9 134.5 L242.4 133.7 L243.9 132.8 L245.4 132.0 L246.9 131.2 L248.4 130.3 L249.8 129.5 L251.3 128.7 L252.8 127.8 L254.3 127.0 L255.8 126.1 L257.3 125.3 L258.8 124.5 L260.2 123.6 L261.7 122.8 L263.2 121.9 L264.7 121.1 L266.2 120.3 L267.7 119.4 L269.2 118.6 L270.6 117.7 L272.1 116.9 L273.6 116.1 L275.1 115.2 L276.6 114.4 L278.1 113.6 L279.6 112.7 L281.0 111.9 L282.5 111.0 L284.0 110.2 L285.5 109.4 L287.0 108.5 L288.5 107.7 L289.9 106.8 L291.4 106.0 L292.9 105.2 L294.4 104.3 L295.9 103.5 L297.4 102.6 L298.9 101.8 L300.3 101.0 L301.8 100.1 L303.3 99.3 L304.8 98.5 L306.3 97.6 L307.8 96.8 L309.2 95.9 L310.7 95.1 L312.2 94.3 L313.7 93.4 L315.2 92.6 L316.7 91.7 L318.2 90.9 L319.6 90.1 L321.1 89.2 L322.6 88.4 L324.1 87.5 L325.6 86.7 L327.1 85.9 L328.6 85.0 L330.0 84.2 L331.5 83.4 L333.0 82.5 L334.5 81.7 L336.0 80.8 L337.5 80.0 L339.0 79.2 L340.4 78.3 L341.9 77.5 L343.4 76.6 L344.9 75.8 L346.4 75.0 L347.9 74.1 L349.3 73.3 L350.8 72.4 L352.3 71.6 L353.8 70.8 L355.3 69.9 L356.8 69.1 L358.3 68.3 L359.7 67.4 L361.2 66.6 L362.7 65.7 L364.2 64.9 L365.7 64.1 L367.2 63.2 L368.7 62.4 L370.1 61.5 L371.6 60.7 L373.1 59.9 L374.6 59.0 L376.1 58.2 L377.6 57.3 L379.0 56.5 L380.5 55.7 L382.0 54.8 L383.5 54.0" style="stroke:var(--muted);stroke-width:1.8;fill:none;stroke-dasharray:6 4"/>
+<path d="M86.5 263.1 L88.0 260.9 L89.5 258.7 L91.0 256.6 L92.4 254.4 L93.9 252.3 L95.4 250.2 L96.9 248.1 L98.4 246.0 L99.9 244.0 L101.4 241.9 L102.8 239.9 L104.3 237.8 L105.8 235.8 L107.3 233.8 L108.8 231.8 L110.3 229.8 L111.7 227.9 L113.2 225.9 L114.7 224.0 L116.2 222.1 L117.7 220.2 L119.2 218.3 L120.7 216.4 L122.1 214.5 L123.6 212.7 L125.1 210.8 L126.6 209.0 L128.1 207.2 L129.6 205.4 L131.0 203.6 L132.5 201.8 L134.0 200.1 L135.5 198.3 L137.0 196.6 L138.5 194.9 L140.0 193.2 L141.4 191.5 L142.9 189.8 L144.4 188.1 L145.9 186.5 L147.4 184.8 L148.9 183.2 L150.4 181.6 L151.8 180.0 L153.3 178.4 L154.8 176.8 L156.3 175.3 L157.8 173.7 L159.3 172.2 L160.8 170.7 L162.2 169.2 L163.7 167.7 L165.2 166.2 L166.7 164.8 L168.2 163.3 L169.7 161.9 L171.1 160.4 L172.6 159.0 L174.1 157.6 L175.6 156.3 L177.1 154.9 L178.6 153.5 L180.1 152.2 L181.5 150.9 L183.0 149.5 L184.5 148.2 L186.0 146.9 L187.5 145.7 L189.0 144.4 L190.5 143.2 L191.9 141.9 L193.4 140.7 L194.9 139.5 L196.4 138.3 L197.9 137.1 L199.4 135.9 L200.8 134.8 L202.3 133.7 L203.8 132.5 L205.3 131.4 L206.8 130.3 L208.3 129.2 L209.8 128.1 L211.2 127.1 L212.7 126.0 L214.2 125.0 L215.7 124.0 L217.2 123.0 L218.7 122.0 L220.2 121.0 L221.6 120.0 L223.1 119.1 L224.6 118.1 L226.1 117.2 L227.6 116.3 L229.1 115.4 L230.5 114.5 L232.0 113.6 L233.5 112.8 L235.0 111.9 L236.5 111.1 L238.0 110.3 L239.5 109.5 L240.9 108.7 L242.4 107.9 L243.9 107.1 L245.4 106.4 L246.9 105.7 L248.4 104.9 L249.8 104.2 L251.3 103.5 L252.8 102.8 L254.3 102.2 L255.8 101.5 L257.3 100.9 L258.8 100.2 L260.2 99.6 L261.7 99.0 L263.2 98.4 L264.7 97.9 L266.2 97.3 L267.7 96.7 L269.2 96.2 L270.6 95.7 L272.1 95.2 L273.6 94.7 L275.1 94.2 L276.6 93.7 L278.1 93.3 L279.6 92.8 L281.0 92.4 L282.5 92.0 L284.0 91.6 L285.5 91.2 L287.0 90.8 L288.5 90.5 L289.9 90.1 L291.4 89.8 L292.9 89.4 L294.4 89.1 L295.9 88.8 L297.4 88.6 L298.9 88.3 L300.3 88.0 L301.8 87.8 L303.3 87.6 L304.8 87.4 L306.3 87.2 L307.8 87.0 L309.2 86.8 L310.7 86.6 L312.2 86.5 L313.7 86.4 L315.2 86.2 L316.7 86.1 L318.2 86.0 L319.6 86.0 L321.1 85.9 L322.6 85.8 L324.1 85.8 L325.6 85.8 L327.1 85.8 L328.6 85.8 L330.0 85.8 L331.5 85.8 L333.0 85.9 L334.5 85.9 L336.0 86.0 L337.5 86.1 L339.0 86.2 L340.4 86.3 L341.9 86.4 L343.4 86.5 L344.9 86.7 L346.4 86.8 L347.9 87.0 L349.3 87.2 L350.8 87.4 L352.3 87.6 L353.8 87.9 L355.3 88.1 L356.8 88.4 L358.3 88.6 L359.7 88.9 L361.2 89.2 L362.7 89.5 L364.2 89.8 L365.7 90.2 L367.2 90.5 L368.7 90.9 L370.1 91.3 L371.6 91.7 L373.1 92.1 L374.6 92.5 L376.1 92.9 L377.6 93.4 L379.0 93.8 L380.5 94.3 L382.0 94.8 L383.5 95.3" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="111.2" cy="249.1" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="111.2" cy="215.6" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="111.2" cy="284.6" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="111.2" cy="178.2" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="111.2" cy="202.7" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="193.8" cy="152.4" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="193.8" cy="153.1" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="193.8" cy="133.1" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="193.8" cy="151.2" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="193.8" cy="149.9" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="276.2" cy="71.2" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="276.2" cy="77.7" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="276.2" cy="96.4" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="276.2" cy="97.0" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="276.2" cy="89.3" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="358.8" cy="98.3" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="358.8" cy="91.2" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="358.8" cy="60.9" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="358.8" cy="82.8" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="358.8" cy="122.8" r="4.5" style="fill:var(--muted);stroke:none;stroke-width:2;fill-opacity:0.6"/>
+<circle cx="111.2" cy="226.0" r="7" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.2"/>
+<circle cx="193.8" cy="147.9" r="7" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.2"/>
+<circle cx="276.2" cy="86.3" r="7" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.2"/>
+<circle cx="358.8" cy="91.2" r="7" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.2"/>
+<text x="383.5" y="44.0" class="t t-xs t-m" text-anchor="end">recta</text>
+<text x="121.2" y="230.0" class="t t-xs t-b" text-anchor="start">6,96</text>
+<text x="368.8" y="95.2" class="t t-xs t-b" text-anchor="start">9,05</text>
+<text x="600.0" y="28.0" class="t t-s t-b" text-anchor="middle">SC levadura = 15,30 (3 gl)</text>
+<rect x="470.0" y="40.0" width="70.0" height="222.2" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="552.0" y="155.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">lineal 13,08 · F = 89,2</text>
+<rect x="470.0" y="262.2" width="70.0" height="35.2" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="552.0" y="272.2" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">cuadrático 2,07 · F = 14,15</text>
+<rect x="470.0" y="297.4" width="70.0" height="3.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="552.0" y="317.4" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">cúbico 0,15 · F = 1,03</text>
+<text x="610.0" y="362.0" class="t t-xs t-m" text-anchor="middle">cada contraste lleva 1 gl; CME = 0,1465</text>
+</svg></div><figcaption><b>La levadura: la curva y su suma de cuadrados.</b> A la izquierda, las 20 alturas contra la dosis, las cuatro medias y dos ajustes: la recta (punteada) y la parábola (continua), que sigue a las medias mucho mejor. A la derecha, la barra de la SC de la levadura, 15,30, partida en lineal 13,08, cuadrático 2,07 y cúbico 0,15, con sus F.</figcaption></figure><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cantidad de levadura en cuatro niveles: mira cómo los contrastes lineal, cuadrático y cúbico reparten la suma de cuadrados</h3></div><p class="hint">Con «Los datos de la panadería», el laboratorio usa las 20 alturas del experimento de la levadura. Elige el grado del polinomio (recta, parábola o cúbica) y mira cómo la curva ajustada se acerca a las medias y cómo se llena la barra de la suma de cuadrados con cada contraste. Con «Simular», los deslizadores fijan la pendiente y la curvatura de la curva verdadera y la semilla genera cinco panes por dosis; la lectura da las tres sumas de cuadrados, sus F y valores p, y comprueba que suman la SC de la levadura. Pon la curvatura en cero y mira cuánto se lleva el contraste cuadrático solo por azar.</p><style>
+[id="03-lab-2"] canvas{max-width:640px;margin:0 auto;display:block}
+</style>
+<div class="btns" role="group" aria-label="De dónde salen los datos">
+  <button type="button" id="e3b-real" aria-pressed="true">Los datos de la panadería</button>
+  <button type="button" id="e3b-sim" aria-pressed="false">Simular</button>
+</div>
+<div class="btns" role="group" aria-label="Grado del polinomio ajustado">
+  <button type="button" id="e3b-g1" aria-pressed="false">Recta (lineal)</button>
+  <button type="button" id="e3b-g2" aria-pressed="true">Parábola (+ cuadrático)</button>
+  <button type="button" id="e3b-g3" aria-pressed="false">Cúbica (+ cúbico)</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Pendiente verdadera (cm entre 10 y 25 g/kg) = <output id="e3b-p-o"></output><input id="e3b-p" type="range" min="-2" max="4" step="0.1" value="2.2"></label>
+  <label class="ctl">Curvatura verdadera = <output id="e3b-c-o"></output><input id="e3b-c" type="range" min="-2" max="2" step="0.1" value="-0.9"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e3b-sem">Otra semilla</button>
+  <button type="button" id="e3b-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="e3b-cv" role="img" aria-label="Alturas de cinco panes en cada dosis de levadura, 10, 15, 20 y 25 gramos por kilo, sus cuatro medias y la curva del polinomio ortogonal elegido."></canvas>
+<canvas id="e3b-cb" role="img" aria-label="Barra horizontal de la suma de cuadrados de la levadura partida en los contrastes lineal, cuadrático y cúbico; los que no entran en el polinomio elegido se ven atenuados."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>lineal</span><span><i style="background:var(--good)"></i>cuadrático</span><span><i style="background:var(--warm)"></i>cúbico</span><span><i style="background:var(--muted)"></i>panes</span></div>
+<p class="hint">Simulación: la curva verdadera es 8,6 + pendiente·u/2 + curvatura·(u² − 5/9), con u la dosis codificada de −1 a 1, y cinco panes por dosis con σ = 0,38 cm. Los deslizadores solo actúan en «Simular».</p>
+<div class="readout texto" id="e3b-out" aria-live="polite"></div></div></section>
+<section><h2>Potencia y tamaño de muestra: la F no central</h2><div class="prose"><p>Antes de hornear hay que decidir cuántos panes. Con pocos, una diferencia real puede pasar inadvertida; con muchos, se gasta harina de más. La cuenta exige saber cómo se distribuye la F cuando <span class="math">H_0</span> es falsa.</p></div><div class="enunciado enunciado-definicion" id="dde03-ncf"><p class="enunciado-t"><b>Definición 3.13</b> <span class="nombre">(χ² y F no centrales)</span></p><p>Si <span class="math">Z\sim N_k(\delta,I)</span>, la ley de <span class="math">\|Z\|^2</span> depende de <span class="math">\delta</span> solo a través de <span class="math">\lambda=\|\delta\|^2</span> y se llama <b>χ² no central</b> (<i>noncentral chi-squared</i>) con <span class="math">k</span> grados de libertad y <b>parámetro de no centralidad</b> (<i>noncentrality parameter</i>) <span class="math">\lambda</span>, <span class="math">\chi^2_k(\lambda)</span>. Si <span class="math">U\sim\chi^2_m(\lambda)</span> y <span class="math">V\sim\chi^2_n</span> son independientes, <span class="math">(U/m)/(V/n)</span> tiene <b>distribución F no central</b> (<i>noncentral F distribution</i>) <span class="math">F_{m,n}(\lambda)</span>. Con <span class="math">\lambda=0</span> son las centrales.</p></div><div class="enunciado enunciado-teorema" id="dde03-potencia"><p class="enunciado-t"><b>Teorema 3.14</b> <span class="nombre">(la F bajo la alternativa)</span></p><p>Con errores normales y <span class="math">\sum_in_i\tau_i=0</span>, la F de <a class="ref" href="#eq:dde03-F">(3.4)</a> tiene distribución <span class="math">F_{a-1,N-a}(\lambda)</span> con</p><div class="math-display" id="eq:dde03-lambda">\lambda=\frac{\sum_in_i\tau_i^2}{\sigma^2},\qquad\text{y en el caso balanceado}\quad\lambda=\frac{r\sum_i\tau_i^2}{\sigma^2}.\tag{3.6}</div><p>La potencia de la prueba de nivel <span class="math">\alpha</span> es <span class="math">P\bigl(F_{a-1,N-a}(\lambda)&gt;F_{a-1,N-a;\alpha}\bigr)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde03-potencia">Teorema 3.14</a></summary><p>Con la descomposición de la demostración de <a class="ref" href="#dde03-f">Teorema 3.8</a>, <span class="math">P_{V^\perp}y=P_{V^\perp}\varepsilon</span> sigue igual: <span class="math">\text{SCE}/\sigma^2\sim\chi^2_{N-a}</span>. Ahora <span class="math">P_Wy=P_WX\beta+P_W\varepsilon</span>. El vector <span class="math">X\beta</span> vale <span class="math">\mu+\tau_i</span> en las unidades del grupo <span class="math">i</span>, y su proyección sobre <span class="math">W</span> le resta su media ponderada, que es <span class="math">\mu</span> porque <span class="math">\sum_in_i\tau_i=0</span>: <span class="math">P_WX\beta</span> vale <span class="math">\tau_i</span> en el grupo <span class="math">i</span> y <span class="math">\|P_WX\beta\|^2=\sum_in_i\tau_i^2</span>. En una base ortonormal de <span class="math">W</span>, <span class="math">P_Wy/\sigma</span> tiene coordenadas <span class="math">N_{a-1}(\delta,I)</span> con <span class="math">\|\delta\|^2=\sum_in_i\tau_i^2/\sigma^2</span>, así que <span class="math">\text{SC}_{\text{trat}}/\sigma^2\sim\chi^2_{a-1}(\lambda)</span>, independiente de SCE como antes. El cociente es <span class="math">F_{a-1,N-a}(\lambda)</span> por definición. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema conecta con <a class="ref" href="#eq:dde03-ecm">(3.3)</a>: <span class="math">E(\text{CM}_{\text{trat}})=\sigma^2(1+\lambda/(a-1))</span>. La potencia crece con <span class="math">\lambda</span> (la F no central es estocásticamente creciente en <span class="math">\lambda</span>, un resultado que aquí solo se usa; ver <a href="https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html" target="_blank" rel="noopener">Inferencia, cap. 7</a>), y <span class="math">\lambda</span> crece con <span class="math">r</span> en línea recta: duplicar los panes duplica <span class="math">\lambda</span>. Los programas usan el <b>tamaño del efecto <span class="math">f</span> de Cohen</b> (<i>Cohen's f</i>), <span class="math">f=\sqrt{\sum_i\tau_i^2/a}\,/\sigma</span>, con el que <span class="math">\lambda=Nf^2</span> en el caso balanceado.</p></div><div class="enunciado enunciado-ejemplo" id="dde03-ej-potencia"><p class="enunciado-t"><b>Ejemplo 3.15</b> <span class="nombre">(cuántos panes por harina)</span></p><p>La panadería quiere detectar, con potencia 0,8 al 5 %, una harina 1 cm más alta que las otras dos, con <span class="math">\sigma=0{,}7</span> cm. Los efectos son <span class="math">\tau=(\tfrac23,-\tfrac13,-\tfrac13)</span>, <span class="math">\sum\tau_i^2=\tfrac23</span> y <span class="math">f=\sqrt{2/9}/0{,}7=0{,}673</span>. Con <span class="math">r=6</span>, <span class="math">\lambda=6\cdot\tfrac23/0{,}49=8{,}16</span>, el crítico es <span class="math">F_{2,15;0{,}05}=3{,}68</span> y la potencia, <span class="math">0{,}632</span>: el experimento de las harinas tenía una probabilidad de casi 4 en 10 de no ver esa diferencia. <code>FTestAnovaPower</code> pide <span class="math">N=24{,}5</span> panes en total; redondeando hacia arriba, 9 por harina, con <span class="math">\lambda=12{,}24</span> y potencia <span class="math">0{,}845</span> (con 8 por harina sería <span class="math">0{,}790</span>).</p></div><div class="prose"><p>¿Y si no se sabe cómo se reparten los efectos? Hay una cota útil, que aquí se enuncia con su idea: si lo único que se pide es detectar que <b>dos</b> tratamientos difieren en al menos <span class="math">D</span>, el caso más difícil es el de los demás en el punto medio, y como <span class="math">(\tau_1-\tau_2)^2\le2(\tau_1^2+\tau_2^2)</span>, se cumple <span class="math">\sum_i\tau_i^2\ge D^2/2</span>, es decir, <span class="math">\lambda\ge rD^2/(2\sigma^2)</span>. La potencia calculada con ese <span class="math">\lambda</span> es una cota inferior para toda configuración con esa diferencia máxima (Montgomery, <i>Design and Analysis of Experiments</i>, cap. 3). Con <span class="math">D=1</span> y <span class="math">\sigma=0{,}7</span> hacen falta 11 panes por harina.</p></div><figure class="fig fig-comparacion" id="03-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Dos densidades sobre el eje F de 0 a 14: la F central con 2 y 15 grados de libertad, que baja desde el cero, y la F no central con parámetro lambda 8,16, el de seis panes por harina cuando una harina es 1 centímetro más alta y sigma 0,7, más baja y corrida a la derecha. Una vertical en el valor crítico 3,68: a su derecha, el área bajo la central es 0,05 (el nivel) y el área bajo la no central, sombreada, es 0,632 (la potencia).">
+<path d="M70.0 310.0 L540.0 310.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="314.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M70.0 254.0 L540.0 254.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="258.0" class="t t-xs t-m" text-anchor="end">0,2</text>
+<path d="M70.0 198.0 L540.0 198.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="202.0" class="t t-xs t-m" text-anchor="end">0,4</text>
+<path d="M70.0 142.0 L540.0 142.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="146.0" class="t t-xs t-m" text-anchor="end">0,6</text>
+<path d="M70.0 86.0 L540.0 86.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="90.0" class="t t-xs t-m" text-anchor="end">0,8</text>
+<path d="M70.0 30.0 L540.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="34.0" class="t t-xs t-m" text-anchor="end">1,0</text>
+<path d="M70.0 310.0 L70.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="327.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M137.1 310.0 L137.1 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="137.1" y="327.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M204.3 310.0 L204.3 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="204.3" y="327.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M271.4 310.0 L271.4 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="271.4" y="327.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M338.6 310.0 L338.6 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="338.6" y="327.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<path d="M405.7 310.0 L405.7 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="405.7" y="327.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M472.9 310.0 L472.9 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="472.9" y="327.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M540.0 310.0 L540.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="540.0" y="327.0" class="t t-xs t-m" text-anchor="middle">14</text>
+<path d="M70.0 310.0 L540.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 310.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="540.0" y="348.0" class="t t-s t-m" text-anchor="end">F</text>
+<text x="70.0" y="20.0" class="t t-s t-m" text-anchor="start">densidad</text>
+<path d="M193.6 310.0 L193.6 273.9 L195.9 274.1 L198.3 274.3 L200.6 274.5 L202.9 274.8 L205.2 275.0 L207.6 275.3 L209.9 275.6 L212.2 275.9 L214.5 276.2 L216.9 276.5 L219.2 276.8 L221.5 277.1 L223.8 277.4 L226.2 277.8 L228.5 278.1 L230.8 278.5 L233.1 278.8 L235.5 279.2 L237.8 279.5 L240.1 279.9 L242.4 280.2 L244.8 280.6 L247.1 281.0 L249.4 281.3 L251.7 281.7 L254.1 282.1 L256.4 282.4 L258.7 282.8 L261.0 283.2 L263.4 283.6 L265.7 283.9 L268.0 284.3 L270.3 284.6 L272.7 285.0 L275.0 285.4 L277.3 285.7 L279.6 286.1 L282.0 286.4 L284.3 286.8 L286.6 287.1 L288.9 287.5 L291.3 287.8 L293.6 288.2 L295.9 288.5 L298.2 288.9 L300.6 289.2 L302.9 289.5 L305.2 289.8 L307.5 290.2 L309.9 290.5 L312.2 290.8 L314.5 291.1 L316.8 291.4 L319.2 291.7 L321.5 292.0 L323.8 292.3 L326.1 292.6 L328.5 292.9 L330.8 293.2 L333.1 293.4 L335.4 293.7 L337.8 294.0 L340.1 294.3 L342.4 294.5 L344.7 294.8 L347.1 295.1 L349.4 295.3 L351.7 295.6 L354.0 295.8 L356.3 296.0 L358.7 296.3 L361.0 296.5 L363.3 296.8 L365.6 297.0 L368.0 297.2 L370.3 297.4 L372.6 297.6 L374.9 297.9 L377.3 298.1 L379.6 298.3 L381.9 298.5 L384.2 298.7 L386.6 298.9 L388.9 299.1 L391.2 299.3 L393.5 299.5 L395.9 299.6 L398.2 299.8 L400.5 300.0 L402.8 300.2 L405.2 300.3 L407.5 300.5 L409.8 300.7 L412.1 300.8 L414.5 301.0 L416.8 301.2 L419.1 301.3 L421.4 301.5 L423.8 301.6 L426.1 301.8 L428.4 301.9 L430.7 302.1 L433.1 302.2 L435.4 302.3 L437.7 302.5 L440.0 302.6 L442.4 302.7 L444.7 302.9 L447.0 303.0 L449.3 303.1 L451.7 303.2 L454.0 303.3 L456.3 303.5 L458.6 303.6 L461.0 303.7 L463.3 303.8 L465.6 303.9 L467.9 304.0 L470.3 304.1 L472.6 304.2 L474.9 304.3 L477.2 304.4 L479.6 304.5 L481.9 304.6 L484.2 304.7 L486.5 304.8 L488.9 304.9 L491.2 305.0 L493.5 305.1 L495.8 305.2 L498.2 305.2 L500.5 305.3 L502.8 305.4 L505.1 305.5 L507.5 305.6 L509.8 305.6 L512.1 305.7 L514.4 305.8 L516.8 305.9 L519.1 305.9 L521.4 306.0 L523.7 306.1 L526.1 306.1 L528.4 306.2 L530.7 306.3 L533.0 306.3 L535.4 306.4 L537.7 306.5 L540.0 306.5 L540.0 310.0 Z" style="stroke:none;stroke-width:0;fill:var(--good);fill-opacity:0.35"/>
+<path d="M70.0 30.0 L72.3 51.3 L74.7 70.7 L77.0 88.6 L79.4 105.0 L81.8 120.0 L84.1 133.8 L86.5 146.5 L88.8 158.2 L91.2 168.9 L93.5 178.9 L95.8 188.0 L98.2 196.4 L100.5 204.2 L102.9 211.4 L105.2 218.1 L107.6 224.2 L109.9 229.9 L112.3 235.2 L114.7 240.1 L117.0 244.6 L119.3 248.8 L121.7 252.8 L124.1 256.4 L126.4 259.8 L128.8 262.9 L131.1 265.8 L133.4 268.6 L135.8 271.1 L138.1 273.4 L140.5 275.7 L142.8 277.7 L145.2 279.6 L147.6 281.4 L149.9 283.1 L152.2 284.7 L154.6 286.1 L156.9 287.5 L159.3 288.8 L161.7 290.0 L164.0 291.1 L166.4 292.2 L168.7 293.2 L171.1 294.1 L173.4 295.0 L175.8 295.8 L178.1 296.6 L180.4 297.3 L182.8 298.0 L185.2 298.6 L187.5 299.2 L189.9 299.8 L192.2 300.3 L194.6 300.8 L196.9 301.3 L199.2 301.7 L201.6 302.1 L204.0 302.5 L206.3 302.9 L208.7 303.3 L211.0 303.6 L213.3 303.9 L215.7 304.2 L218.1 304.5 L220.4 304.8 L222.8 305.0 L225.1 305.3 L227.5 305.5 L229.8 305.7 L232.2 305.9 L234.5 306.1 L236.8 306.3 L239.2 306.5 L241.6 306.6 L243.9 306.8 L246.2 306.9 L248.6 307.1 L250.9 307.2 L253.3 307.3 L255.7 307.4 L258.0 307.6 L260.4 307.7 L262.7 307.8 L265.0 307.9 L267.4 308.0 L269.8 308.0 L272.1 308.1 L274.4 308.2 L276.8 308.3 L279.1 308.4 L281.5 308.4 L283.9 308.5 L286.2 308.6 L288.5 308.6 L290.9 308.7 L293.2 308.7 L295.6 308.8 L297.9 308.8 L300.3 308.9 L302.6 308.9 L305.0 309.0 L307.4 309.0 L309.7 309.0 L312.1 309.1 L314.4 309.1 L316.8 309.2 L319.1 309.2 L321.5 309.2 L323.8 309.3 L326.2 309.3 L328.5 309.3 L330.8 309.3 L333.2 309.4 L335.6 309.4 L337.9 309.4 L340.3 309.4 L342.6 309.5 L344.9 309.5 L347.3 309.5 L349.6 309.5 L352.0 309.5 L354.4 309.5 L356.7 309.6 L359.1 309.6 L361.4 309.6 L363.8 309.6 L366.1 309.6 L368.4 309.6 L370.8 309.6 L373.1 309.7 L375.5 309.7 L377.9 309.7 L380.2 309.7 L382.6 309.7 L384.9 309.7 L387.2 309.7 L389.6 309.7 L391.9 309.7 L394.3 309.8 L396.7 309.8 L399.0 309.8 L401.3 309.8 L403.7 309.8 L406.1 309.8 L408.4 309.8 L410.8 309.8 L413.1 309.8 L415.4 309.8 L417.8 309.8 L420.1 309.8 L422.5 309.8 L424.9 309.8 L427.2 309.8 L429.6 309.9 L431.9 309.9 L434.2 309.9 L436.6 309.9 L438.9 309.9 L441.3 309.9 L443.7 309.9 L446.0 309.9 L448.3 309.9 L450.7 309.9 L453.1 309.9 L455.4 309.9 L457.8 309.9 L460.1 309.9 L462.4 309.9 L464.8 309.9 L467.1 309.9 L469.5 309.9 L471.9 309.9 L474.2 309.9 L476.6 309.9 L478.9 309.9 L481.2 309.9 L483.6 309.9 L485.9 309.9 L488.3 309.9 L490.6 309.9 L493.0 309.9 L495.4 309.9 L497.7 309.9 L500.1 309.9 L502.4 309.9 L504.7 309.9 L507.1 309.9 L509.4 309.9 L511.8 309.9 L514.2 310.0 L516.5 310.0 L518.8 310.0 L521.2 310.0 L523.5 310.0 L525.9 310.0 L528.2 310.0 L530.6 310.0 L533.0 310.0 L535.3 310.0 L537.6 310.0 L540.0 310.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M70.0 310.0 L72.3 304.1 L74.7 302.9 L77.0 301.7 L79.4 300.4 L81.8 299.2 L84.1 297.9 L86.5 296.6 L88.8 295.4 L91.2 294.2 L93.5 292.9 L95.8 291.7 L98.2 290.6 L100.5 289.4 L102.9 288.3 L105.2 287.2 L107.6 286.1 L109.9 285.1 L112.3 284.2 L114.7 283.2 L117.0 282.3 L119.3 281.5 L121.7 280.7 L124.1 279.9 L126.4 279.2 L128.8 278.5 L131.1 277.8 L133.4 277.2 L135.8 276.7 L138.1 276.2 L140.5 275.7 L142.8 275.3 L145.2 274.9 L147.6 274.5 L149.9 274.2 L152.2 273.9 L154.6 273.7 L156.9 273.5 L159.3 273.3 L161.7 273.2 L164.0 273.1 L166.4 273.0 L168.7 272.9 L171.1 272.9 L173.4 272.9 L175.8 272.9 L178.1 273.0 L180.4 273.1 L182.8 273.2 L185.2 273.3 L187.5 273.4 L189.9 273.6 L192.2 273.8 L194.6 274.0 L196.9 274.2 L199.2 274.4 L201.6 274.6 L204.0 274.9 L206.3 275.1 L208.7 275.4 L211.0 275.7 L213.3 276.0 L215.7 276.3 L218.1 276.6 L220.4 277.0 L222.8 277.3 L225.1 277.6 L227.5 278.0 L229.8 278.3 L232.2 278.7 L234.5 279.0 L236.8 279.4 L239.2 279.7 L241.6 280.1 L243.9 280.5 L246.2 280.8 L248.6 281.2 L250.9 281.6 L253.3 282.0 L255.7 282.3 L258.0 282.7 L260.4 283.1 L262.7 283.4 L265.0 283.8 L267.4 284.2 L269.8 284.6 L272.1 284.9 L274.4 285.3 L276.8 285.7 L279.1 286.0 L281.5 286.4 L283.9 286.7 L286.2 287.1 L288.5 287.4 L290.9 287.8 L293.2 288.1 L295.6 288.5 L297.9 288.8 L300.3 289.1 L302.6 289.5 L305.0 289.8 L307.4 290.1 L309.7 290.5 L312.1 290.8 L314.4 291.1 L316.8 291.4 L319.1 291.7 L321.5 292.0 L323.8 292.3 L326.2 292.6 L328.5 292.9 L330.8 293.2 L333.2 293.5 L335.6 293.7 L337.9 294.0 L340.3 294.3 L342.6 294.6 L344.9 294.8 L347.3 295.1 L349.6 295.3 L352.0 295.6 L354.4 295.8 L356.7 296.1 L359.1 296.3 L361.4 296.6 L363.8 296.8 L366.1 297.0 L368.4 297.3 L370.8 297.5 L373.1 297.7 L375.5 297.9 L377.9 298.1 L380.2 298.3 L382.6 298.5 L384.9 298.7 L387.2 298.9 L389.6 299.1 L391.9 299.3 L394.3 299.5 L396.7 299.7 L399.0 299.9 L401.3 300.1 L403.7 300.2 L406.1 300.4 L408.4 300.6 L410.8 300.7 L413.1 300.9 L415.4 301.1 L417.8 301.2 L420.1 301.4 L422.5 301.5 L424.9 301.7 L427.2 301.8 L429.6 302.0 L431.9 302.1 L434.2 302.3 L436.6 302.4 L438.9 302.5 L441.3 302.7 L443.7 302.8 L446.0 302.9 L448.3 303.1 L450.7 303.2 L453.1 303.3 L455.4 303.4 L457.8 303.5 L460.1 303.7 L462.4 303.8 L464.8 303.9 L467.1 304.0 L469.5 304.1 L471.9 304.2 L474.2 304.3 L476.6 304.4 L478.9 304.5 L481.2 304.6 L483.6 304.7 L485.9 304.8 L488.3 304.9 L490.6 305.0 L493.0 305.1 L495.4 305.1 L497.7 305.2 L500.1 305.3 L502.4 305.4 L504.7 305.5 L507.1 305.6 L509.4 305.6 L511.8 305.7 L514.2 305.8 L516.5 305.9 L518.8 305.9 L521.2 306.0 L523.5 306.1 L525.9 306.1 L528.2 306.2 L530.6 306.3 L533.0 306.3 L535.3 306.4 L537.6 306.5 L540.0 306.5" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<path d="M193.6 310.0 L193.6 44.0" class="ln" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:5 4"/>
+<text x="199.6" y="58.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">crítico 3,68</text>
+<text x="214.4" y="156.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">central (H₀ cierta)</text>
+<path d="M211.0 161.6 L95.2 192.4" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<text x="244.6" y="254.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">no central, λ = 8,16</text>
+<rect x="560.0" y="90.0" width="190.0" height="150.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="655.0" y="118.0" class="t t-s t-b" text-anchor="middle">r = 6 por harina</text>
+<text x="655.0" y="142.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">nivel: 0,05</text>
+<text x="655.0" y="164.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">potencia: 0,632</text>
+<text x="655.0" y="194.0" class="t t-s" text-anchor="middle">λ = r Στ² / σ²</text>
+<text x="655.0" y="214.0" class="t t-s" text-anchor="middle">= 6 · (2/3) / 0,49</text>
+</svg></div><figcaption><b>La F central y la no central.</b> Dos densidades sobre el eje F: la central <span class="math">F_{2,15}</span>, que baja desde el cero, y la no central con <span class="math">\lambda=8{,}16</span>, más baja y corrida a la derecha. La vertical en el crítico 3,68 corta 0,05 de la central (el nivel) y 0,632 de la no central, sombreada (la potencia).</figcaption></figure><figure class="fig fig-comparacion" id="03-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Potencia de la prueba F al 5 por ciento contra el número de panes por harina, de 2 a 15, cuando una harina es 1 centímetro más alta que las otras dos y sigma es 0,7: sube de 0,14 con dos panes a 0,98 con quince. Una línea horizontal en 0,8. Con seis panes, como en el experimento, la potencia es 0,63; la primera r que pasa de 0,8 es 9, con 0,845.">
+<path d="M80.0 300.0 L640.0 300.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="304.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M80.0 246.0 L640.0 246.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="250.0" class="t t-xs t-m" text-anchor="end">0,2</text>
+<path d="M80.0 192.0 L640.0 192.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="196.0" class="t t-xs t-m" text-anchor="end">0,4</text>
+<path d="M80.0 138.0 L640.0 138.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="142.0" class="t t-xs t-m" text-anchor="end">0,6</text>
+<path d="M80.0 84.0 L640.0 84.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="88.0" class="t t-xs t-m" text-anchor="end">0,8</text>
+<path d="M80.0 30.0 L640.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="34.0" class="t t-xs t-m" text-anchor="end">1,0</text>
+<path d="M117.3 300.0 L117.3 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="117.3" y="317.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M154.7 300.0 L154.7 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="154.7" y="317.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<path d="M192.0 300.0 L192.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="192.0" y="317.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M229.3 300.0 L229.3 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="229.3" y="317.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<path d="M266.7 300.0 L266.7 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="266.7" y="317.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M304.0 300.0 L304.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="304.0" y="317.0" class="t t-xs t-m" text-anchor="middle">7</text>
+<path d="M341.3 300.0 L341.3 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="341.3" y="317.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<path d="M378.7 300.0 L378.7 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="378.7" y="317.0" class="t t-xs t-m" text-anchor="middle">9</text>
+<path d="M416.0 300.0 L416.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="416.0" y="317.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M453.3 300.0 L453.3 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="453.3" y="317.0" class="t t-xs t-m" text-anchor="middle">11</text>
+<path d="M490.7 300.0 L490.7 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="490.7" y="317.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M528.0 300.0 L528.0 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="528.0" y="317.0" class="t t-xs t-m" text-anchor="middle">13</text>
+<path d="M565.3 300.0 L565.3 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="565.3" y="317.0" class="t t-xs t-m" text-anchor="middle">14</text>
+<path d="M602.7 300.0 L602.7 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="602.7" y="317.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<path d="M80.0 300.0 L640.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 300.0 L80.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="640.0" y="338.0" class="t t-s t-m" text-anchor="end">panes por harina (r)</text>
+<text x="80.0" y="20.0" class="t t-s t-m" text-anchor="start">potencia</text>
+<path d="M80.0 84.0 L640.0 84.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4"/>
+<text x="640.0" y="76.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--warm)">potencia 0,8</text>
+<path d="M117.3 261.8 L154.7 226.3 L192.0 190.5 L229.3 157.8 L266.7 129.4 L304.0 105.8 L341.3 86.8 L378.7 71.9 L416.0 60.5 L453.3 51.9 L490.7 45.6 L528.0 41.0 L565.3 37.7 L602.7 35.3" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<circle cx="117.3" cy="261.8" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="154.7" cy="226.3" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="192.0" cy="190.5" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="229.3" cy="157.8" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="266.7" cy="129.4" r="8" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="304.0" cy="105.8" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="341.3" cy="86.8" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="378.7" cy="71.9" r="8" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="416.0" cy="60.5" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="453.3" cy="51.9" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="490.7" cy="45.6" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="528.0" cy="41.0" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="565.3" cy="37.7" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="602.7" cy="35.3" r="5" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<text x="278.7" y="147.4" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">r = 6: 0,63</text>
+<text x="366.7" y="59.9" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">r = 9: 0,845</text>
+<text x="680.0" y="330.0" class="t t-xs" text-anchor="middle"></text>
+</svg></div><figcaption><b>La potencia contra el número de panes por harina.</b> La potencia de la F al 5 % cuando una harina es 1 cm más alta y <span class="math">\sigma=0{,}7</span>, para <span class="math">r</span> de 2 a 15: sube de 0,14 a 0,98. Con <span class="math">r=6</span>, el experimento hecho, vale 0,63; la primera <span class="math">r</span> que pasa la línea de 0,8 es 9.</figcaption></figure><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Potencia con la F no central: mueve el número de réplicas y las diferencias entre harinas y mira cómo la F no central se separa de la central y crece la potencia</h3></div><p class="hint">Mueve las réplicas por harina, la diferencia de la harina más alta y σ. La gráfica dibuja la F central y la no central con el crítico y sombrea la potencia; encima, el histograma de las F de experimentos simulados con semilla, por tandas, para que veas que la fórmula y la simulación coinciden. La lectura da λ, el crítico, la potencia exacta y la simulada. Busca la <span class="math">r</span> mínima con potencia 0,8 y compárala con la del ejemplo.</p><style>
+[id="03-lab-3"] canvas{max-width:680px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Panes por harina, r = <output id="e3c-r-o"></output><input id="e3c-r" type="range" min="2" max="20" step="1" value="6"></label>
+  <label class="ctl">La harina más alta supera a las otras dos por (cm) = <output id="e3c-d-o"></output><input id="e3c-d" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label class="ctl">σ (cm) = <output id="e3c-s-o"></output><input id="e3c-s" type="range" min="0.3" max="1.5" step="0.05" value="0.7"></label>
+  <label class="ctl">Experimentos simulados = <output id="e3c-b-o"></output><input id="e3c-b" type="range" min="1000" max="10000" step="1000" value="4000"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e3c-sem">Otra semilla</button>
+  <button type="button" id="e3c-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e3c-r6">El experimento: r = 6</button>
+  <button type="button" id="e3c-r9">Lo que pide la potencia: r = 9</button>
+</div>
+<canvas id="e3c-cv" role="img" aria-label="Densidad de la F central y de la F no central, con el valor crítico al 5 por ciento, la potencia sombreada bajo la no central y el histograma de las F de los experimentos simulados."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>F central (H₀ cierta)</span><span><i style="background:var(--good)"></i>F no central (fórmula)</span><span><i style="background:var(--c-tra)"></i>F simuladas</span><span><i style="background:var(--warm)"></i>valor crítico</span></div>
+<p class="hint">Cada experimento simulado hornea r panes de cada harina: la más alta con media 10 + 2d/3 y las otras dos con 10 − d/3, todos con ruido normal de desviación σ. La simulación corre por tandas: la lectura se actualiza mientras se llena el histograma.</p>
+<div class="readout texto" id="e3c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuántos panes hornear, con la fórmula y con una simulación</h3></div><p>Vas a pedirle a <code>statsmodels</code> el tamaño de muestra para la potencia 0,8 y a comprobarlo simulando experimentos. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>potencia_harinas.py</code> en esa carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""¿Cuántos panes por harina hacen falta? Potencia de la F con la F no central y con simulación.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python potencia_harinas.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py)</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">from scipy import stats</span>
+<span class="ln">from statsmodels.stats.power import FTestAnovaPower</span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln">d = cargar("dca")</span>
+<span class="ln">print(d.groupby("harina")["altura"].agg(["mean", "std"]).round(4))</span>
+<span class="ln"></span>
+<span class="ln"># El efecto que queremos detectar: una harina 1 cm más alta que las otras dos, sigma = 0,7 cm</span>
+<span class="ln">sigma, a = 0.7, 3</span>
+<span class="ln">tau = np.array([2, -1, -1]) / 3            # efectos que suman cero</span>
+<span class="ln">f = np.sqrt(np.mean(tau**2)) / sigma       # tamaño del efecto f de Cohen</span>
+<span class="ln">print(f"f = {f:.3f}")</span>
+<span class="ln"></span>
+<span class="ln">potencia = FTestAnovaPower()</span>
+<span class="ln">N = potencia.solve_power(effect_size=f, alpha=0.05, power=0.8, k_groups=a)</span>
+<span class="ln">r = int(np.ceil(N / a))</span>
+<span class="ln">print(f"FTestAnovaPower pide N = {N:.1f} panes: {r} por harina")</span>
+<span class="ln"></span>
+<span class="ln">def potencia_exacta(r):</span>
+<span class="ln">    gl1, gl2 = a - 1, a * r - a</span>
+<span class="ln">    lam = r * np.sum(tau**2) / sigma**2    # parámetro de no centralidad</span>
+<span class="ln">    critico = stats.f.ppf(0.95, gl1, gl2)</span>
+<span class="ln">    return stats.ncf.sf(critico, gl1, gl2, lam), lam</span>
+<span class="ln"></span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">def potencia_simulada(r, veces=5000):</span>
+<span class="ln">    rechazos = 0</span>
+<span class="ln">    for _ in range(veces):</span>
+<span class="ln">        grupos = [10 + t + rng.normal(0, sigma, r) for t in tau]</span>
+<span class="ln">        rechazos += stats.f_oneway(*grupos).pvalue &lt; 0.05</span>
+<span class="ln">    return rechazos / veces</span>
+<span class="ln"></span>
+<span class="ln">for rr in (6, r):</span>
+<span class="ln">    exacta, lam = potencia_exacta(rr)</span>
+<span class="ln">    print(f"r = {rr}: lambda = {lam:.2f}, potencia exacta = {exacta:.3f}, simulada = {potencia_simulada(rr):.3f}")</span>
+<span class="ln"></span>
+<span class="ln">rs = np.arange(2, 16)</span>
+<span class="ln">plt.plot(rs, [potencia_exacta(x)[0] for x in rs], "o-", label="F no central")</span>
+<span class="ln">plt.axhline(0.8, ls="--", color="k", label="potencia 0,8")</span>
+<span class="ln">plt.xlabel("panes por harina (r)")</span>
+<span class="ln">plt.ylabel("potencia")</span>
+<span class="ln">plt.title("Una harina 1 cm más alta, sigma = 0,7 cm")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.savefig("potencia_harinas.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 51 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python potencia_harinas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> primero salen las medias y desviaciones de las tres harinas (fuerza <span class="math">11{,}0833</span>, integral <span class="math">9{,}4017</span>, panadera <span class="math">9{,}9433</span>). Después, <span class="math">f=0{,}673</span> y «<code>N = 24.5</code> panes: 9 por harina». Con <span class="math">r=6</span>, <span class="math">\lambda=8{,}16</span>, potencia exacta <span class="math">0{,}632</span> y simulada <span class="math">0{,}622</span>; con <span class="math">r=9</span>, <span class="math">\lambda=12{,}24</span>, exacta <span class="math">0{,}845</span> y simulada <span class="math">0{,}849</span>. La simulación coincide con la F no central hasta el azar de 5000 experimentos (un error estándar de unos <span class="math">0{,}006</span>). La gráfica <code>potencia_harinas.png</code> es la curva de la figura de esta sección.</p></div></section>
+<section><h2>La prueba de aleatorización como respaldo de la F</h2><div class="prose"><p>La F supone errores normales con la misma varianza. Con las harinas, la desviación estándar de la integral (<span class="math">0{,}83</span>) triplica la de la panadera (<span class="math">0{,}28</span>), y la prueba de Levene da <span class="math">p=0{,}036</span>: hay motivo para dudar. Fisher tenía una respuesta que no necesita ningún supuesto sobre los errores, solo el sorteo que se hizo.</p></div><div class="enunciado enunciado-definicion" id="dde03-perm"><p class="enunciado-t"><b>Definición 3.16</b> <span class="nombre">(prueba de aleatorización)</span></p><p>Bajo la <b>hipótesis nula aguda</b> (<i>sharp null hypothesis</i>) de que la harina no cambia la altura de <b>ningún</b> pan, cada pan habría medido lo mismo con cualquier harina, y las 18 alturas están fijas; lo único aleatorio es qué harina le tocó a cada pan. La <b>distribución de aleatorización</b> (<i>randomization distribution</i>) de un estadístico <span class="math">T</span> es la de sus valores sobre todas las asignaciones posibles del diseño, cada una con la misma probabilidad, y el valor p de la <b>prueba de aleatorización</b> (<i>randomization test</i>) es la proporción de asignaciones con <span class="math">T</span> mayor o igual que el observado.</p></div><div class="enunciado enunciado-proposicion" id="dde03-valida"><p class="enunciado-t"><b>Proposición 3.17</b> <span class="nombre">(la prueba de aleatorización es exacta)</span></p><p>Bajo la hipótesis nula aguda, si la asignación se sorteó con probabilidad uniforme entre las <span class="math">M</span> posibles, el valor p de la prueba de aleatorización cumple <span class="math">P(p\le\alpha)\le\alpha</span> para todo <span class="math">\alpha\in(0,1)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde03-valida">Proposición 3.17</a></summary><p>Las alturas están fijas, así que <span class="math">T</span> es una función <span class="math">T(g)</span> de la asignación <span class="math">g</span> y el valor p es <span class="math">p(g)=\#\{h:T(h)\ge T(g)\}/M</span>. Sea <span class="math">A=\{g:p(g)\le\alpha\}</span>. Si <span class="math">A</span> es vacío, no hay nada que probar. Si no, sea <span class="math">g^*\in A</span> con el menor valor de <span class="math">T</span> dentro de <span class="math">A</span>. Todo <span class="math">g\in A</span> cumple <span class="math">T(g)\ge T(g^*)</span>, así que <span class="math">A\subseteq\{h:T(h)\ge T(g^*)\}</span>, un conjunto con <span class="math">p(g^*)M\le\alpha M</span> elementos. Como la asignación observada es uniforme entre las <span class="math">M</span>, <span class="math">P(p\le\alpha)=|A|/M\le\alpha</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con 17 millones de asignaciones no se recorren todas: se toma una muestra de permutaciones al azar. Con 10 000 permutaciones de las alturas (semilla 2026), solo 2 dan una F de 12,73 o más: <span class="math">p=0{,}0002</span>, del mismo orden que el <span class="math">0{,}0006</span> de la F teórica. Si se quiere que la versión por muestreo también sea exacta, se usa <span class="math">(1+k)/(B+1)</span> con <span class="math">k</span> excesos en <span class="math">B</span> permutaciones: <span class="math">3/10\,001=0{,}0003</span>. La prueba de Welch, que no supone varianzas iguales, da <span class="math">F=12{,}81</span> con 2 y 8,6 grados de libertad y <span class="math">p=0{,}0027</span>. Las tres coinciden en lo que importa.</p><p>¿Por qué se parecen tanto la distribución de aleatorización y la F teórica? Pitman (1938) mostró que los primeros momentos de la F por permutaciones coinciden aproximadamente con los de la <span class="math">F_{a-1,N-a}</span> (Welch, en 1937, lo había hecho para bloques y cuadrados latinos), de modo que la F normal es una buena aproximación de la prueba exacta de aleatorización aunque los errores no sean normales; aquí solo se enuncia. Ese es el argumento de Fisher para usar la F en experimentos aleatorizados: el sorteo justifica la prueba, y la normalidad solo da una manera cómoda de calcularla. Las pruebas de permutación en general, con sus variantes por rangos, son tema de <a href="https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html" target="_blank" rel="noopener">Inferencia</a>.</p></div><figure class="fig fig-comparacion" id="03-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Histograma de las 10 000 F que salen de reasignar al azar las 18 alturas a las tres harinas (semilla 2026), entre 0 y 14, con la densidad de la F con 2 y 15 grados de libertad encima: casi coinciden. Una vertical en la F observada, 12,73: solo 2 de las 10 000 reasignaciones la igualan o superan, así que el valor p por permutaciones es 0,0002, contra 0,0006 de la F teórica.">
+<path d="M70.0 310.0 L540.0 310.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="314.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M70.0 254.0 L540.0 254.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="258.0" class="t t-xs t-m" text-anchor="end">0,2</text>
+<path d="M70.0 198.0 L540.0 198.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="202.0" class="t t-xs t-m" text-anchor="end">0,4</text>
+<path d="M70.0 142.0 L540.0 142.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="146.0" class="t t-xs t-m" text-anchor="end">0,6</text>
+<path d="M70.0 86.0 L540.0 86.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="90.0" class="t t-xs t-m" text-anchor="end">0,8</text>
+<path d="M70.0 30.0 L540.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="63.0" y="34.0" class="t t-xs t-m" text-anchor="end">1,0</text>
+<path d="M70.0 310.0 L70.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="70.0" y="327.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M137.1 310.0 L137.1 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="137.1" y="327.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M204.3 310.0 L204.3 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="204.3" y="327.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M271.4 310.0 L271.4 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="271.4" y="327.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M338.6 310.0 L338.6 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="338.6" y="327.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<path d="M405.7 310.0 L405.7 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="405.7" y="327.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M472.9 310.0 L472.9 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="472.9" y="327.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M540.0 310.0 L540.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="540.0" y="327.0" class="t t-xs t-m" text-anchor="middle">14</text>
+<path d="M70.0 310.0 L540.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 310.0 L70.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="540.0" y="348.0" class="t t-s t-m" text-anchor="end">F</text>
+<text x="70.0" y="20.0" class="t t-s t-m" text-anchor="start">densidad</text>
+<rect x="70.5" y="94.7" width="15.8" height="215.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="87.3" y="180.6" width="15.8" height="129.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="104.1" y="236.8" width="15.8" height="73.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="120.9" y="262.6" width="15.8" height="47.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="137.6" y="279.4" width="15.8" height="30.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="154.4" y="290.7" width="15.8" height="19.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="171.2" y="296.8" width="15.8" height="13.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="188.0" y="300.6" width="15.8" height="9.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="204.8" y="304.0" width="15.8" height="6.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="221.6" y="306.0" width="15.8" height="4.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="238.4" y="307.5" width="15.8" height="2.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="255.1" y="307.7" width="15.8" height="2.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="271.9" y="308.3" width="15.8" height="1.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="288.7" y="308.5" width="15.8" height="1.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="305.5" y="308.8" width="15.8" height="1.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="322.3" y="309.1" width="15.8" height="0.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="339.1" y="309.4" width="15.8" height="0.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="355.9" y="309.7" width="15.8" height="0.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="372.6" y="309.8" width="15.8" height="0.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="389.4" y="309.8" width="15.8" height="0.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="406.2" y="309.9" width="15.8" height="0.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="423.0" y="309.9" width="15.8" height="0.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="439.8" y="309.8" width="15.8" height="0.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="456.6" y="309.9" width="15.8" height="0.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="473.4" y="309.9" width="15.8" height="0.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="490.1" y="309.9" width="15.8" height="0.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<path d="M70.0 30.0 L72.3 51.3 L74.7 70.7 L77.0 88.6 L79.4 105.0 L81.8 120.0 L84.1 133.8 L86.5 146.5 L88.8 158.2 L91.2 168.9 L93.5 178.9 L95.8 188.0 L98.2 196.4 L100.5 204.2 L102.9 211.4 L105.2 218.1 L107.6 224.2 L109.9 229.9 L112.3 235.2 L114.7 240.1 L117.0 244.6 L119.3 248.8 L121.7 252.8 L124.1 256.4 L126.4 259.8 L128.8 262.9 L131.1 265.8 L133.4 268.6 L135.8 271.1 L138.1 273.4 L140.5 275.7 L142.8 277.7 L145.2 279.6 L147.6 281.4 L149.9 283.1 L152.2 284.7 L154.6 286.1 L156.9 287.5 L159.3 288.8 L161.7 290.0 L164.0 291.1 L166.4 292.2 L168.7 293.2 L171.1 294.1 L173.4 295.0 L175.8 295.8 L178.1 296.6 L180.4 297.3 L182.8 298.0 L185.2 298.6 L187.5 299.2 L189.9 299.8 L192.2 300.3 L194.6 300.8 L196.9 301.3 L199.2 301.7 L201.6 302.1 L204.0 302.5 L206.3 302.9 L208.7 303.3 L211.0 303.6 L213.3 303.9 L215.7 304.2 L218.1 304.5 L220.4 304.8 L222.8 305.0 L225.1 305.3 L227.5 305.5 L229.8 305.7 L232.2 305.9 L234.5 306.1 L236.8 306.3 L239.2 306.5 L241.6 306.6 L243.9 306.8 L246.2 306.9 L248.6 307.1 L250.9 307.2 L253.3 307.3 L255.7 307.4 L258.0 307.6 L260.4 307.7 L262.7 307.8 L265.0 307.9 L267.4 308.0 L269.8 308.0 L272.1 308.1 L274.4 308.2 L276.8 308.3 L279.1 308.4 L281.5 308.4 L283.9 308.5 L286.2 308.6 L288.5 308.6 L290.9 308.7 L293.2 308.7 L295.6 308.8 L297.9 308.8 L300.3 308.9 L302.6 308.9 L305.0 309.0 L307.4 309.0 L309.7 309.0 L312.1 309.1 L314.4 309.1 L316.8 309.2 L319.1 309.2 L321.5 309.2 L323.8 309.3 L326.2 309.3 L328.5 309.3 L330.8 309.3 L333.2 309.4 L335.6 309.4 L337.9 309.4 L340.3 309.4 L342.6 309.5 L344.9 309.5 L347.3 309.5 L349.6 309.5 L352.0 309.5 L354.4 309.5 L356.7 309.6 L359.1 309.6 L361.4 309.6 L363.8 309.6 L366.1 309.6 L368.4 309.6 L370.8 309.6 L373.1 309.7 L375.5 309.7 L377.9 309.7 L380.2 309.7 L382.6 309.7 L384.9 309.7 L387.2 309.7 L389.6 309.7 L391.9 309.7 L394.3 309.8 L396.7 309.8 L399.0 309.8 L401.3 309.8 L403.7 309.8 L406.1 309.8 L408.4 309.8 L410.8 309.8 L413.1 309.8 L415.4 309.8 L417.8 309.8 L420.1 309.8 L422.5 309.8 L424.9 309.8 L427.2 309.8 L429.6 309.9 L431.9 309.9 L434.2 309.9 L436.6 309.9 L438.9 309.9 L441.3 309.9 L443.7 309.9 L446.0 309.9 L448.3 309.9 L450.7 309.9 L453.1 309.9 L455.4 309.9 L457.8 309.9 L460.1 309.9 L462.4 309.9 L464.8 309.9 L467.1 309.9 L469.5 309.9 L471.9 309.9 L474.2 309.9 L476.6 309.9 L478.9 309.9 L481.2 309.9 L483.6 309.9 L485.9 309.9 L488.3 309.9 L490.6 309.9 L493.0 309.9 L495.4 309.9 L497.7 309.9 L500.1 309.9 L502.4 309.9 L504.7 309.9 L507.1 309.9 L509.4 309.9 L511.8 309.9 L514.2 310.0 L516.5 310.0 L518.8 310.0 L521.2 310.0 L523.5 310.0 L525.9 310.0 L528.2 310.0 L530.6 310.0 L533.0 310.0 L535.3 310.0 L537.6 310.0 L540.0 310.0" style="stroke:var(--ink);stroke-width:2.2;fill:none"/>
+<path d="M497.3 310.0 L497.3 114.0" class="ln" style="stroke:var(--warm);stroke-width:2.2;fill:none"/>
+<text x="491.3" y="125.2" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">F observada 12,73</text>
+<rect x="575.0" y="80.0" width="175.0" height="176.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="662.0" y="106.0" class="t t-s t-b" text-anchor="middle">10 000 reasignaciones</text>
+<text x="662.0" y="130.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">2 con F ≥ 12,73</text>
+<text x="662.0" y="154.0" class="t t-s" text-anchor="middle">p por permutación</text>
+<text x="662.0" y="174.0" class="t t-s t-b" text-anchor="middle">= 0,0002</text>
+<text x="662.0" y="202.0" class="t t-s" text-anchor="middle">p de la F con 2 y 15 gl</text>
+<text x="662.0" y="222.0" class="t t-s t-b" text-anchor="middle">= 0,0006</text>
+<text x="662.0" y="246.0" class="t t-xs t-m" text-anchor="middle">barras: permutación</text>
+</svg></div><figcaption><b>La F por permutaciones contra la F teórica.</b> El histograma de las 10 000 F que salen de reasignar al azar las 18 alturas a las tres harinas, con la densidad <span class="math">F_{2,15}</span> encima: casi coinciden. Una vertical en la F observada, 12,73, muy a la derecha: solo 2 de las 10 000 reasignaciones la alcanzan.</figcaption></figure><div class="lab" id="03-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La prueba de aleatorización: reasigna los panes a las harinas mil veces con semilla fija y mira cómo la distribución de la F por permutaciones se parece a la F teórica</h3></div><p class="hint">Las 18 alturas son las del experimento. Elige cuántas reasignaciones hacer (de 1000 a 10 000) y pulsa «Reasignar»: el laboratorio baraja las harinas con la semilla, por tandas, y llena el histograma de las F sobre la densidad <span class="math">F_{2,15}</span>. La lectura da cuántas F igualan o superan la observada, el valor p por permutaciones, el de la F teórica y una reasignación de ejemplo. Con «Una reasignación» ves una sola barajada con su tabla y su F.</p><style>
+[id="03-lab-4"] canvas{max-width:680px;margin:0 auto;display:block}
+[id="03-lab-4"] .e3d-fila{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0}
+[id="03-lab-4"] .e3d-fila span{display:inline-block;min-width:3.1em;padding:1px 4px;border-radius:4px;text-align:center;font-size:.78rem;border:1px solid var(--line)}
+</style>
+<div class="ctls">
+  <label class="ctl">Reasignaciones = <output id="e3d-b-o"></output><input id="e3d-b" type="range" min="1000" max="10000" step="1000" value="1000"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e3d-go">Reasignar</button>
+  <button type="button" id="e3d-una">Una reasignación</button>
+  <button type="button" id="e3d-sem">Otra semilla</button>
+  <button type="button" id="e3d-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="e3d-cv" role="img" aria-label="Histograma de las F obtenidas al reasignar al azar las 18 alturas a las tres harinas, con la densidad de la F con 2 y 15 grados de libertad encima y una línea vertical en la F observada, 12,73."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>F de las reasignaciones</span><span><i style="background:var(--ink)"></i>densidad F con 2 y 15 gl</span><span><i style="background:var(--warm)"></i>F observada</span></div>
+<p class="hint">Bajo la hipótesis nula aguda, cada pan habría medido lo mismo con cualquier harina: se barajan las 18 etiquetas (seis de cada harina) sobre las alturas fijas y se recalcula la F. El eje se corta en 14; las F más grandes cuentan igual en la lectura.</p>
+<div class="readout texto" id="e3d-out" aria-live="polite"></div></div><div class="prose"><p>Antes de decidir, conviene mirar los residuos <span class="math">y_{ij}-\bar y_{i\cdot}</span>: un gráfico normal, los residuos contra el orden de horneado (si suben con el turno, el horno se fue calentando y la aleatorización lo convirtió en error) y la dispersión por grupo. Esas herramientas son las de <a href="https://aaramirez.github.io/mate-modelos-lineales/07-diagnostico.html" target="_blank" rel="noopener">Modelos lineales</a>; con las harinas, la prueba de Shapiro-Wilk sobre los residuos da <span class="math">p=0{,}996</span>.</p></div></section>
+<section><h2>Ventajas y desventajas</h2><div class="prose"><p><b>Ventajas.</b> Es el diseño más <b>simple</b> de planear, de aleatorizar y de analizar. Es <b>flexible</b>: admite cualquier número de tratamientos y de réplicas, y los grupos de distinto tamaño no complican el análisis. Deja <b>el máximo de grados de libertad para el error</b>, <span class="math">N-a</span>, porque no gasta ninguno en bloques. Si una unidad se pierde (un pan que se cae), el análisis sigue igual con <span class="math">n_i</span> distintos. Y su análisis está respaldado por el propio sorteo, con la prueba de aleatorización.</p><p><b>Desventajas.</b> Toda la heterogeneidad de las unidades va al error. Si los panes se hornean en cuatro hornos que no calientan igual, la diferencia entre hornos infla el CME, la F se achica y una diferencia real de harinas puede no verse: el <a href="04-bloques-completos-al-azar.html">cap. 4</a> muestra que, con los datos de los hornos, la misma comparación pasa de <span class="math">p=0{,}25</span> a <span class="math">p=0{,}0015</span> al bloquear. Por eso el diseño completamente aleatorizado es la elección cuando las unidades son homogéneas o cuando no hay manera de agruparlas, y conviene cambiarlo cuando se conoce una fuente de variación que se puede controlar.</p></div><div class="ml"><b>En la práctica</b><p><b>El diseño completamente aleatorizado en el software y en la industria.</b> En Python, <code>statsmodels.formula.api.ols("altura ~ C(harina)")</code> con <code>anova_lm</code> da la tabla, <code>pairwise_tukeyhsd</code> las comparaciones y <code>FTestAnovaPower</code> el tamaño de muestra; en R, <code>aov(altura ~ harina)</code>, <code>TukeyHSD</code> y <code>power.anova.test</code>. Las plataformas de experimentación en línea de los productos digitales grandes corren miles de pruebas A/B al año con este diseño, y los artículos públicos de Kohavi y colegas sobre experimentación en línea insisten en lo mismo que este capítulo: calcular la potencia antes y no detener la prueba cuando el valor p se ve bonito. Los ensayos clínicos aleatorizados declaran su tamaño de muestra y su análisis antes de empezar en registros públicos como ClinicalTrials.gov. En el ajuste de hiperparámetros de modelos de aprendizaje automático, comparar varias configuraciones con varias semillas cada una es un diseño de un factor, y la F o su versión por permutaciones dice si las diferencias superan el ruido de la semilla.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde03-ejr-1"><p class="enunciado-t"><b>Ejercicio 3.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas asignaciones distintas tiene un diseño completamente aleatorizado de 4 dosis de levadura con 5 panes cada una? ¿Y uno de 2 tratamientos con 10 unidades cada uno?</p></div><details class="pista"><summary>Pista</summary><p>Es el coeficiente multinomial <span class="math">N!/(n_1!\cdots n_a!)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">20!/(5!)^4=11\,732\,745\,024</span> para la levadura y <span class="math">20!/(10!)^2=184\,756</span> para el segundo.</p></details><div class="ejercicio" id="dde03-ejr-2"><p class="enunciado-t"><b>Ejercicio 3.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con las sumas de cuadrados de la levadura (SC levadura <span class="math">15{,}2997</span> con 3 gl y SCE <span class="math">2{,}3448</span> con 16 gl), arma la tabla del análisis de la varianza y comprueba que <span class="math">F=34{,}80</span>.</p></div><details class="pista"><summary>Pista</summary><p>Divide cada SC entre sus grados de libertad.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\text{CM}=15{,}2997/3=5{,}0999</span> y <span class="math">\text{CME}=2{,}3448/16=0{,}14655</span>; <span class="math">F=5{,}0999/0{,}14655=34{,}80</span>, con 3 y 16 gl y <span class="math">p=3\cdot10^{-7}</span>. SCT <span class="math">=17{,}6445</span> con 19 gl.</p></details><div class="ejercicio" id="dde03-ejr-3"><p class="enunciado-t"><b>Ejercicio 3.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con las medias de las harinas, calcula la suma de cuadrados del contraste «fuerza contra el promedio de las otras dos», <span class="math">c=(-1,2,-1)</span> en el orden panadera, fuerza, integral, y la del contraste ortogonal a él, <span class="math">(1,0,-1)</span>. Comprueba que suman la SC de la harina.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\text{SC}_L=r\hat L^2/\sum c_i^2</span> con <span class="math">r=6</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\hat L_1=2(11{,}0833)-9{,}9433-9{,}4017=2{,}8217</span> y <span class="math">\text{SC}=6\cdot2{,}8217^2/6=7{,}9617</span>. <span class="math">\hat L_2=9{,}9433-9{,}4017=0{,}5417</span> y <span class="math">\text{SC}=6\cdot0{,}5417^2/2=0{,}8802</span>. La suma es <span class="math">8{,}842</span>, la SC de la harina, como dice <a class="ref" href="#dde03-partcontr">Proposición 3.11</a>.</p></details><div class="ejercicio" id="dde03-ejr-4"><p class="enunciado-t"><b>Ejercicio 3.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en el caso balanceado <span class="math">\text{SC}_{\text{trat}}=\sum_i y_{i\cdot}^2/r-y_{\cdot\cdot}^2/N</span>, con <span class="math">y_{i\cdot}</span> y <span class="math">y_{\cdot\cdot}</span> los totales, y úsala con los totales de las harinas (<span class="math">59{,}66</span>; <span class="math">66{,}50</span>; <span class="math">56{,}41</span>).</p></div><details class="pista"><summary>Pista</summary><p>Desarrolla <span class="math">r\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2</span> y usa <span class="math">\bar y_{i\cdot}=y_{i\cdot}/r</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">r\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2=r\sum_i\bar y_{i\cdot}^2-ar\bar y_{\cdot\cdot}^2=\sum_iy_{i\cdot}^2/r-y_{\cdot\cdot}^2/N</span>. Con los datos: <span class="math">(59{,}66^2+66{,}50^2+56{,}41^2)/6-182{,}57^2/18=1860{,}6089-1851{,}7669=8{,}842</span>.</p></details><div class="ejercicio" id="dde03-ejr-5"><p class="enunciado-t"><b>Ejercicio 3.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>La panadería quiere detectar una diferencia de 0,8 cm entre la de fuerza y las otras dos (las otras dos iguales) con <span class="math">\sigma=0{,}6</span>. Calcula <span class="math">\lambda</span> en función de <span class="math">r</span> y la potencia con <span class="math">r=6</span> usando una tabla o un programa.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\tau=(\tfrac23,-\tfrac13,-\tfrac13)\cdot0{,}8</span> y <span class="math">\lambda=r\sum\tau_i^2/\sigma^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum\tau_i^2=\tfrac23\cdot0{,}64=0{,}4267</span> y <span class="math">\lambda=r\cdot0{,}4267/0{,}36=1{,}185\,r</span>. Con <span class="math">r=6</span>, <span class="math">\lambda=7{,}11</span> y, con <code>stats.ncf.sf(3.682, 2, 15, 7.11)</code>, la potencia es <span class="math">0{,}57</span>.</p></details><div class="ejercicio" id="dde03-ejr-6"><p class="enunciado-t"><b>Ejercicio 3.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en el modelo de un factor con errores independientes de varianza <span class="math">\sigma^2</span>, la diferencia de dos medias de grupo tiene varianza <span class="math">\sigma^2(1/n_i+1/n_k)</span>, y que, con <span class="math">N</span> fijo y dos tratamientos, esa varianza es mínima cuando <span class="math">n_1=n_2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Las medias de grupos distintos son independientes. Para el mínimo, minimiza <span class="math">1/n+1/(N-n)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\sigma^2/n_i+\sigma^2/n_k</span> porque los grupos no comparten unidades. Con <span class="math">g(n)=1/n+1/(N-n)</span>, <span class="math">g'(n)=-1/n^2+1/(N-n)^2=0</span> si <span class="math">n=N/2</span>, y <span class="math">g''&gt;0</span>: el mínimo es <span class="math">4/N</span>, en el diseño balanceado.</p></details><div class="ejercicio" id="dde03-ejr-7"><p class="enunciado-t"><b>Ejercicio 3.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en el caso balanceado con <span class="math">a=2</span> la F de <a class="ref" href="#eq:dde03-F">(3.4)</a> es el cuadrado de la <span class="math">t</span> de dos muestras con varianza combinada.</p></div><details class="pista"><summary>Pista</summary><p>Con dos grupos, <span class="math">\bar y_{1\cdot}-\bar y_{\cdot\cdot}=(\bar y_{1\cdot}-\bar y_{2\cdot})/2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\text{SC}_{\text{trat}}=r[(\bar y_1-\bar y_2)^2/4+(\bar y_1-\bar y_2)^2/4]=r(\bar y_1-\bar y_2)^2/2</span> con 1 gl, y <span class="math">\text{CME}=s_p^2</span>, la varianza combinada. Entonces <span class="math">F=r(\bar y_1-\bar y_2)^2/(2s_p^2)=\bigl[(\bar y_1-\bar y_2)/(s_p\sqrt{2/r})\bigr]^2=t^2</span>.</p></details><div class="ejercicio" id="dde03-ejr-8"><p class="enunciado-t"><b>Ejercicio 3.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Comprueba que los vectores <span class="math">(-3,-1,1,3)</span>, <span class="math">(1,-1,-1,1)</span> y <span class="math">(-1,3,-3,1)</span> son ortogonales dos a dos y que cada uno es ortogonal a <span class="math">(1,1,1,1)</span>. Luego halla los coeficientes del contraste cuadrático para tres niveles igualmente espaciados.</p></div><details class="pista"><summary>Pista</summary><p>Para tres niveles, busca <span class="math">c=(c_1,c_2,c_3)</span> simétrico, que sume cero y sea perpendicular a <span class="math">(-1,0,1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los productos punto son <span class="math">-3+1-1+3=0</span>, <span class="math">3-3-3+3=0</span> y <span class="math">-1-3+3+1=0</span>, y cada vector suma cero. Para tres niveles, el lineal es <span class="math">(-1,0,1)</span> y el cuadrático debe ser simétrico, <span class="math">(c,d,c)</span>, con <span class="math">2c+d=0</span>: <span class="math">(1,-2,1)</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ayúdame a planear un experimento de un factor</h3></div><div class="code-copia"><pre><code>Quiero comparar varios tratamientos con un diseño completamente aleatorizado. Te voy a contar qué comparo, qué mido y cuánta variación espero. Pregúntame lo que falte para calcular el tamaño de muestra con la F no central (la diferencia mínima que me importa, σ, el nivel y la potencia), haz la cuenta conmigo paso a paso y dime cómo sortear la asignación con una semilla. Si mis unidades no son homogéneas, adviérteme.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de la esperanza del cuadrado medio</h3></div><div class="code-copia"><pre><code>Te voy a pasar mi demostración de que E(CM de tratamientos) = σ² + Σ nᵢτᵢ²/(a − 1) en el modelo de un factor. Revisa dónde uso la restricción Σ nᵢτᵢ = 0, la independencia de los errores y la esperanza de ε̄ᵢ² y de ε̄..². Señala el primer paso flojo sin darme la demostración completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>En el diseño completamente aleatorizado, cada tratamiento se sortea entre unidades que se suponen iguales, y el sorteo es lo que permite atribuir las diferencias al tratamiento. El modelo de un factor parte la variación total en lo que hay entre los tratamientos y lo que hay dentro de ellos; el cuadrado medio del error estima <span class="math">\sigma^2</span> siempre y el de los tratamientos solo cuando estos no importan, así que su cociente, la F, ronda 1 bajo la hipótesis nula y crece con la señal. Con normalidad la F es exacta, y la F no central dice cuántas réplicas hacen falta; sin normalidad, la prueba de aleatorización da la respuesta con el sorteo solo. Si el factor es cuantitativo, los polinomios ortogonales dicen qué forma tiene la curva. <b>Si las unidades son homogéneas, basta aleatorizar y replicar: la F compara la variación entre tratamientos con la de dentro.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué condición deben cumplir las unidades para que convenga un diseño completamente aleatorizado?</summary><p>Ser homogéneas: que ninguna fuente de variación conocida las separe en grupos.</p></details><details><summary>¿Por qué no se pueden estimar <span class="math">\mu</span> y cada <span class="math">\tau_i</span> por separado?</summary><p>Porque las indicadoras suman la columna de unos y la matriz de diseño tiene rango <span class="math">a</span>, no <span class="math">a+1</span>; solo las medias <span class="math">\mu+\tau_i</span> y los contrastes son estimables.</p></details><details><summary>¿Qué estima el CME y qué estima el cuadrado medio de tratamientos?</summary><p>El CME estima <span class="math">\sigma^2</span>; el de tratamientos estima <span class="math">\sigma^2+\sum n_i\tau_i^2/(a-1)</span>.</p></details><details><summary>¿Cuántos grados de libertad tiene cada contraste de los polinomios ortogonales y cuánto suman sus sumas de cuadrados?</summary><p>Uno cada uno; las <span class="math">a-1</span> sumas suman la suma de cuadrados de tratamientos.</p></details><details><summary>¿Qué pasa con <span class="math">\lambda</span> si se duplica el número de réplicas?</summary><p>Se duplica, porque <span class="math">\lambda=r\sum\tau_i^2/\sigma^2</span>.</p></details><details><summary>¿Qué supone la prueba de aleatorización?</summary><p>Solo que la asignación se sorteó y la hipótesis nula aguda: no supone normalidad ni varianzas iguales.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la prueba de Levene y en qué se diferencia de la de Bartlett para comparar varianzas entre grupos?<small>Pista: busca «Levene test vs Bartlett test robustness».</small></li><li>¿Cómo funciona el ANOVA de Welch y por qué tiene grados de libertad del error no enteros?<small>Pista: busca «Welch one-way ANOVA degrees of freedom».</small></li><li>¿Qué es la prueba de Kruskal-Wallis y cuándo se prefiere a la F?<small>Pista: busca «Kruskal-Wallis test assumptions».</small></li><li>¿Qué es CUPED (<i>controlled-experiment using pre-experiment data</i>) y cómo reduce la varianza de una prueba A/B usando datos de antes del experimento?<small>Pista: busca «CUPED variance reduction Deng Kohavi».</small></li><li>¿Qué problema tiene mirar el valor p de una prueba A/B todos los días y detenerla cuando sale significativo?<small>Pista: busca «peeking problem sequential testing A/B».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Completely_randomized_design" target="_blank" rel="noopener">Completely randomized design <small>el diseño, su aleatorización y su análisis, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/One-way_analysis_of_variance" target="_blank" rel="noopener">One-way analysis of variance <small>el modelo de un factor y la tabla, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm" target="_blank" rel="noopener">Completely randomized designs (NIST, el instituto de normas de Estados Unidos) <small>el manual de estadística de ingeniería del NIST, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Noncentral_F-distribution" target="_blank" rel="noopener">Noncentral F-distribution <small>la distribución de la F bajo la alternativa, en inglés</small></a><a class="vid" href="https://www.statsmodels.org/stable/generated/statsmodels.stats.power.FTestAnovaPower.html" target="_blank" rel="noopener">FTestAnovaPower en statsmodels <small>potencia y tamaño de muestra del análisis de la varianza, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Permutation_test" target="_blank" rel="noopener">Permutation test <small>las pruebas de permutación y de aleatorización, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  // Experimento dca de panaderia.py (semilla 2026), en el orden de los panes: 0 panadera, 1 fuerza, 2 integral
+  const DCA_H=[0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2];
+  const DCA_Y=[10.36,9.96,9.94,10.11,9.57,9.72,11.58,11.11,10.24,10.87,11.66,11.04,9.10,9.65,10.48,8.70,10.14,8.34];
+  const NOM=['panadera','fuerza','integral'],COL=['--accent','--good','--warm'];
+  const crit=fcrit(2,15,0.05);
+  let semilla=2026,real=false,Z=[],Y=[],R=null;
+  function ruidos(){const r=mulberry32(semilla);Z=[];for(let i=0;i<18;i++)Z.push(normal(r));}
+  function datos(){
+    if(real){Y=DCA_Y.slice();return;}
+    const dd=+$('#e3a-d').value,s=+$('#e3a-s').value,mu=[10,10+dd,10-dd/2];
+    Y=DCA_H.map((h,i)=>mu[h]+s*Z[i]);
+  }
+  const dib=canvasWidget($('#e3a-cv'),w=>w<520?0.75:0.5,(ctx,w,h)=>{if(!R)return;
+    let lo=Math.min(...Y),hi=Math.max(...Y);lo=Math.floor(Math.min(lo,8));hi=Math.ceil(Math.max(hi,12));
+    const F0=frame(ctx,w,h,{x0:100,x1:103,y0:lo,y1:hi,sx:1,sy:hi-lo>6?2:1,etiqueta:v=>v>=100?'':coma(v,0)});const F=Object.assign({},F0,{X:x=>F0.X(x+100)});
+    F.clip();
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([6,4]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(F.X(0),F.Y(R.gm));ctx.lineTo(F.X(3),F.Y(R.gm));ctx.stroke();ctx.setLineDash([]);
+    DCA_H.forEach((g,i)=>{const k=i%6;dot(ctx,F.X(g+0.5+(k-2.5)*0.05),F.Y(Y[i]),tok(COL[g]),5);});
+    R.m.forEach((m,g)=>{ctx.strokeStyle=tok(COL[g]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(F.X(g+0.22),F.Y(m));ctx.lineTo(F.X(g+0.78),F.Y(m));ctx.stroke();});
+    ctx.restore();
+    ctx.font='12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';
+    NOM.forEach((n,g)=>{ctx.fillStyle=tok(COL[g]);ctx.fillText(n,F.X(g+0.5),F.p.t+4);});
+  });
+  const dibF=canvasWidget($('#e3a-cf'),w=>w<520?0.55:0.32,(ctx,w,h)=>{if(!R)return;
+    const xm=Math.max(8,Math.min(40,Math.ceil(R.F*1.15)));
+    const F=frame(ctx,w,h,{x0:0,x1:xm,y0:0,y1:1,sx:xm>20?5:1,sy:0.5,etiqueta:v=>coma(v,v%1?1:0)});
+    F.clip();ctx.fillStyle=tok('--warm');ctx.globalAlpha=0.25;ctx.beginPath();ctx.moveTo(F.X(crit),F.Y(0));
+    for(let i=0;i<=120;i++){const x=crit+(xm-crit)*i/120;ctx.lineTo(F.X(x),F.Y(Math.min(1,fpdf(x,2,15))));}
+    ctx.lineTo(F.X(xm),F.Y(0));ctx.closePath();ctx.fill();ctx.globalAlpha=1;ctx.restore();
+    curve(ctx,F,x=>Math.min(1.2,fpdf(x,2,15)),tok('--accent'),2.2);
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.setLineDash([5,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(F.X(crit),F.Y(0));ctx.lineTo(F.X(crit),F.Y(1));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    ctx.font='12px '+tok('--f-body');ctx.fillStyle=tok('--warm');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('crítico '+coma(crit,2),F.X(crit)+4,F.p.t+18);
+    F.clip();ctx.strokeStyle=tok('--good');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(F.X(R.F),F.Y(0));ctx.lineTo(F.X(R.F),F.Y(0.95));ctx.stroke();ctx.restore();
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--good');ctx.textAlign=R.F>xm*0.7?'right':'left';ctx.textBaseline='top';ctx.fillText('F = '+coma(R.F,2),F.X(R.F)+(R.F>xm*0.7?-6:6),F.p.t+2);
+  });
+  function leer(){
+    $('#e3a-d-o').textContent=coma(+$('#e3a-d').value,2);$('#e3a-s-o').textContent=coma(+$('#e3a-s').value,2);
+    $('#e3a-real').setAttribute('aria-pressed',real?'true':'false');
+    datos();R=anova1(Y,DCA_H,3);
+    const fila=(n,gl,sc,cm,f,p)=>'<tr><td>'+n+'</td><td>'+gl+'</td><td>'+sc+'</td><td>'+cm+'</td><td>'+f+'</td><td>'+p+'</td></tr>';
+    let h='<span class="big">F = '+coma(R.F,2)+' · valor p '+pcoma(R.p)+' · crítico al 5 % '+coma(crit,2)+'</span>';
+    h+='<table class="e3a-tab"><tr><th>fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr>'+fila('harina',2,coma(R.sctr,4),coma(R.cmt,4),coma(R.F,2),pcoma(R.p))+fila('error',15,coma(R.sce,4),coma(R.cme,4),'','')+fila('total',17,coma(R.sct,4),'','','')+'</table>';
+    h+='<span>Medias: panadera '+coma(R.m[0],4)+', fuerza '+coma(R.m[1],4)+', integral '+coma(R.m[2],4)+'; general '+coma(R.gm,4)+'. '+(real?'Datos del experimento dca de la panadería.':'Simulación con semilla '+semilla+'.')+'</span>';
+    if(R.F>crit)h+='<span class="ok">Rechaza al 5 %: la variación entre harinas es '+coma(R.F,1)+' veces la de dentro, más de lo que el azar suele dar.</span>';
+    else h+='<span class="warn">No rechaza: con este ruido, una F de '+coma(R.F,2)+' es común aunque las harinas fueran iguales.</span>';
+    $('#e3a-out').innerHTML=h;dib();dibF();
+  }
+  ['#e3a-d','#e3a-s'].forEach(x=>$(x).addEventListener('input',()=>{real=false;leer();}));
+  $('#e3a-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);real=false;ruidos();leer();});
+  $('#e3a-reset').addEventListener('click',()=>{semilla=2026;real=false;ruidos();leer();});
+  $('#e3a-real').addEventListener('click',()=>{real=!real;leer();});
+  ruidos();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  // Experimento levadura de panaderia.py (semilla 2026): 10, 15, 20 y 25 g/kg, cinco panes cada una
+  const LEV_D=[10,10,10,10,10,15,15,15,15,15,20,20,20,20,20,25,25,25,25,25];
+  const LEV_Y=[6.60,7.12,6.05,7.70,7.32,8.10,8.09,8.40,8.12,8.14,9.36,9.26,8.97,8.96,9.08,8.94,9.05,9.52,9.18,8.56];
+  const G=LEV_D.map(d=>(d-10)/5),C=[[-3,-1,1,3],[1,-1,-1,1],[-1,3,-3,1]],SC2=[20,4,20],NOMC=['lineal','cuadrático','cúbico'],COLC=['--accent','--good','--warm'];
+  // polinomios ortogonales como funciones de x = (dosis − 17,5)/2,5, que valen C[k] en los niveles
+  const P=[x=>x,x=>(x*x-5)/4,x=>(x*x*x-41*x/5)*5/12];
+  let semilla=2026,real=true,grado=2,Z=[],Y=[],R=null,S=null;
+  function ruidos(){const r=mulberry32(semilla);Z=[];for(let i=0;i<20;i++)Z.push(normal(r));}
+  function datos(){
+    if(real){Y=LEV_Y.slice();return;}
+    const p=+$('#e3b-p').value,c=+$('#e3b-c').value;
+    Y=LEV_D.map((d,i)=>{const u=(d-17.5)/7.5;return 8.6+p*u/2+c*(u*u-5/9)+0.38*Z[i];});
+  }
+  function contrastes(){R=anova1(Y,G,4);
+    S=C.map((c,k)=>{const L=c.reduce((s,v,i)=>s+v*R.m[i],0),sc=5*L*L/SC2[k],F=sc/R.cme;return {L,b:L/SC2[k],sc,F,p:fsf(F,1,16)};});}
+  const dib=canvasWidget($('#e3b-cv'),w=>w<520?0.75:0.5,(ctx,w,h)=>{if(!R)return;
+    let lo=Math.floor(Math.min(...Y,6)),hi=Math.ceil(Math.max(...Y,10));
+    const F=frame(ctx,w,h,{x0:7.5,x1:27.5,y0:lo,y1:hi,sx:5,sy:hi-lo>6?2:1,etiqueta:v=>coma(v,0)});
+    F.clip();LEV_D.forEach((d,i)=>{const k=i%5;ctx.globalAlpha=0.6;dot(ctx,F.X(d+(k-2)*0.25),F.Y(Y[i]),tok('--muted'),4);ctx.globalAlpha=1;});ctx.restore();
+    const fx=d=>{const x=(d-17.5)/2.5;let v=R.gm;for(let k=0;k<grado;k++)v+=S[k].b*P[k](x);return v;};
+    curve(ctx,F,d=>d<8.5||d>26.5?NaN:fx(d),tok(COLC[grado-1]),2.6);
+    R.m.forEach((m,i)=>{dot(ctx,F.X(10+5*i),F.Y(m),tok('--ink'),6);dot(ctx,F.X(10+5*i),F.Y(m),tok('--card'),3);});
+  });
+  const dibB=canvasWidget($('#e3b-cb'),w=>w<520?0.3:0.16,(ctx,w,h)=>{if(!R)return;
+    ctx.clearRect(0,0,w,h);const x0=12,W=w-24,y0=h*0.25,hh=h*0.4;let x=x0;
+    S.forEach((s,k)=>{const ww=W*s.sc/R.sctr;ctx.globalAlpha=k<grado?0.9:0.25;ctx.fillStyle=tok(COLC[k]);ctx.fillRect(x,y0,Math.max(ww,1),hh);x+=ww;});
+    ctx.globalAlpha=1;ctx.strokeStyle=tok('--muted');ctx.strokeRect(x0,y0,W,hh);
+    ctx.font='12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='bottom';
+    ctx.fillText('SC levadura = '+coma(R.sctr,4)+' (3 gl)',x0,y0-3);
+    let acum=0;for(let k=0;k<grado;k++)acum+=S[k].sc;ctx.textAlign='right';ctx.textBaseline='top';
+    ctx.fillText('el polinomio de grado '+grado+' explica '+coma(100*acum/R.sctr,1)+' %',x0+W,y0+hh+4);
+  });
+  function leer(){
+    $('#e3b-p-o').textContent=coma(+$('#e3b-p').value,1);$('#e3b-c-o').textContent=coma(+$('#e3b-c').value,1);
+    $('#e3b-real').setAttribute('aria-pressed',real?'true':'false');$('#e3b-sim').setAttribute('aria-pressed',real?'false':'true');
+    [1,2,3].forEach(g=>$('#e3b-g'+g).setAttribute('aria-pressed',g===grado?'true':'false'));
+    datos();contrastes();
+    let h='<span class="big">SC levadura '+coma(R.sctr,4)+' = '+S.map(s=>coma(s.sc,4)).join(' + ')+' · F global '+coma(R.F,2)+'</span>';
+    S.forEach((s,k)=>{h+='<span'+(k<grado?'':' style="opacity:.6"')+'>'+NOMC[k]+': contraste '+coma(s.L,3)+', SC '+coma(s.sc,4)+', F '+coma(s.F,2)+', p '+pcoma(s.p)+(s.p<0.05?' (significativo)':'')+'</span>';});
+    h+='<span>Medias '+R.m.map(m=>coma(m,3)).join('; ')+' · CME '+coma(R.cme,4)+' con 16 gl. '+(real?'Datos del experimento levadura de la panadería.':'Simulación con semilla '+semilla+'.')+'</span>';
+    const sig=S.map(s=>s.p<0.05);
+    if(sig[2])h+='<span class="warn">El contraste cúbico es significativo: la curva cambia de curvatura y una parábola no alcanza.</span>';
+    else if(sig[1])h+='<span class="ok">El cuadrático es significativo y el cúbico no: la respuesta es una parábola'+(S[1].L<0?' que sube y se aplana.':' que se curva hacia arriba.')+'</span>';
+    else if(sig[0])h+='<span class="ok">Solo el lineal es significativo: una recta describe la respuesta.</span>';
+    else h+='<span class="warn">Ningún contraste es significativo: con este ruido no se distingue una tendencia.</span>';
+    $('#e3b-out').innerHTML=h;dib();dibB();
+  }
+  $('#e3b-real').addEventListener('click',()=>{real=true;leer();});
+  $('#e3b-sim').addEventListener('click',()=>{real=false;leer();});
+  [1,2,3].forEach(g=>$('#e3b-g'+g).addEventListener('click',()=>{grado=g;leer();}));
+  ['#e3b-p','#e3b-c'].forEach(x=>$(x).addEventListener('input',()=>{real=false;leer();}));
+  $('#e3b-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);real=false;ruidos();leer();});
+  $('#e3b-reset').addEventListener('click',()=>{semilla=2026;ruidos();leer();});
+  ruidos();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  let semilla=2026,Fs=[],cuenta=0,trab=0,P={};
+  function params(){const r=+$('#e3c-r').value,d=+$('#e3c-d').value,s=+$('#e3c-s').value,B=+$('#e3c-b').value;
+    const tau=[2*d/3,-d/3,-d/3],st=tau.reduce((a,v)=>a+v*v,0),gl2=3*r-3,lam=r*st/(s*s),c=fcrit(2,gl2,0.05);
+    return {r,d,s,B,tau,lam,gl2,c,pot:ncfsf(c,2,gl2,lam)};}
+  const dib=canvasWidget($('#e3c-cv'),w=>w<520?0.7:0.48,(ctx,w,h)=>{if(!P.c)return;
+    const xm=Math.max(10,Math.min(40,Math.ceil((2+P.lam)/2*2.2+6)));
+    const F=frame(ctx,w,h,{x0:0,x1:xm,y0:0,y1:1,sx:xm>20?5:2,sy:0.25,etiqueta:v=>coma(v,v%1?2:0)});
+    // histograma de lo simulado
+    if(Fs.length){const nb=Math.round(xm*2),bw=xm/nb,cnt=new Array(nb).fill(0);Fs.forEach(f=>{const k=Math.floor(f/bw);if(k<nb)cnt[k]++;});
+      F.clip();ctx.fillStyle=tok('--c-tra');ctx.globalAlpha=0.35;cnt.forEach((c,k)=>{const dd=c/(Fs.length*bw);ctx.fillRect(F.X(k*bw)+0.5,F.Y(Math.min(dd,1)),F.X(bw)-F.X(0)-1,F.Y(0)-F.Y(Math.min(dd,1)));});ctx.globalAlpha=1;ctx.restore();}
+    F.clip();ctx.fillStyle=tok('--good');ctx.globalAlpha=0.22;ctx.beginPath();ctx.moveTo(F.X(P.c),F.Y(0));
+    for(let i=0;i<=100;i++){const x=P.c+(xm-P.c)*i/100;ctx.lineTo(F.X(x),F.Y(Math.min(1,ncfpdf(x,2,P.gl2,P.lam))));}
+    ctx.lineTo(F.X(xm),F.Y(0));ctx.closePath();ctx.fill();ctx.globalAlpha=1;ctx.restore();
+    curve(ctx,F,x=>Math.min(1.3,fpdf(x,2,P.gl2)),tok('--accent'),2.2);
+    curve(ctx,F,x=>ncfpdf(x,2,P.gl2,P.lam),tok('--good'),2.6);
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.setLineDash([5,4]);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(F.X(P.c),F.Y(0));ctx.lineTo(F.X(P.c),F.Y(1));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--warm');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('crítico '+coma(P.c,2),F.X(P.c)+5,F.p.t+2);
+  });
+  function lectura(){
+    const sim=Fs.length?cuenta/Fs.length:NaN,ee=Fs.length?Math.sqrt(P.pot*(1-P.pot)/Fs.length):NaN;
+    let h='<span class="big">Potencia exacta '+coma(P.pot,3)+' · simulada '+(Fs.length?coma(sim,3):'…')+'</span>';
+    h+='<span>λ = r·Στ²/σ² = '+P.r+' · '+coma(P.tau.reduce((a,v)=>a+v*v,0),4)+' / '+coma(P.s*P.s,4)+' = '+coma(P.lam,2)+' · gl 2 y '+P.gl2+' · crítico F₀,₀₅ = '+coma(P.c,3)+' · f de Cohen = '+coma(Math.sqrt(P.lam/(3*P.r)),3)+'</span>';
+    h+='<span>Simulados '+Fs.length+' de '+P.B+' experimentos (semilla '+semilla+'): '+cuenta+' rechazan. Error estándar de la simulación ≈ '+coma(ee,3)+'.</span>';
+    if(P.d===0)h+='<span class="ok">Sin diferencia, λ = 0: la no central es la central y la potencia es el nivel, 0,05.</span>';
+    else if(P.pot>=0.8)h+='<span class="ok">Potencia de al menos 0,8: con r = '+P.r+' el experimento casi siempre ve esta diferencia.</span>';
+    else h+='<span class="warn">Potencia menor que 0,8: de cada 10 experimentos así, unos '+Math.round(10*(1-P.pot))+' no verían la diferencia.</span>';
+    $('#e3c-out').innerHTML=h;
+  }
+  function tanda(id){
+    if(id!==trab)return;
+    const g=P.gen,n=P.r,y=new Array(3*n),grp=new Array(3*n);
+    for(let i=0;i<3*n;i++)grp[i]=Math.floor(i/n);
+    const fin=Math.min(P.B,Fs.length+400);
+    while(Fs.length<fin){for(let i=0;i<3*n;i++)y[i]=10+P.tau[grp[i]]+P.s*normal(g);const A=anova1(y,grp,3);Fs.push(A.F);if(A.F>P.c)cuenta++;}
+    lectura();dib();
+    if(Fs.length<P.B)requestAnimationFrame(()=>tanda(id));
+  }
+  function iniciar(){
+    $('#e3c-r-o').textContent=$('#e3c-r').value;$('#e3c-d-o').textContent=coma(+$('#e3c-d').value,2);$('#e3c-s-o').textContent=coma(+$('#e3c-s').value,2);$('#e3c-b-o').textContent=$('#e3c-b').value;
+    P=params();P.gen=mulberry32(semilla);Fs=[];cuenta=0;trab++;lectura();dib();
+    const id=trab;requestAnimationFrame(()=>tanda(id));
+  }
+  ['#e3c-r','#e3c-d','#e3c-s','#e3c-b'].forEach(x=>$(x).addEventListener('input',iniciar));
+  $('#e3c-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);iniciar();});
+  $('#e3c-reset').addEventListener('click',()=>{semilla=2026;iniciar();});
+  $('#e3c-r6').addEventListener('click',()=>{$('#e3c-r').value=6;$('#e3c-d').value=1;$('#e3c-s').value=0.7;iniciar();});
+  $('#e3c-r9').addEventListener('click',()=>{$('#e3c-r').value=9;$('#e3c-d').value=1;$('#e3c-s').value=0.7;iniciar();});
+  iniciar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  // Experimento dca de panaderia.py (semilla 2026): 0 panadera, 1 fuerza, 2 integral
+  const DCA_H=[0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2];
+  const DCA_Y=[10.36,9.96,9.94,10.11,9.57,9.72,11.58,11.11,10.24,10.87,11.66,11.04,9.10,9.65,10.48,8.70,10.14,8.34];
+  const NOM=['pan','fue','int'],COL=['--accent','--good','--warm'];
+  const F0=anova1(DCA_Y,DCA_H,3).F;
+  let semilla=2026,gen=mulberry32(2026),Fs=[],k=0,trab=0,ultima=null,B=1000;
+  function barajar(){const g=DCA_H.slice();for(let i=g.length-1;i>0;i--){const j=Math.floor(gen()*(i+1));[g[i],g[j]]=[g[j],g[i]];}return g;}
+  const dib=canvasWidget($('#e3d-cv'),w=>w<520?0.7:0.48,(ctx,w,h)=>{
+    const xm=14,F=frame(ctx,w,h,{x0:0,x1:xm,y0:0,y1:1,sx:2,sy:0.25,etiqueta:v=>coma(v,v%1?2:0)});
+    if(Fs.length){const nb=28,bw=xm/nb,cnt=new Array(nb).fill(0);Fs.forEach(f=>{const q=Math.floor(f/bw);if(q<nb)cnt[q]++;});
+      F.clip();ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.4;cnt.forEach((c,q)=>{const d=c/(Fs.length*bw);ctx.fillRect(F.X(q*bw)+0.5,F.Y(Math.min(d,1)),F.X(bw)-F.X(0)-1,F.Y(0)-F.Y(Math.min(d,1)));});ctx.globalAlpha=1;ctx.restore();}
+    curve(ctx,F,x=>Math.min(1.3,fpdf(x,2,15)),tok('--ink'),2.2);
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(F.X(F0),F.Y(0));ctx.lineTo(F.X(F0),F.Y(0.7));ctx.stroke();ctx.restore();
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--warm');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('F observada '+coma(F0,2),F.X(F0)-4,F.Y(0.7));
+    if(ultima){ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();const x=Math.min(ultima.F,xm);ctx.moveTo(F.X(x),F.Y(0));ctx.lineTo(F.X(x),F.Y(0.5));ctx.stroke();ctx.setLineDash([]);}
+  });
+  function lectura(){
+    const p=Fs.length?k/Fs.length:NaN;
+    let h='<span class="big">'+k+' de '+Fs.length+' reasignaciones con F ≥ '+coma(F0,2)+' · p por permutación '+(Fs.length?coma(p,4):'…')+'</span>';
+    h+='<span>Con la F teórica de 2 y 15 gl, p = '+pcoma(fsf(F0,2,15))+'. Versión exacta del muestreo: (1 + '+k+')/('+Fs.length+' + 1) = '+(Fs.length?coma((1+k)/(Fs.length+1),4):'…')+'. Semilla '+semilla+'.</span>';
+    if(Fs.length){const m=Fs.reduce((a,v)=>a+v,0)/Fs.length,q=Fs.filter(f=>f>=3.6823).length/Fs.length;
+      h+='<span>Media de las F por permutación '+coma(m,3)+' (la de la F con 2 y 15 gl es 15/13 = 1,154); fracción por encima de 3,68, el crítico teórico al 5 %: '+coma(q,3)+'.</span>';}
+    if(ultima){h+='<span>Una reasignación: F = '+coma(ultima.F,2)+'.</span><span class="e3d-fila">'+ultima.g.map((g,i)=>'<span style="border-color:var('+COL[g]+');color:var('+COL[g]+')">'+NOM[g]+' '+coma(DCA_Y[i],2)+'</span>').join('')+'</span>';}
+    $('#e3d-out').innerHTML=h;
+  }
+  function tanda(id){
+    if(id!==trab)return;
+    const fin=Math.min(B,Fs.length+500);
+    while(Fs.length<fin){const g=barajar(),f=anova1(DCA_Y,g,3).F;Fs.push(f);if(f>=F0-1e-9)k++;}
+    lectura();dib();
+    if(Fs.length<B)requestAnimationFrame(()=>tanda(id));
+  }
+  function correr(){B=+$('#e3d-b').value;gen=mulberry32(semilla);Fs=[];k=0;ultima=null;trab++;const id=trab;lectura();dib();requestAnimationFrame(()=>tanda(id));}
+  $('#e3d-b').addEventListener('input',()=>{$('#e3d-b-o').textContent=$('#e3d-b').value;});
+  $('#e3d-go').addEventListener('click',correr);
+  $('#e3d-una').addEventListener('click',()=>{const g=barajar();ultima={g,F:anova1(DCA_Y,g,3).F};lectura();dib();});
+  $('#e3d-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);correr();});
+  $('#e3d-reset').addEventListener('click',()=>{semilla=2026;correr();});
+  $('#e3d-b-o').textContent=$('#e3d-b').value;correr();
+})();
+</script>
+</body>
+</html>

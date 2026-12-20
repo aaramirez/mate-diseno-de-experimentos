@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confusión · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="confusion">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 12</span><h1>Diseños factoriales confundidos</h1><p class="lede">El 2³ de la panadería pide ocho panes por réplica, pero un horno solo tiene cuatro bandejas. Si se reparten las ocho recetas en dos hornos sin pensar, la diferencia entre hornos se mezcla con el efecto de la harina. Este capítulo enseña a repartirlas para que el horno caiga sobre una sola interacción, la que menos importa: el contraste definidor dice qué recetas van juntas, la aritmética de los efectos es un grupo sobre GF(2) que avisa qué más se pierde, la confusión parcial recupera en una réplica lo que se sacrificó en la otra, y el análisis de los panes de los cuatro hornos muestra que el error baja de 1,95 a 0,11.</p><p class="descargas"><a href="09-confusion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="08-factoriales-2n-3n.html">cap. 8</a> escribió cada efecto de un 2ⁿ como un contraste de signos ±1, todos ortogonales, y el <a href="04-bloques-completos-al-azar.html">cap. 4</a> quitó del error la variación entre hornos poniendo todos los tratamientos en cada horno. Este capítulo junta las dos ideas cuando el factorial no cabe en un bloque. Usa la notación <span class="math">(1)</span>, <span class="math">a</span>, <span class="math">b</span>, <span class="math">ab</span>… y las columnas <span class="math">x_A=\pm1</span> del cap. 8, y la tabla ANOVA (análisis de la varianza) de <a href="https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html" target="_blank" rel="noopener">Modelos lineales cap. 5</a>.</p></div></section>
+<section><h2>Cuando el factorial no cabe en un bloque</h2><div class="analogia"><b>Imagínalo así</b><p>Una familia compara ocho recetas de galletas en dos hornos de cuatro bandejas, uno más caliente. Si pone las cuatro con mantequilla en el horno caliente, nunca sabrá si salen mejores por la mantequilla o por el horno. Si reparte de modo que cada ingrediente tenga dos bandejas en cada horno, el horno favorece por igual a las dos versiones y la comparación queda limpia. Con dos hornos, una sola comparación queda pegada al horno: el arte es elegir cuál.</p></div><div class="prose"><p>El 2³ de la panadería cruza la harina (A: panadera o de fuerza), la levadura (B: 15 o 25 g/kg) y la temperatura (C: 180 o 220 °C). Una réplica son ocho panes. Los hornos tienen cuatro bandejas, y sabemos desde el <a href="04-bloques-completos-al-azar.html">cap. 4</a> que no calientan igual: el 1 es el más caliente y el 4 el más frío. Un diseño en bloques completos pide ocho panes por horno: no cabe. Un diseño en bloques incompletos balanceado del <a href="06-bloques-incompletos.html">cap. 6</a> pediría muchos más hornos (<span class="math">v=8</span> y <span class="math">k=4</span> obligan a <span class="math">3r=7\lambda</span>: 7 réplicas y 14 hornadas) y trataría igual la interacción triple que la harina.</p><p>La salida es aprovechar la estructura factorial. La interacción triple ABC es la que menos interesa y la que más probablemente es nula. Si las recetas de un horno son las que tienen <span class="math">-1</span> en la columna de ABC, la diferencia entre hornos se suma al contraste de ABC y los otros seis efectos quedan intactos. Eso es <b>confundir</b> (<i>to confound</i>) ABC con los bloques.</p></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Las ocho recetas del 2 al cubo, de (1) a abc, a la izquierda; una flecha las reparte en dos hornos de cuatro bandejas: el horno 1 recibe (1), ab, ac y bc, donde el signo de ABC es menos; el horno 2 recibe a, b, c y abc, donde es más. Debajo, la consecuencia: la diferencia entre hornos es el contraste de ABC, y los otros seis efectos tienen dos signos más y dos menos en cada horno.">
+<defs><marker id="g09d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="40.0" width="210.0" height="200.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="66.0" class="t t-b" text-anchor="middle">2³ = 8 recetas</text>
+<rect x="38.0" y="84.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="79.0" y="103.0" class="t t-mono" text-anchor="middle">(1)</text>
+<rect x="130.0" y="84.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="171.0" y="103.0" class="t t-mono" text-anchor="middle">a</text>
+<rect x="38.0" y="120.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="79.0" y="139.0" class="t t-mono" text-anchor="middle">b</text>
+<rect x="130.0" y="120.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="171.0" y="139.0" class="t t-mono" text-anchor="middle">ab</text>
+<rect x="38.0" y="156.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="79.0" y="175.0" class="t t-mono" text-anchor="middle">c</text>
+<rect x="130.0" y="156.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="171.0" y="175.0" class="t t-mono" text-anchor="middle">ac</text>
+<rect x="38.0" y="192.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="79.0" y="211.0" class="t t-mono" text-anchor="middle">bc</text>
+<rect x="130.0" y="192.0" width="82.0" height="28.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="171.0" y="211.0" class="t t-mono" text-anchor="middle">abc</text>
+<text x="125.0" y="268.0" class="t t-s t-m" text-anchor="middle">no caben en un horno</text>
+<path d="M236.0 140.0 L300.0 140.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g09d1-m)"/>
+<text x="268.0" y="128.0" class="t t-xs t-m" text-anchor="middle">sortear</text>
+<rect x="310.0" y="30.0" width="205.0" height="220.0" rx="12" class="c-apl" style="stroke-width:1.4"/>
+<text x="412.0" y="56.0" class="t t-b" text-anchor="middle">horno 1</text>
+<rect x="328.0" y="76.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="368.0" y="96.0" class="t t-xs t-m" text-anchor="middle">bandeja 1</text>
+<text x="368.0" y="113.0" class="t t-mono t-b" text-anchor="middle">(1)</text>
+<rect x="416.0" y="76.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="456.0" y="96.0" class="t t-xs t-m" text-anchor="middle">bandeja 2</text>
+<text x="456.0" y="113.0" class="t t-mono t-b" text-anchor="middle">ab</text>
+<rect x="328.0" y="134.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="368.0" y="154.0" class="t t-xs t-m" text-anchor="middle">bandeja 3</text>
+<text x="368.0" y="171.0" class="t t-mono t-b" text-anchor="middle">ac</text>
+<rect x="416.0" y="134.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="456.0" y="154.0" class="t t-xs t-m" text-anchor="middle">bandeja 4</text>
+<text x="456.0" y="171.0" class="t t-mono t-b" text-anchor="middle">bc</text>
+<text x="412.0" y="220.0" class="t t-s t-b" text-anchor="middle">ABC = −1</text>
+<text x="412.0" y="238.0" class="t t-s" text-anchor="middle">L = x₁ + x₂ + x₃ ≡ 0</text>
+<rect x="535.0" y="30.0" width="205.0" height="220.0" rx="12" class="c-fis" style="stroke-width:1.4"/>
+<text x="637.0" y="56.0" class="t t-b" text-anchor="middle">horno 2</text>
+<rect x="553.0" y="76.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="593.0" y="96.0" class="t t-xs t-m" text-anchor="middle">bandeja 1</text>
+<text x="593.0" y="113.0" class="t t-mono t-b" text-anchor="middle">a</text>
+<rect x="641.0" y="76.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="681.0" y="96.0" class="t t-xs t-m" text-anchor="middle">bandeja 2</text>
+<text x="681.0" y="113.0" class="t t-mono t-b" text-anchor="middle">b</text>
+<rect x="553.0" y="134.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="593.0" y="154.0" class="t t-xs t-m" text-anchor="middle">bandeja 3</text>
+<text x="593.0" y="171.0" class="t t-mono t-b" text-anchor="middle">c</text>
+<rect x="641.0" y="134.0" width="80.0" height="46.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="681.0" y="154.0" class="t t-xs t-m" text-anchor="middle">bandeja 4</text>
+<text x="681.0" y="171.0" class="t t-mono t-b" text-anchor="middle">abc</text>
+<text x="637.0" y="220.0" class="t t-s t-b" text-anchor="middle">ABC = +1</text>
+<text x="637.0" y="238.0" class="t t-s" text-anchor="middle">L = x₁ + x₂ + x₃ ≡ 1</text>
+<rect x="20.0" y="282.0" width="720.0" height="38.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="306.0" class="t t-s" text-anchor="middle">horno 2 − horno 1 = contraste de ABC · A, B, C, AB, AC, BC: dos + y dos − en cada horno</text>
+</svg></div><figcaption><b>Ocho recetas en dos hornos de cuatro bandejas.</b> A la izquierda, las ocho recetas del 2³. El reparto pone en el horno 1 las que tienen ABC <span class="math">=-1</span>, <span class="math">(1)</span>, <span class="math">ab</span>, <span class="math">ac</span> y <span class="math">bc</span>, y en el horno 2 las de ABC <span class="math">=+1</span>, <span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span> y <span class="math">abc</span>. La diferencia entre hornos es exactamente el contraste de ABC; cada uno de los otros seis efectos tiene dos bandejas con <span class="math">+</span> y dos con <span class="math">-</span> en cada horno, así que el horno los empuja por igual hacia arriba y hacia abajo.</figcaption></figure><div class="enunciado enunciado-definicion" id="dde09-def-confusion"><p class="enunciado-t"><b>Definición 9.1</b> <span class="nombre">(efecto confundido con los bloques)</span></p><p>En un 2ⁿ repartido en bloques, un efecto está <b>confundido</b> (<i>confounded</i>) con los bloques si su columna de signos es constante dentro de cada bloque. Entonces su contraste es una combinación de los totales de bloque, y la diferencia entre bloques no se puede separar de él. Un diseño así es un <b>factorial confundido</b> (<i>confounded factorial design</i>).</p></div><div class="prose"><p>Un contraejemplo: si en el horno 1 van <span class="math">(1)</span>, <span class="math">a</span>, <span class="math">b</span> y <span class="math">ab</span> (todas a 180 °C), la columna constante es la de C, y la temperatura queda confundida con el horno. Es el peor reparto, y el que sale solo si se agrupan las recetas «por comodidad».</p></div><div class="enunciado enunciado-observacion" id="dde09-panaderia"><p class="enunciado-t"><b>Observación 9.2</b> <span class="nombre">(La panadería)</span></p><p>El experimento <b>confundido</b> tiene dos réplicas del 2³ de la panadería: la réplica 1 en los hornos 1 y 2 con ABC confundido, y la réplica 2 en los hornos 3 y 4 con AB confundido. Las alturas (en cm) son ficticias: se generaron sumando a los panes del 2³ del <a href="08-factoriales-2n-3n.html">cap. 8</a> el empujón de cada horno, <span class="math">+1{,}5</span>, <span class="math">+0{,}3</span>, <span class="math">-0{,}6</span> y <span class="math">-1{,}2</span> cm. Por eso aquí se puede comprobar algo que en la vida real no se ve: qué parte de cada estimación es receta y qué parte es horno.</p><div class="tbl"><table><thead><tr><th>réplica</th><th>horno</th><th>recetas y alturas</th></tr></thead><tbody><tr><td>1</td><td>1</td><td><span class="math">(1)</span> 10,93 · <span class="math">ab</span> 13,41 · <span class="math">ac</span> 10,83 · <span class="math">bc</span> 10,83</td></tr><tr><td>1</td><td>2</td><td><span class="math">a</span> 10,85 · <span class="math">b</span> 9,19 · <span class="math">c</span> 9,31 · <span class="math">abc</span> 11,57</td></tr><tr><td>2</td><td>3</td><td><span class="math">a</span> 9,76 · <span class="math">b</span> 9,34 · <span class="math">ac</span> 8,82 · <span class="math">bc</span> 8,91</td></tr><tr><td>2</td><td>4</td><td><span class="math">(1)</span> 8,44 · <span class="math">ab</span> 10,36 · <span class="math">c</span> 7,52 · <span class="math">abc</span> 9,70</td></tr></tbody></table></div></div></section>
+<section><h2>Construcción de diseños confundidos: el contraste definidor</h2><div class="prose"><p>Para repartir sin errores se necesita una regla. Codifica cada tratamiento con los niveles <span class="math">x_i\in\{0,1\}</span> (0 el bajo, 1 el alto): <span class="math">ab</span> es <span class="math">(1,1,0)</span> y <span class="math">c</span> es <span class="math">(0,0,1)</span>. Cada efecto <span class="math">A^{\alpha_1}B^{\alpha_2}C^{\alpha_3}\cdots</span> corresponde a un vector de exponentes <span class="math">\alpha\in\{0,1\}^n</span>: AB es <span class="math">(1,1,0)</span>, ABC es <span class="math">(1,1,1)</span>.</p></div><div class="enunciado enunciado-definicion" id="dde09-def-contraste"><p class="enunciado-t"><b>Definición 9.3</b> <span class="nombre">(contraste definidor)</span></p><p>El <b>contraste definidor</b> (<i>defining contrast</i>) de un efecto con exponentes <span class="math">\alpha</span> es la forma lineal</p><div class="math-display" id="eq:dde09-L">L_\alpha(x)=\alpha_1x_1+\alpha_2x_2+\cdots+\alpha_nx_n \pmod 2.\tag{9.1}</div><p>Partir el 2ⁿ en dos bloques con el efecto <span class="math">\alpha</span> es poner juntos los tratamientos con <span class="math">L_\alpha=0</span> y juntos los de <span class="math">L_\alpha=1</span>. El bloque que contiene a <span class="math">(1)</span> se llama <b>bloque principal</b> (<i>principal block</i>).</p></div><div class="prose"><p>Con ABC, <span class="math">L=x_1+x_2+x_3</span>: vale 0 en <span class="math">(1)</span>, <span class="math">ab</span>, <span class="math">ac</span> y <span class="math">bc</span> (un número par de letras) y 1 en <span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span> y <span class="math">abc</span>. Es el reparto de la réplica 1. Con AB, <span class="math">L=x_1+x_2</span>: vale 1 en <span class="math">a</span>, <span class="math">b</span>, <span class="math">ac</span> y <span class="math">bc</span> y 0 en las otras cuatro; es el de la réplica 2.</p><p>La relación con los signos del cap. 8 es directa. El signo de un tratamiento en la columna de A es <span class="math">x_A=2x_1-1=-(-1)^{x_1}</span>, y el de la columna de un efecto <span class="math">W</span> es el producto <span class="math">x_W=\prod_{i\in W}x_{A_i}</span>, así que</p><div class="math-display" id="eq:dde09-signo">x_W=(-1)^{|W|}(-1)^{L_W},\tag{9.2}</div><p>con <span class="math">|W|</span> el número de letras. Dentro de cada bloque <span class="math">L_W</span> es constante, y por eso también <span class="math">x_W</span>: el efecto que define los bloques queda confundido. Para ABC, <span class="math">|W|=3</span> y el bloque principal tiene <span class="math">x_{ABC}=-1</span>, como dice la tabla de signos.</p></div><figure class="fig fig-esquema" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Dos cubos del 2 al cubo. En el de la izquierda los vértices se pintan según el horno de la réplica 1: (1), ab, ac y bc en el horno 1 y a, b, c y abc en el horno 2; cada horno ocupa vértices no vecinos, como dos tetraedros encajados, porque ABC está confundido. En el de la derecha, la réplica 2: a, b, ac y bc en el horno 3 y (1), ab, c y abc en el horno 4; los hornos son dos planos diagonales del cubo, porque AB está confundido. Ejes: A a la derecha, B hacia arriba, C hacia el fondo.">
+<defs><marker id="g09d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M70.0 290.0 L240.0 290.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M70.0 290.0 L70.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M70.0 290.0 L132.0 244.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M132.0 244.0 L302.0 244.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M132.0 244.0 L132.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M70.0 120.0 L240.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M70.0 120.0 L132.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M132.0 74.0 L302.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M240.0 290.0 L240.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M240.0 290.0 L302.0 244.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M302.0 244.0 L302.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M240.0 120.0 L302.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<circle cx="70.0" cy="290.0" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="70.0" y="294.0" class="t t-s t-mono t-b" text-anchor="middle">(1)</text>
+<circle cx="132.0" cy="244.0" r="15" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/>
+<text x="132.0" y="248.0" class="t t-s t-mono t-b" text-anchor="middle">c</text>
+<circle cx="70.0" cy="120.0" r="15" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/>
+<text x="70.0" y="124.0" class="t t-s t-mono t-b" text-anchor="middle">b</text>
+<circle cx="132.0" cy="74.0" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="132.0" y="78.0" class="t t-s t-mono t-b" text-anchor="middle">bc</text>
+<circle cx="240.0" cy="290.0" r="15" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/>
+<text x="240.0" y="294.0" class="t t-s t-mono t-b" text-anchor="middle">a</text>
+<circle cx="302.0" cy="244.0" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="302.0" y="248.0" class="t t-s t-mono t-b" text-anchor="middle">ac</text>
+<circle cx="240.0" cy="120.0" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="240.0" y="124.0" class="t t-s t-mono t-b" text-anchor="middle">ab</text>
+<circle cx="302.0" cy="74.0" r="15" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/>
+<text x="302.0" y="78.0" class="t t-s t-mono t-b" text-anchor="middle">abc</text>
+<text x="186.0" y="332.0" class="t t-b" text-anchor="middle">réplica 1: ABC confundido</text>
+<text x="186.0" y="352.0" class="t t-s t-m" text-anchor="middle">L = x₁ + x₂ + x₃ (mod 2)</text>
+<path d="M440.0 290.0 L610.0 290.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M440.0 290.0 L440.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M440.0 290.0 L502.0 244.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M502.0 244.0 L672.0 244.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M502.0 244.0 L502.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M440.0 120.0 L610.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M440.0 120.0 L502.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M502.0 74.0 L672.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M610.0 290.0 L610.0 120.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M610.0 290.0 L672.0 244.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M672.0 244.0 L672.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<path d="M610.0 120.0 L672.0 74.0" class="ln" style="stroke:var(--line);stroke-width:1.6;fill:none"/>
+<circle cx="440.0" cy="290.0" r="15" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2"/>
+<text x="440.0" y="294.0" class="t t-s t-mono t-b" text-anchor="middle">(1)</text>
+<circle cx="502.0" cy="244.0" r="15" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2"/>
+<text x="502.0" y="248.0" class="t t-s t-mono t-b" text-anchor="middle">c</text>
+<circle cx="440.0" cy="120.0" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<text x="440.0" y="124.0" class="t t-s t-mono t-b" text-anchor="middle">b</text>
+<circle cx="502.0" cy="74.0" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<text x="502.0" y="78.0" class="t t-s t-mono t-b" text-anchor="middle">bc</text>
+<circle cx="610.0" cy="290.0" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<text x="610.0" y="294.0" class="t t-s t-mono t-b" text-anchor="middle">a</text>
+<circle cx="672.0" cy="244.0" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<text x="672.0" y="248.0" class="t t-s t-mono t-b" text-anchor="middle">ac</text>
+<circle cx="610.0" cy="120.0" r="15" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2"/>
+<text x="610.0" y="124.0" class="t t-s t-mono t-b" text-anchor="middle">ab</text>
+<circle cx="672.0" cy="74.0" r="15" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2"/>
+<text x="672.0" y="78.0" class="t t-s t-mono t-b" text-anchor="middle">abc</text>
+<text x="556.0" y="332.0" class="t t-b" text-anchor="middle">réplica 2: AB confundido</text>
+<text x="556.0" y="352.0" class="t t-s t-m" text-anchor="middle">L = x₁ + x₂ (mod 2)</text>
+<text x="380.0" y="24.0" class="t t-s t-m" text-anchor="middle">x₁, x₂, x₃ = 0 (nivel bajo) o 1 (alto); A derecha, B arriba, C al fondo</text>
+<circle cx="150.0" cy="388.0" r="7" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="162.0" y="392.0" class="t t-s" text-anchor="start">horno 1</text>
+<circle cx="280.0" cy="388.0" r="7" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/>
+<text x="292.0" y="392.0" class="t t-s" text-anchor="start">horno 2</text>
+<circle cx="410.0" cy="388.0" r="7" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<text x="422.0" y="392.0" class="t t-s" text-anchor="start">horno 3</text>
+<circle cx="540.0" cy="388.0" r="7" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2"/>
+<text x="552.0" y="392.0" class="t t-s" text-anchor="start">horno 4</text>
+</svg></div><figcaption><b>Los dos repartos en el cubo.</b> Los ocho tratamientos en los vértices del cubo del 2³ (A a la derecha, B hacia arriba, C al fondo), pintados por horno. A la izquierda, la réplica 1: los vértices del horno 1 no son vecinos entre sí; forman un tetraedro encajado en el del horno 2, y cada cara del cubo tiene dos vértices de cada horno. A la derecha, la réplica 2: los hornos 3 y 4 son dos planos diagonales, y las caras de A, B y C siguen teniendo dos vértices de cada horno.</figcaption></figure><div class="enunciado enunciado-proposicion" id="dde09-prop-dos"><p class="enunciado-t"><b>Proposición 9.4</b> <span class="nombre">(dos bloques con un contraste)</span></p><p>Sea <span class="math">W</span> un efecto no nulo de un 2ⁿ y sean <span class="math">B_0=\{x:L_W(x)=0\}</span> y <span class="math">B_1=\{x:L_W(x)=1\}</span>. Entonces:</p><ol class="steps"><li><span>Cada bloque tiene <span class="math">2^{n-1}</span> tratamientos, y <span class="math">B_0</span> es un subgrupo de <span class="math">\{0,1\}^n</span> con la suma módulo 2; <span class="math">B_1</span> se obtiene sumando a cada tratamiento de <span class="math">B_0</span> uno cualquiera de <span class="math">B_1</span>.</span></li><li><span>Para todo efecto <span class="math">V\neq W</span>, la columna <span class="math">x_V</span> tiene <span class="math">2^{n-2}</span> signos <span class="math">+</span> y <span class="math">2^{n-2}</span> signos <span class="math">-</span> dentro de cada bloque.</span></li><li><span>Con el modelo <span class="math">y=\mu+\delta_{\text{bloque}}+\tfrac12\sum_U E_Ux_U+\varepsilon</span>, donde <span class="math">E_U</span> es el efecto de <span class="math">U</span>, la estimación <span class="math">l_V=\frac{1}{2^{n-1}}\sum x_Vy</span> cumple <span class="math">E\,l_V=E_V</span> para <span class="math">V\ne W</span>, mientras que <span class="math">E\,l_W=E_W\pm(\delta_1-\delta_0)</span>.</span></li></ol></div><div class="prose"><p>La idea: sobre GF(2), el cuerpo de dos elementos, dos vectores distintos y no nulos son linealmente independientes, así que el par <span class="math">(L_V,L_W)</span> recorre sus cuatro valores el mismo número de veces.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde09-prop-dos">Proposición 9.4</a></summary><p><b>1.</b> <span class="math">L_W:\{0,1\}^n\to\{0,1\}</span> es lineal sobre GF(2) y no nula, porque <span class="math">W</span> tiene al menos una letra; su imagen es todo GF(2) y su núcleo <span class="math">B_0</span> es un subespacio de dimensión <span class="math">n-1</span>, con <span class="math">2^{n-1}</span> elementos. <span class="math">B_1</span> es el otro coset: si <span class="math">t\in B_1</span>, <span class="math">L_W(s+t)=L_W(s)+1=1</span> para todo <span class="math">s\in B_0</span>, y la suma por <span class="math">t</span> es una biyección de <span class="math">B_0</span> en <span class="math">B_1</span>. Sumar vectores de niveles es multiplicar tratamientos con los exponentes módulo 2: <span class="math">ab\cdot a=a^2b=b</span>.</p><p><b>2.</b> Sea <span class="math">\varphi(x)=(L_V(x),L_W(x))\in\mathrm{GF}(2)^2</span>. Los vectores de exponentes de <span class="math">V</span> y de <span class="math">W</span> son distintos y no nulos; sobre GF(2) los únicos escalares son 0 y 1, así que ninguno es múltiplo del otro y son independientes. Entonces <span class="math">\varphi</span> tiene rango 2, es sobreyectiva, y cada uno de los cuatro valores tiene como preimagen un coset de <span class="math">\ker\varphi</span>, de tamaño <span class="math">2^{n-2}</span>. Dentro de <span class="math">B_c</span> (<span class="math">L_W=c</span>) hay <span class="math">2^{n-2}</span> tratamientos con <span class="math">L_V=0</span> y <span class="math">2^{n-2}</span> con <span class="math">L_V=1</span>, y por <a class="ref" href="#eq:dde09-signo">(9.2)</a> son mitad <span class="math">+</span> y mitad <span class="math">-</span> en la columna de <span class="math">V</span>.</p><p><b>3.</b> Por el cap. 8, las columnas son ortogonales: <span class="math">\sum_xx_Vx_U=2^n</span> si <span class="math">U=V</span> y 0 si no, y <span class="math">\sum_xx_V=0</span>. Entonces</p><div class="math-display">E\,l_V=\frac1{2^{n-1}}\Bigl(\mu\sum_xx_V+\sum_c\delta_c\sum_{x\in B_c}x_V+\tfrac12\sum_UE_U\sum_xx_Vx_U\Bigr)=\frac1{2^{n-1}}\Bigl(0+\sum_c\delta_c\sum_{x\in B_c}x_V+\tfrac12E_V2^n\Bigr).</div><p>Si <span class="math">V\neq W</span>, la suma de <span class="math">x_V</span> en cada bloque es cero por el punto 2 y queda <span class="math">E_V</span>. Si <span class="math">V=W</span>, <span class="math">x_W</span> vale una constante <span class="math">s_c=\pm1</span> en <span class="math">B_c</span> y <span class="math">\sum_{x\in B_c}x_W=s_c2^{n-1}</span>; el término del bloque es <span class="math">s_0\delta_0+s_1\delta_1=\pm(\delta_1-\delta_0)</span> porque <span class="math">s_1=-s_0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde09-ej-replica1"><p class="enunciado-t"><b>Ejemplo 9.5</b> <span class="nombre">(lo que el horno hace con ABC en la réplica 1)</span></p><p>En la réplica 1, el horno 1 promedia <span class="math">(10{,}93+13{,}41+10{,}83+10{,}83)/4=11{,}50</span> cm y el horno 2, <span class="math">10{,}23</span>. Como el bloque principal tiene <span class="math">x_{ABC}=-1</span>, la estimación de ABC en esa réplica es <span class="math">l_{ABC}=10{,}23-11{,}50=-1{,}27</span>. Los datos se hicieron con ABC nula y el horno 1 calentando <span class="math">1{,}2</span> cm más que el 2: ese <span class="math">-1{,}27</span> es casi todo horno. La harina, en cambio, da <span class="math">l_A=1{,}60</span> con o sin restar los empujones de los hornos.</p></div><figure class="fig fig-comparacion" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Tabla de signos del 2 al cubo con las filas ordenadas por horno en la réplica 1. La columna ABC, resaltada, vale menos en las cuatro filas del horno 1 y más en las cuatro del horno 2. Cada una de las otras seis columnas tiene dos signos más y dos menos dentro de cada horno. A la derecha, las alturas de la réplica 1: 10,93; 13,41; 10,83 y 10,83 en el horno 1 y 10,85; 9,19; 9,31 y 11,57 en el horno 2.">
+<defs><marker id="g09d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="105.0" y="72.0" class="t t-s t-b" text-anchor="middle">receta</text>
+<text x="183.0" y="72.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="249.0" y="72.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="315.0" y="72.0" class="t t-s t-b" text-anchor="middle">C</text>
+<text x="381.0" y="72.0" class="t t-s t-b" text-anchor="middle">AB</text>
+<text x="447.0" y="72.0" class="t t-s t-b" text-anchor="middle">AC</text>
+<text x="513.0" y="72.0" class="t t-s t-b" text-anchor="middle">BC</text>
+<rect x="548.0" y="50.0" width="62.0" height="312.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="579.0" y="72.0" class="t t-s t-b" text-anchor="middle">ABC</text>
+<text x="674.0" y="72.0" class="t t-s t-b" text-anchor="middle">altura (cm)</text>
+<rect x="20.0" y="87.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="45.0" y="106.0" class="t t-xs" text-anchor="middle">h1</text>
+<text x="105.0" y="106.0" class="t t-mono t-b" text-anchor="middle">(1)</text>
+<text x="183.0" y="106.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="249.0" y="106.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="315.0" y="106.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="381.0" y="106.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="447.0" y="106.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="513.0" y="106.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="579.0" y="106.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="674.0" y="106.0" class="t t-mono" text-anchor="middle">10,93</text>
+<rect x="20.0" y="121.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="45.0" y="140.0" class="t t-xs" text-anchor="middle">h1</text>
+<text x="105.0" y="140.0" class="t t-mono t-b" text-anchor="middle">ab</text>
+<text x="183.0" y="140.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="249.0" y="140.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="315.0" y="140.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="381.0" y="140.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="447.0" y="140.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="513.0" y="140.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="579.0" y="140.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="674.0" y="140.0" class="t t-mono" text-anchor="middle">13,41</text>
+<rect x="20.0" y="155.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="45.0" y="174.0" class="t t-xs" text-anchor="middle">h1</text>
+<text x="105.0" y="174.0" class="t t-mono t-b" text-anchor="middle">ac</text>
+<text x="183.0" y="174.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="249.0" y="174.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="315.0" y="174.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="381.0" y="174.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="447.0" y="174.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="513.0" y="174.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="579.0" y="174.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="674.0" y="174.0" class="t t-mono" text-anchor="middle">10,83</text>
+<rect x="20.0" y="189.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="45.0" y="208.0" class="t t-xs" text-anchor="middle">h1</text>
+<text x="105.0" y="208.0" class="t t-mono t-b" text-anchor="middle">bc</text>
+<text x="183.0" y="208.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="249.0" y="208.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="315.0" y="208.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="381.0" y="208.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="447.0" y="208.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="513.0" y="208.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="579.0" y="208.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="674.0" y="208.0" class="t t-mono" text-anchor="middle">10,83</text>
+<rect x="20.0" y="231.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="45.0" y="250.0" class="t t-xs" text-anchor="middle">h2</text>
+<text x="105.0" y="250.0" class="t t-mono t-b" text-anchor="middle">a</text>
+<text x="183.0" y="250.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="249.0" y="250.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="315.0" y="250.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="381.0" y="250.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="447.0" y="250.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="513.0" y="250.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="579.0" y="250.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="674.0" y="250.0" class="t t-mono" text-anchor="middle">10,85</text>
+<rect x="20.0" y="265.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="45.0" y="284.0" class="t t-xs" text-anchor="middle">h2</text>
+<text x="105.0" y="284.0" class="t t-mono t-b" text-anchor="middle">b</text>
+<text x="183.0" y="284.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="249.0" y="284.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="315.0" y="284.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="381.0" y="284.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="447.0" y="284.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="513.0" y="284.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="579.0" y="284.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="674.0" y="284.0" class="t t-mono" text-anchor="middle">9,19</text>
+<rect x="20.0" y="299.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="45.0" y="318.0" class="t t-xs" text-anchor="middle">h2</text>
+<text x="105.0" y="318.0" class="t t-mono t-b" text-anchor="middle">c</text>
+<text x="183.0" y="318.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="249.0" y="318.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="315.0" y="318.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="381.0" y="318.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="447.0" y="318.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="513.0" y="318.0" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="579.0" y="318.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="674.0" y="318.0" class="t t-mono" text-anchor="middle">9,31</text>
+<rect x="20.0" y="333.0" width="50.0" height="28.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="45.0" y="352.0" class="t t-xs" text-anchor="middle">h2</text>
+<text x="105.0" y="352.0" class="t t-mono t-b" text-anchor="middle">abc</text>
+<text x="183.0" y="352.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="249.0" y="352.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="315.0" y="352.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="381.0" y="352.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="447.0" y="352.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="513.0" y="352.0" class="t t-mono" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="579.0" y="352.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="674.0" y="352.0" class="t t-mono" text-anchor="middle">11,57</text>
+<path d="M20.0 224.0 L740.0 224.0" class="ln" style="stroke:var(--line);stroke-width:1.2;fill:none;stroke-dasharray:4 4"/>
+<text x="380.0" y="370.0" class="t t-s t-m" text-anchor="middle">en cada horno, las columnas que no son ABC suman cero: el horno se cancela</text>
+</svg></div><figcaption><b>La tabla de signos ordenada por horno.</b> Las ocho recetas de la réplica 1, primero las del horno 1 y después las del horno 2, con las columnas A, B, C, AB, AC, BC y ABC. La columna ABC, resaltada, es toda <span class="math">-</span> en el horno 1 y toda <span class="math">+</span> en el horno 2. Cualquier otra columna tiene dos <span class="math">+</span> y dos <span class="math">-</span> en cada horno: sumar una constante a un horno no cambia su contraste. A la derecha, las alturas de la réplica 1.</figcaption></figure><div class="prose"><p>El bloque principal es un subgrupo, y eso da un atajo para armar los demás: se encuentra el principal resolviendo <span class="math">L=0</span> y se multiplica por un tratamiento que falte. Con ABC, el principal es <span class="math">\{(1),ab,ac,bc\}</span>; multiplicado por <span class="math">a</span> da <span class="math">\{a,b,c,abc\}</span>, porque <span class="math">ab\cdot a=b</span>, <span class="math">ac\cdot a=c</span> y <span class="math">bc\cdot a=abc</span>.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elige la interacción que se confunde con los hornos y mira cómo se reparten las ocho recetas en dos bloques</h3></div><p class="hint">El laboratorio toma los ocho panes de la réplica 1 sin el horno (las alturas del 2³ del cap. 8) y los hornea en dos hornos según el efecto que elijas confundir: las recetas con signo <span class="math">-</span> van al horno 1, que suma <span class="math">\delta</span> cm más que el horno 2. Mueve <span class="math">\delta</span> y mira las siete estimaciones: solo la barra del efecto confundido se mueve, y se mueve exactamente <span class="math">-\delta</span>. Con ABC y <span class="math">\delta=1{,}2</span> salen las alturas reales de la réplica 1. Elige un efecto principal y mira cómo la harina, la levadura o la temperatura queda pegada al horno.</p><style>
+[id="09-lab-1"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="opciones">
+  <label>Efecto que se confunde con los hornos
+    <select id="e9a-ef">
+      <option value="A">A (harina)</option>
+      <option value="B">B (levadura)</option>
+      <option value="C">C (temperatura)</option>
+      <option value="AB">AB</option>
+      <option value="AC">AC</option>
+      <option value="BC">BC</option>
+      <option value="ABC" selected>ABC</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">El horno 1 calienta δ = <output id="e9a-d-o"></output> cm más que el 2<input id="e9a-d" type="range" min="0" max="3" step="0.1" value="1.2"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e9a-real">La réplica 1 real (ABC, δ = 1,2)</button>
+  <button type="button" id="e9a-cero">Hornos iguales (δ = 0)</button>
+</div>
+<canvas id="e9a-cv" role="img" aria-label="Arriba, dos hornos con sus cuatro recetas y las alturas horneadas; abajo, barras con las siete estimaciones de efectos: en gris, la estimación sin hornos, y en color, la estimación con hornos. Solo la barra del efecto confundido se separa de la gris, en menos delta."></canvas>
+<p class="hint">Las alturas sin horno son las de la réplica 1 del 2³ del cap. 8; el horno 2 suma 0,3 cm y el horno 1, 0,3 + δ. Las recetas con signo − en la columna elegida van al horno 1.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>horno 1</span><span><i style="background:var(--c-fis)"></i>horno 2</span><span><i style="background:var(--muted)"></i>efecto sin hornos</span><span><i style="background:var(--accent)"></i>efecto con hornos</span><span><i style="background:var(--warm)"></i>efecto confundido</span></div>
+<div class="readout texto" id="e9a-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 540" role="img" aria-label="Flujo de arriba abajo para construir un factorial confundido: 1, elegir p contrastes definidores entre las interacciones altas; 2, agregar todos sus productos, el subgrupo de 2 a la p menos 1 efectos confundidos; si alguno es un efecto principal o una interacción doble importante, volver al paso 1; 3, armar el bloque principal con los tratamientos que dan L igual a cero en todos los contrastes; 4, obtener los demás bloques multiplicando el principal por un tratamiento que no esté en él; 5, sortear qué bloque va a qué horno y el orden dentro de cada uno; 6, correr y analizar con el bloque en el modelo.">
+<defs><marker id="g09d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40.0" y="20.0" width="400.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="240.0" y="45.5" class="t t-s t-b" text-anchor="middle">1. elegir p contrastes definidores</text>
+<text x="240.0" y="64.5" class="t t-s" text-anchor="middle">interacciones altas, que se suponen nulas</text>
+<path d="M240.0 82.0 L240.0 104.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g09d4-m)"/>
+<rect x="40.0" y="106.0" width="400.0" height="62.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="240.0" y="131.5" class="t t-s t-b" text-anchor="middle">2. agregar sus productos</text>
+<text x="240.0" y="150.5" class="t t-s" text-anchor="middle">2ᵖ − 1 efectos confundidos</text>
+<path d="M240.0 168.0 L240.0 190.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g09d4-m)"/>
+<rect x="40.0" y="192.0" width="400.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="240.0" y="217.5" class="t t-s t-b" text-anchor="middle">3. bloque principal</text>
+<text x="240.0" y="236.5" class="t t-s" text-anchor="middle">L₁ = … = Lₚ = 0 (mod 2)</text>
+<path d="M240.0 254.0 L240.0 276.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g09d4-m)"/>
+<rect x="40.0" y="278.0" width="400.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="240.0" y="303.5" class="t t-s t-b" text-anchor="middle">4. los otros bloques</text>
+<text x="240.0" y="322.5" class="t t-s" text-anchor="middle">principal × un tratamiento que falte</text>
+<path d="M240.0 340.0 L240.0 362.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g09d4-m)"/>
+<rect x="40.0" y="364.0" width="400.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="240.0" y="389.5" class="t t-s t-b" text-anchor="middle">5. aleatorizar</text>
+<text x="240.0" y="408.5" class="t t-s" text-anchor="middle">bloque → horno, orden dentro del bloque</text>
+<path d="M240.0 426.0 L240.0 448.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g09d4-m)"/>
+<rect x="40.0" y="450.0" width="400.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="240.0" y="475.5" class="t t-s t-b" text-anchor="middle">6. correr y analizar</text>
+<text x="240.0" y="494.5" class="t t-s" text-anchor="middle">bloque en el modelo; error sin bloques</text>
+<path d="M444.0 140.0 L520.0 140.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 3" marker-end="url(#g09d4-m)"/>
+<text x="482.0" y="132.0" class="t t-xs t-m" text-anchor="middle">sí</text>
+<rect x="524.0" y="104.0" width="216.0" height="74.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="632.0" y="126.0" class="t t-s t-b" text-anchor="middle">¿un principal o una</text>
+<text x="632.0" y="145.0" class="t t-s" text-anchor="middle">doble importante?</text>
+<text x="632.0" y="164.0" class="t t-s" text-anchor="middle">cambiar los generadores</text>
+<path d="M632 104 L632 51 L444 51" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 3" marker-end="url(#g09d4-m)"/>
+<rect x="524.0" y="290.0" width="216.0" height="150.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="632.0" y="316.0" class="t t-s t-b" text-anchor="middle">ejemplo: 2³ en 2 hornos</text>
+<text x="632.0" y="342.0" class="t t-s t-mono" text-anchor="middle">contraste: ABC</text>
+<text x="632.0" y="364.0" class="t t-s t-mono" text-anchor="middle">principal: (1), ab, ac, bc</text>
+<text x="632.0" y="386.0" class="t t-s t-mono" text-anchor="middle">× a  →  a, b, c, abc</text>
+<text x="632.0" y="408.0" class="t t-s t-m" text-anchor="middle">(los exponentes, mod 2)</text>
+</svg></div><figcaption><b>Cómo construir un factorial confundido.</b> Un flujo de arriba abajo: elegir <span class="math">p</span> contrastes definidores entre las interacciones altas; agregar todos sus productos, que también quedan confundidos (<span class="math">2^p-1</span> efectos); si alguno es un efecto principal o una interacción doble importante, volver a elegir; armar el bloque principal con <span class="math">L_1=\dots=L_p=0</span>; obtener los otros bloques multiplicando el principal por un tratamiento que no esté en él; sortear qué bloque va a qué horno y el orden dentro de cada uno, y analizar con el bloque en el modelo. Al costado, el ejemplo del 2³ en dos hornos.</figcaption></figure><div class="prose"><p>Se aleatoriza en dos pasos, como en el <a href="04-bloques-completos-al-azar.html">cap. 4</a>: qué bloque va a qué horno y qué bandeja recibe cada receta. Qué recetas van juntas no se sortea: lo fija el contraste definidor.</p></div></section>
+<section><h2>La aritmética de los efectos: un grupo sobre GF(2)</h2><div class="prose"><p>Con cuatro hornos hacen falta dos contrastes definidores, y aparece una sorpresa: se pierde un tercer efecto que nadie eligió. Lo explica la aritmética de multiplicar efectos borrando las letras repetidas: <span class="math">AB\cdot BC=AB^2C=AC</span>.</p></div><div class="enunciado enunciado-teorema" id="dde09-teo-grupo"><p class="enunciado-t"><b>Teorema 9.6</b> <span class="nombre">(el grupo de los efectos y la interacción generalizada)</span></p><ol class="steps"><li><span>Los <span class="math">2^n</span> efectos de un 2ⁿ, incluido el neutro <span class="math">I</span> (la media), con el producto que suma los exponentes módulo 2, forman un grupo abeliano isomorfo a <span class="math">(\mathbb Z_2)^n</span>, en el que cada efecto es su propio inverso. Las columnas de signos respetan el producto: <span class="math">x_Vx_W=x_{VW}</span> casilla por casilla.</span></li><li><span>Si el 2ⁿ se reparte en <span class="math">2^p</span> bloques según los valores de <span class="math">(L_{W_1},\dots,L_{W_p})</span>, con <span class="math">W_1,\dots,W_p</span> independientes (ninguno es producto de los otros), los efectos confundidos con los bloques son exactamente los <span class="math">2^p-1</span> elementos distintos de <span class="math">I</span> del subgrupo generado por <span class="math">W_1,\dots,W_p</span>. En particular, con dos contrastes definidores también se confunde su producto <span class="math">W_1W_2</span>, la <b>interacción generalizada</b> (<i>generalized interaction</i>).</span></li></ol></div><div class="prose"><p>La idea: el producto de efectos es la suma de vectores de exponentes, así que <span class="math">L_{W_1W_2}=L_{W_1}+L_{W_2}</span> es constante donde las dos lo son; y un efecto fuera del subgrupo es independiente de los generadores, y se equilibra dentro de cada bloque como en la proposición anterior.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde09-teo-grupo">Teorema 9.6</a></summary><p><b>1.</b> La correspondencia efecto <span class="math">\leftrightarrow</span> vector de exponentes <span class="math">\alpha\in\mathrm{GF}(2)^n</span> es biyectiva, y el producto de efectos con exponentes módulo 2 corresponde a la suma de vectores. <span class="math">(\mathrm{GF}(2)^n,+)</span> es un grupo abeliano con neutro <span class="math">0</span> (el efecto <span class="math">I</span>) y <span class="math">\alpha+\alpha=0</span>; la biyección transporta esa estructura. Para las columnas, con <span class="math">x_{A_i}^2=1</span>,</p><div class="math-display">x_Vx_W=\prod_{i\in V}x_{A_i}\prod_{i\in W}x_{A_i}=\prod_{i\in V\triangle W}x_{A_i}\prod_{i\in V\cap W}x_{A_i}^2=x_{V\triangle W}=x_{VW},</div><p>donde <span class="math">V\triangle W</span> es la diferencia simétrica, las letras que están en uno solo.</p><p><b>2. Lo del subgrupo está confundido.</b> Un elemento <span class="math">U\neq I</span> del subgrupo generado es un producto de algunos <span class="math">W_j</span>, y su vector de exponentes es la suma de los de esos <span class="math">W_j</span>; por linealidad, <span class="math">L_U=\sum_jL_{W_j}\pmod 2</span>. Dentro de un bloque cada <span class="math">L_{W_j}</span> es constante, así que <span class="math">L_U</span> también, y por <a class="ref" href="#eq:dde09-signo">(9.2)</a> <span class="math">x_U</span> es constante: <span class="math">U</span> está confundido.</p><p><b>Lo de afuera no.</b> Si <span class="math">U</span> no está en el subgrupo, su vector no está en el espacio generado por los de <span class="math">W_1,\dots,W_p</span>, y los <span class="math">p+1</span> vectores son independientes. La aplicación <span class="math">x\mapsto(L_{W_1},\dots,L_{W_p},L_U)</span> tiene rango <span class="math">p+1</span>, es sobreyectiva sobre <span class="math">\mathrm{GF}(2)^{p+1}</span> y cada valor tiene <span class="math">2^{n-p-1}</span> preimágenes. Dentro de cada bloque (un valor fijo de las primeras <span class="math">p</span> coordenadas) hay <span class="math">2^{n-p-1}</span> tratamientos con <span class="math">L_U=0</span> y otros tantos con <span class="math">L_U=1</span>: la columna de <span class="math">U</span> es mitad <span class="math">+</span> y mitad <span class="math">-</span>, y el argumento del punto 3 de <a class="ref" href="#dde09-prop-dos">Proposición 9.4</a> muestra que los bloques se cancelan en <span class="math">l_U</span>.</p><p><b>Cuenta.</b> El subgrupo generado por <span class="math">p</span> vectores independientes tiene <span class="math">2^p</span> elementos, así que hay <span class="math">2^p-1</span> confundidos: uno por cada grado de libertad entre los <span class="math">2^p</span> bloques. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Tabla de multiplicar de los ocho efectos del 2 al cubo, con I como neutro: cada casilla es el producto de la fila por la columna, con las letras repetidas borradas porque su exponente se toma módulo 2. La diagonal es toda I: cada efecto es su propio inverso. Resaltada en azul, la casilla AB por BC igual a AC. Sombreado en verde, el subgrupo I, AB, AC, BC: sus productos no salen de él; es el conjunto confundido al partir el 2 al cubo en cuatro bloques con AB y AC.">
+<defs><marker id="g09d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="145.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">I</text>
+<text x="215.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">A</text>
+<text x="285.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">B</text>
+<text x="355.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">AB</text>
+<text x="425.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">C</text>
+<text x="495.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">AC</text>
+<text x="565.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">BC</text>
+<text x="635.0" y="30.0" class="t t-s t-b t-mono" text-anchor="middle">ABC</text>
+<text x="92.0" y="64.0" class="t t-s t-b t-mono" text-anchor="end">I</text>
+<rect x="112.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="145.0" y="64.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<rect x="182.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="64.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<rect x="252.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="64.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<rect x="322.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="355.0" y="64.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<rect x="392.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="64.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<rect x="462.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="495.0" y="64.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<rect x="532.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="565.0" y="64.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<rect x="602.0" y="42.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="64.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<text x="92.0" y="102.0" class="t t-s t-b t-mono" text-anchor="end">A</text>
+<rect x="112.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="145.0" y="102.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<rect x="182.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="102.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<rect x="252.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="102.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<rect x="322.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="355.0" y="102.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<rect x="392.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="102.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<rect x="462.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="495.0" y="102.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<rect x="532.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="565.0" y="102.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<rect x="602.0" y="80.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="102.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<text x="92.0" y="140.0" class="t t-s t-b t-mono" text-anchor="end">B</text>
+<rect x="112.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="145.0" y="140.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<rect x="182.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="140.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<rect x="252.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="140.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<rect x="322.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="355.0" y="140.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<rect x="392.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="140.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<rect x="462.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="495.0" y="140.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<rect x="532.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="565.0" y="140.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<rect x="602.0" y="118.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="140.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<text x="92.0" y="178.0" class="t t-s t-b t-mono" text-anchor="end">AB</text>
+<rect x="112.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="145.0" y="178.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<rect x="182.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="178.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<rect x="252.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="178.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<rect x="322.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="355.0" y="178.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<rect x="392.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="178.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<rect x="462.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="495.0" y="178.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<rect x="532.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.1"/>
+<text x="565.0" y="178.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<rect x="602.0" y="156.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="178.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<text x="92.0" y="216.0" class="t t-s t-b t-mono" text-anchor="end">C</text>
+<rect x="112.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="145.0" y="216.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<rect x="182.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="216.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<rect x="252.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="216.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<rect x="322.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="355.0" y="216.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<rect x="392.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="216.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<rect x="462.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="495.0" y="216.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<rect x="532.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="565.0" y="216.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<rect x="602.0" y="194.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="216.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<text x="92.0" y="254.0" class="t t-s t-b t-mono" text-anchor="end">AC</text>
+<rect x="112.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="145.0" y="254.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<rect x="182.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="254.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<rect x="252.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="254.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<rect x="322.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="355.0" y="254.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<rect x="392.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="254.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<rect x="462.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="495.0" y="254.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<rect x="532.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="565.0" y="254.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<rect x="602.0" y="232.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="254.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<text x="92.0" y="292.0" class="t t-s t-b t-mono" text-anchor="end">BC</text>
+<rect x="112.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="145.0" y="292.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<rect x="182.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="292.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<rect x="252.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="292.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<rect x="322.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="355.0" y="292.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<rect x="392.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="292.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<rect x="462.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="495.0" y="292.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<rect x="532.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.1"/>
+<text x="565.0" y="292.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<rect x="602.0" y="270.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="292.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<text x="92.0" y="330.0" class="t t-s t-b t-mono" text-anchor="end">ABC</text>
+<rect x="112.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="145.0" y="330.0" class="t t-s t-mono" text-anchor="middle">ABC</text>
+<rect x="182.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="215.0" y="330.0" class="t t-s t-mono" text-anchor="middle">BC</text>
+<rect x="252.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="285.0" y="330.0" class="t t-s t-mono" text-anchor="middle">AC</text>
+<rect x="322.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="355.0" y="330.0" class="t t-s t-mono" text-anchor="middle">C</text>
+<rect x="392.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="425.0" y="330.0" class="t t-s t-mono" text-anchor="middle">AB</text>
+<rect x="462.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="495.0" y="330.0" class="t t-s t-mono" text-anchor="middle">B</text>
+<rect x="532.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="565.0" y="330.0" class="t t-s t-mono" text-anchor="middle">A</text>
+<rect x="602.0" y="308.0" width="66.0" height="34.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.1"/>
+<text x="635.0" y="330.0" class="t t-s t-mono t-b" text-anchor="middle">I</text>
+<text x="380.0" y="410.0" class="t t-s t-m" text-anchor="middle">AB · BC = AB²C = AC:  exponentes módulo 2  ·  el grupo es (ℤ₂)³</text>
+</svg></div><figcaption><b>La tabla de multiplicar de los efectos del 2³.</b> Filas y columnas <span class="math">I</span>, A, B, AB, C, AC, BC y ABC; cada casilla es el producto con las letras repetidas borradas. La diagonal es toda <span class="math">I</span>: cada efecto es su propio inverso. Resaltada, la casilla <span class="math">AB\cdot BC=AC</span>. Sombreado, el subgrupo <span class="math">\{I,AB,AC,BC\}</span>, cerrado bajo el producto: es lo que se confunde al partir el 2³ en cuatro bloques de dos con AB y AC.</figcaption></figure><div class="prose"><p>Para partir el 2³ en cuatro bloques de dos con AB y AC se pierde también <span class="math">AB\cdot AC=A^2BC=BC</span>: las tres dobles. Con ABC y AB, el tercero sería <span class="math">ABC\cdot AB=C</span>, un efecto principal. En un 2³ no hay otra salida: el único subgrupo de orden 4 sin efectos principales es <span class="math">\{I,AB,AC,BC\}</span>.</p></div><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El grupo de los efectos: multiplica letras (AB · BC = AC) en la tabla y mira que la interacción generalizada confundida sale sola al elegir dos contrastes definidores</h3></div><p class="hint">La tabla de multiplicar del 2³ en un lienzo: toca una fila y una columna (o elige dos efectos en las listas) y mira su producto, con la cuenta de exponentes módulo 2. Después elige dos contrastes definidores: el laboratorio sombrea el subgrupo que generan, nombra la interacción generalizada y arma los cuatro bloques de dos recetas. Busca un par que no confunda ningún efecto principal.</p><style>
+[id="09-lab-3"] canvas{max-width:600px;margin:0 auto;display:block;cursor:pointer;touch-action:manipulation}
+</style>
+<div class="opciones">
+  <label>Fila
+    <select id="e9c-f"></select></label>
+  <label>Columna
+    <select id="e9c-c"></select></label>
+  <label>Contraste definidor 1
+    <select id="e9c-w1"></select></label>
+  <label>Contraste definidor 2
+    <select id="e9c-w2"></select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e9c-ej">AB · BC</button>
+  <button type="button" id="e9c-dob">Definidores AB y AC</button>
+  <button type="button" id="e9c-mal">Definidores ABC y AB</button>
+</div>
+<canvas id="e9c-cv" role="img" aria-label="Tabla de multiplicar de ocho por ocho con los efectos I, A, B, AB, C, AC, BC y ABC; la casilla de la fila y la columna elegidas se resalta en azul y el subgrupo generado por los dos contrastes definidores se sombrea en verde. Se puede tocar una casilla para elegir su fila y su columna."></canvas>
+<p class="hint">Toca una casilla de la tabla (o usa las listas) para multiplicar su fila por su columna. El producto suma los exponentes módulo 2: las letras repetidas se borran.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>producto elegido</span><span><i style="background:var(--good)"></i>subgrupo confundido</span><span><i style="background:var(--warm)"></i>efecto principal confundido</span></div>
+<div class="readout texto" id="e9c-out" aria-live="polite"></div></div></section>
+<section><h2>Confusión completa y confusión parcial</h2><div class="prose"><p>Si se corren varias réplicas, cada una en sus propios hornos, hay dos opciones. Confundir el mismo efecto en todas es la <b>confusión completa</b> (<i>complete confounding</i>): ese efecto no se puede estimar dentro de los bloques en ninguna réplica. Confundir un efecto distinto en cada réplica es la <b>confusión parcial</b> (<i>partial confounding</i>): cada efecto se estima en las réplicas donde no está confundido. La panadería eligió la parcial: ABC en la réplica 1 y AB en la réplica 2.</p></div><div class="enunciado enunciado-proposicion" id="dde09-prop-parcial"><p class="enunciado-t"><b>Proposición 9.7</b> <span class="nombre">(precisión bajo confusión parcial)</span></p><p>Se corren <span class="math">r</span> réplicas de un 2ⁿ, cada una en dos bloques, y en la réplica <span class="math">k</span> se confunde el efecto <span class="math">W_k</span>. Para cada efecto <span class="math">V</span>, sea <span class="math">R_V</span> el conjunto de réplicas donde <span class="math">V</span> no está confundido y <span class="math">r_V=|R_V|</span>. Si <span class="math">r_V\ge1</span>, la estimación</p><div class="math-display" id="eq:dde09-parcial">\hat E_V=\frac1{r_V}\sum_{k\in R_V}l_V^{(k)}\tag{9.3}</div><p>es insesgada, tiene varianza <span class="math">\sigma^2/(r_V2^{n-2})</span> y su suma de cuadrados es <span class="math">\text{SC}_V=\bigl(\sum_{k\in R_V}c_V^{(k)}\bigr)^2/(r_V2^n)</span>, donde <span class="math">c_V^{(k)}=\sum x_Vy</span> es el contraste de <span class="math">V</span> en la réplica <span class="math">k</span>. La información relativa sobre <span class="math">V</span> respecto de un diseño sin confusión es <span class="math">r_V/r</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde09-prop-parcial">Proposición 9.7</a></summary><p>Por <a class="ref" href="#dde09-prop-dos">Proposición 9.4</a>, cada <span class="math">l_V^{(k)}</span> con <span class="math">k\in R_V</span> es insesgada para <span class="math">E_V</span>, y el promedio también. Cada una es <span class="math">c_V^{(k)}/2^{n-1}</span>, una combinación de <span class="math">2^n</span> observaciones independientes con coeficientes <span class="math">\pm1/2^{n-1}</span>, así que <span class="math">\operatorname{Var}l_V^{(k)}=2^n\sigma^2/2^{2(n-1)}=\sigma^2/2^{n-2}</span>. Las réplicas usan panes distintos y son independientes: el promedio de <span class="math">r_V</span> de ellas tiene varianza <span class="math">\sigma^2/(r_V2^{n-2})</span>. Sin confusión, <span class="math">r_V=r</span>; el cociente de las varianzas es <span class="math">r_V/r</span>. La suma de cuadrados de un contraste <span class="math">\sum_jc_jy_j</span> es <span class="math">(\sum c_jy_j)^2/\sum c_j^2</span> (<a href="02-modelo-de-rango-incompleto.html">cap. 2</a>); aquí el contraste juntado tiene <span class="math">r_V2^n</span> coeficientes <span class="math">\pm1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde09-ej-parcial"><p class="enunciado-t"><b>Ejemplo 9.8</b> <span class="nombre">(lo que recupera cada réplica)</span></p><p>En la panadería, <span class="math">n=3</span> y <span class="math">r=2</span>. A, B, C, AC y BC se estiman en las dos réplicas, con varianza <span class="math">\sigma^2/4</span>. AB solo en la réplica 1 y ABC solo en la 2, con varianza <span class="math">\sigma^2/2</span>: la mitad de la información. Las estimaciones son A <span class="math">1{,}3538</span>, B <span class="math">0{,}8562</span>, C <span class="math">-0{,}5987</span>, AC <span class="math">-0{,}2662</span> y BC <span class="math">0{,}2762</span> (las mismas cifras del 2³ del cap. 8: los hornos se cancelan del todo), AB <span class="math">0{,}88</span> (de la réplica 1) y ABC <span class="math">-0{,}0525</span> (de la réplica 2). Las réplicas confundidas dicen otra cosa: en la réplica 1, <span class="math">l_{ABC}=-1{,}27</span>, y en la 2, <span class="math">l_{AB}=-0{,}2025</span>, con un AB verdadero de <span class="math">0{,}5</span> y el horno 4 calentando <span class="math">0{,}6</span> menos que el 3. Si se promediara AB sobre las dos réplicas, la estimación sería <span class="math">0{,}339</span>: la mitad contaminada por el horno.</p></div><figure class="fig fig-comparacion" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Arriba, las dos réplicas del experimento confundido: la réplica 1 en los hornos 1 y 2 con ABC confundido, la réplica 2 en los hornos 3 y 4 con AB confundido. Abajo, barras con la información sobre cada efecto: A, B, C, AC y BC se estiman en las dos réplicas, información completa y varianza sigma cuadrado sobre 4; AB solo en la réplica 1 y ABC solo en la réplica 2, la mitad de la información y varianza sigma cuadrado sobre 2.">
+<defs><marker id="g09d7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="80.0" y="54.0" class="t t-s t-b" text-anchor="middle">réplica 1</text>
+<rect x="150.0" y="28.0" width="160.0" height="44.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="230.0" y="55.0" class="t t-s t-b" text-anchor="middle">horno 1</text>
+<rect x="320.0" y="28.0" width="160.0" height="44.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="400.0" y="55.0" class="t t-s t-b" text-anchor="middle">horno 2</text>
+<rect x="510.0" y="28.0" width="220.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="620.0" y="55.0" class="t t-s t-b" text-anchor="middle">confundido: ABC</text>
+<text x="80.0" y="120.0" class="t t-s t-b" text-anchor="middle">réplica 2</text>
+<rect x="150.0" y="94.0" width="160.0" height="44.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="230.0" y="121.0" class="t t-s t-b" text-anchor="middle">horno 3</text>
+<rect x="320.0" y="94.0" width="160.0" height="44.0" rx="8" class="c-enl" style="stroke-width:1.4"/>
+<text x="400.0" y="121.0" class="t t-s t-b" text-anchor="middle">horno 4</text>
+<rect x="510.0" y="94.0" width="220.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="620.0" y="121.0" class="t t-s t-b" text-anchor="middle">confundido: AB</text>
+<path d="M70.0 360.0 L730.0 360.0" class="ln" style="stroke:var(--line);stroke-width:1.4;fill:none"/>
+<path d="M70.0 190.0 L730.0 190.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 4"/>
+<text x="64.0" y="194.0" class="t t-s t-m" text-anchor="end">1</text>
+<text x="64.0" y="279.0" class="t t-s t-m" text-anchor="end">½</text>
+<text x="64.0" y="364.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M70.0 275.0 L730.0 275.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 4"/>
+<rect x="90.0" y="190.0" width="56.0" height="170.0" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="118.0" y="378.0" class="t t-s t-b t-mono" text-anchor="middle">A</text>
+<text x="118.0" y="182.0" class="t t-s" text-anchor="middle">σ²/4</text>
+<rect x="182.0" y="190.0" width="56.0" height="170.0" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="210.0" y="378.0" class="t t-s t-b t-mono" text-anchor="middle">B</text>
+<text x="210.0" y="182.0" class="t t-s" text-anchor="middle">σ²/4</text>
+<rect x="274.0" y="190.0" width="56.0" height="170.0" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="302.0" y="378.0" class="t t-s t-b t-mono" text-anchor="middle">C</text>
+<text x="302.0" y="182.0" class="t t-s" text-anchor="middle">σ²/4</text>
+<rect x="366.0" y="275.0" width="56.0" height="85.0" rx="3" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<text x="394.0" y="378.0" class="t t-s t-b t-mono" text-anchor="middle">AB</text>
+<text x="394.0" y="267.0" class="t t-s" text-anchor="middle">σ²/2</text>
+<rect x="458.0" y="190.0" width="56.0" height="170.0" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="486.0" y="378.0" class="t t-s t-b t-mono" text-anchor="middle">AC</text>
+<text x="486.0" y="182.0" class="t t-s" text-anchor="middle">σ²/4</text>
+<rect x="550.0" y="190.0" width="56.0" height="170.0" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="578.0" y="378.0" class="t t-s t-b t-mono" text-anchor="middle">BC</text>
+<text x="578.0" y="182.0" class="t t-s" text-anchor="middle">σ²/4</text>
+<rect x="642.0" y="275.0" width="56.0" height="85.0" rx="3" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<text x="670.0" y="378.0" class="t t-s t-b t-mono" text-anchor="middle">ABC</text>
+<text x="670.0" y="267.0" class="t t-s" text-anchor="middle">σ²/2</text>
+<text x="380.0" y="164.0" class="t t-s t-m" text-anchor="middle">información relativa sobre cada efecto (y la varianza de su estimación)</text>
+</svg></div><figcaption><b>Confusión parcial en la panadería.</b> Arriba, las dos réplicas con sus hornos y el efecto confundido en cada una: ABC en la réplica 1 (hornos 1 y 2) y AB en la réplica 2 (hornos 3 y 4). Abajo, la información relativa sobre cada efecto: barras completas para A, B, C, AC y BC, con varianza <span class="math">\sigma^2/4</span>, y barras a la mitad para AB y ABC, con varianza <span class="math">\sigma^2/2</span>.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Confusión parcial: en cada réplica confunde una interacción distinta y mira qué información se recupera de cada una</h3></div><p class="hint">Elige cuántas réplicas tiene el experimento (de 1 a 4) y, para cada una, qué efecto se confunde con sus dos hornos. Las barras dan la información relativa <span class="math">r_V/r</span> y la varianza de cada estimación en unidades de <span class="math">\sigma^2</span>; la lectura cuenta los grados de libertad de hornos, efectos y error. El botón «La panadería» pone ABC y AB y muestra las estimaciones de los datos, réplica por réplica, con las que quedan pegadas al horno tachadas. Prueba a confundir ABC en todas las réplicas: es la confusión completa.</p><style>
+[id="09-lab-2"] canvas{max-width:720px;margin:0 auto;display:block}
+[id="09-lab-2"] .e9b-tab{border-collapse:collapse;font-family:var(--f-mono);font-size:.8rem;margin:4px 0}
+[id="09-lab-2"] .e9b-tab td,[id="09-lab-2"] .e9b-tab th{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line)}
+[id="09-lab-2"] .e9b-tab th{color:var(--muted);font-weight:500}
+[id="09-lab-2"] .e9b-tab td.e9b-x{color:var(--muted);text-decoration:line-through}
+[id="09-lab-2"] .e9b-oculto{display:none}
+</style>
+<div class="opciones">
+  <label>Réplicas
+    <select id="e9b-r">
+      <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+    </select></label>
+  <label id="e9b-l1">Réplica 1 confunde
+    <select id="e9b-w1"></select></label>
+  <label id="e9b-l2">Réplica 2 confunde
+    <select id="e9b-w2"></select></label>
+  <label id="e9b-l3">Réplica 3 confunde
+    <select id="e9b-w3"></select></label>
+  <label id="e9b-l4">Réplica 4 confunde
+    <select id="e9b-w4"></select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e9b-pan">La panadería (ABC y AB)</button>
+  <button type="button" id="e9b-comp">Confusión completa de ABC</button>
+  <button type="button" id="e9b-bal">Las cuatro interacciones (r = 4)</button>
+</div>
+<canvas id="e9b-cv" role="img" aria-label="Barras con la información relativa sobre cada uno de los siete efectos del 2 al cubo, de 0 a 1, según qué efecto se confunde en cada réplica; sobre cada barra, la varianza de la estimación en unidades de sigma cuadrado. Un efecto confundido en todas las réplicas queda en cero."></canvas>
+<p class="hint">Cada réplica es un 2³ en dos hornos de cuatro bandejas. Un efecto se estima con las réplicas donde no está confundido: información r<sub>V</sub>/r y varianza σ²/(2r<sub>V</sub>).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>información completa</span><span><i style="background:var(--warm)"></i>información parcial</span><span><i style="background:var(--muted)"></i>sin información dentro de los hornos</span></div>
+<div class="readout texto" id="e9b-out" aria-live="polite"></div></div><div class="prose"><p>La confusión parcial no es gratis: bloques y efectos dejan de ser ortogonales, y el orden en la tabla importa. Lo que se pierde de AB en la réplica 2 queda en la diferencia entre los hornos 3 y 4; si los hornos se tratan como aleatorios, esa información <b>interbloque</b> (<i>interblock information</i>) se puede recuperar, como en el <a href="06-bloques-incompletos.html">cap. 6</a>.</p></div></section>
+<section><h2>Confusión en factoriales 2ⁿ y 3ⁿ</h2><div class="prose"><p>En un 2ⁿ con <span class="math">2^p</span> bloques de <span class="math">2^{n-p}</span> unidades se eligen <span class="math">p</span> generadores, y el teorema dice que se pierden <span class="math">2^p-1</span> efectos. La elección busca que ninguno de ellos sea un efecto principal ni una interacción doble que importe. La cuenta de letras ayuda: si <span class="math">W_1</span> y <span class="math">W_2</span> comparten <span class="math">m</span> letras, <span class="math">|W_1W_2|=|W_1|+|W_2|-2m</span>.</p></div><div class="enunciado enunciado-ejemplo" id="dde09-ej-2a4"><p class="enunciado-t"><b>Ejemplo 9.9</b> <span class="nombre">(un 2⁴ en cuatro hornos)</span></p><p>Con la fermentación (D: 60 o 90 minutos) hay dieciséis recetas para cuatro hornos de cuatro. Con ABC y BCD, que comparten B y C, el tercero es <span class="math">ABC\cdot BCD=AD</span>, una doble. Con ABCD y ABC es D, un efecto principal. No hay escape (<a class="ref" href="#dde09-ejr-5">Ejercicio 9.5</a>): lo mejor son dos triples y una doble nula. Con cinco factores sí se salva todo: ABC y CDE dan ABDE, y ninguno de los tres tiene menos de tres letras.</p></div><figure class="fig fig-esquema" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Un 2 a la cuarta en cuatro bloques de cuatro con los contrastes definidores ABC y BCD. Cada bloque reúne los tratamientos con el mismo par de valores de L1 = x1 + x2 + x3 y L2 = x2 + x3 + x4 módulo 2. El bloque principal, con los dos en cero, tiene (1), bc, acd, abd. Debajo, los tres efectos confundidos: ABC, BCD y su producto AD, una interacción doble que se pierde sin haberla elegido.">
+<defs><marker id="g09d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="22.0" y="30.0" width="170.0" height="210.0" rx="12" class="c-apl" style="stroke-width:1.4"/>
+<text x="107.0" y="56.0" class="t t-b" text-anchor="middle">bloque 1</text>
+<text x="107.0" y="76.0" class="t t-s" text-anchor="middle">(L₁, L₂) = (0, 0)</text>
+<rect x="47.0" y="90.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="107.0" y="109.0" class="t t-mono t-b" text-anchor="middle">(1)</text>
+<rect x="47.0" y="126.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="107.0" y="145.0" class="t t-mono t-b" text-anchor="middle">bc</text>
+<rect x="47.0" y="162.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="107.0" y="181.0" class="t t-mono t-b" text-anchor="middle">acd</text>
+<rect x="47.0" y="198.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="107.0" y="217.0" class="t t-mono t-b" text-anchor="middle">abd</text>
+<rect x="206.0" y="30.0" width="170.0" height="210.0" rx="12" class="c-fis" style="stroke-width:1.4"/>
+<text x="291.0" y="56.0" class="t t-b" text-anchor="middle">bloque 2</text>
+<text x="291.0" y="76.0" class="t t-s" text-anchor="middle">(L₁, L₂) = (1, 0)</text>
+<rect x="231.0" y="90.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="291.0" y="109.0" class="t t-mono t-b" text-anchor="middle">cd</text>
+<rect x="231.0" y="126.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="291.0" y="145.0" class="t t-mono t-b" text-anchor="middle">bd</text>
+<rect x="231.0" y="162.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="291.0" y="181.0" class="t t-mono t-b" text-anchor="middle">a</text>
+<rect x="231.0" y="198.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="291.0" y="217.0" class="t t-mono t-b" text-anchor="middle">abc</text>
+<rect x="390.0" y="30.0" width="170.0" height="210.0" rx="12" class="c-red" style="stroke-width:1.4"/>
+<text x="475.0" y="56.0" class="t t-b" text-anchor="middle">bloque 3</text>
+<text x="475.0" y="76.0" class="t t-s" text-anchor="middle">(L₁, L₂) = (0, 1)</text>
+<rect x="415.0" y="90.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="475.0" y="109.0" class="t t-mono t-b" text-anchor="middle">d</text>
+<rect x="415.0" y="126.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="475.0" y="145.0" class="t t-mono t-b" text-anchor="middle">bcd</text>
+<rect x="415.0" y="162.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="475.0" y="181.0" class="t t-mono t-b" text-anchor="middle">ac</text>
+<rect x="415.0" y="198.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="475.0" y="217.0" class="t t-mono t-b" text-anchor="middle">ab</text>
+<rect x="574.0" y="30.0" width="170.0" height="210.0" rx="12" class="c-enl" style="stroke-width:1.4"/>
+<text x="659.0" y="56.0" class="t t-b" text-anchor="middle">bloque 4</text>
+<text x="659.0" y="76.0" class="t t-s" text-anchor="middle">(L₁, L₂) = (1, 1)</text>
+<rect x="599.0" y="90.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="659.0" y="109.0" class="t t-mono t-b" text-anchor="middle">c</text>
+<rect x="599.0" y="126.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="659.0" y="145.0" class="t t-mono t-b" text-anchor="middle">b</text>
+<rect x="599.0" y="162.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="659.0" y="181.0" class="t t-mono t-b" text-anchor="middle">ad</text>
+<rect x="599.0" y="198.0" width="120.0" height="28.0" rx="6" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="659.0" y="217.0" class="t t-mono t-b" text-anchor="middle">abcd</text>
+<text x="113.0" y="262.0" class="t t-xs t-m" text-anchor="middle">principal</text>
+<rect x="110.0" y="282.0" width="160.0" height="54.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="305.0" class="t t-mono t-b" text-anchor="middle">ABC</text>
+<text x="190.0" y="325.0" class="t t-s t-m" text-anchor="middle">elegido</text>
+<rect x="300.0" y="282.0" width="160.0" height="54.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="305.0" class="t t-mono t-b" text-anchor="middle">BCD</text>
+<text x="380.0" y="325.0" class="t t-s t-m" text-anchor="middle">elegido</text>
+<rect x="490.0" y="282.0" width="160.0" height="54.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="570.0" y="305.0" class="t t-mono t-b" text-anchor="middle">AD</text>
+<text x="570.0" y="325.0" class="t t-s t-m" text-anchor="middle">= ABC · BCD</text>
+<text x="380.0" y="354.0" class="t t-s t-m" text-anchor="middle">4 bloques = 3 grados de libertad: tres efectos confundidos</text>
+</svg></div><figcaption><b>Un 2⁴ en cuatro bloques con ABC y BCD.</b> Los dieciséis tratamientos en cuatro bloques de cuatro, según los valores de <span class="math">(L_1,L_2)</span> con <span class="math">L_1=x_1+x_2+x_3</span> y <span class="math">L_2=x_2+x_3+x_4</span> módulo 2. El bloque principal es <span class="math">\{(1),bc,abd,acd\}</span>; los otros tres son sus productos por <span class="math">a</span>, <span class="math">b</span> y <span class="math">d</span>. Abajo, los tres confundidos: ABC y BCD, elegidos, y AD, su producto, que nadie eligió.</figcaption></figure><div class="lab" id="09-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un 2⁴ en cuatro bloques: elige dos contrastes definidores, predice cuál es el tercero que queda confundido y compruébalo</h3></div><p class="hint">Elige dos interacciones del 2⁴ como contrastes definidores y apuesta, en la lista de los quince efectos, cuál será el tercero que se pierde. «Comprobar» pinta los dieciséis tratamientos en sus cuatro bloques, muestra la cuenta de letras y te dice si acertaste; la lectura avisa si quedó confundido un efecto principal o una interacción doble y lleva tu marcador. Busca el par que menos daño hace.</p><style>
+[id="09-lab-4"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="opciones">
+  <label>Contraste definidor 1
+    <select id="e9d-w1"></select></label>
+  <label>Contraste definidor 2
+    <select id="e9d-w2"></select></label>
+  <label>Tu apuesta: el tercero confundido es
+    <select id="e9d-ap"></select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e9d-ok">Comprobar</button>
+  <button type="button" id="e9d-cap">El del capítulo (ABC y BCD)</button>
+  <button type="button" id="e9d-peor">ABCD y ABC</button>
+</div>
+<canvas id="e9d-cv" role="img" aria-label="Los dieciséis tratamientos del 2 a la cuarta. Antes de comprobar aparecen en gris en una cuadrícula; después de comprobar se agrupan en cuatro bloques de cuatro, pintados con los colores de los hornos 1 a 4, según los valores de los dos contrastes definidores."></canvas>
+<p class="hint">Primero apuesta; «Comprobar» reparte las dieciséis recetas en cuatro hornos según (L₁, L₂) y revela el tercer efecto confundido. Al cambiar los contrastes, la respuesta se vuelve a ocultar.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>bloque 1 (principal)</span><span><i style="background:var(--c-fis)"></i>bloque 2</span><span><i style="background:var(--c-red)"></i>bloque 3</span><span><i style="background:var(--c-enl)"></i>bloque 4</span></div>
+<div class="readout texto" id="e9d-out" aria-live="polite"></div></div><div class="prose"><p>En un <b>3ⁿ</b> cada interacción se parte en componentes de dos grados de libertad, como en el <a href="08-factoriales-2n-3n.html">cap. 8</a>: AB se parte en AB y AB². La regla es la misma con aritmética módulo 3. Para la componente con exponentes <span class="math">\alpha\in\{0,1,2\}^n</span> (el primero no nulo igual a 1),</p><div class="math-display">L_\alpha(x)=\alpha_1x_1+\cdots+\alpha_nx_n\pmod 3</div><p>toma los valores 0, 1 y 2 en <span class="math">3^{n-1}</span> tratamientos cada uno, y define tres bloques. La componente queda confundida con sus dos grados de libertad, que son exactamente los dos grados de libertad entre tres bloques. Las demás componentes se equilibran: si <span class="math">\beta</span> no es múltiplo de <span class="math">\alpha</span>, el par <span class="math">(L_\alpha,L_\beta)</span> recorre los nueve valores de <span class="math">\mathrm{GF}(3)^2</span> el mismo número de veces, por el mismo argumento de rango que en el caso binario (sobre GF(3) los múltiplos de <span class="math">\alpha</span> son <span class="math">\alpha</span> y <span class="math">2\alpha</span>, y por eso se normaliza el primer exponente a 1).</p></div><div class="enunciado enunciado-ejemplo" id="dde09-ej-3a2"><p class="enunciado-t"><b>Ejemplo 9.10</b> <span class="nombre">(un 3² en tres bloques)</span></p><p>Con dos factores de tres niveles, por ejemplo la levadura en 15, 20 y 25 g/kg y la temperatura en 180, 200 y 220 °C, nueve recetas van a tres hornos de tres bandejas. Con AB², <span class="math">L=x_1+2x_2</span>: el bloque 0 tiene <span class="math">00</span>, <span class="math">11</span> y <span class="math">22</span>; el bloque 1, <span class="math">10</span>, <span class="math">21</span> y <span class="math">02</span>; el bloque 2, <span class="math">20</span>, <span class="math">01</span> y <span class="math">12</span>. Cada bloque tiene un tratamiento de cada nivel de A y uno de cada nivel de B, así que los efectos principales no se tocan; la interacción conserva sus otros dos grados de libertad, la componente AB.</p></div><figure class="fig fig-esquema" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Dos cuadrículas de tres por tres con los nueve tratamientos del 3 al cuadrado, x1 de 0 a 2 en las columnas y x2 en las filas. A la izquierda, cada casilla se pinta según L = x1 + 2 x2 módulo 3: los bloques son 00, 11, 22; 10, 21, 02 y 20, 01, 12, y se confunde la componente AB cuadrado. A la derecha, según L = x1 + x2: se confunde AB. En las dos, cada bloque tiene un tratamiento de cada fila y de cada columna, como las letras de un cuadrado latino, y por eso A y B no se confunden.">
+<defs><marker id="g09d8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="190.0" y="30.0" class="t t-s t-b" text-anchor="middle">L = x₁ + 2x₂ (mod 3): AB² confundido</text>
+<text x="150.0" y="330.0" class="t t-s t-m" text-anchor="middle">x₁ = 0</text>
+<text x="230.0" y="330.0" class="t t-s t-m" text-anchor="middle">x₁ = 1</text>
+<text x="310.0" y="330.0" class="t t-s t-m" text-anchor="middle">x₁ = 2</text>
+<text x="100.0" y="264.0" class="t t-s t-m" text-anchor="end">x₂ = 0</text>
+<rect x="113.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="150.0" y="258.0" class="t t-mono t-b" text-anchor="middle">00</text>
+<text x="150.0" y="278.0" class="t t-s" text-anchor="middle">L = 0</text>
+<rect x="193.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="230.0" y="258.0" class="t t-mono t-b" text-anchor="middle">10</text>
+<text x="230.0" y="278.0" class="t t-s" text-anchor="middle">L = 1</text>
+<rect x="273.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="310.0" y="258.0" class="t t-mono t-b" text-anchor="middle">20</text>
+<text x="310.0" y="278.0" class="t t-s" text-anchor="middle">L = 2</text>
+<text x="100.0" y="184.0" class="t t-s t-m" text-anchor="end">x₂ = 1</text>
+<rect x="113.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="150.0" y="178.0" class="t t-mono t-b" text-anchor="middle">01</text>
+<text x="150.0" y="198.0" class="t t-s" text-anchor="middle">L = 2</text>
+<rect x="193.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="230.0" y="178.0" class="t t-mono t-b" text-anchor="middle">11</text>
+<text x="230.0" y="198.0" class="t t-s" text-anchor="middle">L = 0</text>
+<rect x="273.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="310.0" y="178.0" class="t t-mono t-b" text-anchor="middle">21</text>
+<text x="310.0" y="198.0" class="t t-s" text-anchor="middle">L = 1</text>
+<text x="100.0" y="104.0" class="t t-s t-m" text-anchor="end">x₂ = 2</text>
+<rect x="113.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="150.0" y="98.0" class="t t-mono t-b" text-anchor="middle">02</text>
+<text x="150.0" y="118.0" class="t t-s" text-anchor="middle">L = 1</text>
+<rect x="193.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="230.0" y="98.0" class="t t-mono t-b" text-anchor="middle">12</text>
+<text x="230.0" y="118.0" class="t t-s" text-anchor="middle">L = 2</text>
+<rect x="273.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="310.0" y="98.0" class="t t-mono t-b" text-anchor="middle">22</text>
+<text x="310.0" y="118.0" class="t t-s" text-anchor="middle">L = 0</text>
+<text x="550.0" y="30.0" class="t t-s t-b" text-anchor="middle">L = x₁ + x₂ (mod 3): AB confundido</text>
+<text x="510.0" y="330.0" class="t t-s t-m" text-anchor="middle">x₁ = 0</text>
+<text x="590.0" y="330.0" class="t t-s t-m" text-anchor="middle">x₁ = 1</text>
+<text x="670.0" y="330.0" class="t t-s t-m" text-anchor="middle">x₁ = 2</text>
+<text x="460.0" y="264.0" class="t t-s t-m" text-anchor="end">x₂ = 0</text>
+<rect x="473.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="510.0" y="258.0" class="t t-mono t-b" text-anchor="middle">00</text>
+<text x="510.0" y="278.0" class="t t-s" text-anchor="middle">L = 0</text>
+<rect x="553.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="590.0" y="258.0" class="t t-mono t-b" text-anchor="middle">10</text>
+<text x="590.0" y="278.0" class="t t-s" text-anchor="middle">L = 1</text>
+<rect x="633.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="670.0" y="258.0" class="t t-mono t-b" text-anchor="middle">20</text>
+<text x="670.0" y="278.0" class="t t-s" text-anchor="middle">L = 2</text>
+<text x="460.0" y="184.0" class="t t-s t-m" text-anchor="end">x₂ = 1</text>
+<rect x="473.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="510.0" y="178.0" class="t t-mono t-b" text-anchor="middle">01</text>
+<text x="510.0" y="198.0" class="t t-s" text-anchor="middle">L = 1</text>
+<rect x="553.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="590.0" y="178.0" class="t t-mono t-b" text-anchor="middle">11</text>
+<text x="590.0" y="198.0" class="t t-s" text-anchor="middle">L = 2</text>
+<rect x="633.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="670.0" y="178.0" class="t t-mono t-b" text-anchor="middle">21</text>
+<text x="670.0" y="198.0" class="t t-s" text-anchor="middle">L = 0</text>
+<text x="460.0" y="104.0" class="t t-s t-m" text-anchor="end">x₂ = 2</text>
+<rect x="473.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="510.0" y="98.0" class="t t-mono t-b" text-anchor="middle">02</text>
+<text x="510.0" y="118.0" class="t t-s" text-anchor="middle">L = 2</text>
+<rect x="553.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="590.0" y="98.0" class="t t-mono t-b" text-anchor="middle">12</text>
+<text x="590.0" y="118.0" class="t t-s" text-anchor="middle">L = 0</text>
+<rect x="633.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="670.0" y="98.0" class="t t-mono t-b" text-anchor="middle">22</text>
+<text x="670.0" y="118.0" class="t t-s" text-anchor="middle">L = 1</text>
+<circle cx="230.0" cy="352.0" r="7" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="242.0" y="356.0" class="t t-s" text-anchor="start">bloque L = 0</text>
+<circle cx="350.0" cy="352.0" r="7" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/>
+<text x="362.0" y="356.0" class="t t-s" text-anchor="start">bloque L = 1</text>
+<circle cx="470.0" cy="352.0" r="7" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<text x="482.0" y="356.0" class="t t-s" text-anchor="start">bloque L = 2</text>
+</svg></div><figcaption><b>El 3² en tres bloques.</b> Dos cuadrículas de tres por tres con los nueve tratamientos (<span class="math">x_1</span> en las columnas, <span class="math">x_2</span> en las filas), cada casilla pintada según su bloque. A la izquierda, <span class="math">L=x_1+2x_2</span> (mod 3): se confunde AB². A la derecha, <span class="math">L=x_1+x_2</span>: se confunde AB. En las dos, cada color aparece una vez en cada fila y una vez en cada columna, como las letras de un cuadrado latino del <a href="05-cuadrados-latinos.html">cap. 5</a>.</figcaption></figure><div class="prose"><p>Con dos generadores <span class="math">P</span> y <span class="math">Q</span> se forman nueve bloques y se confunden <span class="math">P</span>, <span class="math">Q</span>, <span class="math">PQ</span> y <span class="math">PQ^2</span> (ocho grados de libertad). En un 3³, ABC y AB² confunden también <span class="math">AC^2</span> y <span class="math">BC^2</span>; dos componentes de la triple serían peor: su producto da un efecto principal. Para <span class="math">p^n</span> con <span class="math">p</span> primo, la regla es idéntica en GF(<span class="math">p</span>), y para potencias de primo usa los cuerpos finitos de <a href="https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html" target="_blank" rel="noopener">Álgebra</a>.</p></div></section>
+<section><h2>Análisis estadístico de resultados</h2><div class="prose"><p>El modelo de la panadería pone el horno como factor de bloque y los siete efectos del 2³ (<span class="math">W</span> recorre A, B, C, AB, AC, BC y ABC):</p><div class="math-display" id="eq:dde09-modelo">y=\mu+\eta_{\text{horno}}+\tfrac12\sum_{W}E_Wx_W+\varepsilon ,\tag{9.4}</div><p>Los cuatro hornos llevan tres grados de libertad, que se reparten en tres piezas: la diferencia entre réplicas, ABC dentro de la réplica 1 y AB dentro de la réplica 2. Con dieciséis panes quedan <span class="math">15-3-7=5</span> grados de libertad para el error.</p></div><div class="enunciado enunciado-ejemplo" id="dde09-ej-anova"><p class="enunciado-t"><b>Ejemplo 9.11</b> <span class="nombre">(la tabla de la panadería)</span></p><p>Con <code>altura ~ C(horno) + a*b*c</code>, el horno primero:</p><div class="tbl"><table><thead><tr><th>fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr></thead><tbody><tr><td>hornos</td><td>3</td><td>15,6806</td><td>5,2269</td><td>48,09</td><td>0,0004</td></tr><tr><td>A (harina)</td><td>1</td><td>7,3306</td><td>7,3306</td><td>67,45</td><td>0,0004</td></tr><tr><td>B (levadura)</td><td>1</td><td>2,9327</td><td>2,9327</td><td>26,98</td><td>0,0035</td></tr><tr><td>AB (solo réplica 1)</td><td>1</td><td>1,5488</td><td>1,5488</td><td>14,25</td><td>0,013</td></tr><tr><td>C (temperatura)</td><td>1</td><td>1,4340</td><td>1,4340</td><td>13,19</td><td>0,015</td></tr><tr><td>AC</td><td>1</td><td>0,2836</td><td>0,2836</td><td>2,61</td><td>0,17</td></tr><tr><td>BC</td><td>1</td><td>0,3053</td><td>0,3053</td><td>2,81</td><td>0,15</td></tr><tr><td>ABC (solo réplica 2)</td><td>1</td><td>0,0055</td><td>0,0055</td><td>0,05</td><td>0,83</td></tr><tr><td>error</td><td>5</td><td>0,5434</td><td>0,1087</td><td></td><td></td></tr></tbody></table></div><p>La SC de los hornos es la suma de sus tres piezas: réplicas <span class="math">14{,}07^2/16=12{,}3728</span> (los totales son 86,92 y 72,85), ABC en la réplica 1 <span class="math">5{,}08^2/8=3{,}2258</span> y AB en la réplica 2 <span class="math">0{,}81^2/8=0{,}0820</span>. La SC de AB sale de la réplica 1 sola: su contraste es <span class="math">4\cdot0{,}88=3{,}52</span> y <span class="math">3{,}52^2/8=1{,}5488</span>, como dice <a class="ref" href="#dde09-prop-parcial">Proposición 9.7</a>. Los errores estándar son <span class="math">\sqrt{0{,}1087/4}=0{,}165</span> para los efectos completos y <span class="math">\sqrt{0{,}1087/2}=0{,}233</span> para AB y ABC.</p></div><div class="prose"><p>Las conclusiones son las sembradas en los datos: la harina de fuerza y la levadura suben el pan, la temperatura alta lo baja y la de fuerza aprovecha más la levadura (AB); AC, BC y ABC no se distinguen de cero.</p><p>¿Y si se olvidan los hornos? Con <code>altura ~ a*b*c</code>, la variación entre hornos pasa al error: el CME sube de <span class="math">0{,}1087</span> a <span class="math">1{,}9463</span> (8 gl) y la harina da <span class="math">F=3{,}77</span>, <span class="math">p=0{,}088</span>. Nada es significativo, y AB y ABC cambian (SC 0,4590 y 1,7490) porque ahora usan también la réplica donde cargan con el horno. Bloquear y analizar sin el bloque es tirar el trabajo.</p></div><figure class="fig fig-comparacion" id="09-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Dos barras horizontales del mismo largo, la suma de cuadrados total 30,06 del experimento confundido. Arriba, el análisis con hornos: hornos 15,68, efectos 13,84 y error 0,54 con 5 grados de libertad, cuadrado medio del error 0,109 y F de la harina 67,4. Abajo, el análisis que olvida los hornos: efectos 14,49 y error 15,57 con 8 grados de libertad, cuadrado medio 1,946 y F de la harina 3,77, que no rechaza. La diferencia entre hornos fue a parar al error.">
+<defs><marker id="g09d9-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="40.0" y="38.0" class="t t-s t-b" text-anchor="start">con hornos en el modelo (horno + A*B*C)</text>
+<rect x="40.0" y="50.0" width="354.7" height="44.0" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="217.3" y="69.0" class="t t-s t-b" text-anchor="middle">hornos</text>
+<text x="217.3" y="85.0" class="t t-s t-mono" text-anchor="middle">15,68</text>
+<rect x="394.7" y="50.0" width="313.0" height="44.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="551.2" y="69.0" class="t t-s t-b" text-anchor="middle">efectos</text>
+<text x="551.2" y="85.0" class="t t-s t-mono" text-anchor="middle">13,84</text>
+<rect x="707.7" y="50.0" width="12.3" height="44.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<path d="M714.0 100.0 L690.0 128.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="686.0" y="140.0" class="t t-s" text-anchor="end">error 0,54 (5 gl)</text>
+<text x="40.0" y="188.0" class="t t-s t-b" text-anchor="start">sin hornos en el modelo (A*B*C)</text>
+<rect x="40.0" y="200.0" width="327.8" height="44.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="203.9" y="219.0" class="t t-s t-b" text-anchor="middle">efectos</text>
+<text x="203.9" y="235.0" class="t t-s t-mono" text-anchor="middle">14,49</text>
+<rect x="367.8" y="200.0" width="352.2" height="44.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="543.9" y="219.0" class="t t-s t-b" text-anchor="middle">error (con los hornos dentro)</text>
+<text x="543.9" y="235.0" class="t t-s t-mono" text-anchor="middle">15,57</text>
+<rect x="40.0" y="290.0" width="330.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="205.0" y="313.0" class="t t-s t-b t-mono" text-anchor="middle">CME = 0,109 (5 gl)</text>
+<text x="205.0" y="333.0" class="t t-s" text-anchor="middle">harina: F = 67,4, p = 0,0004</text>
+<rect x="390.0" y="290.0" width="330.0" height="56.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="555.0" y="313.0" class="t t-s t-b t-mono" text-anchor="middle">CME = 1,946 (8 gl)</text>
+<text x="555.0" y="333.0" class="t t-s" text-anchor="middle">harina: F = 3,77, p = 0,088</text>
+</svg></div><figcaption><b>La misma suma de cuadrados, dos análisis.</b> Dos barras del mismo largo, la SC total 30,06. Arriba, con hornos: hornos 15,68, efectos 13,84 y error 0,54 con 5 gl; CME 0,109 y la harina con <span class="math">F=67{,}4</span>. Abajo, sin hornos: efectos 14,49 y un error de 15,57 con 8 gl que se tragó a los hornos; CME 1,946 y la harina con <span class="math">F=3{,}77</span>, que no rechaza.</figcaption></figure><div class="prose"><p>Como horno y AB no son ortogonales, la SC secuencial del horno (15,6806, entrando primero) difiere de la parcial (15,0269); la de los efectos no cambia, porque se ajustan después de los hornos. El horno va primero en la fórmula: la pregunta es qué dicen las recetas <i>dentro</i> de cada horno.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un 2³ en dos hornos con FrF2 y con pyDOE3</h3></div><p>Vas a generar en R el 2³ en dos bloques con <code>FrF2</code>, a ver con la tabla de signos qué efecto quedó confundido y a analizar los panes del experimento confundido con y sin hornos, primero en Python y luego en R. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>bloques_confundidos.py</code> dentro de <code>diseno-de-experimentos</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Un 2³ en dos hornos: qué efecto se confunde y cómo se analiza.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python bloques_confundidos.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py)</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import statsmodels.formula.api as smf</span>
+<span class="ln">from statsmodels.stats.anova import anova_lm</span>
+<span class="ln">from pyDOE3 import ff2n</span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln">EFECTOS = ["A", "B", "C", "AB", "AC", "BC", "ABC"]</span>
+<span class="ln"></span>
+<span class="ln"># 1. El 2³ con pyDOE3 (la primera columna cambia más lento que en el orden de Yates)</span>
+<span class="ln">x = ff2n(3).astype(int)</span>
+<span class="ln">plan = pd.DataFrame(x, columns=["A", "B", "C"])</span>
+<span class="ln">for ef in EFECTOS[3:]:</span>
+<span class="ln">    plan[ef] = np.prod([plan[l] for l in ef], axis=0)</span>
+<span class="ln">plan["receta"] = ["".join(l for l, s in zip("abc", fila) if s &gt; 0) or "(1)" for fila in x]</span>
+<span class="ln">plan["horno"] = np.where(plan["ABC"] &lt; 0, 1, 2)          # ABC = -1 al horno 1</span>
+<span class="ln">print(plan.sort_values("horno").to_string(index=False))</span>
+<span class="ln"></span>
+<span class="ln"># 2. Suma de cada columna dentro de cada horno: cero salvo la confundida</span>
+<span class="ln">print("\nsuma de signos por horno:")</span>
+<span class="ln">for ef in EFECTOS:</span>
+<span class="ln">    print(f"{ef:&gt;4}", [int(plan.loc[plan.horno == h, ef].sum()) for h in (1, 2)])</span>
+<span class="ln"></span>
+<span class="ln"># 3. Los panes de la panadería: con hornos y sin hornos</span>
+<span class="ln">d = cargar("confundido")</span>
+<span class="ln">con = smf.ols("altura ~ C(horno) + a*b*c", data=d).fit()</span>
+<span class="ln">sin = smf.ols("altura ~ a*b*c", data=d).fit()</span>
+<span class="ln">print("\ncon hornos\n", anova_lm(con).round(4))</span>
+<span class="ln">print("\nsin hornos\n", anova_lm(sin).round(4))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Cada efecto, réplica por réplica</span>
+<span class="ln">tabla = {}</span>
+<span class="ln">for r in (1, 2):</span>
+<span class="ln">    s = d[d.replica == r]</span>
+<span class="ln">    tabla[f"réplica {r}"] = {ef: (np.prod([s[l.lower()] for l in ef], axis=0) * s.altura).sum() / 4</span>
+<span class="ln">                             for ef in EFECTOS}</span>
+<span class="ln">tabla = pd.DataFrame(tabla)</span>
+<span class="ln">print("\n", tabla.round(4))</span>
+<span class="ln"></span>
+<span class="ln">tabla.plot.bar(rot=0)</span>
+<span class="ln">plt.axhline(0, color="k", lw=0.8)</span>
+<span class="ln">plt.ylabel("efecto estimado (cm)")</span>
+<span class="ln">plt.title("ABC en la réplica 1 y AB en la 2 cargan con el horno")</span>
+<span class="ln">plt.savefig("bloques_confundidos.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 50 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python bloques_confundidos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Ahora en R. Si no tienes R instalado, abre webR en el navegador (https://webr.r-wasm.org/latest/), sube <code>confundido.csv</code> con el panel de archivos y pega el guion en la consola; la primera vez, <code>library(FrF2)</code> tarda unos segundos en instalar el paquete. Con R instalado, guárdalo como <code>bloques_confundidos.R</code> en la misma carpeta y córrelo con <code>Rscript bloques_confundidos.R</code>. Al cargarse, <code>FrF2</code> avisa que enmascara <code>aov</code> y <code>lm</code> con las de <code>DoE.base</code>: con data frames comunes funcionan igual.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">library(FrF2)</span>
+<span class="ln">plan &lt;- FrF2(8, 3, blocks = 2, randomize = FALSE)</span>
+<span class="ln">print(plan)</span>
+<span class="ln">x &lt;- sapply(plan[, c("A", "B", "C")], function(v) as.numeric(as.character(v)))</span>
+<span class="ln">signos &lt;- data.frame(bloque = plan$Blocks, x, AB = x[, 1] * x[, 2], AC = x[, 1] * x[, 3],</span>
+<span class="ln">                     BC = x[, 2] * x[, 3], ABC = x[, 1] * x[, 2] * x[, 3])</span>
+<span class="ln">print(signos)</span>
+<span class="ln">d &lt;- read.csv("confundido.csv")</span>
+<span class="ln">d$horno &lt;- factor(d$horno)</span>
+<span class="ln">summary(aov(altura ~ horno + a * b * c, data = d))</span>
+<span class="ln">summary(aov(altura ~ a * b * c, data = d))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> en Python, el horno 1 recibe <span class="math">(1)</span>, <span class="math">ab</span>, <span class="math">ac</span> y <span class="math">bc</span>, y la suma de signos por horno es <span class="math">(0,0)</span> en todas las columnas salvo ABC, que da <span class="math">(-4,4)</span>. <code>FrF2</code> arma solo el mismo reparto: su bloque 1 tiene <span class="math">(1)</span>, <span class="math">bc</span>, <span class="math">ac</span> y <span class="math">ab</span>, y la columna ABC de <code>signos</code> es <span class="math">-1</span> ahí y <span class="math">+1</span> en el bloque 2. Las dos tablas ANOVA son las del capítulo: con hornos, CME <span class="math">0{,}1087</span>, la harina <span class="math">F=67{,}45</span> y AB <span class="math">F=14{,}25</span>; sin hornos, CME <span class="math">1{,}9463</span> y la harina <span class="math">F=3{,}77</span>, <span class="math">p=0{,}088</span>. La tabla réplica por réplica da A <span class="math">1{,}60</span> y <span class="math">1{,}1075</span>, ABC <span class="math">-1{,}27</span> en la réplica 1 (el horno) y AB <span class="math">-0{,}2025</span> en la réplica 2 (contaminado). R escribe <code>c</code> antes que <code>a:b</code>; las SC son las mismas.</p></div></section>
+<section><h2>La confusión como forma de replicación fraccional; ventajas y desventajas</h2><div class="prose"><p>Mira solo el horno 1 de la réplica 1: <span class="math">(1)</span>, <span class="math">ab</span>, <span class="math">ac</span> y <span class="math">bc</span>, medio 2³. Ahí <span class="math">x_{ABC}=-1</span>, y por el punto 1 de <a class="ref" href="#dde09-teo-grupo">Teorema 9.6</a>, <span class="math">x_{BC}=x_Ax_{ABC}=-x_A</span>: con esos cuatro panes, la harina y la interacción levadura × temperatura son indistinguibles, y lo mismo B con <span class="math">-AC</span> y C con <span class="math">-AB</span>. El horno 2 es la otra mitad, con los signos al revés. Cada bloque de un factorial confundido es una <b>fracción</b> del factorial, y el factorial confundido completo es la unión de todas las fracciones: por eso se puede ver la confusión como <b>replicación fraccional</b> (<i>fractional replication</i>) en la que se corren todas las fracciones, cada una en su bloque.</p></div><div class="enunciado enunciado-proposicion" id="dde09-prop-fraccion"><p class="enunciado-t"><b>Proposición 9.12</b> <span class="nombre">(cada bloque es una fracción)</span></p><p>En un 2ⁿ repartido en <span class="math">2^p</span> bloques con el subgrupo confundido <span class="math">\mathcal W=\{I,W_1,\dots\}</span>, dentro de cada bloque cada columna <span class="math">x_W</span> con <span class="math">W\in\mathcal W</span> es una constante <span class="math">s_W=\pm1</span>, y para todo efecto <span class="math">V</span> las columnas de <span class="math">V</span> y de <span class="math">VW</span> cumplen <span class="math">x_{VW}=s_Wx_V</span> en ese bloque. Con los datos de un solo bloque, <span class="math">V</span> y <span class="math">VW</span> no se pueden separar.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde09-prop-fraccion">Proposición 9.12</a></summary><p>Que <span class="math">x_W</span> es constante en cada bloque es la parte «confundido» de <a class="ref" href="#dde09-teo-grupo">Teorema 9.6</a>. Por el punto 1 del mismo teorema, <span class="math">x_{VW}=x_Vx_W=s_Wx_V</span> casilla por casilla dentro del bloque. Dos columnas proporcionales dan el mismo contraste salvo el signo, así que ninguna función de esos datos distingue <span class="math">E_V</span> de <span class="math">\pm E_{VW}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Cada horno de la réplica 1, mirado solo, es media fracción del 2 al cubo. El horno 1, con (1), ab, ac y bc, es la fracción I = menos ABC: en ella A se confunde con menos BC, B con menos AC y C con menos AB. El horno 2, con a, b, c y abc, es la fracción I = ABC: A con BC, B con AC y C con AB. Juntas forman el 2 al cubo completo y solo ABC queda pegado a la diferencia entre hornos. Correr una sola fracción es el tema del capítulo 10.">
+<defs><marker id="g09d10-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30.0" y="30.0" width="230.0" height="200.0" rx="12" class="c-apl" style="stroke-width:1.4"/>
+<text x="145.0" y="56.0" class="t t-b" text-anchor="middle">horno 1 solo</text>
+<text x="145.0" y="80.0" class="t t-s t-mono" text-anchor="middle">(1), ab, ac, bc</text>
+<text x="145.0" y="110.0" class="t t-b t-mono" text-anchor="middle">I = −ABC</text>
+<text x="145.0" y="140.0" class="t t-s t-mono" text-anchor="middle">A = −BC</text>
+<text x="145.0" y="164.0" class="t t-s t-mono" text-anchor="middle">B = −AC</text>
+<text x="145.0" y="188.0" class="t t-s t-mono" text-anchor="middle">C = −AB</text>
+<text x="145.0" y="215.0" class="t t-s t-m" text-anchor="middle">media fracción 2³⁻¹</text>
+<rect x="290.0" y="30.0" width="230.0" height="200.0" rx="12" class="c-fis" style="stroke-width:1.4"/>
+<text x="405.0" y="56.0" class="t t-b" text-anchor="middle">horno 2 solo</text>
+<text x="405.0" y="80.0" class="t t-s t-mono" text-anchor="middle">a, b, c, abc</text>
+<text x="405.0" y="110.0" class="t t-b t-mono" text-anchor="middle">I = +ABC</text>
+<text x="405.0" y="140.0" class="t t-s t-mono" text-anchor="middle">A = BC</text>
+<text x="405.0" y="164.0" class="t t-s t-mono" text-anchor="middle">B = AC</text>
+<text x="405.0" y="188.0" class="t t-s t-mono" text-anchor="middle">C = AB</text>
+<text x="405.0" y="215.0" class="t t-s t-m" text-anchor="middle">media fracción 2³⁻¹</text>
+<path d="M522.0 130.0 L560.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g09d10-m)"/>
+<rect x="566.0" y="60.0" width="170.0" height="140.0" rx="12" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="651.0" y="88.0" class="t t-b" text-anchor="middle">los dos juntos</text>
+<text x="651.0" y="114.0" class="t t-s" text-anchor="middle">el 2³ completo</text>
+<text x="651.0" y="140.0" class="t t-s t-mono" text-anchor="middle">A, B, C, AB, AC, BC</text>
+<text x="651.0" y="160.0" class="t t-s" text-anchor="middle">separados</text>
+<text x="651.0" y="184.0" class="t t-s t-mono t-b" text-anchor="middle">ABC = hornos</text>
+<rect x="30.0" y="252.0" width="706.0" height="56.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="383.0" y="275.0" class="t t-s t-b" text-anchor="middle">bloquear con un contraste = partir en fracciones y correrlas todas</text>
+<text x="383.0" y="295.0" class="t t-s t-m" text-anchor="middle">correr solo una fracción = el diseño fraccional del cap. 10</text>
+</svg></div><figcaption><b>Cada horno es media fracción.</b> El horno 1 de la réplica 1, solo, es la fracción <span class="math">I=-ABC</span>: en ella <span class="math">A=-BC</span>, <span class="math">B=-AC</span> y <span class="math">C=-AB</span>. El horno 2 es la fracción <span class="math">I=+ABC</span>, con <span class="math">A=BC</span>, <span class="math">B=AC</span> y <span class="math">C=AB</span>. Las dos juntas forman el 2³ completo, donde los seis efectos se separan y solo ABC queda con la diferencia entre hornos. Correr una sola fracción, y aceptar esos pares, es el diseño fraccional del <a href="10-factoriales-fraccionales.html">cap. 10</a>.</figcaption></figure><div class="prose"><p>Si la panadería hubiera horneado solo el horno 2 (<span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span>, <span class="math">abc</span>), habría ahorrado la mitad de los panes a cambio de no poder separar la harina de la interacción BC. Ese trato, bien hecho, es el tema del <a href="10-factoriales-fraccionales.html">cap. 10</a>: con siete factores y ocho panes, la fracción sale mucho más barata que el factorial.</p><p><b>Ventajas.</b></p><ul><li>Bloques pequeños y homogéneos: la variación entre hornos sale del error (en la panadería, el CME baja de 1,95 a 0,11).</li><li>Los efectos no confundidos conservan la precisión completa y las cuentas del cap. 8.</li><li>La construcción es mecánica, con aritmética módulo 2 o 3, y el software la hace sola.</li><li>Con la confusión parcial, ningún efecto se pierde del todo.</li></ul><p><b>Desventajas.</b></p><ul><li>El efecto confundido se pierde (completa) o pierde información (parcial); si no era nulo, no se sabrá.</li><li>Con más de dos bloques se pierden también las interacciones generalizadas, que pueden caer sobre dobles o principales.</li><li>Supone que el bloque suma una constante: si el horno caliente favorece a la harina de fuerza, esa interacción contamina las estimaciones.</li><li>Con confusión parcial, precisiones distintas por efecto y un análisis no ortogonal.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>Bloquear un factorial en el software y en la industria.</b> En R, <code>FrF2(16, 5, blocks = 4)</code> elige los generadores de bloque de un catálogo que evita confundir efectos principales e interacciones dobles, y <code>design.info(plan)$aliased.with.blocks</code> avisa si algún efecto principal o interacción doble quedó con el bloque (en el 2³ en dos bloques responde <code>"none"</code>); el paquete <code>conf.design</code> construye bloques de factoriales <span class="math">p^n</span> con la aritmética módulo <span class="math">p</span> de este capítulo. En Python, <code>pyDOE3</code> da las matrices (<code>ff2n</code>, <code>fracfact</code>) y el reparto por bloques se hace con una columna de producto, como en la práctica. La confusión nació en Rothamsted: Ronald Fisher y Frank Yates la desarrollaron en los años 1920 y 1930 para ensayos de abonos con muchos factores en parcelas que no cabían en un bloque. Hoy aparece donde un recurso limita el tamaño del bloque: lotes de materia prima, turnos de una línea, obleas por lote en semiconductores o días en una planta piloto.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde09-ejr-1"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Reparte el 2³ en dos bloques confundiendo AC. ¿Qué recetas van con <span class="math">(1)</span>? Verifica con la tabla de signos que la columna de AB tiene dos <span class="math">+</span> y dos <span class="math">-</span> en cada bloque.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">L=x_1+x_3\pmod 2</span>: cuenta cuántas de las letras <span class="math">a</span> y <span class="math">c</span> tiene cada receta.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">L=0</span> en <span class="math">(1)</span>, <span class="math">b</span>, <span class="math">ac</span> y <span class="math">abc</span> (ninguna o las dos letras <span class="math">a</span> y <span class="math">c</span>): ese es el bloque principal; el otro es <span class="math">a</span>, <span class="math">c</span>, <span class="math">ab</span> y <span class="math">bc</span>. En el principal, AB vale <span class="math">+</span> en <span class="math">(1)</span> y <span class="math">abc</span> y <span class="math">-</span> en <span class="math">b</span> y <span class="math">ac</span>; en el otro, <span class="math">+</span> en <span class="math">c</span> y <span class="math">ab</span>, y <span class="math">-</span> en <span class="math">a</span> y <span class="math">bc</span>. Dos y dos en cada bloque.</p></details><div class="ejercicio" id="dde09-ejr-2"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Para partir un 2⁵ en cuatro bloques se eligen ABC y CDE. ¿Qué tercer efecto se confunde? ¿Cuántos tratamientos tiene cada bloque?</p></div><details class="pista"><summary>Pista</summary><p>Multiplica y borra las letras repetidas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">ABC\cdot CDE=ABC^2DE=ABDE</span>. Cada bloque tiene <span class="math">2^5/4=8</span> tratamientos. Ningún efecto principal ni interacción doble queda confundido.</p></details><div class="ejercicio" id="dde09-ejr-3"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con los datos de la réplica 2 de la panadería (horno 3: <span class="math">a</span> 9,76, <span class="math">b</span> 9,34, <span class="math">ac</span> 8,82, <span class="math">bc</span> 8,91; horno 4: <span class="math">(1)</span> 8,44, <span class="math">ab</span> 10,36, <span class="math">c</span> 7,52, <span class="math">abc</span> 9,70), calcula <span class="math">l_{AB}</span> y la diferencia entre las medias de los hornos 4 y 3. ¿Por qué coinciden?</p></div><details class="pista"><summary>Pista</summary><p>La columna de AB vale <span class="math">+1</span> en las recetas del horno 4.</p></details><details class="solucion"><summary>Solución</summary><p>El horno 4 suma 36,02 (media 9,005) y el 3 suma 36,83 (media 9,2075). <span class="math">l_{AB}=</span> media donde AB <span class="math">=+1</span> menos media donde AB <span class="math">=-1=9{,}005-9{,}2075=-0{,}2025</span>. Coinciden porque AB está confundido: su columna es constante en cada horno, y su contraste es la diferencia entre hornos. El AB verdadero de los datos ficticios es <span class="math">0{,}5</span> y el horno 4 calienta <span class="math">0{,}6</span> menos que el 3: <span class="math">0{,}5-0{,}6=-0{,}1</span>, más el ruido.</p></details><div class="ejercicio" id="dde09-ejr-4"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En la panadería, ¿cuál es el error estándar de la estimación de AB y cuál el de A? Calcula la <span class="math">t</span> de AB y compárala con la F de la tabla.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#dde09-prop-parcial">Proposición 9.7</a> con <span class="math">n=3</span>, <span class="math">r_{AB}=1</span>, <span class="math">r_A=2</span> y CME <span class="math">=0{,}1087</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Var}\hat E_{AB}=\sigma^2/(1\cdot2)</span>, con error estándar <span class="math">\sqrt{0{,}1087/2}=0{,}2331</span>; para A, <span class="math">\sqrt{0{,}1087/4}=0{,}1648</span>. <span class="math">t_{AB}=0{,}88/0{,}2331=3{,}775</span> y <span class="math">t^2=14{,}25</span>, la F de AB en la tabla.</p></details><div class="ejercicio" id="dde09-ejr-5"><p class="enunciado-t"><b>Ejercicio 9.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en un 2⁴ en cuatro bloques siempre queda confundido un efecto principal o una interacción doble.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">W_1</span> y <span class="math">W_2</span> tienen al menos tres letras cada uno dentro de <span class="math">\{A,B,C,D\}</span>, ¿cuántas comparten como mínimo?</p></details><details class="solucion"><summary>Solución</summary><p>Los confundidos son <span class="math">W_1</span>, <span class="math">W_2</span> y <span class="math">W_1W_2</span>, con <span class="math">|W_1W_2|=|W_1|+|W_2|-2m</span> y <span class="math">m=|W_1\cap W_2|</span>. Si <span class="math">|W_1|</span> o <span class="math">|W_2|</span> es menor que 3, ya está. Si no, <span class="math">|W_1|+|W_2|\ge6</span> con solo cuatro letras disponibles, así que <span class="math">m\ge|W_1|+|W_2|-4</span> y <span class="math">|W_1W_2|\le|W_1|+|W_2|-2(|W_1|+|W_2|-4)=8-(|W_1|+|W_2|)\le2</span>. Como <span class="math">W_1\ne W_2</span>, <span class="math">W_1W_2\ne I</span>: tiene una o dos letras.</p></details><div class="ejercicio" id="dde09-ejr-7"><p class="enunciado-t"><b>Ejercicio 9.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en un 3ⁿ partido en tres bloques por <span class="math">L_\alpha=\sum\alpha_ix_i\pmod 3</span>, toda componente <span class="math">\beta</span> que no sea múltiplo de <span class="math">\alpha</span> tiene, en cada bloque, <span class="math">3^{n-2}</span> tratamientos con <span class="math">L_\beta=0</span>, otros tantos con <span class="math">L_\beta=1</span> y otros tantos con <span class="math">L_\beta=2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Imita el punto 2 de <a class="ref" href="#dde09-prop-dos">Proposición 9.4</a>: ¿cuándo son linealmente independientes dos vectores sobre GF(3)?</p></details><details class="solucion"><summary>Solución</summary><p>Sobre GF(3), <span class="math">\alpha</span> y <span class="math">\beta</span> no nulos son dependientes si y solo si <span class="math">\beta=c\alpha</span> con <span class="math">c\in\{1,2\}</span>. Si <span class="math">\beta</span> no es múltiplo de <span class="math">\alpha</span>, son independientes y <span class="math">\varphi(x)=(L_\alpha(x),L_\beta(x))</span> es lineal de rango 2 sobre GF(3), sobreyectiva sobre <span class="math">\mathrm{GF}(3)^2</span>, con fibras que son cosets del núcleo, de tamaño <span class="math">3^{n-2}</span>. Fijar el bloque es fijar la primera coordenada; la segunda toma los tres valores <span class="math">3^{n-2}</span> veces cada uno.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi reparto en bloques</h3></div><div class="code-copia"><pre><code>Te daré un 2ⁿ, mis contrastes definidores, el subgrupo confundido y el bloque principal que calculé. Corrígeme si olvidé una interacción generalizada, si el bloque principal no cumple L = 0 o si confundí un efecto principal o una doble. No me des la respuesta antes.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ejercicios de confusión parcial</h3></div><div class="code-copia"><pre><code>Propónme un experimento ficticio con r réplicas de un 2³ o un 2⁴ que confunden interacciones distintas. Pídeme la información relativa, la varianza de cada estimación y los grados de libertad del error, y revisa mis cuentas.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cuando un factorial no cabe en un bloque, se reparte de modo que la diferencia entre bloques caiga sobre una sola interacción: el contraste definidor <span class="math">L=\sum\alpha_ix_i</span> (mod 2) agrupa las recetas, el efecto que lo define queda confundido con los bloques y todos los demás se equilibran dentro de cada bloque y se estiman con precisión completa. Los efectos forman un grupo sobre GF(2): con varios contrastes definidores se pierde todo el subgrupo que generan, incluidas sus interacciones generalizadas, y la elección busca que ninguna sea un efecto principal ni una doble. La confusión parcial reparte la pérdida entre réplicas, y cada bloque, mirado solo, es una fracción del factorial. <b>Para bloquear un factorial se sacrifica la interacción que menos importa: queda igual a la diferencia entre bloques.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa que un efecto esté confundido con los bloques?</summary><p>Que su columna de signos es constante dentro de cada bloque, así que su contraste es una diferencia entre bloques y no se puede separar de ella.</p></details><details><summary>¿Por qué el horno no afecta la estimación de la harina si se confunde ABC?</summary><p>Porque la columna de A tiene dos signos más y dos menos en cada horno: lo que el horno suma se cancela en el contraste.</p></details><details><summary>Si se confunden AB y AC para partir un 2³ en cuatro bloques, ¿qué otro efecto se pierde?</summary><p>BC, su interacción generalizada: <span class="math">AB\cdot AC=A^2BC=BC</span>.</p></details><details><summary>¿Cuál es la diferencia entre confusión completa y parcial?</summary><p>En la completa se confunde el mismo efecto en todas las réplicas y no se estima dentro de los bloques; en la parcial se confunde uno distinto en cada réplica y cada efecto se estima en las réplicas donde no está confundido.</p></details><details><summary>En la panadería, ¿por qué AB tiene un error estándar mayor que A?</summary><p>Porque se estima solo en la réplica 1: su varianza es <span class="math">\sigma^2/2</span>, contra <span class="math">\sigma^2/4</span> de A.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se recupera la información interbloque de un efecto parcialmente confundido cuando los bloques se tratan como aleatorios, y cuánto se gana?<small>Pista: busca «recovery of interblock information Yates 1940».</small></li><li>¿Qué criterio usan los catálogos de diseños bloqueados, como el de Sun, Wu y Chen, para elegir los mejores generadores de bloque?<small>Pista: busca «minimum aberration blocked factorial designs».</small></li><li>¿Qué relación hay entre los factoriales confundidos y los códigos lineales binarios, como el código de Hamming?<small>Pista: busca «factorial designs linear codes Bose».</small></li><li>¿Qué hacer si se sospecha que el bloque interactúa con los tratamientos, por ejemplo un horno que favorece a una harina?<small>Pista: busca «block treatment interaction factorial experiment».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://online.stat.psu.edu/stat503/lesson/7" target="_blank" rel="noopener">Confounding and Blocking in 2^k Factorial Designs <small>la lección 7 del curso STAT 503 de Penn State, con confusión completa y parcial, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Blocking_%28statistics%29" target="_blank" rel="noopener">Blocking (statistics) <small>los bloques y su relación con los factoriales, en inglés</small></a><a class="vid" href="https://cran.r-project.org/package=FrF2" target="_blank" rel="noopener">FrF2 en CRAN <small>el paquete de R para factoriales 2ⁿ fraccionales y en bloques, en inglés</small></a><a class="vid" href="https://cran.r-project.org/package=conf.design" target="_blank" rel="noopener">conf.design en CRAN <small>construcción de factoriales confundidos con aritmética módulo p, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Frank_Yates" target="_blank" rel="noopener">Frank Yates <small>el estadístico de Rothamsted que desarrolló la confusión, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  // panaderia.py, experimento f2a3, réplica 1 (alturas en cm, sin efecto de horno)
+  const TRAT=['(1)','a','b','ab','c','ac','bc','abc'];
+  const BASE={'(1)':9.43,'a':10.55,'b':8.89,'ab':11.91,'c':9.01,'ac':9.33,'bc':9.33,'abc':11.27};
+  const EFS=['A','B','C','AB','AC','BC','ABC'];
+  const signo=(t,ef)=>{const s=t==='(1)'?'':t;let r=1;for(const c of ef.toLowerCase())r*=s.includes(c)?1:-1;return r;};
+  const efecto=(y,ef)=>TRAT.reduce((s,t)=>s+signo(t,ef)*y[t],0)/4;
+  let estado={};
+  function calcular(){
+    const ef=$('#e9a-ef').value,d=+$('#e9a-d').value;
+    const horno={},y={};
+    TRAT.forEach(t=>{horno[t]=signo(t,ef)<0?1:2;y[t]=BASE[t]+0.3+(horno[t]===1?d:0);});
+    const sin={},con={};EFS.forEach(e=>{sin[e]=efecto(BASE,e);con[e]=efecto(y,e);});
+    estado={ef,d,horno,y,sin,con};
+  }
+  const dib=canvasWidget($('#e9a-cv'),w=>w<520?0.95:0.62,(ctx,w,h)=>{
+    const {ef,horno,y,sin,con}=estado;if(!ef)return;
+    ctx.clearRect(0,0,w,h);
+    const ink=tok('--ink'),mut=tok('--muted'),line=tok('--line'),card=tok('--card');
+    const H1=tok('--c-apl'),H2=tok('--c-fis');
+    // hornos
+    const top=8,hb=Math.min(120,h*0.36),gap=12,bw=(w-gap*3)/2;
+    [1,2].forEach((k,i)=>{
+      const x=gap+i*(bw+gap),col=k===1?H1:H2;
+      ctx.strokeStyle=col;ctx.lineWidth=2;ctx.fillStyle=card;ctx.beginPath();ctx.roundRect(x,top,bw,hb,10);ctx.fill();ctx.stroke();
+      ctx.fillStyle=col;ctx.font='600 13px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('horno '+k,x+10,top+8);
+      const ts=TRAT.filter(t=>horno[t]===k);
+      const cw=(bw-30)/2,ch=(hb-40)/2;
+      ts.forEach((t,j)=>{const cx=x+10+(j%2)*(cw+10),cy=top+30+Math.floor(j/2)*(ch+4);
+        ctx.fillStyle=col;ctx.globalAlpha=.14;ctx.fillRect(cx,cy,cw,ch-2);ctx.globalAlpha=1;
+        ctx.fillStyle=ink;ctx.font='600 13px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(t+'  '+coma(y[t],2),cx+cw/2,cy+ch/2-1);});
+    });
+    // barras de efectos
+    const y0=top+hb+22,ph=h-y0-26,pl=40,pw=w-pl-10;
+    const vmin=-3.5,vmax=2.5,Y=v=>y0+(vmax-v)/(vmax-vmin)*ph;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');ctx.fillStyle=mut;ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=-3;v<=2;v++){ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();ctx.fillText(coma(v,0),pl-5,Y(v));}
+    ctx.strokeStyle=mut;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(pl,Y(0));ctx.lineTo(pl+pw,Y(0));ctx.stroke();
+    const slot=pw/EFS.length,bw2=Math.min(22,slot*0.32);
+    EFS.forEach((e,i)=>{
+      const cx=pl+slot*(i+.5);
+      ctx.fillStyle=mut;ctx.globalAlpha=.45;ctx.fillRect(cx-bw2-2,Math.min(Y(0),Y(sin[e])),bw2,Math.abs(Y(sin[e])-Y(0)));ctx.globalAlpha=1;
+      ctx.fillStyle=e===ef?tok('--warm'):tok('--accent');
+      ctx.fillRect(cx+2,Math.min(Y(0),Y(con[e])),bw2,Math.abs(Y(con[e])-Y(0)));
+      ctx.fillStyle=e===ef?tok('--warm'):ink;ctx.font=(e===ef?'700 ':'600 ')+'12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+      ctx.fillText(e,cx,y0+ph+6);
+    });
+    ctx.fillStyle=mut;ctx.font='11px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('efectos estimados (cm)',pl+4,y0-16);
+  });
+  function leer(){
+    $('#e9a-d-o').textContent=coma(+$('#e9a-d').value,1);
+    calcular();const {ef,d,horno,sin,con}=estado;
+    const h1=TRAT.filter(t=>horno[t]===1),h2=TRAT.filter(t=>horno[t]===2);
+    let s='<span class="big">'+ef+' confundido: horno 1 = {'+h1.join(', ')+'} · horno 2 = {'+h2.join(', ')+'}</span>';
+    s+='<span>Estimación de '+ef+': '+coma(con[ef],4)+' con hornos, '+coma(sin[ef],4)+' sin hornos; la diferencia es '+coma(con[ef]-sin[ef],2)+' = −δ.</span>';
+    const otros=EFS.filter(e=>e!==ef).map(e=>e+' '+coma(con[e],4)).join(' · ');
+    s+='<span>Los otros seis no cambian con δ: '+otros+'.</span>';
+    if(ef.length===1)s+='<span class="warn">Confundiste un efecto principal: '+({A:'la harina',B:'la levadura',C:'la temperatura'})[ef]+' queda pegada al horno y su estimación ya no dice nada de la receta.</span>';
+    else if(ef.length===2)s+='<span>Confundir una interacción doble es aceptable solo si se sabe que es nula; la triple suele ser mejor sacrificio.</span>';
+    else s+='<span class="ok">La interacción triple carga con el horno, y los efectos principales y las dobles quedan limpios.</span>';
+    if(ef==='ABC'&&Math.abs(d-1.2)<1e-9)s+='<span>Son las alturas reales de la réplica 1 del experimento confundido: (1) 10,93, ab 13,41, ac 10,83, bc 10,83 en el horno 1.</span>';
+    $('#e9a-out').innerHTML=s;dib();
+  }
+  $('#e9a-ef').addEventListener('change',leer);$('#e9a-d').addEventListener('input',leer);
+  $('#e9a-real').addEventListener('click',()=>{$('#e9a-ef').value='ABC';$('#e9a-d').value=1.2;leer();});
+  $('#e9a-cero').addEventListener('click',()=>{$('#e9a-d').value=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const ELS=['I','A','B','AB','C','AC','BC','ABC'];
+  const vec=e=>e==='I'?[0,0,0]:['A','B','C'].map(l=>e.includes(l)?1:0);
+  const nom=v=>{const s=['A','B','C'].filter((l,i)=>v[i]%2).join('');return s||'I';};
+  const mul=(a,b)=>nom(vec(a).map((x,i)=>x+vec(b)[i]));
+  const llenar=(id,lista,val)=>{const s=$(id);lista.forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=e;s.appendChild(o);});s.value=val;};
+  llenar('#e9c-f',ELS,'AB');llenar('#e9c-c',ELS,'BC');
+  llenar('#e9c-w1',ELS.slice(1),'AB');llenar('#e9c-w2',ELS.slice(1),'AC');
+  let geo=null;
+  function subgrupo(){const a=$('#e9c-w1').value,b=$('#e9c-w2').value;const g=new Set(['I',a,b,mul(a,b)]);return [...g];}
+  const dib=canvasWidget($('#e9c-cv'),1,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const m=Math.min(46,w*0.1),cw=(w-m-4)/8,ch=(h-m-4)/8;geo={m,cw,ch};
+    const F=$('#e9c-f').value,C=$('#e9c-c').value,S=new Set(subgrupo());
+    const fs=Math.max(10,Math.min(14,cw*0.24));
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ELS.forEach((e,j)=>{ctx.fillStyle=e===C?tok('--accent'):tok('--muted');ctx.font='700 '+fs+'px '+tok('--f-mono');ctx.fillText(e,m+cw*(j+.5),m/2);});
+    ELS.forEach((e,i)=>{ctx.fillStyle=e===F?tok('--accent'):tok('--muted');ctx.font='700 '+fs+'px '+tok('--f-mono');ctx.fillText(e,m/2,m+ch*(i+.5));});
+    ELS.forEach((r,i)=>ELS.forEach((c,j)=>{
+      const x=m+cw*j+2,y=m+ch*i+2,p=mul(r,c);
+      let fill=tok('--card'),st=tok('--line');
+      if(S.has(r)&&S.has(c)){fill=tok('--good-soft');st=tok('--good');}
+      if(r===F&&c===C){fill=tok('--accent-soft');st=tok('--accent');}
+      ctx.fillStyle=fill;ctx.strokeStyle=st;ctx.lineWidth=r===F&&c===C?2.5:1;
+      ctx.beginPath();ctx.roundRect(x,y,cw-4,ch-4,5);ctx.fill();ctx.stroke();
+      const prin=S.has(p)&&p.length===1&&S.has(r)&&S.has(c);
+      ctx.fillStyle=prin?tok('--warm'):tok('--ink');ctx.font=(p==='I'||prin?'700 ':'')+fs+'px '+tok('--f-mono');
+      ctx.fillText(p,x+(cw-4)/2,y+(ch-4)/2);
+    }));
+  });
+  function leer(){
+    const F=$('#e9c-f').value,C=$('#e9c-c').value,p=mul(F,C);
+    const a=vec(F),b=vec(C),sum=a.map((x,i)=>x+b[i]);
+    let s='<span class="big">'+F+' · '+C+' = '+p+'</span>';
+    s+='<span>Exponentes (A, B, C): ('+a.join(', ')+') + ('+b.join(', ')+') = ('+sum.join(', ')+') ≡ ('+sum.map(x=>x%2).join(', ')+') módulo 2.</span>';
+    const w1=$('#e9c-w1').value,w2=$('#e9c-w2').value,g=mul(w1,w2);
+    if(w1===w2){s+='<span class="warn">Los dos contrastes son el mismo: no son independientes y solo hacen dos bloques.</span>';}
+    else{
+      s+='<span>Definidores '+w1+' y '+w2+': la interacción generalizada es '+w1+' · '+w2+' = <b>'+g+'</b>, y el subgrupo confundido es {I, '+w1+', '+w2+', '+g+'}.</span>';
+      // bloques: valores de (L1, L2)
+      const T=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]];
+      const et=x=>{const s='abc'.split('').filter((l,i)=>x[i]).join('');return s||'(1)';};
+      const L=(v,x)=>v.reduce((s,a,i)=>s+a*x[i],0)%2;
+      const bl={};T.forEach(x=>{const k=L(vec(w1),x)+''+L(vec(w2),x);(bl[k]=bl[k]||[]).push(et(x));});
+      s+='<span>Cuatro bloques de dos: '+['00','10','01','11'].map(k=>'{'+bl[k].join(', ')+'}').join(' · ')+'.</span>';
+      const malos=[w1,w2,g].filter(e=>e.length===1);
+      if(malos.length)s+='<span class="warn">Queda confundido un efecto principal: '+malos.join(', ')+'. Elige otro par.</span>';
+      else s+='<span class="ok">Ningún efecto principal confundido; en un 2³ en cuatro bloques se pierden siempre las tres interacciones dobles o un principal.</span>';
+    }
+    $('#e9c-out').innerHTML=s;dib();
+  }
+  ['#e9c-f','#e9c-c','#e9c-w1','#e9c-w2'].forEach(x=>$(x).addEventListener('change',leer));
+  $('#e9c-cv').addEventListener('click',ev=>{
+    if(!geo)return;const rc=ev.currentTarget.getBoundingClientRect();
+    const x=ev.clientX-rc.left,y=ev.clientY-rc.top,j=Math.floor((x-geo.m)/geo.cw),i=Math.floor((y-geo.m)/geo.ch);
+    if(i>=0&&i<8&&j>=0&&j<8){$('#e9c-f').value=ELS[i];$('#e9c-c').value=ELS[j];leer();}
+  });
+  $('#e9c-ej').addEventListener('click',()=>{$('#e9c-f').value='AB';$('#e9c-c').value='BC';leer();});
+  $('#e9c-dob').addEventListener('click',()=>{$('#e9c-w1').value='AB';$('#e9c-w2').value='AC';leer();});
+  $('#e9c-mal').addEventListener('click',()=>{$('#e9c-w1').value='ABC';$('#e9c-w2').value='AB';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const EFS=['A','B','C','AB','AC','BC','ABC'];
+  // panaderia.py, experimento confundido: réplica, horno, tratamiento, altura
+  const D=[[1,1,'(1)',10.93],[1,2,'a',10.85],[1,2,'b',9.19],[1,1,'ab',13.41],[1,2,'c',9.31],[1,1,'ac',10.83],[1,1,'bc',10.83],[1,2,'abc',11.57],
+           [2,4,'(1)',8.44],[2,3,'a',9.76],[2,3,'b',9.34],[2,4,'ab',10.36],[2,4,'c',7.52],[2,3,'ac',8.82],[2,3,'bc',8.91],[2,4,'abc',9.70]];
+  const signo=(t,ef)=>{const s=t==='(1)'?'':t;let r=1;for(const c of ef.toLowerCase())r*=s.includes(c)?1:-1;return r;};
+  const est=(rep,ef)=>Math.round(D.filter(f=>f[0]===rep).reduce((s,f)=>s+signo(f[2],ef)*f[3],0)/4*1e4)/1e4;
+  [1,2,3,4].forEach(k=>{const s=$('#e9b-w'+k);EFS.forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=e;s.appendChild(o);});});
+  const ini={1:'ABC',2:'AB',3:'AC',4:'BC'};[1,2,3,4].forEach(k=>$('#e9b-w'+k).value=ini[k]);
+  let info={},rv={},r=2;
+  const dib=canvasWidget($('#e9b-cv'),w=>w<520?0.8:0.45,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const pl=40,pr=10,pt=26,pb=26,pw=w-pl-pr,ph=h-pt-pb,Y=v=>pt+(1-v)*ph;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';
+    [0,0.25,0.5,0.75,1].forEach(v=>{ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();ctx.fillText(coma(v,2),pl-5,Y(v));});
+    const slot=pw/EFS.length,bw=Math.min(46,slot*0.6);
+    EFS.forEach((e,i)=>{
+      const v=info[e],cx=pl+slot*(i+.5);
+      ctx.fillStyle=v>=1?tok('--accent'):v>0?tok('--warm'):tok('--muted');
+      const hh=Math.max(v*ph,2);ctx.fillRect(cx-bw/2,Y(0)-hh,bw,hh);
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(e,cx,Y(0)+6);
+      ctx.font='11px '+tok('--f-mono');ctx.textBaseline='bottom';ctx.fillStyle=tok('--muted');
+      ctx.fillText(rv[e]>0?'σ²/'+(2*rv[e]):'—',cx,Y(0)-hh-3);
+    });
+  });
+  function leer(){
+    r=+$('#e9b-r').value;
+    [1,2,3,4].forEach(k=>$('#e9b-l'+k).classList.toggle('e9b-oculto',k>r));
+    const W=[];for(let k=1;k<=r;k++)W.push($('#e9b-w'+k).value);
+    EFS.forEach(e=>{rv[e]=W.filter(w=>w!==e).length;info[e]=rv[e]/r;});
+    const est_=EFS.filter(e=>rv[e]>0).length,glH=2*r-1,glT=8*r-1,glE=glT-glH-est_;
+    let s='<span class="big">'+r+' réplica'+(r>1?'s':'')+' · '+(2*r)+' hornos · confundidos: '+W.join(', ')+'</span>';
+    s+='<span>Grados de libertad: total '+glT+' = hornos '+glH+' + efectos estimables '+est_+' + error '+glE+'.</span>';
+    const parc=EFS.filter(e=>rv[e]>0&&rv[e]<r),perd=EFS.filter(e=>rv[e]===0);
+    if(perd.length)s+='<span class="warn">'+perd.join(', ')+': confundido en todas las réplicas (confusión completa); no se estima dentro de los hornos.</span>';
+    if(parc.length)s+='<span>Información parcial: '+parc.map(e=>e+' '+rv[e]+'/'+r).join(' · ')+'.</span>';
+    if(!perd.length&&!parc.length)s+='<span class="ok">Ningún efecto confundido… solo posible sin hornos.</span>';
+    if(glE<=0)s+='<span class="warn">Sin grados de libertad para el error: hace falta otra réplica o suponer nula alguna interacción.</span>';
+    const pan=r===2&&W[0]==='ABC'&&W[1]==='AB';
+    if(pan){
+      let t='<table class="e9b-tab"><tr><th>efecto</th><th>réplica 1</th><th>réplica 2</th><th>estimación</th></tr>';
+      EFS.forEach(e=>{const a=est(1,e),b=est(2,e);const ca=e==='ABC',cb=e==='AB';
+        const v=ca?b:cb?a:Math.round((a+b)/2*1e4)/1e4;
+        t+='<tr><td>'+e+'</td><td'+(ca?' class="e9b-x"':'')+'>'+coma(a,4)+'</td><td'+(cb?' class="e9b-x"':'')+'>'+coma(b,4)+'</td><td>'+coma(v,4)+'</td></tr>';});
+      t+='</table>';
+      s+='<span>Los panes de la panadería, réplica por réplica (tachadas, las que cargan con el horno):</span>'+t;
+      s+='<span>ABC en la réplica 1 vale −1,27: es el horno 1 calentando 1,2 cm más que el 2. AB en la réplica 2 vale −0,2025: el AB verdadero, 0,5, menos 0,6 del horno.</span>';
+    } else if(r===2){
+      s+='<span>Los datos de la panadería corresponden a ABC en la réplica 1 y AB en la 2; con otra elección solo se muestra la información.</span>';
+    }
+    $('#e9b-out').innerHTML=s;dib();
+  }
+  ['#e9b-r','#e9b-w1','#e9b-w2','#e9b-w3','#e9b-w4'].forEach(x=>$(x).addEventListener('change',leer));
+  $('#e9b-pan').addEventListener('click',()=>{$('#e9b-r').value=2;$('#e9b-w1').value='ABC';$('#e9b-w2').value='AB';leer();});
+  $('#e9b-comp').addEventListener('click',()=>{[1,2,3,4].forEach(k=>$('#e9b-w'+k).value='ABC');leer();});
+  $('#e9b-bal').addEventListener('click',()=>{$('#e9b-r').value=4;$('#e9b-w1').value='ABC';$('#e9b-w2').value='AB';$('#e9b-w3').value='AC';$('#e9b-w4').value='BC';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const L4=['A','B','C','D'];
+  const EFS=[];for(let m=1;m<16;m++){EFS.push(L4.filter((l,i)=>m>>i&1).join(''));}
+  EFS.sort((a,b)=>a.length-b.length||a.localeCompare(b));
+  const INTER=EFS.filter(e=>e.length>=2);
+  const vec=e=>L4.map(l=>e.includes(l)?1:0);
+  const nom=v=>L4.filter((l,i)=>v[i]%2).join('')||'I';
+  const mul=(a,b)=>nom(vec(a).map((x,i)=>x+vec(b)[i]));
+  const llenar=(id,lista,val)=>{const s=$(id);lista.forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=e;s.appendChild(o);});s.value=val;};
+  llenar('#e9d-w1',INTER,'ABC');llenar('#e9d-w2',INTER,'BCD');llenar('#e9d-ap',EFS,'A');
+  const TR=[];for(let m=0;m<16;m++)TR.push([m&1,m>>1&1,m>>2&1,m>>3&1]);
+  const et=x=>'abcd'.split('').filter((l,i)=>x[i]).join('')||'(1)';
+  const L=(e,x)=>vec(e).reduce((s,a,i)=>s+a*x[i],0)%2;
+  let revelado=false,aciertos=0,intentos=0;
+  function bloques(){const w1=$('#e9d-w1').value,w2=$('#e9d-w2').value;const b={};TR.forEach(x=>{const k=L(w1,x)+2*L(w2,x);(b[k]=b[k]||[]).push(et(x));});return b;}
+  const HC=['--c-apl','--c-fis','--c-red','--c-enl'];
+  const dib=canvasWidget($('#e9d-cv'),w=>w<520?0.9:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const w1=$('#e9d-w1').value,w2=$('#e9d-w2').value,ok=revelado&&w1!==w2;
+    const g=4,cols=w<520?2:4,rows=4/cols,bw=(w-g*(cols+1))/cols,bh=(h-g*(rows+1))/rows;
+    const b=ok?bloques():{0:TR.slice(0,4).map(et),1:TR.slice(4,8).map(et),2:TR.slice(8,12).map(et),3:TR.slice(12).map(et)};
+    [0,1,2,3].forEach(k=>{
+      const cx=g+(k%cols)*(bw+g),cy=g+Math.floor(k/cols)*(bh+g);
+      const col=ok?tok(HC[k]):tok('--muted');
+      ctx.strokeStyle=col;ctx.lineWidth=ok?2:1;ctx.fillStyle=tok('--card');ctx.beginPath();ctx.roundRect(cx,cy,bw,bh,10);ctx.fill();ctx.stroke();
+      ctx.fillStyle=col;ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';
+      ctx.fillText(ok?('bloque '+(k+1)+'  (L₁, L₂) = ('+(k%2)+', '+(k>>1)+')'):'sin repartir',cx+bw/2,cy+6);
+      const lista=b[k]||[],ch=(bh-30)/4;
+      lista.forEach((t,j)=>{const yy=cy+26+j*ch;ctx.fillStyle=col;ctx.globalAlpha=ok?.16:.08;ctx.fillRect(cx+12,yy+2,bw-24,ch-4);ctx.globalAlpha=1;
+        ctx.fillStyle=tok('--ink');ctx.font='600 13px '+tok('--f-mono');ctx.textBaseline='middle';ctx.fillText(t,cx+bw/2,yy+ch/2);});
+    });
+  });
+  function leer(){
+    const w1=$('#e9d-w1').value,w2=$('#e9d-w2').value,ap=$('#e9d-ap').value;
+    let s='';
+    if(w1===w2){s='<span class="warn">Los dos contrastes son el mismo: así solo hay dos bloques. Elige dos distintos.</span>';}
+    else if(!revelado){s='<span class="big">Definidores '+w1+' y '+w2+' · tu apuesta: '+ap+'</span><span>Pulsa «Comprobar» para ver los bloques y el tercer efecto confundido.</span>';}
+    else{
+      const g=mul(w1,w2),m=[...w1].filter(c=>w2.includes(c)).length;
+      s='<span class="big">'+w1+' · '+w2+' = '+g+(ap===g?' · ¡acertaste!':' · apostaste '+ap)+'</span>';
+      s+='<span>Cuenta de letras: |'+w1+'| + |'+w2+'| − 2 · (letras comunes = '+m+') = '+w1.length+' + '+w2.length+' − '+(2*m)+' = '+g.length+'.</span>';
+      const b=bloques();s+='<span>Bloque principal (L₁ = L₂ = 0): {'+b[0].join(', ')+'}.</span>';
+      const c=[w1,w2,g];
+      if(c.some(e=>e.length===1))s+='<span class="warn">Queda confundido un efecto principal ('+c.filter(e=>e.length===1).join(', ')+'): el peor reparto.</span>';
+      else if(c.some(e=>e.length===2))s+='<span>Se pierde la interacción doble '+c.filter(e=>e.length===2).join(', ')+'. En un 2⁴ en cuatro bloques no hay forma de evitarlo: lo mejor son dos triples y una doble que se sepa nula.</span>';
+      s+='<span>Marcador: '+aciertos+' de '+intentos+'.</span>';
+    }
+    $('#e9d-out').innerHTML=s;dib();
+  }
+  function cambio(){revelado=false;leer();}
+  ['#e9d-w1','#e9d-w2'].forEach(x=>$(x).addEventListener('change',cambio));
+  $('#e9d-ap').addEventListener('change',()=>{if(!revelado)leer();});
+  $('#e9d-ok').addEventListener('click',()=>{const w1=$('#e9d-w1').value,w2=$('#e9d-w2').value;if(w1===w2){leer();return;}
+    if(!revelado){intentos++;if($('#e9d-ap').value===mul(w1,w2))aciertos++;}revelado=true;leer();});
+  $('#e9d-cap').addEventListener('click',()=>{$('#e9d-w1').value='ABC';$('#e9d-w2').value='BCD';cambio();});
+  $('#e9d-peor').addEventListener('click',()=>{$('#e9d-w1').value='ABCD';$('#e9d-w2').value='ABC';cambio();});
+  leer();
+})();
+</script>
+</body>
+</html>

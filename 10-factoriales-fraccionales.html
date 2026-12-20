@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factoriales fraccionales · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="factoriales-fraccionales">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Diseños factoriales fraccionales</h1><p class="lede">Siete factores de dos niveles son 128 recetas. La panadería tiene presupuesto para ocho panes. Si de los 127 efectos solo importan unos pocos, ocho panes bien elegidos bastan para encontrarlos: es el principio de esparcidad. El precio es que cada contraste estima una suma de efectos, sus alias, que se leen de la relación definidora; la resolución dice cuáles se mezclan con cuáles. Este capítulo arma la fracción de la panadería con cuatro generadores, descubre que una levadura que parecía importar era una interacción disfrazada, la desenmascara con el plegado y termina en los diseños de Plackett-Burman.</p><p class="descargas"><a href="10-factoriales-fraccionales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="09-confusion.html">cap. 9</a> partió un factorial en bloques y mostró que cada bloque, mirado solo, es una fracción en la que unos efectos no se distinguen de otros. Este capítulo corre una sola fracción a propósito. Usa las columnas de signos y los contrastes del <a href="08-factoriales-2n-3n.html">cap. 8</a>, el grupo de efectos sobre GF(2) del cap. 9 y el gráfico normal de Daniel del cap. 8 para analizar sin réplicas.</p></div></section>
+<section><h2>El principio de esparcidad de efectos: pocas cosas importan</h2><div class="analogia"><b>Imagínalo así</b><p>Un mecánico tiene un auto que no arranca y veinte piezas sospechosas. No desarma las veinte una por una ni prueba todas las combinaciones: sabe que casi siempre la culpa es de una o dos piezas, rara vez de una combinación rara de cinco. Con unas pocas pruebas bien pensadas, que cambian varias piezas a la vez, descarta la mayoría. Si una prueba deja dos sospechosas empatadas, hace una prueba más para separarlas.</p></div><div class="prose"><p>La panadería quiere estudiar siete factores a la vez: harina (A), levadura (B), temperatura (C), fermentación (D), sal (E), azúcar (F) e hidratación (G). El factorial completo es 2⁷ = 128 recetas, y con ellas se estiman 127 efectos: 7 principales, 21 interacciones dobles, 35 triples y así hasta la de siete factores. Casi ninguno de esos efectos importa. Tres principios empíricos, con los nombres que les dieron Box y Meyer (1986) y Hamada y Wu (1992), ordenan la intuición:</p><ul><li><b>Esparcidad de efectos</b> (<i>effect sparsity</i>): en un proceso con muchos factores, solo unos pocos efectos son grandes.</li><li><b>Jerarquía</b> (<i>hierarchy</i>): los efectos principales suelen ser mayores que las interacciones dobles, y estas que las triples.</li><li><b>Herencia</b> (<i>heredity</i>): una interacción importante suele tener activos al menos uno de sus factores, y casi siempre los dos.</li></ul><p>Si se cumplen, las interacciones de tres o más factores se pueden suponer nulas, y no hace falta pagar por estimarlas. Un <b>factorial fraccional</b> (<i>fractional factorial design</i>) corre solo una parte del 2ᵏ, elegida para que los efectos que importan se puedan leer.</p></div><figure class="fig fig-comparacion" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 390" role="img" aria-label="Barras con el número de efectos de cada orden en un 2 a la séptima: 7 efectos principales, 21 interacciones dobles, 35 triples, 35 cuádruples, 21 de cinco factores, 7 de seis y 1 de siete, 127 en total. Sobre cada barra, en color, los que importan en la panadería ficticia: 3 principales (A, D y G) y 1 doble (AD), y ninguno de orden mayor. La lección: entre 127 efectos posibles, unos pocos de orden bajo explican casi todo; eso justifica correr 8 panes en vez de 128.">
+<defs><marker id="g10d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M80.0 300.0 L720.0 300.0" class="ln" style="stroke:var(--line);stroke-width:1.4;fill:none"/>
+<rect x="90.0" y="252.0" width="70.0" height="48.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<rect x="90.0" y="279.4" width="70.0" height="20.6" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="125.0" y="244.0" class="t t-s t-b t-mono" text-anchor="middle">7</text>
+<text x="125.0" y="320.0" class="t t-s" text-anchor="middle">principales</text>
+<text x="125.0" y="338.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">3 activos</text>
+<rect x="180.0" y="156.0" width="70.0" height="144.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<rect x="180.0" y="293.1" width="70.0" height="6.9" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="215.0" y="148.0" class="t t-s t-b t-mono" text-anchor="middle">21</text>
+<text x="215.0" y="320.0" class="t t-s" text-anchor="middle">dobles</text>
+<text x="215.0" y="338.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1 activo</text>
+<rect x="270.0" y="60.0" width="70.0" height="240.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="305.0" y="52.0" class="t t-s t-b t-mono" text-anchor="middle">35</text>
+<text x="305.0" y="320.0" class="t t-s" text-anchor="middle">triples</text>
+<rect x="360.0" y="60.0" width="70.0" height="240.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="395.0" y="52.0" class="t t-s t-b t-mono" text-anchor="middle">35</text>
+<text x="395.0" y="320.0" class="t t-s" text-anchor="middle">de 4</text>
+<rect x="450.0" y="156.0" width="70.0" height="144.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="485.0" y="148.0" class="t t-s t-b t-mono" text-anchor="middle">21</text>
+<text x="485.0" y="320.0" class="t t-s" text-anchor="middle">de 5</text>
+<rect x="540.0" y="252.0" width="70.0" height="48.0" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="575.0" y="244.0" class="t t-s t-b t-mono" text-anchor="middle">7</text>
+<text x="575.0" y="320.0" class="t t-s" text-anchor="middle">de 6</text>
+<rect x="630.0" y="293.1" width="70.0" height="6.9" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="665.0" y="285.1" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="665.0" y="320.0" class="t t-s" text-anchor="middle">de 7</text>
+<text x="380.0" y="30.0" class="t t-s t-b" text-anchor="middle">un 2⁷ tiene 127 efectos; en la panadería importan 4: A, D, G y AD</text>
+<rect x="536.0" y="60.0" width="214.0" height="120.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="643.0" y="82.0" class="t t-s" text-anchor="middle">esparcidad: pocos activos</text>
+<text x="643.0" y="103.0" class="t t-s" text-anchor="middle">jerarquía: primero los</text>
+<text x="643.0" y="124.0" class="t t-s" text-anchor="middle">de orden bajo</text>
+<text x="643.0" y="145.0" class="t t-s" text-anchor="middle">herencia: una doble activa</text>
+<text x="643.0" y="166.0" class="t t-s" text-anchor="middle">suele tener activos sus factores</text>
+<text x="380.0" y="372.0" class="t t-s t-m" text-anchor="middle">2⁷ = 128 panes para estimarlos todos · 2⁷⁻⁴ = 8 panes para los 7 principales</text>
+</svg></div><figcaption><b>Muchos efectos, pocos activos.</b> Barras con el número de efectos de cada orden en un 2⁷: 7 principales, 21 dobles, 35 triples, 35 de cuatro factores, 21 de cinco, 7 de seis y 1 de siete. Debajo, en verde, los activos en la panadería ficticia: tres principales (A, D y G) y una doble (AD). Al costado, los tres principios: esparcidad, jerarquía y herencia.</figcaption></figure><div class="enunciado enunciado-observacion" id="dde10-panaderia"><p class="enunciado-t"><b>Observación 10.1</b> <span class="nombre">(La panadería)</span></p><p>El experimento <b>fraccion</b> tiene ocho panes, las corridas 1 a 8, con los siete factores en dos niveles: harina panadera o de fuerza, levadura 15 o 25 g/kg, temperatura 180 o 220 °C, fermentación 60 o 90 minutos, sal 1,5 o 2,5 %, azúcar 2 o 6 % e hidratación 60 o 70 %. Después se corrieron otros ocho, las corridas 9 a 16, con todos los niveles al revés: el plegado de la última sección. Los datos son ficticios; los efectos verdaderos son A, D, G y la interacción AD, y el lector, como la panadería, no lo sabe hasta el final.</p></div></section>
+<section><h2>Construcción de fracciones 2ⁿ⁻ᵖ con generadores</h2><div class="prose"><p>Una fracción <span class="math">2^{k-p}</span> tiene <span class="math">2^{k-p}</span> corridas para <span class="math">k</span> factores. Se construye en dos pasos. Primero se escribe el factorial completo en <span class="math">k-p</span> factores <b>base</b>: con ocho corridas, el 2³ en A, B y C. Después, cada uno de los <span class="math">p</span> factores restantes recibe como columna el producto de algunas columnas base; esas igualdades son los <b>generadores</b> (<i>generators</i>). La panadería usó</p><div class="math-display" id="eq:dde10-gen">x_D=x_Ax_B,\qquad x_E=x_Ax_C,\qquad x_F=x_Bx_C,\qquad x_G=x_Ax_Bx_C,\tag{10.1}</div><p>casilla por casilla. Con siete factores en ocho corridas se usan todas las columnas de interacción del 2³ base: la fracción es <b>saturada</b> (<i>saturated</i>), sin grados de libertad sobrantes. Es la <span class="math">2^{7-4}</span>: un dieciseisavo del factorial.</p></div><figure class="fig fig-comparacion" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 416" role="img" aria-label="Tabla de signos de la fracción 2 a la 7 menos 4 de la panadería: ocho corridas en filas; las columnas A, B y C forman un 2 al cubo completo, y las columnas D, E, F y G se calculan como los productos AB, AC, BC y ABC. A la derecha, las alturas de las corridas 1 a 8: 9,00; 10,26; 9,13; 11,35; 10,16; 9,33; 8,72 y 11,88.">
+<defs><marker id="g10d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="110.0" y="16.0" width="234.0" height="368.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<rect x="348.0" y="16.0" width="308.0" height="368.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="227.0" y="34.0" class="t t-xs t-m" text-anchor="middle">base: 2³ completo</text>
+<text x="502.0" y="34.0" class="t t-xs t-m" text-anchor="middle">generadas</text>
+<text x="60.0" y="78.0" class="t t-s t-b" text-anchor="middle">corrida</text>
+<text x="149.0" y="78.0" class="t t-s t-b" text-anchor="middle">A</text>
+<text x="227.0" y="78.0" class="t t-s t-b" text-anchor="middle">B</text>
+<text x="305.0" y="78.0" class="t t-s t-b" text-anchor="middle">C</text>
+<text x="383.0" y="78.0" class="t t-s t-b" text-anchor="middle">D = AB</text>
+<text x="461.0" y="78.0" class="t t-s t-b" text-anchor="middle">E = AC</text>
+<text x="539.0" y="78.0" class="t t-s t-b" text-anchor="middle">F = BC</text>
+<text x="617.0" y="78.0" class="t t-s t-b" text-anchor="middle">G = ABC</text>
+<text x="706.0" y="78.0" class="t t-s t-b" text-anchor="middle">altura</text>
+<text x="60.0" y="114.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="149.0" y="114.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="227.0" y="114.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="305.0" y="114.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="383.0" y="114.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="461.0" y="114.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="539.0" y="114.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="617.0" y="114.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="706.0" y="114.0" class="t t-s t-mono" text-anchor="middle">9,00</text>
+<text x="60.0" y="150.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="149.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="227.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="305.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="383.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="461.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="539.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="617.0" y="150.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="706.0" y="150.0" class="t t-s t-mono" text-anchor="middle">10,26</text>
+<text x="60.0" y="186.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="149.0" y="186.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="227.0" y="186.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="305.0" y="186.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="383.0" y="186.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="461.0" y="186.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="539.0" y="186.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="617.0" y="186.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="706.0" y="186.0" class="t t-s t-mono" text-anchor="middle">9,13</text>
+<text x="60.0" y="222.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="149.0" y="222.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="227.0" y="222.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="305.0" y="222.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="383.0" y="222.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="461.0" y="222.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="539.0" y="222.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="617.0" y="222.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="706.0" y="222.0" class="t t-s t-mono" text-anchor="middle">11,35</text>
+<text x="60.0" y="258.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="149.0" y="258.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="227.0" y="258.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="305.0" y="258.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="383.0" y="258.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="461.0" y="258.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="539.0" y="258.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="617.0" y="258.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="706.0" y="258.0" class="t t-s t-mono" text-anchor="middle">10,16</text>
+<text x="60.0" y="294.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="149.0" y="294.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="227.0" y="294.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="305.0" y="294.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="383.0" y="294.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="461.0" y="294.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="539.0" y="294.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="617.0" y="294.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="706.0" y="294.0" class="t t-s t-mono" text-anchor="middle">9,33</text>
+<text x="60.0" y="330.0" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="149.0" y="330.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="227.0" y="330.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="305.0" y="330.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="383.0" y="330.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="461.0" y="330.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="539.0" y="330.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="617.0" y="330.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">−</text>
+<text x="706.0" y="330.0" class="t t-s t-mono" text-anchor="middle">8,72</text>
+<text x="60.0" y="366.0" class="t t-s t-mono" text-anchor="middle">8</text>
+<text x="149.0" y="366.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="227.0" y="366.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="305.0" y="366.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="383.0" y="366.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="461.0" y="366.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="539.0" y="366.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="617.0" y="366.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">+</text>
+<text x="706.0" y="366.0" class="t t-s t-mono" text-anchor="middle">11,88</text>
+<text x="380.0" y="404.0" class="t t-s t-m" text-anchor="middle">cada columna generada es el producto de las de la base, casilla por casilla</text>
+</svg></div><figcaption><b>La tabla de signos de la fracción 2⁷⁻⁴.</b> Ocho corridas. A, B y C forman un 2³ completo (la base, en gris); D, E, F y G, en azul, son los productos AB, AC, BC y ABC. A la derecha, las alturas de la panadería: 9,00; 10,26; 9,13; 11,35; 10,16; 9,33; 8,72 y 11,88.</figcaption></figure><div class="prose"><p>Cada generador es una igualdad entre columnas, y se puede escribir como una palabra: si <span class="math">x_D=x_Ax_B</span>, multiplicando por <span class="math">x_D</span> y usando <span class="math">x_D^2=1</span> queda <span class="math">x_Ax_Bx_D=1</span> en todas las corridas, es decir, la columna de la interacción ABD es constante igual a <span class="math">+1</span>. Se escribe <span class="math">I=ABD</span>, porque esa columna no distingue nada: en la fracción, ABD se comporta como la media. Así, los cuatro generadores son las palabras <span class="math">ABD</span>, <span class="math">ACE</span>, <span class="math">BCF</span> y <span class="math">ABCG</span>.</p><p>La elección no es única: se podría haber usado <span class="math">x_D=-x_Ax_B</span> (la otra mitad de las corridas, <span class="math">I=-ABD</span>) o <span class="math">x_G=x_Ax_B</span>. Cada elección da una fracción con otros alias, y la próxima sección dice cómo leerlos.</p></div></section>
+<section><h2>La relación definidora y la estructura de alias</h2><div class="enunciado enunciado-definicion" id="dde10-def-relacion"><p class="enunciado-t"><b>Definición 10.2</b> <span class="nombre">(relación definidora y alias)</span></p><p>En una fracción de un 2ᵏ, una <b>palabra</b> (<i>word</i>) es un efecto cuya columna de signos es constante, <span class="math">x_W\equiv s_W\in\{-1,+1\}</span>, en todas las corridas. El conjunto de las palabras, con el neutro <span class="math">I</span>, es la <b>relación definidora</b> (<i>defining relation</i>), y se escribe <span class="math">I=s_1W_1=s_2W_2=\cdots</span>. Dos efectos <span class="math">V</span> y <span class="math">U</span> son <b>alias</b> (<i>aliases</i>) si sus columnas son iguales o opuestas en la fracción.</p></div><div class="enunciado enunciado-teorema" id="dde10-teo-alias"><p class="enunciado-t"><b>Teorema 10.3</b> <span class="nombre">(la estructura de alias)</span></p><p>Sea <span class="math">\mathcal F</span> una fracción <span class="math">2^{k-p}</span> con generadores independientes <span class="math">s_1W_1,\dots,s_pW_p</span> (las corridas son las <span class="math">x</span> con <span class="math">x_{W_j}=s_j</span> para todo <span class="math">j</span>). Entonces:</p><ol class="steps"><li><span>La relación definidora es el subgrupo <span class="math">\mathcal D</span> generado por <span class="math">W_1,\dots,W_p</span>, con <span class="math">2^p</span> elementos, y los signos se multiplican: <span class="math">s_{UW}=s_Us_W</span>.</span></li><li><span>Para todo efecto <span class="math">V</span> y toda palabra <span class="math">W\in\mathcal D</span>, <span class="math">x_{VW}=s_Wx_V</span> en <span class="math">\mathcal F</span>: los alias de <span class="math">V</span> son los <span class="math">VW</span>, y los <span class="math">2^k</span> efectos se reparten en <span class="math">2^{k-p}</span> clases de <span class="math">2^p</span> alias cada una (los cosets de <span class="math">\mathcal D</span>).</span></li><li><span>Con el modelo <span class="math">y=\mu+\tfrac12\sum_UE_Ux_U+\varepsilon</span> y <span class="math">V\notin\mathcal D</span>, el contraste <span class="math">l_V=\frac{1}{2^{k-p-1}}\sum_{\mathcal F}x_Vy</span> cumple</span></li></ol><div class="math-display" id="eq:dde10-alias">E\,l_V=\sum_{W\in\mathcal D}s_W\,E_{VW}.\tag{10.2}</div></div><div class="prose"><p>La idea: las palabras son los efectos cuya forma lineal <span class="math">L_W</span> es constante en la fracción, y eso, como en el cap. 9, ocurre exactamente en el subgrupo generado; multiplicar una columna por una constante solo le cambia el signo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde10-teo-alias">Teorema 10.3</a></summary><p><b>1.</b> Si <span class="math">U,W\in\mathcal D</span>, en la fracción <span class="math">x_{UW}=x_Ux_W=s_Us_W</span> es constante: los productos de palabras son palabras, con el signo producto. Recíprocamente, sea <span class="math">U</span> un efecto fuera del subgrupo generado por <span class="math">W_1,\dots,W_p</span>. Con la notación del <a href="09-confusion.html">cap. 9</a>, los vectores de exponentes de <span class="math">W_1,\dots,W_p,U</span> son independientes sobre GF(2), y la aplicación <span class="math">x\mapsto(L_{W_1},\dots,L_{W_p},L_U)</span> es sobreyectiva con fibras de <span class="math">2^{k-p-1}</span> elementos. La fracción fija las <span class="math">p</span> primeras coordenadas; dentro de ella, <span class="math">L_U</span> vale 0 en <span class="math">2^{k-p-1}</span> corridas y 1 en otras tantas, y <span class="math">x_U</span> no es constante. Entonces las palabras son exactamente el subgrupo generado, que tiene <span class="math">2^p</span> elementos porque los generadores son independientes.</p><p><b>2.</b> Por el cap. 9, <span class="math">x_{VW}=x_Vx_W</span> casilla por casilla, y en la fracción <span class="math">x_W=s_W</span>. Los alias de <span class="math">V</span> forman el coset <span class="math">V\mathcal D</span>; los cosets de un subgrupo de <span class="math">2^p</span> elementos en un grupo de <span class="math">2^k</span> son <span class="math">2^{k-p}</span> y lo parten.</p><p><b>3.</b> Sea <span class="math">N=2^{k-p}</span>. Para un efecto <span class="math">T</span>, <span class="math">\sum_{\mathcal F}x_T=Ns_T</span> si <span class="math">T\in\mathcal D</span> y <span class="math">0</span> si no, por el argumento del punto 1 (fuera de <span class="math">\mathcal D</span>, la columna es mitad <span class="math">+</span> y mitad <span class="math">-</span>). Entonces</p><div class="math-display">E\,l_V=\frac2N\Bigl(\mu\sum_{\mathcal F}x_V+\tfrac12\sum_UE_U\sum_{\mathcal F}x_Vx_U\Bigr)=\frac2N\cdot\tfrac12\sum_{U:\,VU\in\mathcal D}E_U\,Ns_{VU}=\sum_{W\in\mathcal D}s_WE_{VW},</div><p>donde el primer término se anula porque <span class="math">V\notin\mathcal D</span>, y en el último paso se escribió <span class="math">U=VW</span> con <span class="math">W=VU</span> (cada efecto es su propio inverso). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para la panadería, <span class="math">\mathcal D</span> tiene <span class="math">2^4=16</span> elementos: <span class="math">I</span>, los cuatro generadores y todos sus productos. Siete palabras tienen tres letras (<span class="math">ABD</span>, <span class="math">ACE</span>, <span class="math">AFG</span>, <span class="math">BCF</span>, <span class="math">BEG</span>, <span class="math">CDG</span> y <span class="math">DEF</span>), siete tienen cuatro y una tiene siete, <span class="math">ABCDEFG</span>. Todos los signos son <span class="math">+</span>, porque los generadores lo son. Las siete palabras de tres letras tienen una forma conocida: cada par de factores aparece en exactamente una de ellas, y cada factor en tres. Son las rectas del <b>plano de Fano</b> del <a href="06-bloques-incompletos.html">cap. 6</a>, el diseño balanceado con <span class="math">v=b=7</span>, <span class="math">k=3</span> y <span class="math">\lambda=1</span>.</p></div><figure class="fig fig-esquema" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="A la izquierda, el plano de Fano con los siete factores como puntos: A arriba, B y C abajo, D, E y F en los puntos medios de los lados, G en el centro. Sus siete rectas, seis segmentos y el círculo, son las siete palabras de tres letras de la relación definidora: ABD, ACE, AFG, BCF, BEG, CDG y DEF. A la derecha, la relación definidora completa: I, las siete palabras de tres letras, las siete de cuatro letras, que son los complementos de las rectas, y ABCDEFG. La resolución es III, el largo de la palabra más corta.">
+<defs><marker id="g10d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M200.0 100.0 L70.1 325.0" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M200.0 100.0 L329.9 325.0" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M70.1 325.0 L329.9 325.0" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M200.0 100.0 L200.0 325.0" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M70.1 325.0 L265.0 212.5" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M329.9 325.0 L135.0 212.5" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<circle cx="200.0" cy="250.0" r="75.0" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<circle cx="200.0" cy="100.0" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="200.0" y="105.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="70.1" cy="325.0" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="70.1" y="330.0" class="t t-b" text-anchor="middle">B</text>
+<circle cx="329.9" cy="325.0" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="329.9" y="330.0" class="t t-b" text-anchor="middle">C</text>
+<circle cx="135.0" cy="212.5" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="135.0" y="217.5" class="t t-b" text-anchor="middle">D</text>
+<circle cx="265.0" cy="212.5" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="265.0" y="217.5" class="t t-b" text-anchor="middle">E</text>
+<circle cx="200.0" cy="325.0" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="200.0" y="330.0" class="t t-b" text-anchor="middle">F</text>
+<circle cx="200.0" cy="250.0" r="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="200.0" y="255.0" class="t t-b" text-anchor="middle">G</text>
+<text x="200.0" y="40.0" class="t t-s t-b" text-anchor="middle">7 palabras de 3 letras = 7 rectas</text>
+<rect x="420.0" y="40.0" width="320.0" height="350.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="580.0" y="66.0" class="t t-s t-b" text-anchor="middle">I = …  (16 palabras)</text>
+<text x="580.0" y="92.0" class="t t-s t-m" text-anchor="middle">3 letras (rectas):</text>
+<text x="580.0" y="114.0" class="t t-s t-mono" text-anchor="middle">ABD · ACE · AFG · BCF</text>
+<text x="580.0" y="134.0" class="t t-s t-mono" text-anchor="middle">BEG · CDG · DEF</text>
+<text x="580.0" y="170.0" class="t t-s t-m" text-anchor="middle">4 letras (complementos):</text>
+<text x="580.0" y="192.0" class="t t-s t-mono" text-anchor="middle">ABCG · ABEF · ACDF · ADEG</text>
+<text x="580.0" y="212.0" class="t t-s t-mono" text-anchor="middle">BCDE · BDFG · CEFG</text>
+<text x="580.0" y="248.0" class="t t-s t-m" text-anchor="middle">7 letras:</text>
+<text x="580.0" y="270.0" class="t t-s t-mono" text-anchor="middle">ABCDEFG</text>
+<rect x="450.0" y="300.0" width="260.0" height="64.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="580.0" y="326.0" class="t t-s t-b" text-anchor="middle">palabra más corta: 3 letras</text>
+<text x="580.0" y="348.0" class="t t-s" text-anchor="middle">resolución III</text>
+</svg></div><figcaption><b>La relación definidora es el plano de Fano.</b> Los siete factores son los puntos del plano de Fano: A, B y C en los vértices de un triángulo, D, E y F en los puntos medios de los lados y G en el centro. Sus siete rectas (los tres lados, las tres medianas y el círculo inscrito) son las siete palabras de tres letras. A la derecha, la relación definidora completa: las siete rectas, las siete palabras de cuatro letras, que son sus complementos, y <span class="math">ABCDEFG</span>.</figcaption></figure><div class="prose"><p>Por el punto 2 del teorema, los alias de A son <span class="math">A\cdot ABD=BD</span>, <span class="math">A\cdot ACE=CE</span>, <span class="math">A\cdot AFG=FG</span> y doce efectos más de tres o más letras. Ignorando las interacciones de tres o más factores, como sugiere la jerarquía, cada contraste estima un efecto principal más tres interacciones dobles. Por <a class="ref" href="#eq:dde10-alias">(10.2)</a>, con los datos:</p></div><div class="enunciado enunciado-ejemplo" id="dde10-ej-alias"><p class="enunciado-t"><b>Ejemplo 10.4</b> <span class="nombre">(lo que estima cada contraste de la panadería)</span></p><div class="tbl"><table><thead><tr><th>contraste</th><th>estima</th><th>valor</th></tr></thead><tbody><tr><td><span class="math">l_A</span></td><td>A + BD + CE + FG</td><td>1,4525</td></tr><tr><td><span class="math">l_B</span></td><td>B + AD + CF + EG</td><td>0,5825</td></tr><tr><td><span class="math">l_C</span></td><td>C + AE + BF + DG</td><td>0,0875</td></tr><tr><td><span class="math">l_D</span></td><td>D + AB + CG + EF</td><td>1,2375</td></tr><tr><td><span class="math">l_E</span></td><td>E + AC + BG + DF</td><td>−0,2875</td></tr><tr><td><span class="math">l_F</span></td><td>F + AG + BC + DE</td><td>−0,0275</td></tr><tr><td><span class="math">l_G</span></td><td>G + AF + BE + CD</td><td>0,7575</td></tr></tbody></table></div><p>Cuatro contrastes se destacan: A, D, G y B. Una lectura ingenua diría que importan la harina, la fermentación, la hidratación y la levadura. Pero el contraste de B estima <span class="math">B+AD+CF+EG</span>, y A y D están activos: por herencia, AD es una sospechosa seria. Con ocho panes no hay forma de saberlo.</p></div><figure class="fig fig-comparacion" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Tabla de alias de la fracción de la panadería hasta las interacciones dobles. Cada fila dice qué suma estima el contraste de un factor y cuánto vale con los datos: A más BD más CE más FG, 1,4525; B más AD más CF más EG, 0,5825, resaltada porque la interacción AD es real y B no; C más AE más BF más DG, 0,0875; D más AB más CG más EF, 1,2375; E más AC más BG más DF, menos 0,2875; F más AG más BC más DE, menos 0,0275; G más AF más BE más CD, 0,7575.">
+<defs><marker id="g10d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="150.0" y="34.0" class="t t-s t-b" text-anchor="middle">contraste</text>
+<text x="390.0" y="34.0" class="t t-s t-b" text-anchor="middle">estima (sin las triples y más)</text>
+<text x="660.0" y="34.0" class="t t-s t-b" text-anchor="middle">valor</text>
+<rect x="40.0" y="50.0" width="680.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="150.0" y="76.0" class="t t-mono t-b" text-anchor="middle">lA</text>
+<text x="390.0" y="76.0" class="t t-mono" text-anchor="middle">A + BD + CE + FG</text>
+<text x="660.0" y="76.0" class="t t-mono t-b" text-anchor="middle">1,4525</text>
+<rect x="40.0" y="98.0" width="680.0" height="40.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="150.0" y="124.0" class="t t-mono t-b" text-anchor="middle">lB</text>
+<text x="390.0" y="124.0" class="t t-mono" text-anchor="middle">B + AD + CF + EG</text>
+<text x="660.0" y="124.0" class="t t-mono t-b" text-anchor="middle">0,5825</text>
+<rect x="40.0" y="146.0" width="680.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="150.0" y="172.0" class="t t-mono t-b" text-anchor="middle">lC</text>
+<text x="390.0" y="172.0" class="t t-mono" text-anchor="middle">C + AE + BF + DG</text>
+<text x="660.0" y="172.0" class="t t-mono" text-anchor="middle">0,0875</text>
+<rect x="40.0" y="194.0" width="680.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="150.0" y="220.0" class="t t-mono t-b" text-anchor="middle">lD</text>
+<text x="390.0" y="220.0" class="t t-mono" text-anchor="middle">D + AB + CG + EF</text>
+<text x="660.0" y="220.0" class="t t-mono t-b" text-anchor="middle">1,2375</text>
+<rect x="40.0" y="242.0" width="680.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="150.0" y="268.0" class="t t-mono t-b" text-anchor="middle">lE</text>
+<text x="390.0" y="268.0" class="t t-mono" text-anchor="middle">E + AC + BG + DF</text>
+<text x="660.0" y="268.0" class="t t-mono" text-anchor="middle">−0,2875</text>
+<rect x="40.0" y="290.0" width="680.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="150.0" y="316.0" class="t t-mono t-b" text-anchor="middle">lF</text>
+<text x="390.0" y="316.0" class="t t-mono" text-anchor="middle">F + AG + BC + DE</text>
+<text x="660.0" y="316.0" class="t t-mono" text-anchor="middle">−0,0275</text>
+<rect x="40.0" y="338.0" width="680.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="150.0" y="364.0" class="t t-mono t-b" text-anchor="middle">lG</text>
+<text x="390.0" y="364.0" class="t t-mono" text-anchor="middle">G + AF + BE + CD</text>
+<text x="660.0" y="364.0" class="t t-mono t-b" text-anchor="middle">0,7575</text>
+<text x="380.0" y="404.0" class="t t-s t-m" text-anchor="middle">B no hace nada: sus 0,58 son la interacción AD, su alias</text>
+</svg></div><figcaption><b>La tabla de alias de la panadería.</b> Siete filas, una por contraste, con la suma que estima (el efecto principal y sus tres alias dobles) y su valor con los datos. La fila de B, resaltada: su 0,5825 no es de la levadura sino de la interacción harina × fermentación, AD.</figcaption></figure></section>
+<section><h2>Resolución III, IV y V: qué se puede separar</h2><div class="enunciado enunciado-definicion" id="dde10-def-resolucion"><p class="enunciado-t"><b>Definición 10.5</b> <span class="nombre">(resolución)</span></p><p>La <b>resolución</b> (<i>resolution</i>) de una fracción es el largo de la palabra más corta de su relación definidora (sin contar <span class="math">I</span>). Se escribe en números romanos como subíndice: la panadería corrió una <span class="math">2^{7-4}_{\text{III}}</span>.</p></div><div class="enunciado enunciado-proposicion" id="dde10-prop-resolucion"><p class="enunciado-t"><b>Proposición 10.6</b> <span class="nombre">(qué separa cada resolución)</span></p><p>En una fracción de resolución <span class="math">R</span>, un efecto de <span class="math">p</span> factores no tiene como alias ningún efecto de <span class="math">q</span> factores con <span class="math">p+q&lt;R</span>. En particular:</p><ul><li><b>III</b>: los efectos principales no son alias entre sí, pero sí de interacciones dobles.</li><li><b>IV</b>: los efectos principales no son alias de efectos principales ni de dobles; las dobles sí son alias entre sí.</li><li><b>V</b>: ni los principales ni las dobles son alias de principales o dobles; las dobles son alias de triples.</li></ul></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde10-prop-resolucion">Proposición 10.6</a></summary><p>Si <span class="math">V</span> (<span class="math">p</span> letras) y <span class="math">U</span> (<span class="math">q</span> letras) son alias, por el punto 2 de <a class="ref" href="#dde10-teo-alias">Teorema 10.3</a> <span class="math">U=VW</span> para una palabra <span class="math">W\neq I</span>, así que <span class="math">W=VU</span> y <span class="math">|W|\le|V|+|U|=p+q</span> (las letras comunes se borran). Como <span class="math">|W|\ge R</span>, queda <span class="math">p+q\ge R</span>. Los tres casos salen de <span class="math">p=q=1</span> (dos principales, <span class="math">p+q=2</span>), <span class="math">p=1,q=2</span> (<span class="math">3</span>) y <span class="math">p=q=2</span> (<span class="math">4</span>): en resolución III se excluye solo el primero; en IV, los dos primeros; en V, los tres. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Escalera de tres peldaños. Resolución III: los efectos principales no se confunden entre sí pero sí con interacciones dobles; ejemplo, 2 a la 7 menos 4 en 8 corridas. Resolución IV: los principales quedan limpios de las dobles y las dobles se confunden entre sí; ejemplo, 2 a la 7 menos 3 en 16, la fracción plegada. Resolución V: principales y dobles limpios, las dobles solo con triples; ejemplo, 2 a la 5 menos 1 en 16. Cada peldaño pide más corridas.">
+<defs><marker id="g10d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30.0" y="230.0" width="220.0" height="110.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="140.0" y="260.0" class="t t-b" text-anchor="middle">resolución III</text>
+<text x="140.0" y="284.0" class="t t-s" text-anchor="middle">principales ↔ dobles</text>
+<text x="140.0" y="306.0" class="t t-s t-mono" text-anchor="middle">2⁷⁻⁴ en 8 corridas</text>
+<rect x="270.0" y="150.0" width="220.0" height="190.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="180.0" class="t t-b" text-anchor="middle">resolución IV</text>
+<text x="380.0" y="204.0" class="t t-s" text-anchor="middle">principales limpios; dobles ↔ dobles</text>
+<text x="380.0" y="226.0" class="t t-s t-mono" text-anchor="middle">2⁷⁻³ en 16 (el plegado)</text>
+<rect x="510.0" y="70.0" width="220.0" height="270.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="620.0" y="100.0" class="t t-b" text-anchor="middle">resolución V</text>
+<text x="620.0" y="124.0" class="t t-s" text-anchor="middle">principales y dobles limpios</text>
+<text x="620.0" y="146.0" class="t t-s t-mono" text-anchor="middle">2⁵⁻¹ en 16</text>
+<text x="380.0" y="40.0" class="t t-s t-m" text-anchor="middle">palabra más corta R: un efecto de p factores solo se confunde con los de R − p o más</text>
+<path d="M60.0 365.0 L720.0 365.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d5-m)"/>
+<text x="390.0" y="358.0" class="t t-xs t-m" text-anchor="middle">más corridas, menos confusión</text>
+</svg></div><figcaption><b>La escalera de resoluciones.</b> Tres peldaños de altura creciente. Resolución III: principales confundidos con dobles, como la 2⁷⁻⁴ en 8 corridas. Resolución IV: principales limpios, dobles confundidas entre sí, como la 2⁷⁻³ en 16 que sale de plegar la de la panadería. Resolución V: principales y dobles limpios, como la 2⁵⁻¹ en 16. Cada peldaño pide más corridas.</figcaption></figure><div class="prose"><p>La resolución no lo dice todo. Dos fracciones de la misma resolución pueden tener distinto número de palabras cortas, y la que tiene menos confunde menos pares de dobles. El criterio de <b>aberración mínima</b> (<i>minimum aberration</i>), de Fries y Hunter (1980), elige entre fracciones de igual resolución la que tiene menos palabras de largo mínimo; los catálogos de <code>FrF2</code> y de los libros de texto están ordenados así.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Siete factores en ocho pruebas: elige los generadores y mira la tabla de alias que resulta y su resolución</h3></div><p class="hint">Elige el generador de cada factor extra, D, E, F y G, entre las interacciones del 2³ base (AB, AC, BC, ABC), o déjalo fuera para estudiar menos factores. El lienzo dibuja la tabla de signos de la fracción; la lectura escribe la relación definidora con sus palabras por largo, la resolución y la cadena de alias de cada efecto principal hasta las dobles. Prueba a dar a dos factores el mismo generador y mira aparecer una palabra de dos letras: dos efectos principales indistinguibles, resolución II. Quita G y mira qué pasa con la resolución de la 2⁶⁻³.</p><style>
+[id="10-lab-1"] canvas{max-width:640px;margin:0 auto;display:block}
+</style>
+<div class="opciones">
+  <label>D (fermentación) =
+    <select id="e10a-D"></select></label>
+  <label>E (sal) =
+    <select id="e10a-E"></select></label>
+  <label>F (azúcar) =
+    <select id="e10a-F"></select></label>
+  <label>G (hidratación) =
+    <select id="e10a-G"></select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e10a-pan">La panadería (AB, AC, BC, ABC)</button>
+  <button type="button" id="e10a-rep">Dos factores con el mismo generador</button>
+  <button type="button" id="e10a-seis">Sin G (2⁶⁻³)</button>
+  <button type="button" id="e10a-cua">Solo D = ABC (2⁴⁻¹)</button>
+</div>
+<canvas id="e10a-cv" role="img" aria-label="Tabla de signos de la fracción de ocho corridas: una fila por corrida y una columna por factor, con las casillas verdes para más y claras para menos; las columnas de los factores generados llevan su generador en el encabezado."></canvas>
+<p class="hint">A, B y C forman el 2³ base. Cada factor extra recibe el producto de columnas base que elijas; «no usar» lo deja fuera del experimento.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>signo +</span><span><i style="background:var(--warm)"></i>signo −</span><span><i style="background:var(--accent)"></i>columna generada</span></div>
+<div class="readout texto" id="e10a-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 560" role="img" aria-label="Diagrama de flujo para decidir cuándo fraccionar y con qué resolución. Primero, contar los factores k y las corridas que se pueden pagar. Si el 2 a la k completo cabe, correrlo (capítulo 8). Si no, preguntar si el objetivo es cribar muchos factores: si sí, una fracción de resolución III o un Plackett-Burman, y plegar si hay alias ambiguos. Si no, preguntar si hacen falta las interacciones dobles: si sí, resolución V; si no, resolución IV. Al final, analizar con el gráfico normal y confirmar con corridas nuevas.">
+<defs><marker id="g10d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="200.0" y="14.0" width="300.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="350.0" y="43.0" class="t t-s t-b" text-anchor="middle">k factores, N corridas posibles</text>
+<path d="M350.0 64.0 L350.0 84.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<path d="M350.0 86 L460 121.0 L350.0 156 L240 121.0 Z" style="stroke:var(--accent);stroke-width:1.4;fill:var(--accent-soft)"/>
+<text x="350.0" y="125.0" class="t t-s t-b" text-anchor="middle">¿cabe el 2ᵏ?</text>
+<path d="M460.0 121.0 L540.0 121.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<text x="500.0" y="113.0" class="t t-xs t-m" text-anchor="middle">sí</text>
+<rect x="544.0" y="96.0" width="200.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="644.0" y="115.5" class="t t-s t-b" text-anchor="middle">2ᵏ completo</text>
+<text x="644.0" y="134.5" class="t t-s" text-anchor="middle">cap. 8</text>
+<path d="M350.0 156.0 L350.0 180.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<text x="362.0" y="172.0" class="t t-xs t-m" text-anchor="start">no</text>
+<path d="M350.0 182 L470 220.0 L350.0 258 L230 220.0 Z" style="stroke:var(--accent);stroke-width:1.4;fill:var(--accent-soft)"/>
+<text x="350.0" y="217.0" class="t t-s t-b" text-anchor="middle">¿cribar muchos</text>
+<text x="350.0" y="235.0" class="t t-s" text-anchor="middle">factores?</text>
+<path d="M470.0 220.0 L540.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<text x="505.0" y="212.0" class="t t-xs t-m" text-anchor="middle">sí</text>
+<rect x="544.0" y="190.0" width="200.0" height="60.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="644.0" y="214.5" class="t t-s t-b" text-anchor="middle">resolución III</text>
+<text x="644.0" y="233.5" class="t t-s" text-anchor="middle">o Plackett-Burman</text>
+<path d="M644.0 250.0 L644.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<rect x="544.0" y="282.0" width="200.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="644.0" y="301.5" class="t t-s t-b" text-anchor="middle">¿alias ambiguos?</text>
+<text x="644.0" y="320.5" class="t t-s" text-anchor="middle">plegar la fracción</text>
+<path d="M350.0 258.0 L350.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<text x="362.0" y="276.0" class="t t-xs t-m" text-anchor="start">no</text>
+<path d="M350.0 286 L480 324.0 L350.0 362 L220 324.0 Z" style="stroke:var(--accent);stroke-width:1.4;fill:var(--accent-soft)"/>
+<text x="350.0" y="321.0" class="t t-s t-b" text-anchor="middle">¿hacen falta</text>
+<text x="350.0" y="339.0" class="t t-s" text-anchor="middle">las dobles?</text>
+<path d="M220.0 324.0 L150.0 324.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<text x="186.0" y="316.0" class="t t-xs t-m" text-anchor="middle">no</text>
+<rect x="20.0" y="300.0" width="128.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="84.0" y="329.0" class="t t-s t-b" text-anchor="middle">resolución IV</text>
+<path d="M350.0 362.0 L350.0 390.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<text x="362.0" y="382.0" class="t t-xs t-m" text-anchor="start">sí</text>
+<rect x="250.0" y="392.0" width="200.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="350.0" y="421.0" class="t t-s t-b" text-anchor="middle">resolución V</text>
+<path d="M350.0 442.0 L350.0 466.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<path d="M84.0 350.0 L84.0 490.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M84.0 490.0 L196.0 490.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<path d="M644.0 332.0 L644.0 490.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M644.0 490.0 L504.0 490.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d6-m)"/>
+<rect x="200.0" y="468.0" width="300.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="350.0" y="497.5" class="t t-s t-b" text-anchor="middle">analizar: gráfico normal</text>
+<text x="350.0" y="516.5" class="t t-s" text-anchor="middle">y confirmar con corridas nuevas</text>
+</svg></div><figcaption><b>Cuándo fraccionar y con qué resolución.</b> Un flujo de arriba abajo. Contar los factores <span class="math">k</span> y las corridas que se pueden pagar. ¿Cabe el 2ᵏ completo? Si sí, correrlo (<a href="08-factoriales-2n-3n.html">cap. 8</a>). Si no: ¿el objetivo es cribar muchos factores para quedarse con los pocos activos? Si sí, resolución III o Plackett-Burman, y plegar si quedan alias ambiguos. Si no: ¿hacen falta las interacciones dobles? Si sí, resolución V; si no, resolución IV. Todo termina en el análisis con el gráfico normal y en corridas de confirmación.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Dos fracciones de un 2⁵ con FrF2 y con pyDOE3</h3></div><p>Vas a construir una <span class="math">2^{5-1}</span> de resolución V y una <span class="math">2^{5-2}</span>, a comparar sus alias en R con <code>FrF2</code> y en Python con <code>pyDOE3</code>, y a rehacer la fracción de la panadería. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>fracciones.py</code> dentro de <code>diseno-de-experimentos</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Dos fracciones de un 2⁵ y la fracción de la panadería: relación definidora, alias y resolución.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python fracciones.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py)</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">from pyDOE3 import fracfact, fracfact_aliasing</span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def relacion_definidora(X, letras):</span>
+<span class="ln">    """Las palabras cuya columna es constante en la fracción (con su signo)."""</span>
+<span class="ln">    palabras = []</span>
+<span class="ln">    for m in range(1, X.shape[1] + 1):</span>
+<span class="ln">        for cols in combinations(range(X.shape[1]), m):</span>
+<span class="ln">            col = np.prod(X[:, cols], axis=1)</span>
+<span class="ln">            if np.all(col == col[0]):</span>
+<span class="ln">                palabras.append(("+" if col[0] &gt; 0 else "-") + "".join(letras[c] for c in cols))</span>
+<span class="ln">    return palabras</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">romanos = {2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII"}</span>
+<span class="ln">for nombre, gen in [("2^(5-1)", "a b c d abcd"), ("2^(5-2)", "a b c ab ac")]:</span>
+<span class="ln">    X = fracfact(gen).astype(int)</span>
+<span class="ln">    pal = relacion_definidora(X, "ABCDE")</span>
+<span class="ln">    R = min(len(p) - 1 for p in pal)</span>
+<span class="ln">    print(f"\n{nombre}: {X.shape[0]} corridas, I = {' = '.join(pal)}, resolución {romanos[R]}")</span>
+<span class="ln">    alias, _ = fracfact_aliasing(X)</span>
+<span class="ln">    for a in alias:</span>
+<span class="ln">        if "=" in a and len(a.split(" = ")[0]) &lt;= 2:</span>
+<span class="ln">            print("   ", a)</span>
+<span class="ln"></span>
+<span class="ln"># La fracción de la panadería: D = AB, E = AC, F = BC, G = ABC</span>
+<span class="ln">X = fracfact("a b c ab ac bc abc").astype(int)</span>
+<span class="ln">d = cargar("fraccion")</span>
+<span class="ln">orig = d[d.parte == "original"]</span>
+<span class="ln">misma = sorted(map(tuple, X)) == sorted(map(tuple, orig[list("abcdefg")].to_numpy()))</span>
+<span class="ln">print("\n¿pyDOE3 da las mismas 8 corridas que la panadería?", misma)</span>
+<span class="ln">pal = relacion_definidora(X, "ABCDEFG")</span>
+<span class="ln">print(len(pal) + 1, "palabras con I; las de 3 letras:", [p for p in pal if len(p) == 4])</span>
+<span class="ln"></span>
+<span class="ln"># Los efectos de la original y del plegado, y su combinación</span>
+<span class="ln">pleg = d[d.parte == "plegado"]</span>
+<span class="ln">l = {k: (orig[k] * orig.altura).sum() / 4 for k in "abcdefg"}</span>
+<span class="ln">lp = {k: (pleg[k] * pleg.altura).sum() / 4 for k in "abcdefg"}</span>
+<span class="ln">print("\nfactor   original  plegado  semisuma  semidiferencia")</span>
+<span class="ln">for k in "abcdefg":</span>
+<span class="ln">    print(f"  {k.upper()}     {l[k]:8.4f} {lp[k]:8.4f} {(l[k] + lp[k]) / 2:9.4f} {(l[k] - lp[k]) / 2:12.4f}")</span>
+<span class="ln"></span>
+<span class="ln">x = np.arange(7)</span>
+<span class="ln">plt.bar(x - 0.2, list(l.values()), 0.4, label="original (1-8)")</span>
+<span class="ln">plt.bar(x + 0.2, list(lp.values()), 0.4, label="plegado (9-16)")</span>
+<span class="ln">plt.xticks(x, list("ABCDEFG"))</span>
+<span class="ln">plt.axhline(0, color="k", lw=0.8)</span>
+<span class="ln">plt.ylabel("efecto estimado (cm)")</span>
+<span class="ln">plt.title("B cambia de signo al plegar: era la interacción AD")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.savefig("fracciones.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 60 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python fracciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Ahora en R. Si no tienes R instalado, abre webR en el navegador (https://webr.r-wasm.org/latest/), sube <code>fraccion.csv</code> con el panel de archivos y pega el guion en la consola. Con R instalado, guárdalo como <code>fracciones.R</code> en la misma carpeta y córrelo con <code>Rscript fracciones.R</code>. <code>FrF2</code> enmascara <code>aov</code> y <code>lm</code> con las de <code>DoE.base</code>, que funcionan igual con data frames comunes.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">library(FrF2)</span>
+<span class="ln">v &lt;- FrF2(16, 5, randomize = FALSE)</span>
+<span class="ln">iii &lt;- FrF2(8, 5, randomize = FALSE)</span>
+<span class="ln">design.info(v)$catlg.entry</span>
+<span class="ln">design.info(iii)$catlg.entry</span>
+<span class="ln">aliasprint(v)</span>
+<span class="ln">aliasprint(iii)</span>
+<span class="ln">siete &lt;- FrF2(8, 7, randomize = FALSE)</span>
+<span class="ln">aliasprint(siete)</span>
+<span class="ln">d &lt;- read.csv("fraccion.csv")</span>
+<span class="ln">anova(lm(altura ~ a + d + g + a:d, data = d))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la <span class="math">2^{5-1}</span> tiene una sola palabra, <span class="math">I=ABCDE</span>, y es de resolución V: cada principal es alias de una cuádruple y cada doble de una triple (<code>FrF2</code> lo resume con <i>no aliasing among main effects and 2fis</i>). La <span class="math">2^{5-2}</span> tiene <span class="math">I=ABD=ACE=BCDE</span>, resolución III, y confunde efectos principales con dobles: <code>A=BD=CE</code>, <code>B=AD</code>, <code>C=AE</code>, <code>D=AB</code>, <code>E=AC</code>. <code>pyDOE3</code> rehace las ocho corridas de la panadería (<code>True</code>), con las siete palabras de tres letras del plano de Fano, y <code>FrF2(8, 7)</code> da las mismas cadenas de alias que la tabla del capítulo (<code>B=AD=CF=EG</code>). La última tabla de R es la del modelo final de la última sección.</p></div></section>
+<section><h2>Fracciones de diseños 3ⁿ</h2><div class="prose"><p>La misma construcción vale con tres niveles y aritmética módulo 3, como en el cap. 9. Una fracción <span class="math">3^{k-p}</span> fija <span class="math">p</span> componentes de interacción: la <span class="math">3^{3-1}</span> con <span class="math">I=ABC</span> corre los nueve tratamientos con</p><div class="math-display">x_1+x_2+x_3\equiv 0\pmod 3,</div><p>un tercio del 3³. Cada palabra <span class="math">W</span> trae dos alias por efecto, <span class="math">VW</span> y <span class="math">VW^2</span>, normalizados para que el primer exponente sea 1. Para A: <span class="math">A\cdot ABC=A^2BC</span>, que normalizado (elevado al cuadrado) es <span class="math">AB^2C^2</span>, y <span class="math">A\cdot(ABC)^2=A^3B^2C^2=B^2C^2</span>, que es <span class="math">BC</span>. Así, <span class="math">A=BC=AB^2C^2</span>: cada principal es alias de componentes de interacciones dobles, resolución III.</p></div><figure class="fig fig-esquema" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="A la izquierda, una cuadrícula de 3 por 3 con los niveles de A en las columnas y los de B en las filas; en cada casilla, el nivel de C que impone la relación x1 + x2 + x3 = 0 módulo 3, es decir x3 = menos x1 menos x2. Las nueve corridas forman un cuadrado latino: cada nivel de C aparece una vez por fila y por columna. A la derecha, la relación definidora I = ABC y los alias de A: A = BC = AB²C², cada efecto principal con dos componentes de interacciones. Resolución III.">
+<defs><marker id="g10d7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="76.0" y="266.0" class="t t-s t-m" text-anchor="end">B = 0</text>
+<rect x="93.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="130.0" y="260.0" class="t t-b" text-anchor="middle">C = 0</text>
+<text x="130.0" y="280.0" class="t t-s t-mono" text-anchor="middle">000</text>
+<rect x="173.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="210.0" y="260.0" class="t t-b" text-anchor="middle">C = 2</text>
+<text x="210.0" y="280.0" class="t t-s t-mono" text-anchor="middle">102</text>
+<rect x="253.0" y="223.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="290.0" y="260.0" class="t t-b" text-anchor="middle">C = 1</text>
+<text x="290.0" y="280.0" class="t t-s t-mono" text-anchor="middle">201</text>
+<text x="76.0" y="186.0" class="t t-s t-m" text-anchor="end">B = 1</text>
+<rect x="93.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="130.0" y="180.0" class="t t-b" text-anchor="middle">C = 2</text>
+<text x="130.0" y="200.0" class="t t-s t-mono" text-anchor="middle">012</text>
+<rect x="173.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="210.0" y="180.0" class="t t-b" text-anchor="middle">C = 1</text>
+<text x="210.0" y="200.0" class="t t-s t-mono" text-anchor="middle">111</text>
+<rect x="253.0" y="143.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="290.0" y="180.0" class="t t-b" text-anchor="middle">C = 0</text>
+<text x="290.0" y="200.0" class="t t-s t-mono" text-anchor="middle">210</text>
+<text x="76.0" y="106.0" class="t t-s t-m" text-anchor="end">B = 2</text>
+<rect x="93.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-fis" style="stroke-width:1.4"/>
+<text x="130.0" y="100.0" class="t t-b" text-anchor="middle">C = 1</text>
+<text x="130.0" y="120.0" class="t t-s t-mono" text-anchor="middle">021</text>
+<rect x="173.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-apl" style="stroke-width:1.4"/>
+<text x="210.0" y="100.0" class="t t-b" text-anchor="middle">C = 0</text>
+<text x="210.0" y="120.0" class="t t-s t-mono" text-anchor="middle">120</text>
+<rect x="253.0" y="63.0" width="74.0" height="74.0" rx="8" class="c-red" style="stroke-width:1.4"/>
+<text x="290.0" y="100.0" class="t t-b" text-anchor="middle">C = 2</text>
+<text x="290.0" y="120.0" class="t t-s t-mono" text-anchor="middle">222</text>
+<text x="130.0" y="322.0" class="t t-s t-m" text-anchor="middle">A = 0</text>
+<text x="210.0" y="322.0" class="t t-s t-m" text-anchor="middle">A = 1</text>
+<text x="290.0" y="322.0" class="t t-s t-m" text-anchor="middle">A = 2</text>
+<text x="210.0" y="36.0" class="t t-s t-b" text-anchor="middle">3³⁻¹: x₁ + x₂ + x₃ ≡ 0 (mod 3)</text>
+<rect x="420.0" y="60.0" width="320.0" height="240.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="580.0" y="92.0" class="t t-b t-mono" text-anchor="middle">I = ABC</text>
+<text x="580.0" y="124.0" class="t t-s t-mono" text-anchor="middle">A · ABC = A²BC → AB²C²</text>
+<text x="580.0" y="146.0" class="t t-s t-mono" text-anchor="middle">A · (ABC)² = B²C² → BC</text>
+<text x="580.0" y="180.0" class="t t-s t-mono t-b" text-anchor="middle">A = BC = AB²C²</text>
+<text x="580.0" y="204.0" class="t t-s t-mono" text-anchor="middle">B = AC = AB²C</text>
+<text x="580.0" y="228.0" class="t t-s t-mono" text-anchor="middle">C = AB = ABC²</text>
+<text x="580.0" y="266.0" class="t t-s" text-anchor="middle">9 de 27 corridas · resolución III</text>
+<text x="580.0" y="286.0" class="t t-xs t-m" text-anchor="middle">(se normaliza: primer exponente 1)</text>
+</svg></div><figcaption><b>La 3³⁻¹ es un cuadrado latino.</b> Una cuadrícula de 3 por 3 con los niveles de A en las columnas y los de B en las filas; en cada casilla, el nivel de C que impone <span class="math">x_3\equiv-x_1-x_2</span> (mod 3). Cada nivel de C aparece una vez por fila y una vez por columna. A la derecha, la relación <span class="math">I=ABC</span> y los alias de cada efecto principal.</figcaption></figure><div class="prose"><p>La figura muestra algo que el <a href="05-cuadrados-latinos.html">cap. 5</a> ya sabía: una <span class="math">3^{3-1}</span> es un cuadrado latino de orden 3, con los niveles de C como letras. Con una segunda palabra se llega a la <span class="math">3^{4-2}</span>: cuatro factores de tres niveles en nueve corridas, que es un cuadrado grecolatino. Es el arreglo ortogonal <span class="math">L_9</span> que difundió el método de Taguchi en la industria. Las fracciones 3ⁿ se usan menos que las 2ⁿ, porque sus alias son más enredados; cuando hay factores cuantitativos con curvatura, el <a href="12-superficies-de-respuesta.html">cap. 12</a> prefiere los diseños de superficie de respuesta.</p></div></section>
+<section><h2>Análisis estadístico, plegado de la fracción y Plackett-Burman</h2><div class="prose"><p>Una fracción saturada no deja grados de libertad para el error: los ocho panes dan la media y siete contrastes. Se analiza como el 2⁴ de una réplica del <a href="08-factoriales-2n-3n.html">cap. 8</a>: con el <b>gráfico normal</b> de los efectos, donde los nulos forman una recta y los activos se apartan, o con un método numérico como el de <b>Lenth</b> (1989), que estima la escala de los efectos nulos con la mediana de los <span class="math">|l_j|</span> recortada, el <b>pseudoerror estándar</b> (<i>pseudo standard error</i>, PSE), y declara activo un efecto que supera un margen de unos cuatro PSE (con siete contrastes, <span class="math">t_{0{,}975;\,7/3}\cdot\text{PSE}=3{,}76\cdot\text{PSE}</span>).</p><p>Los dos métodos suponen esparcidad, y la panadería es un caso límite: cuatro de siete contrastes son grandes. La mediana de los <span class="math">|l_j|</span> es 0,5825, el PSE vale 0,874 y el margen de Lenth, 3,29: no declara activo a nadie. La esparcidad es un supuesto sobre el proceso, no un teorema; con la mitad de los contrastes activos, ningún método que la use puede separar señal de ruido, y hacen falta más corridas.</p></div><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Esparcidad de efectos: simula con semilla fija un proceso con muchos factores y pocos efectos activos, corre una fracción de resolución III y mira cuántas veces se detectan los verdaderos</h3></div><p class="hint">El laboratorio simula, con semilla 2026, miles de experimentos con la fracción 2⁷⁻⁴ de resolución III de la panadería: elige cuántos efectos principales son activos (de 1 a 4), su tamaño en unidades de <span class="math">\sigma</span> y si además actúa la interacción AD. En cada experimento aplica el método de Lenth a los siete contrastes. Las barras dan el porcentaje de veces que cada factor se declara activo: verdes los activos de verdad, grises los nulos y naranja B cuando AD lo contamina. Fíjate en qué pasa con la potencia al subir el número de activos, y en cuántas veces B se declara activo sin serlo.</p><style>
+[id="10-lab-3"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Efectos principales activos = <output id="e10c-k-o"></output><input id="e10c-k" type="range" min="1" max="4" step="1" value="2"></label>
+  <label class="ctl">Tamaño de cada efecto activo = <output id="e10c-t-o"></output> σ<input id="e10c-t" type="range" min="0.5" max="5" step="0.25" value="3"></label>
+  <label class="ctl">Experimentos simulados = <output id="e10c-n-o"></output><input id="e10c-n" type="range" min="500" max="10000" step="500" value="4000"></label>
+</div>
+<div class="opciones">
+  <label><span><input id="e10c-ad" type="checkbox"> además actúa la interacción AD (la mitad del tamaño)</span></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e10c-sem">Otra semilla</button>
+  <button type="button" id="e10c-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e10c-pan">Como la panadería (A, D, G y AD)</button>
+</div>
+<canvas id="e10c-cv" role="img" aria-label="Barras con el porcentaje de experimentos simulados en que el método de Lenth declara activo cada factor, de A a G: verdes los factores activos de verdad, grises los nulos y naranja B cuando la interacción AD lo contamina; una línea punteada marca el 5 por ciento."></canvas>
+<p class="hint">Cada experimento corre las ocho recetas de la fracción 2⁷⁻⁴ de la panadería (D = AB, E = AC, F = BC, G = ABC) con ruido N(0, 1), calcula los siete contrastes y aplica el método de Lenth: activo si |l| supera 3,76 · PSE. Los activos se eligen en el orden A, D, G, C.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>activo de verdad</span><span><i style="background:var(--muted)"></i>nulo</span><span><i style="background:var(--warm)"></i>B, alias de AD</span></div>
+<div class="readout texto" id="e10c-out" aria-live="polite"></div></div><div class="prose"><p>Para separar B de AD hacen falta más corridas, y la forma más barata de agregarlas es plegar la fracción.</p></div><div class="enunciado enunciado-definicion" id="dde10-def-plegado"><p class="enunciado-t"><b>Definición 10.7</b> <span class="nombre">(plegado)</span></p><p>El <b>plegado completo</b> (<i>full foldover</i>) de una fracción es la fracción que se obtiene cambiando el signo de todas las columnas. El <b>plegado de un factor</b> (<i>single-factor foldover</i>) cambia solo el signo de la columna de ese factor.</p></div><div class="enunciado enunciado-teorema" id="dde10-teo-plegado"><p class="enunciado-t"><b>Teorema 10.8</b> <span class="nombre">(plegar sube la resolución III a IV)</span></p><p>Sea <span class="math">\mathcal F</span> una fracción de resolución III con relación definidora <span class="math">\mathcal D</span> y signos <span class="math">s_W</span>, y <span class="math">\mathcal F'</span> su plegado completo. Entonces:</p><ol class="steps"><li><span>En <span class="math">\mathcal F'</span>, cada palabra <span class="math">W</span> tiene signo <span class="math">(-1)^{|W|}s_W</span>.</span></li><li><span>La unión <span class="math">\mathcal F\cup\mathcal F'</span> es una fracción cuya relación definidora son las palabras de <span class="math">\mathcal D</span> de largo par, y su resolución es al menos IV.</span></li><li><span>Si <span class="math">l_V</span> y <span class="math">l'_V</span> son los contrastes de un efecto principal en <span class="math">\mathcal F</span> y en <span class="math">\mathcal F'</span>, entonces <span class="math">\tfrac12(l_V+l'_V)</span> estima el efecto principal más sus alias de largo par (sin dobles) y <span class="math">\tfrac12(l_V-l'_V)</span> estima la suma de sus alias de dos letras (más los de largo impar).</span></li></ol></div><div class="prose"><p>La idea: cambiar todos los signos multiplica una columna de <span class="math">|W|</span> letras por <span class="math">(-1)^{|W|}</span>, así que las palabras impares cambian de signo entre las dos mitades y dejan de ser constantes en la unión; las pares sobreviven.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde10-teo-plegado">Teorema 10.8</a></summary><p><b>1.</b> Si en <span class="math">\mathcal F</span> es <span class="math">x_W=\prod_{i\in W}x_{A_i}=s_W</span>, en <span class="math">\mathcal F'</span> cada factor cambia de signo y <span class="math">x'_W=\prod_{i\in W}(-x_{A_i})=(-1)^{|W|}s_W</span>.</p><p><b>2.</b> Una palabra de la unión tiene columna constante en las dos mitades, así que está en <span class="math">\mathcal D</span> (es palabra de <span class="math">\mathcal F</span>) y su signo es el mismo en ambas: <span class="math">(-1)^{|W|}s_W=s_W</span>, es decir, <span class="math">|W|</span> par. Recíprocamente, toda <span class="math">W\in\mathcal D</span> de largo par tiene el mismo signo <span class="math">s_W</span> en las dos mitades y es palabra de la unión. <span class="math">\mathcal F</span> no tiene palabras de una o dos letras (es de resolución III), así que la palabra par más corta tiene al menos cuatro letras: resolución IV o más. Además <span class="math">\mathcal F'\neq\mathcal F</span>, porque <span class="math">\mathcal D</span> tiene una palabra de tres letras que cambia de signo; las dos mitades son disjuntas y la unión tiene el doble de corridas.</p><p><b>3.</b> <span class="math">\mathcal F'</span> es una fracción con la misma relación definidora y signos <span class="math">s'_W=(-1)^{|W|}s_W</span>, y un principal <span class="math">V</span> no está en <span class="math">\mathcal D</span>. Aplicando <a class="ref" href="#eq:dde10-alias">(10.2)</a> a cada mitad, <span class="math">E\,l_V=\sum_{W\in\mathcal D}s_WE_{VW}</span> y <span class="math">E\,l'_V=\sum_{W\in\mathcal D}(-1)^{|W|}s_WE_{VW}</span>. La semisuma conserva los términos con <span class="math">|W|</span> par (entre ellos <span class="math">W=I</span>, que da <span class="math">E_V</span>) y la semidiferencia los de <span class="math">|W|</span> impar. Como <span class="math">V</span> tiene una letra, <span class="math">|VW|=2</span> exige <span class="math">|W|=3</span> con <span class="math">V\in W</span>: los alias de dos letras quedan todos en la semidiferencia, y con <span class="math">|W|\ge4</span> par, <span class="math">|VW|\ge3</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="A la izquierda, dos bloques de cuadritos de 8 por 7: la fracción original, corridas 1 a 8, y el plegado, corridas 9 a 16, con todos los signos al revés. A la derecha, las cuentas para el factor B: en la original lB = B + AD + CF + EG = 0,5825; en el plegado lB prima = B menos AD menos CF menos EG = menos 0,6925. La semisuma da B = menos 0,055 y la semidiferencia da AD + CF + EG = 0,6375. Las palabras de tres letras cambian de signo y se cancelan: lo que queda es una fracción de 16 corridas de resolución IV.">
+<defs><marker id="g10d8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="90.0" y="82.0" class="t t-s t-b" text-anchor="middle">original (1–8)</text>
+<text x="30.0" y="100.0" class="t t-xs t-m" text-anchor="middle">A</text>
+<text x="50.0" y="100.0" class="t t-xs t-m" text-anchor="middle">B</text>
+<text x="70.0" y="100.0" class="t t-xs t-m" text-anchor="middle">C</text>
+<text x="90.0" y="100.0" class="t t-xs t-m" text-anchor="middle">D</text>
+<text x="110.0" y="100.0" class="t t-xs t-m" text-anchor="middle">E</text>
+<text x="130.0" y="100.0" class="t t-xs t-m" text-anchor="middle">F</text>
+<text x="150.0" y="100.0" class="t t-xs t-m" text-anchor="middle">G</text>
+<rect x="21.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="41.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="61.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="81.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="101.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="121.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="141.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="21.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="41.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="61.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="81.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="101.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="121.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="141.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="21.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="41.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="61.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="81.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="101.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="121.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="141.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="21.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="41.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="61.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="81.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="101.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="121.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="141.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="21.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="41.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="61.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="81.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="101.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="121.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="141.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="21.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="41.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="61.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="81.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="101.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="121.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="141.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="21.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="41.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="61.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="81.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="101.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="121.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="141.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="21.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="41.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="61.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="81.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="101.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="121.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="141.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="254.0" y="82.0" class="t t-s t-b" text-anchor="middle">plegado (9–16)</text>
+<text x="194.0" y="100.0" class="t t-xs t-m" text-anchor="middle">A</text>
+<text x="214.0" y="100.0" class="t t-xs t-m" text-anchor="middle">B</text>
+<text x="234.0" y="100.0" class="t t-xs t-m" text-anchor="middle">C</text>
+<text x="254.0" y="100.0" class="t t-xs t-m" text-anchor="middle">D</text>
+<text x="274.0" y="100.0" class="t t-xs t-m" text-anchor="middle">E</text>
+<text x="294.0" y="100.0" class="t t-xs t-m" text-anchor="middle">F</text>
+<text x="314.0" y="100.0" class="t t-xs t-m" text-anchor="middle">G</text>
+<rect x="185.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="205.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="225.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="245.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="265.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="285.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="107.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="185.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="205.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="225.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="245.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="265.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="285.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="127.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="185.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="205.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="225.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="245.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="265.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="285.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="147.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="185.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="205.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="225.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="245.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="265.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="285.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="167.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="185.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="205.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="225.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="245.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="265.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="285.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="187.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="185.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="205.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="225.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="245.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="265.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="285.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="207.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="185.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="205.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="225.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="245.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="265.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="285.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="227.0" width="18.0" height="18.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="185.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="205.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="225.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="245.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="265.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="285.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="247.0" width="18.0" height="18.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="172.0" y="300.0" class="t t-xs t-m" text-anchor="middle">verde +, claro −</text>
+<text x="172.0" y="322.0" class="t t-xs t-m" text-anchor="middle">el plegado invierte todos los signos</text>
+<path d="M334.0 200.0 L370.0 200.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g10d8-m)"/>
+<rect x="380.0" y="40.0" width="360.0" height="340.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="396.0" y="80.0" class="t t-s t-m" text-anchor="start">original:</text>
+<text x="396.0" y="102.0" class="t t-s t-mono" text-anchor="start">lB = B + AD + CF + EG = 0,5825</text>
+<text x="396.0" y="142.0" class="t t-s t-m" text-anchor="start">plegado:</text>
+<text x="396.0" y="164.0" class="t t-s t-mono" text-anchor="start">l′B = B − AD − CF − EG = −0,6925</text>
+<text x="396.0" y="204.0" class="t t-s t-m" text-anchor="start">semisuma:</text>
+<text x="396.0" y="226.0" class="t t-s t-mono t-b" text-anchor="start">½(lB + l′B) = B = −0,055</text>
+<text x="396.0" y="266.0" class="t t-s t-m" text-anchor="start">semidiferencia:</text>
+<text x="396.0" y="288.0" class="t t-s t-mono t-b" text-anchor="start">½(lB − l′B) = AD + CF + EG = 0,6375</text>
+<rect x="396.0" y="320.0" width="328.0" height="46.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="560.0" y="340.0" class="t t-s" text-anchor="middle">las palabras impares cambian de signo:</text>
+<text x="560.0" y="358.0" class="t t-s t-b" text-anchor="middle">16 corridas de resolución IV</text>
+</svg></div><figcaption><b>El plegado, columna por columna.</b> A la izquierda, las ocho corridas originales y las ocho del plegado, como cuadritos verdes (más) y claros (menos): el plegado es la original con todos los colores invertidos. A la derecha, las cuentas para B: <span class="math">l_B=B+AD+CF+EG=0{,}5825</span> y <span class="math">l'_B=B-AD-CF-EG=-0{,}6925</span>; la semisuma da <span class="math">B=-0{,}055</span> y la semidiferencia, <span class="math">AD+CF+EG=0{,}6375</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="dde10-ej-plegado"><p class="enunciado-t"><b>Ejemplo 10.9</b> <span class="nombre">(la levadura desenmascarada)</span></p><p>Las corridas 9 a 16 de la panadería son el plegado. Sus contrastes y las combinaciones con la original son:</p><div class="tbl"><table><thead><tr><th>factor</th><th><span class="math">l</span> (original)</th><th><span class="math">l'</span> (plegado)</th><th><span class="math">\tfrac12(l+l')</span></th><th><span class="math">\tfrac12(l-l')</span></th></tr></thead><tbody><tr><td>A</td><td>1,4525</td><td>1,2575</td><td>1,3550</td><td>0,0975</td></tr><tr><td>B</td><td>0,5825</td><td>−0,6925</td><td>−0,0550</td><td>0,6375</td></tr><tr><td>C</td><td>0,0875</td><td>0,0825</td><td>0,0850</td><td>0,0025</td></tr><tr><td>D</td><td>1,2375</td><td>1,0625</td><td>1,1500</td><td>0,0875</td></tr><tr><td>E</td><td>−0,2875</td><td>0,0375</td><td>−0,1250</td><td>−0,1625</td></tr><tr><td>F</td><td>−0,0275</td><td>0,1275</td><td>0,0500</td><td>−0,0775</td></tr><tr><td>G</td><td>0,7575</td><td>0,8325</td><td>0,7950</td><td>−0,0375</td></tr></tbody></table></div><p>La levadura sola vale <span class="math">-0{,}055</span>: nada. Su cadena de dobles, <span class="math">AD+CF+EG</span>, vale <span class="math">0{,}6375</span>, y por herencia es AD: la harina de fuerza aprovecha más la fermentación larga. A, D y G se confirman. Las otras cadenas son chicas.</p></div><figure class="fig fig-comparacion" id="10-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 416" role="img" aria-label="Barras agrupadas por factor, de A a G: en gris la estimación de la fracción original, en azul la del plegado y un rombo verde en la semisuma. A, D y G salen altos y parecidos en las dos: 1,4525 y 1,2575; 1,2375 y 1,0625; 0,7575 y 0,8325. B cambia de signo, 0,5825 en la original y menos 0,6925 en el plegado, y su semisuma es casi cero: la altura que parecía de B era la interacción AD.">
+<defs><marker id="g10d9-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M70.0 340.0 L730.0 340.0" class="ln" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 4"/>
+<text x="62.0" y="344.0" class="t t-xs t-m" text-anchor="end">−1,0</text>
+<path d="M70.0 282.3 L730.0 282.3" class="ln" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 4"/>
+<text x="62.0" y="286.3" class="t t-xs t-m" text-anchor="end">−0,5</text>
+<path d="M70.0 224.6 L730.0 224.6" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="62.0" y="228.6" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M70.0 166.9 L730.0 166.9" class="ln" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 4"/>
+<text x="62.0" y="170.9" class="t t-xs t-m" text-anchor="end">0,5</text>
+<path d="M70.0 109.2 L730.0 109.2" class="ln" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 4"/>
+<text x="62.0" y="113.2" class="t t-xs t-m" text-anchor="end">1,0</text>
+<path d="M70.0 51.5 L730.0 51.5" class="ln" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 4"/>
+<text x="62.0" y="55.5" class="t t-xs t-m" text-anchor="end">1,5</text>
+<rect x="91.1" y="57.0" width="24.0" height="167.6" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<rect x="119.1" y="79.5" width="24.0" height="145.1" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M117.14285714285714 61.269230769230774 L124.14285714285714 68.26923076923077 L117.14285714285714 75.26923076923077 L110.14285714285714 68.26923076923077 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="117.1" y="362.0" class="t t-s t-b" text-anchor="middle">A</text>
+<rect x="185.4" y="157.4" width="24.0" height="67.2" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<rect x="213.4" y="224.6" width="24.0" height="79.9" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M211.42857142857144 223.96153846153845 L218.42857142857144 230.96153846153845 L211.42857142857144 237.96153846153845 L204.42857142857144 230.96153846153845 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="211.4" y="362.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">B</text>
+<rect x="279.7" y="214.5" width="24.0" height="10.1" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<rect x="307.7" y="215.1" width="24.0" height="9.5" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M305.7142857142857 207.80769230769232 L312.7142857142857 214.80769230769232 L305.7142857142857 221.80769230769232 L298.7142857142857 214.80769230769232 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="305.7" y="362.0" class="t t-s t-b" text-anchor="middle">C</text>
+<rect x="374.0" y="81.8" width="24.0" height="142.8" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<rect x="402.0" y="102.0" width="24.0" height="122.6" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M400.0 84.92307692307693 L407.0 91.92307692307693 L400.0 98.92307692307693 L393.0 91.92307692307693 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="400.0" y="362.0" class="t t-s t-b" text-anchor="middle">D</text>
+<rect x="468.3" y="224.6" width="24.0" height="33.2" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<rect x="496.3" y="220.3" width="24.0" height="4.3" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M494.28571428571433 232.03846153846152 L501.28571428571433 239.03846153846152 L494.28571428571433 246.03846153846152 L487.28571428571433 239.03846153846152 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="494.3" y="362.0" class="t t-s t-b" text-anchor="middle">E</text>
+<rect x="562.6" y="224.6" width="24.0" height="3.2" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<rect x="590.6" y="209.9" width="24.0" height="14.7" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M588.5714285714286 211.84615384615384 L595.5714285714286 218.84615384615384 L588.5714285714286 225.84615384615384 L581.5714285714286 218.84615384615384 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="588.6" y="362.0" class="t t-s t-b" text-anchor="middle">F</text>
+<rect x="656.9" y="137.2" width="24.0" height="87.4" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<rect x="684.9" y="128.6" width="24.0" height="96.1" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M682.8571428571429 125.88461538461542 L689.8571428571429 132.88461538461542 L682.8571428571429 139.88461538461542 L675.8571428571429 132.88461538461542 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="682.9" y="362.0" class="t t-s t-b" text-anchor="middle">G</text>
+<rect x="80.0" y="386.0" width="14.0" height="14.0" rx="2" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="100.0" y="398.0" class="t t-s" text-anchor="start">original</text>
+<rect x="200.0" y="386.0" width="14.0" height="14.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="220.0" y="398.0" class="t t-s" text-anchor="start">plegado</text>
+<path d="M327 386 L334 393 L327 400 L320 393 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good)"/>
+<text x="340.0" y="398.0" class="t t-s" text-anchor="start">semisuma = efecto principal</text>
+<text x="380.0" y="24.0" class="t t-s t-m" text-anchor="middle">efectos estimados (cm) en la original y en el plegado</text>
+</svg></div><figcaption><b>Original contra plegado.</b> Barras agrupadas por factor: gris la estimación de la original, azul la del plegado y un rombo verde en la semisuma. A, D y G salen altos en las dos; B cambia de signo, de 0,5825 a −0,6925, y su semisuma queda en cero.</figcaption></figure><div class="prose"><p>Con los dieciséis panes, la fracción combinada es una <span class="math">2^{7-3}_{\text{IV}}</span> (su relación definidora es <span class="math">I</span> y las siete palabras de cuatro letras de la figura del plano de Fano), y queda espacio para un modelo con error. El modelo con A, D, G y AD da los efectos <span class="math">1{,}355</span>, <span class="math">1{,}15</span>, <span class="math">0{,}795</span> y <span class="math">0{,}6375</span>, con CME <span class="math">0{,}0291</span> (11 gl) y <span class="math">R^2=0{,}981</span>; las cuatro F superan 55 (A <span class="math">252{,}5</span>, D <span class="math">181{,}9</span>, G <span class="math">86{,}9</span>, AD <span class="math">55{,}9</span>). Si el plegado se horneó otro día, el día es un bloque: su columna vale <span class="math">+1</span> en la original y <span class="math">-1</span> en el plegado, como la de <span class="math">ABD</span> y la de cualquier palabra impar, así que el día queda confundido con interacciones de tres factores, que se suponen nulas. Plegar en otro día es, a la vez, fraccionar y bloquear.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pliega la fracción y mira qué alias se rompen</h3></div><p class="hint">Elige qué correr: solo la fracción original, el plegado completo o el plegado de un solo factor. El lienzo muestra, para cada efecto principal, cuántas interacciones dobles le quedan como alias, y la lectura escribe la relación definidora de las dieciséis corridas, su resolución y las cadenas de alias. Con la original y con el plegado completo, la lectura agrega las estimaciones de los panes de la panadería: <span class="math">l</span>, <span class="math">l'</span>, la semisuma y la semidiferencia. Pliega solo D y mira que D y todas sus dobles quedan libres, pero los demás siguen confundidos.</p><style>
+[id="10-lab-2"] canvas{max-width:720px;margin:0 auto;display:block}
+[id="10-lab-2"] .e10b-tab{border-collapse:collapse;font-family:var(--f-mono);font-size:.8rem;margin:4px 0}
+[id="10-lab-2"] .e10b-tab td,[id="10-lab-2"] .e10b-tab th{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line)}
+[id="10-lab-2"] .e10b-tab th{color:var(--muted);font-weight:500}
+</style>
+<div class="opciones">
+  <label>Qué se corre
+    <select id="e10b-mod">
+      <option value="orig">solo la fracción original (8 corridas)</option>
+      <option value="full" selected>original + plegado completo (16)</option>
+      <option value="A">original + plegar solo A (16)</option>
+      <option value="B">original + plegar solo B (16)</option>
+      <option value="C">original + plegar solo C (16)</option>
+      <option value="D">original + plegar solo D (16)</option>
+      <option value="E">original + plegar solo E (16)</option>
+      <option value="F">original + plegar solo F (16)</option>
+      <option value="G">original + plegar solo G (16)</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e10b-full">Plegado completo</button>
+  <button type="button" id="e10b-orig">Solo la original</button>
+  <button type="button" id="e10b-d">Plegar solo D</button>
+</div>
+<canvas id="e10b-cv" role="img" aria-label="Arriba, barras con el número de interacciones dobles que quedan como alias de cada efecto principal, de A a G, según lo que se corre. Abajo, cuando hay datos de la panadería, barras con las estimaciones de la fracción original y del plegado y un rombo en la semisuma."></canvas>
+<p class="hint">La fracción original es la de la panadería: D = AB, E = AC, F = BC, G = ABC. Los datos del plegado completo son las corridas 9 a 16; la panadería no corrió plegados de un solo factor.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>dobles en la cadena</span><span><i style="background:var(--muted)"></i>estimación original</span><span><i style="background:var(--accent)"></i>estimación del plegado</span><span><i style="background:var(--good)"></i>semisuma</span></div>
+<div class="readout texto" id="e10b-out" aria-live="polite"></div></div><div class="prose"><p>Plegar un solo factor, por ejemplo D, cambia el signo de las palabras que contienen D. La unión conserva solo las palabras sin D, y D queda libre de alias dobles, igual que todas las dobles con D (AD entre ellas). Es la opción cuando la sospecha apunta a un factor. Hay variantes más finas: agregar solo cuatro corridas elegidas, o usar diseños óptimos para el seguimiento.</p><h3>Diseños de Plackett-Burman</h3><p>Las fracciones <span class="math">2^{k-p}</span> tienen un número de corridas que es potencia de 2: 8, 16, 32. Para cribar 11 factores, 16 corridas son muchas y 8 no alcanzan. Plackett y Burman publicaron en 1946 diseños de resolución III con <span class="math">N</span> múltiplo de 4 corridas para <span class="math">N-1</span> factores. El de 12 corridas se arma con una fila generadora,</p><div class="math-display">+\ +\ -\ +\ +\ +\ -\ -\ -\ +\ -,</div><p>cada fila siguiente es la anterior corrida un lugar (el último signo pasa al principio), y la fila 12 es toda de signos menos. Las 11 columnas son ortogonales: <span class="math">X^\top X=12I</span>.</p></div><figure class="fig fig-esquema" id="10-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="La matriz de Plackett-Burman de 12 corridas y 11 factores, de A a K, como cuadritos: verdes los más y claros los menos. La primera fila es la generadora, más más menos más más más menos menos menos más menos; cada fila siguiente es la anterior corrida un lugar a la derecha, y la última fila es toda de menos. Al costado, sus propiedades: las 11 columnas son ortogonales, y la columna de una interacción doble como AB tiene correlación más o menos un tercio con cada uno de los otros nueve efectos principales.">
+<defs><marker id="g10d10-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="83.0" y="42.0" class="t t-xs t-m" text-anchor="middle">A</text>
+<text x="109.0" y="42.0" class="t t-xs t-m" text-anchor="middle">B</text>
+<text x="135.0" y="42.0" class="t t-xs t-m" text-anchor="middle">C</text>
+<text x="161.0" y="42.0" class="t t-xs t-m" text-anchor="middle">D</text>
+<text x="187.0" y="42.0" class="t t-xs t-m" text-anchor="middle">E</text>
+<text x="213.0" y="42.0" class="t t-xs t-m" text-anchor="middle">F</text>
+<text x="239.0" y="42.0" class="t t-xs t-m" text-anchor="middle">G</text>
+<text x="265.0" y="42.0" class="t t-xs t-m" text-anchor="middle">H</text>
+<text x="291.0" y="42.0" class="t t-xs t-m" text-anchor="middle">I</text>
+<text x="317.0" y="42.0" class="t t-xs t-m" text-anchor="middle">J</text>
+<text x="343.0" y="42.0" class="t t-xs t-m" text-anchor="middle">K</text>
+<text x="60.0" y="68.0" class="t t-xs t-m" text-anchor="end">1</text>
+<rect x="71.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="97.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="123.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="149.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="175.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="201.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="227.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="253.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="279.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="331.0" y="51.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="60.0" y="94.0" class="t t-xs t-m" text-anchor="end">2</text>
+<rect x="71.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="97.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="123.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="149.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="175.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="201.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="227.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="253.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="279.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="331.0" y="77.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="60.0" y="120.0" class="t t-xs t-m" text-anchor="end">3</text>
+<rect x="71.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="97.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="123.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="149.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="175.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="201.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="227.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="253.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="279.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="331.0" y="103.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="60.0" y="146.0" class="t t-xs t-m" text-anchor="end">4</text>
+<rect x="71.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="97.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="123.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="149.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="175.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="201.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="227.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="253.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="279.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="331.0" y="129.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="60.0" y="172.0" class="t t-xs t-m" text-anchor="end">5</text>
+<rect x="71.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="97.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="123.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="149.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="175.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="201.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="227.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="253.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="279.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="331.0" y="155.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="60.0" y="198.0" class="t t-xs t-m" text-anchor="end">6</text>
+<rect x="71.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="97.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="123.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="149.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="175.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="201.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="227.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="253.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="279.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="331.0" y="181.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="60.0" y="224.0" class="t t-xs t-m" text-anchor="end">7</text>
+<rect x="71.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="97.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="123.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="149.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="175.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="201.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="227.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="253.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="279.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="331.0" y="207.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="60.0" y="250.0" class="t t-xs t-m" text-anchor="end">8</text>
+<rect x="71.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="97.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="123.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="149.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="175.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="201.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="227.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="253.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="279.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="331.0" y="233.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="60.0" y="276.0" class="t t-xs t-m" text-anchor="end">9</text>
+<rect x="71.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="97.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="123.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="149.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="175.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="201.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="227.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="253.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="279.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="331.0" y="259.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="60.0" y="302.0" class="t t-xs t-m" text-anchor="end">10</text>
+<rect x="71.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="97.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="123.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="149.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="175.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="201.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="227.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="253.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="279.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="331.0" y="285.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="60.0" y="328.0" class="t t-xs t-m" text-anchor="end">11</text>
+<rect x="71.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="97.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="123.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="149.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="175.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="201.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="227.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="253.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="279.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<rect x="305.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="331.0" y="311.0" width="24.0" height="24.0" rx="3" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="60.0" y="354.0" class="t t-xs t-m" text-anchor="end">12</text>
+<rect x="71.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="97.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="123.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="149.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="175.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="201.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="227.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="253.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="279.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="305.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="331.0" y="337.0" width="24.0" height="24.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="66.0" y="48.0" width="294.0" height="30.0" rx="4" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M370 62 C396 62 396 90 370 90" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#g10d10-m)"/>
+<text x="402.0" y="76.0" class="t t-xs" text-anchor="start" style="fill:var(--accent)">correr un lugar</text>
+<text x="213.0" y="386.0" class="t t-xs t-m" text-anchor="middle">fila 12: todos −</text>
+<rect x="470.0" y="80.0" width="270.0" height="260.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="605.0" y="108.0" class="t t-s t-b" text-anchor="middle">12 corridas, 11 factores</text>
+<text x="605.0" y="138.0" class="t t-s t-m" text-anchor="middle">generadora (Plackett y Burman, 1946):</text>
+<text x="605.0" y="168.0" class="t t-s t-mono" text-anchor="middle">+ + − + + + − − − + −</text>
+<text x="605.0" y="198.0" class="t t-s" text-anchor="middle">columnas ortogonales: XᵀX = 12 I</text>
+<text x="605.0" y="228.0" class="t t-s t-m" text-anchor="middle">AB contra C, D, …, K:</text>
+<text x="605.0" y="258.0" class="t t-s t-b" text-anchor="middle">correlación ±1/3 con cada uno</text>
+<text x="605.0" y="288.0" class="t t-s" text-anchor="middle">alias parcial, no completo</text>
+<text x="605.0" y="318.0" class="t t-s t-m" text-anchor="middle">12 no es potencia de 2</text>
+</svg></div><figcaption><b>El Plackett-Burman de 12 corridas.</b> La matriz de 12 filas por 11 columnas (factores A a K) como cuadritos verdes y claros. Resaltada, la fila generadora; una flecha muestra que cada fila es la anterior corrida un lugar. La fila 12 es toda menos. Al costado: columnas ortogonales, y la columna de AB con correlación <span class="math">\pm1/3</span> con cada uno de los otros nueve principales.</figcaption></figure><div class="prose"><p>Como 12 no es potencia de 2, el diseño no es <b>regular</b> (<i>nonregular</i>): no tiene relación definidora, y una interacción doble no es alias completo de un efecto principal. En cambio, la columna de AB tiene correlación <span class="math">\pm\tfrac13</span> con cada uno de los otros nueve efectos principales: si AB es activa, contamina un tercio de su tamaño en muchos contrastes, en vez de todo en uno. Eso tiene una ventaja: con pocas interacciones activas, sus contribuciones se diluyen y los principales se leen mejor; Hamada y Wu (1992) mostraron además que esa estructura parcial permite, a veces, estimar algunas dobles con el mismo diseño.</p></div><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Plackett-Burman de 12 corridas: mira la matriz construida desplazando su primera fila y cómo cada interacción se reparte en parte sobre varios efectos principales</h3></div><p class="hint">Mueve el deslizador para construir la matriz fila por fila: cada una es la anterior corrida un lugar, y la última es toda de menos. Después elige dos factores: el laboratorio forma la columna de su interacción y dibuja su correlación con cada efecto principal. Compara con la fracción regular de 8 corridas (el botón la muestra): allí la correlación es 1 con un solo principal y 0 con el resto.</p><style>
+[id="10-lab-4"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="opciones">
+  <label>Diseño
+    <select id="e10d-dis">
+      <option value="pb" selected>Plackett-Burman de 12 corridas</option>
+      <option value="ff">fracción regular 2⁷⁻⁴ (8 corridas)</option>
+    </select></label>
+  <label>Interacción: primer factor
+    <select id="e10d-i"></select></label>
+  <label>segundo factor
+    <select id="e10d-j"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Filas construidas = <output id="e10d-f-o"></output><input id="e10d-f" type="range" min="1" max="12" step="1" value="12"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e10d-anim">Construir fila por fila</button>
+  <button type="button" id="e10d-reg">Comparar con la fracción regular</button>
+</div>
+<canvas id="e10d-cv" role="img" aria-label="Arriba, la matriz del diseño como cuadritos verdes para más y claros para menos, con la fila recién construida resaltada. Abajo, barras con la correlación entre la columna de la interacción elegida y la de cada efecto principal: en el Plackett-Burman, más o menos un tercio con casi todos; en la fracción regular, 1 con un solo factor y 0 con los demás."></canvas>
+<p class="hint">Plackett-Burman: la fila 1 es + + − + + + − − − + −; cada fila es la anterior corrida un lugar a la derecha y la fila 12 es toda −. Fracción regular: la de la panadería, D = AB, E = AC, F = BC, G = ABC.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>signo +</span><span><i style="background:var(--warm)"></i>signo −</span><span><i style="background:var(--accent)"></i>correlación con la interacción</span></div>
+<div class="readout texto" id="e10d-out" aria-live="polite"></div></div></section>
+<section><h2>Ventajas y desventajas</h2><div class="prose"><p><b>Ventajas.</b></p><ul><li>Muchos factores con pocas corridas: siete en ocho, once en doce, quince en dieciséis.</li><li>La construcción es mecánica y la estructura de alias se calcula de antemano: se sabe qué se mezclará antes de hornear el primer pan.</li><li>Se puede experimentar en secuencia: correr una fracción barata, plegar si hay ambigüedad, y agregar corridas solo donde hacen falta.</li><li>Plegar la fracción en otro día bloquea gratis contra la diferencia entre días.</li></ul><p><b>Desventajas.</b></p><ul><li>Todo descansa en la esparcidad y la jerarquía: si muchas interacciones son activas, las fracciones de baja resolución engañan, como la levadura de la panadería.</li><li>Las fracciones saturadas no tienen error puro; el análisis depende de gráficos y de métodos como el de Lenth, que también suponen esparcidad.</li><li>Los Plackett-Burman reparten las interacciones en muchos contrastes: no esconden ninguna del todo, pero tampoco la aíslan.</li><li>Los alias se resuelven con supuestos (herencia) o con más corridas; la fracción sola nunca prueba cuál de los alias es el activo.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>Fracciones en la industria y en el software.</b> En R, <code>FrF2(nruns, nfactors)</code> elige la fracción de aberración mínima de un catálogo y <code>aliasprint</code> escribe sus alias; <code>pb(12)</code> arma un Plackett-Burman. En Python, <code>pyDOE3</code> da <code>fracfact</code> (con generadores escritos como texto), <code>fracfact_by_res</code> (por resolución), <code>fracfact_aliasing</code>, <code>fold</code> y <code>pbdesign</code>. Las fracciones de resolución III y los Plackett-Burman son la herramienta de <b>cribado</b> (<i>screening</i>) de Six Sigma y de la ingeniería de procesos: en una planta piloto, en la formulación de un alimento o en la calibración de un proceso de semiconductores, se criban 10 o 15 factores para quedarse con 3 o 4. Los <b>arreglos ortogonales</b> de Taguchi, usados para diseño robusto, son en buena parte fracciones y Plackett-Burman con otro nombre: el <span class="math">L_8</span> es la <span class="math">2^{7-4}</span>, el <span class="math">L_9</span> la <span class="math">3^{4-2}</span> y el <span class="math">L_{12}</span> el Plackett-Burman de 12; y los <b>diseños óptimos</b> (<i>optimal designs</i>), como los D-óptimos, eligen las corridas por computadora cuando ninguna fracción estándar encaja con las restricciones. En la simulación por computadora y en la búsqueda de hiperparámetros se usan diseños emparentados, como el hipercubo latino.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde10-ejr-1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe la relación definidora de la <span class="math">2^{5-2}</span> con generadores <span class="math">D=AB</span> y <span class="math">E=AC</span>, su resolución y los alias de A hasta las dobles.</p></div><details class="pista"><summary>Pista</summary><p>Las palabras son <span class="math">ABD</span>, <span class="math">ACE</span> y su producto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">I=ABD=ACE=BCDE</span>, resolución III. Los alias de A: <span class="math">A\cdot ABD=BD</span>, <span class="math">A\cdot ACE=CE</span> y <span class="math">A\cdot BCDE=ABCDE</span>; hasta las dobles, <span class="math">A=BD=CE</span>.</p></details><div class="ejercicio" id="dde10-ejr-2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas corridas tiene una <span class="math">2^{8-4}</span>? ¿Cuántas palabras tiene su relación definidora, contando <span class="math">I</span>? ¿Cuántos alias tiene cada efecto?</p></div><details class="pista"><summary>Pista</summary><p>Usa el punto 1 de <a class="ref" href="#dde10-teo-alias">Teorema 10.3</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2^4=16</span> corridas. <span class="math">\mathcal D</span> tiene <span class="math">2^4=16</span> elementos, contando <span class="math">I</span>. Cada efecto tiene 15 alias, y los 256 efectos (con <span class="math">I</span>) se reparten en 16 clases de 16.</p></details><div class="ejercicio" id="dde10-ejr-3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con los datos de la panadería, verifica que <span class="math">l_B=0{,}5825</span> usando la tabla de signos de las corridas 1 a 8, y explica por qué su valor esperado es aproximadamente <span class="math">0{,}6</span> si los efectos verdaderos son A 1,2, D 1,0, G 0,8 y AD 0,6.</p></div><details class="pista"><summary>Pista</summary><p>La columna de B es <span class="math">-,-,+,+,-,-,+,+</span>. Para el valor esperado, usa <a class="ref" href="#eq:dde10-alias">(10.2)</a> y la cadena de B.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">l_B=\frac14(-9{,}00-10{,}26+9{,}13+11{,}35-10{,}16-9{,}33+8{,}72+11{,}88)=\frac14\cdot2{,}33=0{,}5825</span>. Su valor esperado es <span class="math">B+AD+CF+EG+</span>(alias de tres o más letras); con los efectos verdaderos, todos son cero salvo AD, que vale <span class="math">0{,}6</span>.</p></details><div class="ejercicio" id="dde10-ejr-4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en una fracción de resolución IV ningún efecto principal es alias de una interacción doble, y da un ejemplo de dos dobles que son alias en la fracción combinada de la panadería.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#dde10-prop-resolucion">Proposición 10.6</a>. Las palabras de la combinada son las de cuatro letras.</p></details><details class="solucion"><summary>Solución</summary><p>Un principal (<span class="math">p=1</span>) y una doble (<span class="math">q=2</span>) tienen <span class="math">p+q=3&lt;4</span>, así que no pueden ser alias. En la combinada, <span class="math">I=ABCG</span>, así que <span class="math">AB\cdot ABCG=CG</span>: AB y CG son alias. Las cadenas completas de dobles son siete de tres: por ejemplo, <span class="math">AD=CF=EG</span>.</p></details><div class="ejercicio" id="dde10-ejr-5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula el PSE de Lenth y su margen para los siete contrastes de la fracción original de la panadería, y explica por qué no detecta nada.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">s_0=1{,}5\cdot\operatorname{mediana}|l_j|</span>; el PSE es <span class="math">1{,}5</span> por la mediana de los <span class="math">|l_j|&lt;2{,}5s_0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los <span class="math">|l_j|</span> ordenados son 0,0275; 0,0875; 0,2875; 0,5825; 0,7575; 1,2375 y 1,4525, con mediana 0,5825; <span class="math">s_0=0{,}874</span> y <span class="math">2{,}5s_0=2{,}18</span> no recorta ninguno, así que PSE <span class="math">=0{,}874</span> y el margen es <span class="math">3{,}76\cdot0{,}874=3{,}29</span>. Ningún contraste lo supera. Lenth supone que la mayoría de los contrastes son nulos y usa su mediana como escala; aquí la mediana es un contraste activo (B, contaminado por AD), y la escala sale inflada.</p></details><div class="ejercicio" id="dde10-ejr-6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que plegar un solo factor <span class="math">X</span> de una fracción con relación definidora <span class="math">\mathcal D</span> da una unión cuya relación definidora son las palabras de <span class="math">\mathcal D</span> que no contienen <span class="math">X</span>, y que en ella <span class="math">X</span> no es alias de ninguna doble si la original es de resolución III.</p></div><details class="pista"><summary>Pista</summary><p>Imita el punto 1 de <a class="ref" href="#dde10-teo-plegado">Teorema 10.8</a>: ¿qué palabras cambian de signo si solo cambia la columna de <span class="math">X</span>?</p></details><details class="solucion"><summary>Solución</summary><p>En la mitad plegada, <span class="math">x'_W=-x_W</span> si <span class="math">X\in W</span> y <span class="math">x'_W=x_W</span> si no. Una palabra de la unión es constante en las dos mitades con el mismo signo, así que es una <span class="math">W\in\mathcal D</span> sin <span class="math">X</span>; y toda <span class="math">W\in\mathcal D</span> sin <span class="math">X</span> lo es. Si <span class="math">X</span> fuera alias de una doble <span class="math">UV</span>, la palabra <span class="math">XUV</span> estaría en la relación de la unión, pero contiene <span class="math">X</span>: imposible. Tampoco es alias de otro principal, porque la unión hereda las palabras de la original, de al menos tres letras.</p></details><div class="ejercicio" id="dde10-ejr-7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En la <span class="math">3^{3-1}</span> con <span class="math">I=ABC</span>, encuentra los alias de B y comprueba que la fracción, escrita como cuadrado con A en las columnas y B en las filas, es latina en C.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">B\cdot ABC</span> y <span class="math">B\cdot(ABC)^2</span>, normalizados. Para lo latino, despeja <span class="math">x_3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">B\cdot ABC=AB^2C</span> (ya normalizado) y <span class="math">B\cdot A^2B^2C^2=A^2B^3C^2=A^2C^2</span>, que al cuadrado es <span class="math">A^4C^4=AC</span>. Así, <span class="math">B=AC=AB^2C</span>. La fracción es <span class="math">x_3\equiv-(x_1+x_2)\pmod 3</span>: en una fila (<span class="math">x_2</span> fijo), <span class="math">x_3</span> recorre los tres valores cuando <span class="math">x_1</span> lo hace, porque <span class="math">x_1\mapsto-x_1-x_2</span> es biyectiva; lo mismo en una columna. Cada nivel de C aparece una vez por fila y por columna.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mis alias</h3></div><div class="code-copia"><pre><code>Te voy a dar los generadores de una fracción 2^(k−p). Yo escribiré la relación definidora completa, la resolución y la cadena de alias de cada efecto principal hasta las dobles. Corrígeme si olvidé alguna palabra del subgrupo, si me equivoqué con un signo o si leí mal la resolución. No me des las respuestas antes de que yo las escriba.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Diseña conmigo una criba</h3></div><div class="code-copia"><pre><code>Ayúdame a planear un experimento de cribado ficticio con 9 factores y un presupuesto de 12 a 16 corridas. Pregúntame qué interacciones me preocupan, compara una fracción 2^(9−5) con un Plackett-Burman de 12 y explícame qué haría si después aparece un alias ambiguo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Si pocos efectos importan y casi todos son de orden bajo, no hace falta correr el factorial completo: una fracción <span class="math">2^{k-p}</span>, construida con generadores, estima los efectos principales a cambio de mezclarlos con otros. Las palabras de la relación definidora forman un subgrupo, y cada contraste estima la suma de un efecto con sus alias, que se obtienen multiplicando por esas palabras. La resolución, el largo de la palabra más corta, dice qué se separa: en III los principales se confunden con dobles, en IV no, en V tampoco las dobles entre sí. Plegar una fracción de resolución III cancela las palabras impares y la sube a IV; los Plackett-Burman reparten las interacciones en vez de esconderlas. <b>Una fracción bien elegida confunde los efectos importantes solo con interacciones que se suponen nulas.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dice el principio de esparcidad de efectos?</summary><p>Que en un proceso con muchos factores solo unos pocos efectos son grandes, y casi siempre de orden bajo.</p></details><details><summary>¿Por qué el generador <span class="math">D=AB</span> se escribe <span class="math">I=ABD</span>?</summary><p>Porque <span class="math">x_Ax_Bx_D=x_D^2=1</span> en todas las corridas: la columna de ABD es constante, como la de la media.</p></details><details><summary>¿Qué es la resolución de una fracción?</summary><p>El largo de la palabra más corta de su relación definidora.</p></details><details><summary>En una fracción de resolución III, ¿con qué se confunden los efectos principales?</summary><p>Con interacciones dobles; nunca con otros efectos principales.</p></details><details><summary>¿Qué hace el plegado completo con las palabras de tres letras?</summary><p>Les cambia el signo entre las dos mitades, así que dejan de ser palabras de la unión, que queda de resolución IV.</p></details><details><summary>¿Por qué el Plackett-Burman de 12 corridas no tiene relación definidora?</summary><p>Porque 12 no es potencia de 2: la columna de una doble no es igual a la de ningún principal, sino que tiene correlación ±1/3 con varios.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el método de Box y Meyer para analizar fracciones sin réplicas con probabilidades bayesianas de que cada efecto esté activo?<small>Pista: busca «Box Meyer 1986 analysis of unreplicated factorials».</small></li><li>¿Cómo se construyen los diseños de pantalla definitiva (<i>definitive screening designs</i>) y qué ventaja tienen sobre los Plackett-Burman?<small>Pista: busca «definitive screening designs Jones Nachtsheim».</small></li><li>¿Qué son los diseños supersaturados, con más factores que corridas, y cuándo se usan?<small>Pista: busca «supersaturated designs screening».</small></li><li>¿Por qué los Plackett-Burman de 12, 20 y 24 corridas se construyen con matrices de Hadamard, y para qué órdenes se sabe que existen?<small>Pista: busca «Hadamard matrix conjecture Plackett Burman».</small></li><li>¿Cómo se eligen las corridas de seguimiento cuando el plegado completo es demasiado caro?<small>Pista: busca «follow-up designs fractional factorial semifold».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Fractional_factorial_design" target="_blank" rel="noopener">Fractional factorial design <small>generadores, relación definidora, alias y resolución, en inglés</small></a><a class="vid" href="https://online.stat.psu.edu/stat503/lesson/8" target="_blank" rel="noopener">2-level Fractional Factorial Designs <small>la lección 8 del curso STAT 503 de Penn State, con plegado y Plackett-Burman, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri334.htm" target="_blank" rel="noopener">Fractional factorial designs (NIST) <small>el manual de ingeniería estadística del NIST, con tablas de fracciones útiles, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri335.htm" target="_blank" rel="noopener">Plackett-Burman designs (NIST) <small>la construcción por desplazamiento y la tabla de 12 corridas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Fano_plane" target="_blank" rel="noopener">Fano plane <small>el plano proyectivo de siete puntos que aparece en la relación definidora, en inglés</small></a><a class="vid" href="https://pydoe3.readthedocs.io/" target="_blank" rel="noopener">pyDOE3 <small>la documentación de fracfact, fold y pbdesign, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const OPC=['','AB','AC','BC','ABC'],EXT=['D','E','F','G'],INI={D:'AB',E:'AC',F:'BC',G:'ABC'};
+  EXT.forEach(X=>{const s=$('#e10a-'+X);OPC.forEach(o=>{const e=document.createElement('option');e.value=o;e.textContent=o||'no usar';s.appendChild(e);});s.value=INI[X];});
+  const mul=(a,b)=>{const s=new Set();for(const c of a+b){if(s.has(c))s.delete(c);else s.add(c);}return [...s].sort().join('');};
+  const RUNS=[];for(let i=0;i<8;i++)RUNS.push({A:(i&1)?1:-1,B:(i&2)?1:-1,C:(i&4)?1:-1});
+  const col=(r,w)=>[...w].reduce((p,c)=>p*r[c],1);
+  const ROM={1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII'};
+  let F=[],gen={};
+  function estado(){
+    gen={};F=['A','B','C'];EXT.forEach(X=>{const g=$('#e10a-'+X).value;if(g){gen[X]=g;F.push(X);}});
+    const words=Object.entries(gen).map(([X,g])=>mul(g,X));
+    let grupo=new Set(['']);words.forEach(w=>{const n=new Set(grupo);grupo.forEach(u=>n.add(mul(u,w)));grupo=n;});
+    return {words,grupo:[...grupo].filter(w=>w).sort((a,b)=>a.length-b.length||a.localeCompare(b))};
+  }
+  const dib=canvasWidget($('#e10a-cv'),w=>w<520?0.95:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const k=F.length,ml=44,mt=40,cw=Math.min(70,(w-ml-8)/k),rh=(h-mt-8)/8;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    F.forEach((f,j)=>{const x=ml+j*cw;ctx.fillStyle=gen[f]?tok('--accent'):tok('--ink');
+      ctx.font='700 13px '+tok('--f-mono');ctx.fillText(f,x+cw/2,mt-24);
+      if(gen[f]){ctx.font='11px '+tok('--f-mono');ctx.fillText('='+gen[f],x+cw/2,mt-9);}});
+    RUNS.forEach((r,i)=>{
+      ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.fillText(String(i+1),ml/2,mt+i*rh+rh/2);
+      F.forEach((f,j)=>{const v=gen[f]?col(r,gen[f]):r[f];const x=ml+j*cw+2,y=mt+i*rh+2;
+        ctx.fillStyle=v>0?tok('--good'):tok('--warm-soft');ctx.strokeStyle=v>0?tok('--good'):tok('--warm');ctx.lineWidth=gen[f]?2:1;
+        ctx.beginPath();ctx.roundRect(x,y,cw-4,rh-4,4);ctx.fill();ctx.stroke();
+        ctx.fillStyle=v>0?tok('--card'):tok('--warm');ctx.font='700 14px '+tok('--f-mono');ctx.fillText(v>0?'+':'−',x+(cw-4)/2,y+(rh-4)/2);});
+    });
+  });
+  function leer(){
+    const {grupo}=estado();const k=F.length,p=k-3;
+    let s='';
+    if(!p){s='<span class="big">2³ completo: 8 corridas, 3 factores, sin alias</span><span>Sin factores extra no hay generadores ni palabras: es el factorial completo del cap. 8.</span>';$('#e10a-out').innerHTML=s;dib();return;}
+    const R=Math.min(...grupo.map(w=>w.length));
+    const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+    s+='<span class="big">2'+SUP[k]+'⁻'+SUP[p]+': '+k+' factores en 8 corridas · resolución '+ROM[R]+'</span>';
+    const porLargo={};grupo.forEach(w=>{(porLargo[w.length]=porLargo[w.length]||[]).push(w);});
+    s+='<span>Relación definidora ('+(grupo.length+1)+' elementos con I): I = '+grupo.join(' = ')+'.</span>';
+    s+='<span>Palabras por largo: '+Object.keys(porLargo).map(L=>L+' letras: '+porLargo[L].length).join(' · ')+'.</span>';
+    F.forEach(f=>{const al=grupo.map(w=>mul(f,w)).filter(a=>a.length<=2).sort((a,b)=>a.length-b.length||a.localeCompare(b));
+      const malo=al.some(a=>a.length===1);
+      s+='<span'+(malo?' class="warn"':'')+'>'+f+(al.length?' = '+al.join(' = '):' (sin alias principales ni dobles)')+'</span>';});
+    if(R<=2)s+='<span class="warn">Hay una palabra de '+R+' letras: dos efectos principales tienen la misma columna y no se pueden separar. Resolución '+ROM[R]+'.</span>';
+    else if(R===3)s+='<span>Resolución III: los principales no se mezclan entre sí, pero cada uno carga con interacciones dobles.</span>';
+    else s+='<span class="ok">Resolución '+ROM[R]+': ningún principal es alias de una doble.</span>';
+    $('#e10a-out').innerHTML=s;dib();
+  }
+  EXT.forEach(X=>$('#e10a-'+X).addEventListener('change',leer));
+  const poner=v=>{EXT.forEach((X,i)=>$('#e10a-'+X).value=v[i]);leer();};
+  $('#e10a-pan').addEventListener('click',()=>poner(['AB','AC','BC','ABC']));
+  $('#e10a-rep').addEventListener('click',()=>poner(['AB','AB','BC','ABC']));
+  $('#e10a-seis').addEventListener('click',()=>poner(['AB','AC','BC','']));
+  $('#e10a-cua').addEventListener('click',()=>poner(['ABC','','','']));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const FAC=['A','B','C','D','E','F','G'],ORDEN=[0,3,6,2];
+  // la fracción 2^(7-4) de la panadería
+  const X=[];for(let i=0;i<8;i++){const a=(i&1)?1:-1,b=(i&2)?1:-1,c=(i&4)?1:-1;X.push([a,b,c,a*b,a*c,b*c,a*b*c]);}
+  const TC=3.764; // t de Student 0,975 con 7/3 gl (Lenth, m = 7)
+  const med=v=>{const s=[...v].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;};
+  let semilla=2026,cuenta=[],hechos=0,total=0,activos=[],ad=false,tam=3,r=null,id=0;
+  function preparar(){
+    const k=+$('#e10c-k').value;tam=+$('#e10c-t').value;total=+$('#e10c-n').value;ad=$('#e10c-ad').checked;
+    activos=ORDEN.slice(0,k);cuenta=new Array(7).fill(0);hechos=0;r=mulberry32(semilla);
+    $('#e10c-k-o').textContent=k;$('#e10c-t-o').textContent=coma(tam,2);$('#e10c-n-o').textContent=total;
+  }
+  function tanda(m){
+    const y=new Array(8),l=new Array(7),abs=new Array(7);
+    for(let t=0;t<m&&hechos<total;t++,hechos++){
+      for(let i=0;i<8;i++){let v=normal(r);activos.forEach(j=>{v+=tam/2*X[i][j];});if(ad)v+=tam/4*X[i][0]*X[i][3];y[i]=v;}
+      for(let j=0;j<7;j++){let s=0;for(let i=0;i<8;i++)s+=X[i][j]*y[i];l[j]=s/4;abs[j]=Math.abs(l[j]);}
+      const s0=1.5*med(abs),rec=abs.filter(v=>v<2.5*s0),pse=1.5*med(rec.length?rec:abs),me=TC*pse;
+      for(let j=0;j<7;j++)if(abs[j]>me)cuenta[j]++;
+    }
+  }
+  const dib=canvasWidget($('#e10c-cv'),w=>w<520?0.8:0.45,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const pl=40,pr=10,pt=14,pb=24,pw=w-pl-pr,ph=h-pt-pb,Y=v=>pt+(1-v)*ph;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';
+    [0,0.25,0.5,0.75,1].forEach(v=>{ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();ctx.fillText(Math.round(v*100)+'%',pl-5,Y(v));});
+    ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(pl,Y(0.05));ctx.lineTo(pl+pw,Y(0.05));ctx.stroke();ctx.setLineDash([]);
+    const slot=pw/7,bw=Math.min(46,slot*.6);
+    FAC.forEach((f,j)=>{const p=hechos?cuenta[j]/hechos:0,cx=pl+slot*(j+.5);
+      ctx.fillStyle=activos.includes(j)?tok('--good'):(ad&&j===1)?tok('--warm'):tok('--muted');
+      ctx.fillRect(cx-bw/2,Y(p),bw,Y(0)-Y(p));
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(f,cx,Y(0)+5);
+      ctx.textBaseline='bottom';ctx.font='11px '+tok('--f-mono');ctx.fillText(Math.round(p*100)+'%',cx,Y(p)-2);});
+  });
+  function escribir(){
+    const pot=activos.length?activos.reduce((s,j)=>s+cuenta[j],0)/(activos.length*Math.max(hechos,1)):0;
+    const nulos=[1,2,4,5].filter(j=>!activos.includes(j)&&!(ad&&j===1));
+    const fp=nulos.length?nulos.reduce((s,j)=>s+cuenta[j],0)/(nulos.length*Math.max(hechos,1)):0;
+    let s='<span class="big">Potencia media '+coma(100*pot,1)+' % · falsos positivos por factor nulo '+coma(100*fp,1)+' %</span>';
+    s+='<span>Activos: '+activos.map(j=>FAC[j]).join(', ')+(ad?' y AD':'')+' · tamaño '+coma(tam,2)+' σ · '+hechos+' de '+total+' experimentos · semilla '+semilla+'.</span>';
+    if(ad)s+='<span class="warn">B se declara activo en el '+coma(100*cuenta[1]/Math.max(hechos,1),1)+' % de los experimentos sin serlo: su contraste estima B + AD + CF + EG.</span>';
+    if(activos.length>=3)s+='<span>Con '+activos.length+' de 7 contrastes activos, la mediana de los |l| ya no es ruido: el PSE se infla y Lenth pierde potencia. La esparcidad es un supuesto.</span>';
+    else s+='<span class="ok">Con pocos activos, la mediana de los |l| mide el ruido y los activos se separan.</span>';
+    $('#e10c-out').innerHTML=s;
+  }
+  function correr(){
+    cancelAnimationFrame(id);preparar();
+    const paso=()=>{tanda(250);escribir();dib();if(hechos<total)id=requestAnimationFrame(paso);};
+    paso();
+  }
+  ['#e10c-k','#e10c-t','#e10c-n'].forEach(x=>$(x).addEventListener('input',correr));
+  $('#e10c-ad').addEventListener('change',correr);
+  $('#e10c-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);correr();});
+  $('#e10c-reset').addEventListener('click',()=>{semilla=2026;correr();});
+  $('#e10c-pan').addEventListener('click',()=>{$('#e10c-k').value=3;$('#e10c-ad').checked=true;$('#e10c-t').value=3;correr();});
+  correr();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const r4=v=>Math.round(v*1e4)/1e4;
+  const FAC=['A','B','C','D','E','F','G'];
+  // panaderia.py, experimento fraccion: columnas a..g y altura (corridas 1-8 original, 9-16 plegado)
+  const D=[[-1,-1,-1,1,1,1,-1,9.00],[1,-1,-1,-1,-1,1,1,10.26],[-1,1,-1,-1,1,-1,1,9.13],[1,1,-1,1,-1,-1,-1,11.35],
+           [-1,-1,1,1,-1,-1,1,10.16],[1,-1,1,-1,1,-1,-1,9.33],[-1,1,1,-1,-1,1,-1,8.72],[1,1,1,1,1,1,1,11.88],
+           [1,1,1,-1,-1,-1,1,10.13],[-1,1,1,1,1,-1,-1,9.14],[1,-1,1,1,-1,1,-1,11.18],[-1,-1,1,-1,1,1,1,9.73],
+           [1,1,-1,-1,1,1,-1,9.38],[-1,1,-1,1,-1,1,1,9.98],[1,-1,-1,1,1,-1,1,11.84],[-1,-1,-1,-1,-1,-1,-1,8.65]];
+  const est=(filas,j)=>r4(filas.reduce((s,f)=>s+f[j]*f[7],0)/4);
+  const L=FAC.map((_,j)=>est(D.slice(0,8),j)),LP=FAC.map((_,j)=>est(D.slice(8),j));
+  const mul=(a,b)=>{const s=new Set();for(const c of a+b){if(s.has(c))s.delete(c);else s.add(c);}return [...s].sort().join('');};
+  let G0=new Set(['']);['ABD','ACE','BCF','ABCG'].forEach(w=>{const n=new Set(G0);G0.forEach(u=>n.add(mul(u,w)));G0=n;});
+  const GR=[...G0].filter(w=>w).sort((a,b)=>a.length-b.length||a.localeCompare(b));
+  const ROM={2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII'};
+  let st={};
+  function calcular(){
+    const m=$('#e10b-mod').value;
+    const rel=m==='orig'?GR:m==='full'?GR.filter(w=>w.length%2===0):GR.filter(w=>!w.includes(m));
+    const dob={};FAC.forEach(f=>{dob[f]=rel.map(w=>mul(f,w)).filter(a=>a.length===2).sort();});
+    st={m,rel,dob,R:Math.min(...rel.map(w=>w.length))};
+  }
+  const dib=canvasWidget($('#e10b-cv'),w=>w<520?1.1:0.62,(ctx,w,h)=>{
+    const {m,dob}=st;if(!dob)return;ctx.clearRect(0,0,w,h);
+    const datos=m==='orig'||m==='full';
+    const pl=40,pw=w-pl-10,slot=pw/7;
+    // panel 1: dobles en la cadena
+    const t1=18,h1=datos?h*0.36:h-50,Y1=v=>t1+(3-v)/3*h1;
+    ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('interacciones dobles en la cadena de cada principal',pl,0);
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.textAlign='right';ctx.textBaseline='middle';ctx.font='11px '+tok('--f-mono');
+    [0,1,2,3].forEach(v=>{ctx.beginPath();ctx.moveTo(pl,Y1(v));ctx.lineTo(pl+pw,Y1(v));ctx.stroke();ctx.fillText(String(v),pl-5,Y1(v));});
+    FAC.forEach((f,i)=>{const n=dob[f].length,cx=pl+slot*(i+.5),bw=Math.min(40,slot*.55);
+      ctx.fillStyle=n?tok('--warm'):tok('--good');const hh=Math.max(Y1(0)-Y1(n),3);ctx.fillRect(cx-bw/2,Y1(0)-hh,bw,hh);
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(f,cx,Y1(0)+4);});
+    if(!datos)return;
+    // panel 2: estimaciones
+    const t2=t1+h1+40,h2=h-t2-22,vmin=-1,vmax=1.6,Y2=v=>t2+(vmax-v)/(vmax-vmin)*h2;
+    ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('estimaciones con los panes (cm)',pl,t2-18);
+    ctx.strokeStyle=tok('--grid');ctx.textAlign='right';ctx.textBaseline='middle';ctx.font='11px '+tok('--f-mono');
+    [-1,-0.5,0,0.5,1,1.5].forEach(v=>{ctx.strokeStyle=v?tok('--grid'):tok('--muted');ctx.beginPath();ctx.moveTo(pl,Y2(v));ctx.lineTo(pl+pw,Y2(v));ctx.stroke();ctx.fillStyle=tok('--muted');ctx.fillText(coma(v,1),pl-5,Y2(v));});
+    FAC.forEach((f,i)=>{const cx=pl+slot*(i+.5),bw=Math.min(18,slot*.28);
+      ctx.fillStyle=tok('--muted');ctx.globalAlpha=.6;ctx.fillRect(cx-bw-1,Math.min(Y2(0),Y2(L[i])),bw,Math.abs(Y2(L[i])-Y2(0)));ctx.globalAlpha=1;
+      if(m==='full'){ctx.fillStyle=tok('--accent');ctx.fillRect(cx+1,Math.min(Y2(0),Y2(LP[i])),bw,Math.abs(Y2(LP[i])-Y2(0)));
+        const s=(L[i]+LP[i])/2,y=Y2(s);ctx.fillStyle=tok('--good');ctx.beginPath();ctx.moveTo(cx,y-7);ctx.lineTo(cx+7,y);ctx.lineTo(cx,y+7);ctx.lineTo(cx-7,y);ctx.closePath();ctx.fill();}
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(f,cx,t2+h2+4);});
+  });
+  function leer(){
+    calcular();const {m,rel,dob,R}=st;
+    const titulo=m==='orig'?'Fracción original 2^(7−4), 8 corridas':m==='full'?'Original + plegado completo, 16 corridas':'Original + plegado de '+m+', 16 corridas';
+    let s='<span class="big">'+titulo+' · resolución '+ROM[R]+'</span>';
+    const pl={};rel.forEach(w=>{(pl[w.length]=pl[w.length]||[]).push(w);});
+    s+='<span>I = '+rel.join(' = ')+' ('+Object.keys(pl).map(k=>pl[k].length+' de '+k).join(', ')+').</span>';
+    FAC.forEach(f=>{s+='<span>'+f+(dob[f].length?' = '+dob[f].join(' = '):': sin dobles en su cadena')+'</span>';});
+    if(m!=='orig'&&m!=='full')s+='<span>Al plegar solo '+m+' se van las palabras que contienen '+m+': '+m+' y sus dobles quedan libres, los demás siguen con alias.</span>';
+    if(m==='orig'||m==='full'){
+      let t='<table class="e10b-tab"><tr><th>factor</th><th>l</th>'+(m==='full'?'<th>l′</th><th>½(l+l′)</th><th>½(l−l′)</th>':'')+'</tr>';
+      FAC.forEach((f,i)=>{t+='<tr><td>'+f+'</td><td>'+coma(L[i],4)+'</td>'+(m==='full'?'<td>'+coma(LP[i],4)+'</td><td>'+coma(r4((L[i]+LP[i])/2),4)+'</td><td>'+coma(r4((L[i]-LP[i])/2),4)+'</td>':'')+'</tr>';});
+      s+=t+'</table>';
+      s+=m==='full'?'<span class="ok">B vale −0,055 y su cadena AD + CF + EG, 0,6375: la «levadura» de la original era la interacción AD.</span>':'<span class="warn">B parece activo (0,5825), pero su contraste estima B + AD + CF + EG.</span>';
+    } else s+='<span>La panadería no corrió este plegado: solo se muestran los alias.</span>';
+    $('#e10b-out').innerHTML=s;dib();
+  }
+  $('#e10b-mod').addEventListener('change',leer);
+  $('#e10b-full').addEventListener('click',()=>{$('#e10b-mod').value='full';leer();});
+  $('#e10b-orig').addEventListener('click',()=>{$('#e10b-mod').value='orig';leer();});
+  $('#e10b-d').addEventListener('click',()=>{$('#e10b-mod').value='D';leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const LET='ABCDEFGHIJK'.split('');
+  const GEN=[1,1,-1,1,1,1,-1,-1,-1,1,-1];
+  const PB=[];for(let k=0;k<11;k++)PB.push(GEN.map((_,j)=>GEN[(j-k+11)%11]));PB.push(new Array(11).fill(-1));
+  const FF=[];for(let i=0;i<8;i++){const a=(i&1)?1:-1,b=(i&2)?1:-1,c=(i&4)?1:-1;FF.push([a,b,c,a*b,a*c,b*c,a*b*c]);}
+  let anim=0;
+  function opciones(){
+    const k=$('#e10d-dis').value==='pb'?11:7;
+    ['#e10d-i','#e10d-j'].forEach((id,n)=>{const s=$(id),v=s.value;s.innerHTML='';LET.slice(0,k).forEach(l=>{const o=document.createElement('option');o.value=l;o.textContent=l;s.appendChild(o);});
+      s.value=(v&&LET.indexOf(v)<k)?v:(n?'B':'A');});
+  }
+  function datos(){
+    const pb=$('#e10d-dis').value==='pb',M=pb?PB:FF,filas=pb?+$('#e10d-f').value:8;
+    const i=LET.indexOf($('#e10d-i').value),j=LET.indexOf($('#e10d-j').value);
+    const k=M[0].length,N=M.length;
+    let corr=null;
+    if(filas===N&&i!==j){const p=M.map(f=>f[i]*f[j]);corr=LET.slice(0,k).map((_,c)=>M.reduce((s,f,r)=>s+p[r]*f[c],0)/N);}
+    return {pb,M,filas,i,j,k,N,corr};
+  }
+  const dib=canvasWidget($('#e10d-cv'),w=>w<520?1.25:0.8,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const {pb,M,filas,i,j,k,N,corr}=datos();
+    const ml=28,top=20,hm=h*0.55,cs=Math.min((w-ml-10)/k,(hm-top)/12);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    LET.slice(0,k).forEach((l,c)=>{ctx.fillStyle=(c===i||c===j)?tok('--accent'):tok('--muted');ctx.font='600 11px '+tok('--f-mono');ctx.fillText(l,ml+c*cs+cs/2,top-9);});
+    for(let r=0;r<N;r++){
+      ctx.fillStyle=tok('--muted');ctx.font='10px '+tok('--f-mono');ctx.fillText(String(r+1),ml/2,top+r*cs+cs/2);
+      for(let c=0;c<k;c++){const x=ml+c*cs+1,y=top+r*cs+1;
+        if(r>=filas){ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.strokeRect(x,y,cs-2,cs-2);continue;}
+        const v=M[r][c];ctx.fillStyle=v>0?tok('--good'):tok('--warm-soft');ctx.fillRect(x,y,cs-2,cs-2);
+        ctx.strokeStyle=v>0?tok('--good'):tok('--warm');ctx.lineWidth=1;ctx.strokeRect(x,y,cs-2,cs-2);}
+    }
+    if(pb&&filas<=12){ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.strokeRect(ml-1,top+(filas-1)*cs-1,k*cs+2,cs+2);}
+    // barras de correlación
+    const t2=top+N*cs+34,h2=h-t2-22,pl=40,pw=w-pl-10,Y=v=>t2+(1-v)/2*h2;
+    ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='bottom';
+    ctx.fillText('correlación de '+LET[i]+LET[j]+' con cada efecto principal',pl,t2-6);
+    ctx.textAlign='right';ctx.textBaseline='middle';ctx.font='11px '+tok('--f-mono');
+    [-1,-1/3,0,1/3,1].forEach(v=>{ctx.strokeStyle=v?tok('--grid'):tok('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.fillText(Math.abs(Math.abs(v)-1/3)<1e-9?(v<0?'−⅓':'⅓'):coma(v,0),pl-5,Y(v));});
+    const slot=pw/k,bw=Math.min(30,slot*.6);
+    LET.slice(0,k).forEach((l,c)=>{const cx=pl+slot*(c+.5);
+      if(corr){const v=corr[c];ctx.fillStyle=tok('--accent');ctx.fillRect(cx-bw/2,Math.min(Y(0),Y(v)),bw,Math.max(Math.abs(Y(v)-Y(0)),1));}
+      ctx.fillStyle=(c===i||c===j)?tok('--accent'):tok('--ink');ctx.font='600 11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(l,cx,t2+h2+4);});
+  });
+  function leer(){
+    $('#e10d-f-o').textContent=$('#e10d-f').value;
+    const {pb,M,filas,i,j,k,N,corr}=datos();
+    let s='';
+    if(pb&&filas<N){
+      const f=M[filas-1].map(v=>v>0?'+':'−').join(' ');
+      s='<span class="big">Fila '+filas+': '+f+'</span><span>'+(filas===1?'Es la fila generadora de Plackett y Burman (1946).':'Es la fila '+(filas-1)+' corrida un lugar: su último signo pasó al principio.')+' Faltan '+(N-filas)+' filas para leer las correlaciones.</span>';
+    } else if(i===j){s='<span class="warn">Elige dos factores distintos para formar la interacción.</span>';}
+    else{
+      let orto=0;for(let a=0;a<k;a++)for(let b=a+1;b<k;b++){if(M.reduce((s,f)=>s+f[a]*f[b],0)!==0)orto++;}
+      const otros=corr.map((v,c)=>[LET[c],v]).filter(([l])=>l!==LET[i]&&l!==LET[j]);
+      s='<span class="big">'+(pb?'Plackett-Burman 12':'Fracción 2⁷⁻⁴')+': columnas '+(orto?'no ortogonales':'ortogonales (XᵀX = '+N+'I)')+'</span>';
+      s+='<span>Correlación de '+LET[i]+LET[j]+' con: '+otros.map(([l,v])=>l+' '+coma(v,3)).join(' · ')+'.</span>';
+      const llenas=otros.filter(([,v])=>Math.abs(Math.abs(v)-1)<1e-9).map(([l])=>l);
+      if(pb)s+='<span>Ninguna correlación es 1: la interacción '+LET[i]+LET[j]+' no es alias completo de ningún principal, sino que reparte ±⅓ de su tamaño sobre '+otros.filter(([,v])=>Math.abs(v)>1e-9).length+' de ellos.</span>';
+      else s+='<span>'+(llenas.length?'Correlación 1 con '+llenas.join(', ')+' y 0 con el resto: '+LET[i]+LET[j]+' es alias completo de '+llenas.join(', ')+'.':'Correlación 0 con todos: en esta fracción, '+LET[i]+LET[j]+' es alias de otra interacción, no de un principal.')+'</span>';
+    }
+    $('#e10d-out').innerHTML=s;dib();
+  }
+  opciones();
+  $('#e10d-dis').addEventListener('change',()=>{opciones();leer();});
+  ['#e10d-i','#e10d-j'].forEach(x=>$(x).addEventListener('change',leer));
+  $('#e10d-f').addEventListener('input',()=>{cancelAnimationFrame(anim);leer();});
+  $('#e10d-anim').addEventListener('click',()=>{$('#e10d-dis').value='pb';opciones();let f=1,t0=0;
+    const paso=ts=>{if(!t0||ts-t0>350){t0=ts;$('#e10d-f').value=f;leer();f++;}if(f<=12)anim=requestAnimationFrame(paso);};
+    cancelAnimationFrame(anim);anim=requestAnimationFrame(paso);});
+  $('#e10d-reg').addEventListener('click',()=>{$('#e10d-dis').value='ff';opciones();$('#e10d-i').value='A';$('#e10d-j').value='B';leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

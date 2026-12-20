@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelo de rango incompleto · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelo-de-rango-incompleto">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 12</span><h1>El modelo lineal asociado al diseño: rango incompleto y funciones estimables</h1><p class="lede">Tres harinas, 18 panes y un modelo con cuatro parámetros: una media general y un efecto por harina. Las ecuaciones normales tienen infinitas soluciones, y cada programa elige una distinta: NumPy dice que el efecto de la harina panadera es 2,34 cm; R, que es 0; la restricción de suma cero, que es −0,20. Los tres tienen razón, porque ese efecto suelto no se puede estimar. Lo que sí se estima, y da lo mismo en los tres, es la diferencia entre dos harinas: 1,14 cm a favor de la de fuerza. Este capítulo demuestra por qué: las inversas generalizadas, las funciones estimables y su teorema de Gauss-Markov, las restricciones de identificación, la hipótesis lineal general en un diseño y la partición de la suma de cuadrados en contrastes ortogonales.</p><p class="descargas"><a href="02-modelo-de-rango-incompleto.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-modelos-lineales/" target="_blank" rel="noopener">Modelos lineales</a>, la matriz <span class="math">X</span> tenía rango completo: <span class="math">X^\top X</span> era invertible y <span class="math">\hat\beta=(X^\top X)^{-1}X^\top y</span> era el único estimador. En un diseño experimental, el modelo natural tiene un parámetro de más, y esa comodidad desaparece. Este capítulo arma la teoría para ese caso: usa la proyección y la matriz sombrero del <a href="https://aaramirez.github.io/mate-modelos-lineales/02-modelo-lineal-como-proyeccion.html" target="_blank" rel="noopener">cap. 2 de Modelos lineales</a>, el teorema de Gauss-Markov de rango completo de su <a href="https://aaramirez.github.io/mate-modelos-lineales/04-gauss-markov.html" target="_blank" rel="noopener">cap. 4</a> y la prueba F de su <a href="https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html" target="_blank" rel="noopener">cap. 5</a>, y los pasa al diseño.</p></div><div class="enunciado enunciado-observacion" id="dde02-panaderia"><p class="enunciado-t"><b>Observación 2.1</b> <span class="nombre">(La panadería)</span></p><p>El ejemplo del capítulo es el experimento <code>dca</code> de <code>panaderia.py</code> (datos simulados con semilla 2026), que el <a href="03-completamente-aleatorizado.html">cap. 3</a> analiza a fondo: 18 panes, 6 de cada harina, en orden de horneado al azar. Con las harinas numeradas <span class="math">i=1</span> panadera, <span class="math">i=2</span> fuerza e <span class="math">i=3</span> integral, los totales son <span class="math">y_{1\cdot}=59{,}66</span>, <span class="math">y_{2\cdot}=66{,}50</span> y <span class="math">y_{3\cdot}=56{,}41</span>, con <span class="math">y_{\cdot\cdot}=182{,}57</span>; las medias, <span class="math">\bar y_{1\cdot}=9{,}9433</span>, <span class="math">\bar y_{2\cdot}=11{,}0833</span> y <span class="math">\bar y_{3\cdot}=9{,}4017</span>, y la general, <span class="math">\bar y_{\cdot\cdot}=10{,}1428</span>.</p></div></section>
+<section><h2>El modelo con efectos de tratamiento y su matriz de diseño de rango incompleto</h2><div class="analogia"><b>Imagínalo así</b><p>Tres amigos se pesan en una balanza que puede tener un error de calibración. Pesan 61, 75 y 58 kilos. ¿Cuánto pesa cada uno y cuánto es el error de la balanza? No se puede saber: si la balanza suma 2 kilos, pesan 59, 73 y 56; si suma 10, pesan 51, 65 y 48. Cualquier reparto explica las lecturas. Pero hay cosas que sí se saben sin importar el reparto: el segundo pesa 14 kilos más que el primero. La diferencia no depende del error de calibración, porque se cancela.</p></div><div class="prose"><p>El modelo de un factor con <span class="math">a</span> tratamientos y <span class="math">r</span> réplicas escribe cada respuesta como una media general más un efecto del tratamiento más un error:</p><div class="math-display" id="eq:dde02-modelo">y_{ij}=\mu+\tau_i+\varepsilon_{ij},\qquad i=1,\dots,a,\quad j=1,\dots,r,\tag{2.1}</div><p>con los <span class="math">\varepsilon_{ij}</span> independientes, de media cero y varianza <span class="math">\sigma^2</span>. En forma matricial, <span class="math">y=X\beta+\varepsilon</span> con <span class="math">\beta=(\mu,\tau_1,\dots,\tau_a)^\top</span> de <span class="math">p=a+1</span> parámetros y <span class="math">X</span> de <span class="math">N\times(a+1)</span>, <span class="math">N=ar</span>: la primera columna es <span class="math">\mathbf 1</span> y la columna <span class="math">i+1</span> es la <b>indicadora</b> (<i>indicator</i>) del tratamiento <span class="math">i</span>, que vale 1 en las filas de ese tratamiento y 0 en las demás.</p></div><div class="enunciado enunciado-proposicion" id="dde02-rango"><p class="enunciado-t"><b>Proposición 2.2</b> <span class="nombre">(el rango de la matriz de diseño de un factor)</span></p><p>La matriz <span class="math">X=[\mathbf 1\;Z]</span>, donde <span class="math">Z</span> es la matriz <span class="math">N\times a</span> de las indicadoras de los tratamientos y cada tratamiento tiene al menos una unidad, tiene rango <span class="math">a</span>. Su núcleo es la recta generada por <span class="math">n=(1,-1,\dots,-1)^\top</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-rango">Proposición 2.2</a></summary><p><b>Las indicadoras son independientes.</b> Cada fila de <span class="math">Z</span> tiene un solo 1, así que dos columnas distintas de <span class="math">Z</span> no tienen unos en la misma fila y su producto interno es cero; cada columna tiene al menos un 1, así que no es nula. Columnas no nulas y perpendiculares dos a dos son linealmente independientes, y <span class="math">\operatorname{rango}Z=a</span>.</p><p><b>La primera columna sobra.</b> Como cada fila tiene exactamente un 1 en <span class="math">Z</span>, <span class="math">Z\mathbf 1_a=\mathbf 1_N</span>: la columna de unos es la suma de las indicadoras. Entonces <span class="math">\operatorname{col}(X)=\operatorname{col}(Z)</span> y <span class="math">\operatorname{rango}X=a</span>.</p><p><b>El núcleo.</b> Por el teorema de la dimensión, el núcleo de <span class="math">X</span> tiene dimensión <span class="math">(a+1)-a=1</span>. El vector <span class="math">n=(1,-1,\dots,-1)^\top</span> cumple <span class="math">Xn=\mathbf 1_N-Z\mathbf 1_a=0</span> y no es nulo, así que genera el núcleo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la panadería, <span class="math">X</span> es de <span class="math">18\times4</span> y tiene rango 3. El vector <span class="math">n=(1,-1,-1,-1)^\top</span> dice exactamente lo de la balanza: sumar una cantidad <span class="math">t</span> a <span class="math">\mu</span> y restarla a los tres <span class="math">\tau_i</span> no cambia ningún valor ajustado, porque <span class="math">X(\beta+tn)=X\beta</span>. Los datos no pueden distinguir <span class="math">\beta</span> de <span class="math">\beta+tn</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="La matriz de diseño del experimento de las tres harinas: 18 filas en tres franjas de seis panes y cuatro columnas, la de unos y las tres indicadoras, con los unos en el color de cada harina. La columna de unos es la suma de las otras tres, así que el rango es 3, y el vector n igual a 1, menos 1, menos 1, menos 1 está en el núcleo." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-1-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-1-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-1-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-1-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="194.0" y="18.0" class="t t-s t-b" text-anchor="middle">X: 18 panes × 4 columnas</text>
+<text x="101.0" y="38.0" class="t t-xs t-b" text-anchor="middle">1</text>
+<text x="163.0" y="38.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<text x="225.0" y="38.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<text x="287.0" y="38.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="72" y="47" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="57.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="134" y="47" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.9"/>
+<text x="163.0" y="57.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="225.0" y="57.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="287.0" y="57.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="62.0" y="92.0" class="t t-xs t-m" text-anchor="end">pan 1–6</text>
+<rect x="72" y="61" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="71.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="134" y="61" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.9"/>
+<text x="163.0" y="71.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="225.0" y="71.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="287.0" y="71.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="75" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="85.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="134" y="75" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.9"/>
+<text x="163.0" y="85.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="225.0" y="85.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="287.0" y="85.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="89" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="99.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="134" y="89" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.9"/>
+<text x="163.0" y="99.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="225.0" y="99.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="287.0" y="99.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="103" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="113.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="134" y="103" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.9"/>
+<text x="163.0" y="113.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="225.0" y="113.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="287.0" y="113.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="117" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="127.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="134" y="117" width="58" height="12" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;opacity:0.9"/>
+<text x="163.0" y="127.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="225.0" y="127.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="287.0" y="127.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="137" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="147.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="147.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="196" y="137" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.9"/>
+<text x="225.0" y="147.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="287.0" y="147.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="62.0" y="182.0" class="t t-xs t-m" text-anchor="end">pan 7–12</text>
+<rect x="72" y="151" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="161.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="161.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="196" y="151" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.9"/>
+<text x="225.0" y="161.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="287.0" y="161.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="165" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="175.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="175.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="196" y="165" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.9"/>
+<text x="225.0" y="175.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="287.0" y="175.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="179" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="189.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="189.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="196" y="179" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.9"/>
+<text x="225.0" y="189.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="287.0" y="189.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="193" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="203.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="203.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="196" y="193" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.9"/>
+<text x="225.0" y="203.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="287.0" y="203.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="207" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="217.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="217.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="196" y="207" width="58" height="12" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1;opacity:0.9"/>
+<text x="225.0" y="217.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="287.0" y="217.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="72" y="227" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="237.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="237.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="225.0" y="237.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="258" y="227" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.9"/>
+<text x="287.0" y="237.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="62.0" y="272.0" class="t t-xs t-m" text-anchor="end">pan 13–18</text>
+<rect x="72" y="241" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="251.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="251.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="225.0" y="251.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="258" y="241" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.9"/>
+<text x="287.0" y="251.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="72" y="255" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="265.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="265.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="225.0" y="265.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="258" y="255" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.9"/>
+<text x="287.0" y="265.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="72" y="269" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="279.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="279.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="225.0" y="279.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="258" y="269" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.9"/>
+<text x="287.0" y="279.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="72" y="283" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="293.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="293.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="225.0" y="293.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="258" y="283" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.9"/>
+<text x="287.0" y="293.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="72" y="297" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.45"/>
+<text x="101.0" y="307.0" class="t t-xs" text-anchor="middle">1</text>
+<text x="163.0" y="307.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="225.0" y="307.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="258" y="297" width="58" height="12" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:0.9"/>
+<text x="287.0" y="307.0" class="t t-xs" text-anchor="middle">1</text>
+<rect x="70.0" y="44.0" width="62.0" height="268.0" rx="2" style="fill:none;stroke:var(--ink);stroke-width:1.8"/>
+<rect x="370.0" y="50.0" width="370.0" height="82.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="555.0" y="68.0" class="t t-s t-b" text-anchor="middle">la columna 1 es la suma de las otras tres</text>
+<text x="555.0" y="84.0" class="t t-s" text-anchor="middle">cada fila tiene un solo 1 entre las indicadoras,</text>
+<text x="555.0" y="98.0" class="t t-s" text-anchor="middle">así que 1 = panadera + fuerza + integral</text>
+<rect x="370.0" y="150.0" width="370.0" height="60.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="555.0" y="175.0" class="t t-b" text-anchor="middle">rango X = 3, no 4</text>
+<text x="555.0" y="195.0" class="t t-xs t-m" text-anchor="middle">las tres indicadoras son perpendiculares</text>
+<rect x="370.0" y="228.0" width="370.0" height="74.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="555.0" y="252.0" class="t t-b" text-anchor="middle">núcleo: n = (1, −1, −1, −1)</text>
+<text x="555.0" y="272.0" class="t t-xs" text-anchor="middle">X n = 0: sumar t a μ y restarlo a cada τᵢ</text>
+<text x="555.0" y="288.0" class="t t-xs" text-anchor="middle">no cambia ningún valor ajustado</text>
+</svg></div><figcaption><b>La matriz de diseño del experimento de las tres harinas.</b> Una cuadrícula de 18 filas (los panes, agrupados por harina en tres franjas de seis) por 4 columnas: <span class="math">\mathbf 1</span>, panadera, fuerza e integral. Los unos de cada indicadora se pintan del color de su harina (azul, verde, rojo); los ceros, en gris claro. A la derecha, la cuenta columna a columna: la primera columna es la suma de las otras tres, así que el rango es 3 y no 4. Debajo, el vector del núcleo <span class="math">n=(1,-1,-1,-1)</span> y la igualdad <span class="math">Xn=0</span>.</figcaption></figure><div class="prose"><p>¿Por qué no quitar la columna que sobra? Se puede, y es lo que hace R por omisión, pero el modelo con <span class="math">a+1</span> parámetros es el que expresa la pregunta del diseño: una media general y lo que cada tratamiento se aparta de ella. Además, en diseños con varios factores (bloques, cuadrados latinos, factoriales) cada factor agrega su propia columna sobrante, y es más limpio tener una teoría que funcione con <span class="math">X</span> de cualquier rango que elegir a mano qué columnas borrar en cada caso.</p></div></section>
+<section><h2>Ecuaciones normales sin solución única: inversas generalizadas</h2><div class="prose"><p>Las <b>ecuaciones normales</b> (<i>normal equations</i>) <span class="math">X^\top Xb=X^\top y</span> siguen caracterizando a los mínimos cuadrados: <span class="math">b</span> minimiza <span class="math">\|y-Xb\|^2</span> si y solo si las cumple (<a href="https://aaramirez.github.io/mate-modelos-lineales/02-modelo-lineal-como-proyeccion.html" target="_blank" rel="noopener">cap. 2 de Modelos lineales</a>). Siempre tienen solución, porque <span class="math">X^\top y\in\operatorname{col}(X^\top)=\operatorname{col}(X^\top X)</span>. Lo que cambia es que <span class="math">X^\top X</span> es singular. Con la panadería,</p><div class="math-display">X^\top X=\begin{pmatrix}18&amp;6&amp;6&amp;6\\6&amp;6&amp;0&amp;0\\6&amp;0&amp;6&amp;0\\6&amp;0&amp;0&amp;6\end{pmatrix},\qquad X^\top y=\begin{pmatrix}182{,}57\\59{,}66\\66{,}50\\56{,}41\end{pmatrix},</div><p>y la primera fila de <span class="math">X^\top X</span> es la suma de las otras tres.</p></div><div class="enunciado enunciado-definicion" id="dde02-ginv"><p class="enunciado-t"><b>Definición 2.3</b> <span class="nombre">(inversa generalizada)</span></p><p>Una <b>inversa generalizada</b> (<i>generalized inverse</i>, o inversa g) de una matriz <span class="math">A</span> es cualquier matriz <span class="math">G</span> con</p><div class="math-display">AGA=A.</div><p>Se escribe <span class="math">G=A^-</span>. Si <span class="math">A</span> es invertible, la única es <span class="math">A^{-1}</span>. La <b>pseudoinversa de Moore-Penrose</b> (<i>Moore-Penrose pseudoinverse</i>) <span class="math">A^+</span> es la única que además cumple <span class="math">GAG=G</span> y que <span class="math">AG</span> y <span class="math">GA</span> son simétricas.</p></div><div class="prose"><p>Para <span class="math">A=X^\top X</span> de un factor, una inversa generalizada se obtiene borrando una fila y la columna correspondiente, invirtiendo lo que queda y poniendo ceros en el lugar borrado. Si se borra la primera (la de <span class="math">\mu</span>), queda <span class="math">G_0=\operatorname{diag}(0,\tfrac16,\tfrac16,\tfrac16)</span>; si se borra la de la panadera, queda la inversa de la matriz de <span class="math">3\times3</span> del modelo con la panadera como referencia. La pseudoinversa se calcula con la descomposición en valores singulares (<a href="https://aaramirez.github.io/mate-algebra-lineal-avanzada/13-pseudoinversas-y-minimos-cuadrados.html" target="_blank" rel="noopener">Álgebra lineal avanzada</a>).</p></div><div class="enunciado enunciado-lema" id="dde02-solucion"><p class="enunciado-t"><b>Lema 2.4</b> <span class="nombre">(las soluciones de las ecuaciones normales)</span></p><p>Si <span class="math">G</span> es una inversa generalizada de <span class="math">X^\top X</span>, entonces:</p><ol class="steps"><li><span><span class="math">b=GX^\top y</span> resuelve las ecuaciones normales.</span></li><li><span><span class="math">XGX^\top X=X</span>, y la matriz <span class="math">H=XGX^\top</span> no depende de <span class="math">G</span>: es simétrica, idempotente y es la proyección ortogonal sobre <span class="math">\operatorname{col}(X)</span>.</span></li><li><span>Todas las soluciones son <span class="math">b+t</span>, con <span class="math">t</span> en el núcleo de <span class="math">X</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-solucion">Lema 2.4</a></summary><p><b>Un paso previo.</b> Si <span class="math">X^\top XA=X^\top XB</span>, entonces <span class="math">XA=XB</span>: en efecto, <span class="math">(XA-XB)^\top(XA-XB)=(A-B)^\top(X^\top XA-X^\top XB)=0</span>, y una matriz <span class="math">M</span> con <span class="math">M^\top M=0</span> es nula, porque la diagonal de <span class="math">M^\top M</span> tiene las normas al cuadrado de sus columnas.</p><p><b>Parte 2.</b> Por definición, <span class="math">X^\top X(GX^\top X)=X^\top X\cdot I</span>, y el paso previo da <span class="math">XGX^\top X=X</span>. Como <span class="math">X^\top X</span> es simétrica, trasponer <span class="math">X^\top XGX^\top X=X^\top X</span> muestra que <span class="math">G^\top</span> también es inversa generalizada, así que <span class="math">XG^\top X^\top X=X</span>, y trasponiendo, <span class="math">X^\top XGX^\top=X^\top</span>. Si <span class="math">G_1</span> y <span class="math">G_2</span> son dos inversas generalizadas, <span class="math">XG_1X^\top=XG_1(X^\top XG_2X^\top)=(XG_1X^\top X)G_2X^\top=XG_2X^\top</span>. Tomando <span class="math">G_2=G_1^\top</span> sale <span class="math">XG_1X^\top=XG_1^\top X^\top=(XG_1X^\top)^\top</span>: es simétrica. Es idempotente: <span class="math">XGX^\top XGX^\top=(XGX^\top X)GX^\top=XGX^\top</span>. Su imagen está en <span class="math">\operatorname{col}(X)</span> y la contiene, porque <span class="math">HX=X</span>. Una matriz simétrica e idempotente con imagen <span class="math">\operatorname{col}(X)</span> es la proyección ortogonal sobre <span class="math">\operatorname{col}(X)</span>.</p><p><b>Parte 1.</b> <span class="math">X^\top Xb=X^\top XGX^\top y=X^\top y</span>, por la igualdad <span class="math">X^\top XGX^\top=X^\top</span> de la parte 2.</p><p><b>Parte 3.</b> Si <span class="math">b</span> y <span class="math">b'</span> son soluciones, <span class="math">X^\top X(b'-b)=0</span>, y el paso previo (con <span class="math">A=b'-b</span>, <span class="math">B=0</span>) da <span class="math">X(b'-b)=0</span>. Al revés, si <span class="math">Xt=0</span>, <span class="math">X^\top X(b+t)=X^\top Xb=X^\top y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La parte 2 es la buena noticia: aunque <span class="math">b</span> cambie con <span class="math">G</span>, los valores ajustados <span class="math">\hat y=Xb=Hy</span> y los residuos <span class="math">y-\hat y</span> no cambian. La suma de cuadrados del error (<i>error sum of squares</i>, SCE), <span class="math">\text{SCE}=\|y-Hy\|^2</span>, es la misma con cualquier solución, y con ella <span class="math">s^2=\text{SCE}/(N-\operatorname{rango}X)</span>. Con la panadería, <span class="math">\text{SCE}=5{,}2096</span> con <span class="math">18-3=15</span> grados de libertad y <span class="math">s^2=\text{CME}=0{,}3473</span> (el cuadrado medio del error, <i>mean square error</i>, CME).</p></div><div class="enunciado enunciado-ejemplo" id="dde02-ej-soluciones"><p class="enunciado-t"><b>Ejemplo 2.5</b> <span class="nombre">(tres soluciones, los mismos ajustados)</span></p><p>Con la panadería, tres inversas generalizadas dan tres soluciones (en cm):</p><div class="tbl"><table><thead><tr><th></th><th><span class="math">\mu</span></th><th><span class="math">\tau_1</span> panadera</th><th><span class="math">\tau_2</span> fuerza</th><th><span class="math">\tau_3</span> integral</th></tr></thead><tbody><tr><td>Moore-Penrose</td><td>7,6071</td><td>2,3362</td><td>3,4762</td><td>1,7946</td></tr><tr><td><span class="math">G_0</span> (sin <span class="math">\mu</span>)</td><td>0</td><td>9,9433</td><td>11,0833</td><td>9,4017</td></tr><tr><td>panadera de referencia</td><td>9,9433</td><td>0</td><td>1,14</td><td>−0,5417</td></tr></tbody></table></div><p>Las tres difieren en un múltiplo de <span class="math">n=(1,-1,-1,-1)</span>: de la primera a la tercera, <span class="math">t=2{,}3362</span>. En las tres, <span class="math">\mu+\tau_i</span> es la media de la harina <span class="math">i</span> y <span class="math">\tau_2-\tau_1=1{,}14</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Plano con mu en el eje horizontal y el efecto de la panadera en el vertical. Las soluciones de las ecuaciones normales forman la recta mu más tau uno igual a 9,9433, de pendiente menos 1. Sobre ella, la de Moore-Penrose (7,61; 2,34), la de suma cero (10,14; menos 0,20), la de panadera igual a cero (9,94; 0) y la sin mu (0; 9,94)." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-2-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-2-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-2-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-2-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M104.6 300.0 L104.6 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="104.6" y="316.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M173.8 300.0 L173.8 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="173.8" y="316.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M243.1 300.0 L243.1 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="243.1" y="316.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<path d="M312.3 300.0 L312.3 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="312.3" y="316.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<path d="M381.5 300.0 L381.5 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="381.5" y="316.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<path d="M450.8 300.0 L450.8 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="450.8" y="316.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M520.0 300.0 L520.0 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="520.0" y="316.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M70.0 277.5 L520.0 277.5" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="64.0" y="281.5" class="t t-xs t-m" text-anchor="end">0</text>
+<path d="M70.0 232.5 L520.0 232.5" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="64.0" y="236.5" class="t t-xs t-m" text-anchor="end">2</text>
+<path d="M70.0 187.5 L520.0 187.5" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="64.0" y="191.5" class="t t-xs t-m" text-anchor="end">4</text>
+<path d="M70.0 142.5 L520.0 142.5" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="64.0" y="146.5" class="t t-xs t-m" text-anchor="end">6</text>
+<path d="M70.0 97.5 L520.0 97.5" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="64.0" y="101.5" class="t t-xs t-m" text-anchor="end">8</text>
+<path d="M70.0 52.5 L520.0 52.5" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="64.0" y="56.5" class="t t-xs t-m" text-anchor="end">10</text>
+<path d="M104.6 300.0 L104.6 30.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 277.5 L520.0 277.5" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M70.0 31.3 L502.7 312.5" style="stroke:var(--c-tra);stroke-width:2.4;fill:none"/>
+<text x="295.0" y="334.0" class="t t-b" text-anchor="middle">μ</text>
+<text x="24.0" y="165.0" class="t t-b" text-anchor="middle">τ₁</text>
+<circle cx="367.9" cy="224.9" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="455.7" cy="282.0" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<circle cx="448.8" cy="277.5" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<circle cx="104.6" cy="53.8" r="6" style="fill:var(--c-fis);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="357.9" y="214.9" class="t t-xs" text-anchor="end">Moore-Penrose</text>
+<text x="116.6" y="57.8" class="t t-xs" text-anchor="start">sin μ</text>
+<path d="M277.7 126.3 L307.7 156.3" style="stroke:var(--ink);stroke-width:1.4;fill:none" marker-end="url(#d02-2-mink)"/>
+<text x="281.7" y="118.3" class="t t-xs" text-anchor="start">dirección n</text>
+<rect x="548.0" y="30.0" width="200.0" height="270.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="648.0" y="52.0" class="t t-s t-b" text-anchor="middle">soluciones (μ; τ₁)</text>
+<circle cx="564.0" cy="76.0" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<text x="576.0" y="80.0" class="t t-xs t-b" text-anchor="start">Moore-Penrose</text>
+<text x="576.0" y="95.0" class="t t-xs t-mono" text-anchor="start">(7,61; 2,34)</text>
+<circle cx="564.0" cy="118.0" r="6" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<text x="576.0" y="122.0" class="t t-xs t-b" text-anchor="start">suma cero</text>
+<text x="576.0" y="137.0" class="t t-xs t-mono" text-anchor="start">(10,14; −0,20)</text>
+<circle cx="564.0" cy="160.0" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="576.0" y="164.0" class="t t-xs t-b" text-anchor="start">panadera = 0</text>
+<text x="576.0" y="179.0" class="t t-xs t-mono" text-anchor="start">(9,94; 0,00)</text>
+<circle cx="564.0" cy="202.0" r="6" style="fill:var(--c-fis);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="576.0" y="206.0" class="t t-xs t-b" text-anchor="start">sin μ</text>
+<text x="576.0" y="221.0" class="t t-xs t-mono" text-anchor="start">(0,00; 9,94)</text>
+<text x="648.0" y="262.0" class="t t-xs t-m" text-anchor="middle">en toda la recta</text>
+<text x="648.0" y="278.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-tra)">μ + τ₁ = 9,9433</text>
+</svg></div><figcaption><b>La recta de las soluciones.</b> Plano con <span class="math">\mu</span> en el eje horizontal (de −1 a 12) y <span class="math">\tau_1</span>, el efecto de la panadera, en el vertical (de −1 a 11). Todas las soluciones de las ecuaciones normales proyectadas en ese plano forman la recta <span class="math">\mu+\tau_1=9{,}9433</span>, de pendiente −1. Sobre ella, cuatro puntos: Moore-Penrose (7,61; 2,34), el más cercano al origen en <span class="math">\mathbb R^4</span>; suma cero (10,14; −0,20); panadera de referencia (9,94; 0), y sin <span class="math">\mu</span> (0; 9,94). Rótulo: «<span class="math">\mu</span> y <span class="math">\tau_1</span> cambian a lo largo de la recta; su suma, no».</figcaption></figure><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 304" role="img" aria-label="Tres inversas generalizadas de X transpuesta por X: G cero, diagonal con un sexto y la fila y columna de mu en gris; G uno, con la panadera de referencia; y la pseudoinversa de Moore-Penrose, llena. Debajo de cada una, su solución b, distinta, y en verde lo que coincide: tau dos menos tau uno igual a 1,14 y mu más tau uno igual a 9,9433." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-3-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-3-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-3-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-3-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="125.0" y="26.0" class="t t-s t-b" text-anchor="middle">G₀: sin μ</text>
+<rect x="25.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="48.5" y="59.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="75.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="98.5" y="59.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="125.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="148.5" y="59.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="175.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="198.5" y="59.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="25.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="48.5" y="89.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="75.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="98.5" y="89.0" class="t t-xs t-mono" text-anchor="middle">1/6</text>
+<rect x="125.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="148.5" y="89.0" class="t t-xs t-mono" text-anchor="middle">0</text>
+<rect x="175.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="198.5" y="89.0" class="t t-xs t-mono" text-anchor="middle">0</text>
+<rect x="25.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="48.5" y="119.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="75.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="98.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">0</text>
+<rect x="125.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="148.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">1/6</text>
+<rect x="175.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="198.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">0</text>
+<rect x="25.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="48.5" y="149.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="75.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="98.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">0</text>
+<rect x="125.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="148.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">0</text>
+<rect x="175.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="198.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">1/6</text>
+<text x="125.0" y="178.0" class="t t-xs t-m" text-anchor="middle">b = G X′y =</text>
+<text x="125.0" y="196.0" class="t t-xs t-mono" text-anchor="middle">(0; 9,94; 11,08; 9,40)</text>
+<rect x="25.0" y="210.0" width="197.0" height="50.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="125.0" y="230.0" class="t t-xs t-b" text-anchor="middle">τ₂ − τ₁ = 1,14</text>
+<text x="125.0" y="248.0" class="t t-xs t-b" text-anchor="middle">μ + τ₁ = 9,9433</text>
+<text x="375.0" y="26.0" class="t t-s t-b" text-anchor="middle">G₁: panadera de referencia</text>
+<rect x="275.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="298.5" y="59.0" class="t t-xs t-mono" text-anchor="middle">1/6</text>
+<rect x="325.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="348.5" y="59.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="375.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="398.5" y="59.0" class="t t-xs t-mono" text-anchor="middle">−1/6</text>
+<rect x="425.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="448.5" y="59.0" class="t t-xs t-mono" text-anchor="middle">−1/6</text>
+<rect x="275.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="298.5" y="89.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="325.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="348.5" y="89.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="375.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="398.5" y="89.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="425.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="448.5" y="89.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="275.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="298.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">−1/6</text>
+<rect x="325.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="348.5" y="119.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="375.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="398.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">2/6</text>
+<rect x="425.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="448.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">1/6</text>
+<rect x="275.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="298.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">−1/6</text>
+<rect x="325.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="348.5" y="149.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="375.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="398.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">1/6</text>
+<rect x="425.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="448.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">2/6</text>
+<text x="375.0" y="178.0" class="t t-xs t-m" text-anchor="middle">b = G X′y =</text>
+<text x="375.0" y="196.0" class="t t-xs t-mono" text-anchor="middle">(9,94; 0; 1,14; −0,54)</text>
+<rect x="275.0" y="210.0" width="197.0" height="50.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="375.0" y="230.0" class="t t-xs t-b" text-anchor="middle">τ₂ − τ₁ = 1,14</text>
+<text x="375.0" y="248.0" class="t t-xs t-b" text-anchor="middle">μ + τ₁ = 9,9433</text>
+<text x="625.0" y="26.0" class="t t-s t-b" text-anchor="middle">(X′X)⁺ = M/288</text>
+<rect x="525.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="548.5" y="59.0" class="t t-xs t-mono" text-anchor="middle">9</text>
+<rect x="575.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="598.5" y="59.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<rect x="625.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="648.5" y="59.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<rect x="675.0" y="40.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="698.5" y="59.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<rect x="525.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="548.5" y="89.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<rect x="575.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="598.5" y="89.0" class="t t-xs t-mono" text-anchor="middle">33</text>
+<rect x="625.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="648.5" y="89.0" class="t t-xs t-mono" text-anchor="middle">−15</text>
+<rect x="675.0" y="70.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="698.5" y="89.0" class="t t-xs t-mono" text-anchor="middle">−15</text>
+<rect x="525.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="548.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<rect x="575.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="598.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">−15</text>
+<rect x="625.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="648.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">33</text>
+<rect x="675.0" y="100.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="698.5" y="119.0" class="t t-xs t-mono" text-anchor="middle">−15</text>
+<rect x="525.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="548.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<rect x="575.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="598.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">−15</text>
+<rect x="625.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="648.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">−15</text>
+<rect x="675.0" y="130.0" width="47.0" height="27.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="698.5" y="149.0" class="t t-xs t-mono" text-anchor="middle">33</text>
+<text x="625.0" y="178.0" class="t t-xs t-m" text-anchor="middle">b = G X′y =</text>
+<text x="625.0" y="196.0" class="t t-xs t-mono" text-anchor="middle">(7,61; 2,34; 3,48; 1,79)</text>
+<rect x="525.0" y="210.0" width="197.0" height="50.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="625.0" y="230.0" class="t t-xs t-b" text-anchor="middle">τ₂ − τ₁ = 1,14</text>
+<text x="625.0" y="248.0" class="t t-xs t-b" text-anchor="middle">μ + τ₁ = 9,9433</text>
+<text x="380.0" y="290.0" class="t t-s t-m" text-anchor="middle">las tres cumplen X′X G X′X = X′X; lo estimable sale igual (verde)</text>
+</svg></div><figcaption><b>Tres inversas generalizadas de <span class="math">X^\top X</span>.</b> Tres matrices de <span class="math">4\times4</span> lado a lado. <span class="math">G_0</span>: diagonal <span class="math">(0,\tfrac16,\tfrac16,\tfrac16)</span>, la fila y la columna de <span class="math">\mu</span> en gris. <span class="math">G_1</span>: la panadera de referencia, con la fila y la columna de <span class="math">\tau_1</span> en ceros y el bloque de <span class="math">3\times3</span> invertido. <span class="math">(X^\top X)^+</span>: llena, simétrica, sin ceros. Debajo de cada una, la solución <span class="math">b=GX^\top y</span> y una marca verde en lo que coincide: <span class="math">\tau_2-\tau_1=1{,}14</span> y <span class="math">\mu+\tau_1=9{,}9433</span>.</figcaption></figure><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambia la inversa generalizada y mira cómo cambian las soluciones de las ecuaciones normales y no cambian las diferencias entre tratamientos</h3></div><p class="hint">El laboratorio usa los 18 panes del experimento de las tres harinas. Elige la inversa generalizada (Moore-Penrose, sin <span class="math">\mu</span>, panadera, fuerza o integral de referencia, suma cero) o recorre todas las soluciones con el deslizador <span class="math">t</span>, que suma <span class="math">t\,(1,-1,-1,-1)</span>. Las barras de la izquierda (<span class="math">\mu</span> y los tres <span class="math">\tau_i</span>) se mueven; las de la derecha (las tres diferencias <span class="math">\tau_i-\tau_k</span> y las tres medias <span class="math">\mu+\tau_i</span>) se quedan quietas. La lectura muestra <span class="math">G</span>, la comprobación <span class="math">X^\top XGX^\top X=X^\top X</span>, la solución <span class="math">b</span> y la SCE, que tampoco cambia.</p><style>
+[id="02-lab-1"] canvas{max-width:720px;margin:0 auto;display:block}
+[id="02-lab-1"] .e2a-mat{border-collapse:collapse;font-family:var(--f-mono);font-size:.78rem;margin:4px 0}
+[id="02-lab-1"] .e2a-mat td{padding:2px 7px;text-align:right;border-bottom:1px solid var(--line)}
+</style>
+<div class="opciones">
+  <label>Inversa generalizada (o restricción)
+    <select id="e2a-g">
+      <option value="mp" selected>Moore-Penrose (norma mínima)</option>
+      <option value="mu">sin μ (μ = 0)</option>
+      <option value="r1">panadera de referencia (τ₁ = 0, como R)</option>
+      <option value="r2">fuerza de referencia (τ₂ = 0)</option>
+      <option value="r3">integral de referencia (τ₃ = 0, como SAS)</option>
+      <option value="sc">suma cero (τ₁ + τ₂ + τ₃ = 0)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Recorrer todas las soluciones: b⁺ + t·(1, −1, −1, −1), t = <output id="e2a-t-o"></output><input id="e2a-t" type="range" min="-10" max="4" step="0.01" value="0"></label>
+</div>
+<canvas id="e2a-cv" role="img" aria-label="A la izquierda, cuatro barras con μ y los tres efectos de harina de la solución elegida, que cambian al mover t; a la derecha, seis barras con las tres diferencias entre harinas y las tres medias μ más τ, que no cambian."></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>μ</span><span><i style="background:var(--accent)"></i>panadera</span><span><i style="background:var(--good)"></i>fuerza</span><span><i style="background:var(--warm)"></i>integral</span></div>
+<div class="readout texto" id="e2a-out" aria-live="polite"></div></div></section>
+<section><h2>Funciones estimables y el teorema de Gauss-Markov para ellas</h2><div class="prose"><p>Si el parámetro no está determinado por los datos, ¿qué se puede estimar? La respuesta es una definición y un teorema.</p></div><div class="enunciado enunciado-definicion" id="dde02-estimable"><p class="enunciado-t"><b>Definición 2.6</b> <span class="nombre">(función estimable)</span></p><p>Una combinación lineal <span class="math">\lambda^\top\beta</span> de los parámetros es <b>estimable</b> (<i>estimable</i>) si existe un estimador lineal insesgado de ella: un vector <span class="math">c\in\mathbb R^N</span> con <span class="math">E(c^\top y)=\lambda^\top\beta</span> para todo <span class="math">\beta</span>.</p></div><div class="enunciado enunciado-teorema" id="dde02-espacio-filas"><p class="enunciado-t"><b>Teorema 2.7</b> <span class="nombre">(estimable si y solo si está en el espacio de filas)</span></p><p><span class="math">\lambda^\top\beta</span> es estimable si y solo si <span class="math">\lambda</span> está en el espacio de filas de <span class="math">X</span>, es decir, <span class="math">\lambda=X^\top c</span> para algún <span class="math">c</span>. Equivalentemente, si y solo si <span class="math">\lambda</span> es perpendicular al núcleo de <span class="math">X</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-espacio-filas">Teorema 2.7</a></summary><p><span class="math">E(c^\top y)=c^\top X\beta=(X^\top c)^\top\beta</span>. Esto es igual a <span class="math">\lambda^\top\beta</span> para todo <span class="math">\beta</span> si y solo si <span class="math">X^\top c=\lambda</span> (tomando <span class="math">\beta</span> igual a cada vector de la base canónica). Así que existe tal <span class="math">c</span> si y solo si <span class="math">\lambda\in\operatorname{col}(X^\top)</span>, el espacio de filas de <span class="math">X</span>. La equivalencia final es el teorema fundamental del álgebra lineal: el espacio de filas es el complemento ortogonal del núcleo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el modelo de un factor, el núcleo es la recta de <span class="math">n=(1,-1,\dots,-1)</span>, así que <span class="math">\lambda=(\lambda_0,\lambda_1,\dots,\lambda_a)</span> es estimable si y solo si <span class="math">\lambda^\top n=0</span>:</p><div class="math-display" id="eq:dde02-condicion">\lambda_0=\lambda_1+\dots+\lambda_a.\tag{2.2}</div></div><div class="enunciado enunciado-corolario" id="dde02-contrastes"><p class="enunciado-t"><b>Corolario 2.8</b> <span class="nombre">(los contrastes son estimables)</span></p><p>En el modelo de un factor: <span class="math">\mu+\tau_i</span> es estimable para cada <span class="math">i</span>; <span class="math">\mu</span> y cada <span class="math">\tau_i</span> por separado no lo son, y un <b>contraste</b> (<i>contrast</i>) <span class="math">\sum_ic_i\tau_i</span> con <span class="math">\sum_ic_i=0</span> siempre es estimable.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-contrastes">Corolario 2.8</a></summary><p>Se aplica <a class="ref" href="#eq:dde02-condicion">(2.2)</a>. Para <span class="math">\mu+\tau_i</span>, <span class="math">\lambda_0=1</span> y <span class="math">\lambda_i=1</span>: se cumple. Para <span class="math">\mu</span>, <span class="math">\lambda_0=1\neq0</span>; para <span class="math">\tau_i</span>, <span class="math">\lambda_0=0\neq1</span>: no se cumple. Para el contraste, <span class="math">\lambda_0=0=\sum_ic_i</span>: se cumple. Explícitamente, <span class="math">\sum_ic_i\tau_i=\sum_ic_i(\mu+\tau_i)</span> porque <span class="math">\sum_ic_i\mu=0</span>, una combinación de filas de <span class="math">X</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Perspectiva del espacio de los coeficientes lambda con dos tratamientos: un plano azul es el espacio de filas de X, lambda cero igual a lambda uno más lambda dos; una flecha roja perpendicular es el núcleo, n igual a 1, menos 1, menos 1. En el plano, en verde, el contraste tau dos menos tau uno y la media mu más tau uno, estimables; fuera del plano, en rojo, tau uno solo, con una línea punteada paralela a n hasta su sombra en el plano: no es estimable." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-4-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-4-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-4-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-4-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M300.0 322.0 L520.0 190.0 L300.0 58.0 L80.0 190.0 Z" style="stroke:var(--accent);stroke-width:1.4;fill:var(--accent-soft)"/>
+<text x="300.0" y="304.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">espacio de filas</text>
+<path d="M300.0 190.0 L300.0 40.0" style="stroke:var(--warm);stroke-width:2.6;fill:none" marker-end="url(#d02-4-mwarm)"/>
+<text x="308.0" y="46.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">núcleo: n = (1, −1, −1)</text>
+<path d="M300.0 190.0 L100.0 190.0" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#d02-4-mgood)"/>
+<text x="130.0" y="174.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">τ₂ − τ₁ = (0, −1, 1)</text>
+<path d="M300.0 190.0 L400.0 130.0" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#d02-4-mgood)"/>
+<text x="408.0" y="124.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">μ + τ₁ = (1, 1, 0)</text>
+<path d="M300.0 190.0 L400.0 220.0" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:5 4" marker-end="url(#d02-4-mwarm)"/>
+<path d="M400.0 220.0 L400.0 170.0" style="stroke:var(--warm);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+<circle cx="400.0" cy="170.0" r="3" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="408.0" y="234.0" class="t t-xs" text-anchor="start" style="fill:var(--warm)">τ₁ = (0, 1, 0): sale del plano ✕</text>
+<text x="408.0" y="166.0" class="t t-xs t-m" text-anchor="start">su sombra en el plano</text>
+<rect x="560.0" y="40.0" width="190.0" height="120.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="655.0" y="62.0" class="t t-s t-b" text-anchor="middle">espacio de filas de X</text>
+<text x="655.0" y="80.0" class="t t-s" text-anchor="middle">λ₀ = λ₁ + λ₂</text>
+<text x="655.0" y="102.0" class="t t-xs" text-anchor="middle">estimable ⇔ λ en el plano</text>
+<text x="655.0" y="118.0" class="t t-xs" text-anchor="middle">⇔ λ perpendicular a n</text>
+<text x="655.0" y="140.0" class="t t-xs t-m" text-anchor="middle">(con a = 2 harinas)</text>
+</svg></div><figcaption><b>El espacio de filas y el núcleo.</b> Una vista en perspectiva de <span class="math">\mathbb R^3</span> que representa el espacio de los <span class="math">\lambda</span> (con <span class="math">a=2</span> tratamientos: <span class="math">\lambda=(\lambda_0,\lambda_1,\lambda_2)</span>). Un plano azul es el espacio de filas, <span class="math">\lambda_0=\lambda_1+\lambda_2</span>, generado por las filas <span class="math">(1,1,0)</span> y <span class="math">(1,0,1)</span>. Una flecha roja perpendicular al plano es el núcleo, <span class="math">n=(1,-1,-1)</span>. Sobre el plano, en verde, el contraste <span class="math">\tau_2-\tau_1=(0,-1,1)</span> y la media <span class="math">\mu+\tau_1=(1,1,0)</span>: estimables. Fuera del plano, en rojo, <span class="math">\tau_1=(0,1,0)</span>, con una línea punteada paralela a <span class="math">n</span> hasta su sombra en el plano: no es estimable, porque tiene componente en la dirección de <span class="math">n</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="dde02-invariancia"><p class="enunciado-t"><b>Teorema 2.9</b> <span class="nombre">(la estimación no depende de la inversa generalizada)</span></p><p>Si <span class="math">\lambda^\top\beta</span> es estimable y <span class="math">b=GX^\top y</span> con <span class="math">G</span> cualquier inversa generalizada de <span class="math">X^\top X</span>, entonces <span class="math">\lambda^\top b</span> es el mismo para toda <span class="math">G</span>, es insesgado y <span class="math">\operatorname{Var}(\lambda^\top b)=\sigma^2\lambda^\top G\lambda</span>, que tampoco depende de <span class="math">G</span>. Si <span class="math">\lambda^\top\beta</span> no es estimable, <span class="math">\lambda^\top b</span> cambia con la solución elegida.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-invariancia">Teorema 2.9</a></summary><p>Con <span class="math">\lambda=X^\top c</span>, <span class="math">\lambda^\top b=c^\top XGX^\top y=c^\top Hy</span>, y <span class="math">H</span> no depende de <span class="math">G</span> por el <a class="ref" href="#dde02-solucion">Lema 2.4</a>. Es insesgado: <span class="math">E(c^\top Hy)=c^\top HX\beta=c^\top X\beta=\lambda^\top\beta</span>. Su varianza es <span class="math">\sigma^2\|Hc\|^2=\sigma^2c^\top Hc=\sigma^2c^\top XGX^\top c=\sigma^2\lambda^\top G\lambda</span>, usando que <span class="math">H</span> es simétrica e idempotente.</p><p>Si <span class="math">\lambda</span> no está en el espacio de filas, no es perpendicular al núcleo: hay <span class="math">t</span> con <span class="math">Xt=0</span> y <span class="math">\lambda^\top t\neq0</span>. Por el <a class="ref" href="#dde02-solucion">Lema 2.4</a>, <span class="math">b+t</span> también es solución, y <span class="math">\lambda^\top(b+t)\neq\lambda^\top b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la panadería, <span class="math">\tau_2-\tau_1</span> tiene <span class="math">\lambda=(0,-1,1,0)</span> y <span class="math">\lambda^\top G_0\lambda=\tfrac16+\tfrac16=\tfrac13</span>: la varianza de la diferencia estimada es <span class="math">\sigma^2/3=2\sigma^2/6</span>, la fórmula <span class="math">2\sigma^2/r</span> del <a href="01-metodo-experimental.html">cap. 1</a>.</p></div><div class="enunciado enunciado-teorema" id="dde02-gauss-markov"><p class="enunciado-t"><b>Teorema 2.10</b> <span class="nombre">(Gauss-Markov para funciones estimables)</span></p><p>Si <span class="math">E(y)=X\beta</span> y <span class="math">\operatorname{Var}(y)=\sigma^2I</span>, y <span class="math">\lambda^\top\beta</span> es estimable, entonces <span class="math">\lambda^\top b</span> es el <b>mejor estimador lineal insesgado</b> de <span class="math">\lambda^\top\beta</span> (MELI, <i>best linear unbiased estimator</i>, BLUE): cualquier otro estimador lineal insesgado <span class="math">d^\top y</span> tiene <span class="math">\operatorname{Var}(d^\top y)\ge\operatorname{Var}(\lambda^\top b)</span>, con igualdad solo si <span class="math">d^\top y=\lambda^\top b</span>.</p></div><div class="prose"><p>La idea: todos los estimadores insesgados <span class="math">d^\top y</span> tienen la misma proyección <span class="math">Hd</span> sobre <span class="math">\operatorname{col}(X)</span>; el mejor es el que no tiene nada fuera de <span class="math">\operatorname{col}(X)</span>, porque lo de afuera solo agrega varianza.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-gauss-markov">Teorema 2.10</a></summary><p>Por el <a class="ref" href="#dde02-espacio-filas">Teorema 2.7</a>, <span class="math">d^\top y</span> es insesgado si y solo si <span class="math">X^\top d=\lambda</span>. Sea <span class="math">c</span> con <span class="math">X^\top c=\lambda</span>, de modo que <span class="math">\lambda^\top b=c^\top Hy=(Hc)^\top y</span>. Como <span class="math">H=XGX^\top</span>, <span class="math">Hd=XG(X^\top d)=XG\lambda=XG(X^\top c)=Hc</span>. Escribe <span class="math">d=Hd+(I-H)d=Hc+(I-H)d</span>. Los dos sumandos son perpendiculares, porque <span class="math">H</span> es la proyección ortogonal, así que</p><div class="math-display">\operatorname{Var}(d^\top y)=\sigma^2\|d\|^2=\sigma^2\|Hc\|^2+\sigma^2\|(I-H)d\|^2=\operatorname{Var}(\lambda^\top b)+\sigma^2\|(I-H)d\|^2.</div><p>El último término es mayor o igual que cero, y es cero solo si <span class="math">d=Hc</span>, es decir, si <span class="math">d^\top y=\lambda^\top b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 342" role="img" aria-label="Una recta azul horizontal representa col(X). Los vectores d de los estimadores insesgados terminan sobre una recta vertical que corta a col(X) en Hc. El más corto, que termina en Hc, es el mejor estimador lineal insesgado; los otros tienen la misma componente Hc más un tramo rojo perpendicular, (I menos H) d, que solo agrega varianza." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-5-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-5-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-5-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-5-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M40.0 250.0 L720.0 250.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="700.0" y="272.0" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">col(X)</text>
+<path d="M420.0 290.0 L420.0 30.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<text x="428.0" y="40.0" class="t t-xs" text-anchor="start">estimadores insesgados: X′d = λ</text>
+<path d="M90.0 250.0 L417.0 250.0" style="stroke:var(--good);stroke-width:2.4;fill:none" marker-end="url(#d02-5-mgood)"/>
+<circle cx="420.0" cy="250.0" r="4" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<text x="430.0" y="272.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">Hc: el MELI</text>
+<path d="M90.0 250.0 L417.0 153.0" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#d02-5-mwarm)"/>
+<circle cx="420.0" cy="150.0" r="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="430.0" y="154.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">d</text>
+<path d="M90.0 250.0 L417.0 73.0" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#d02-5-mwarm)"/>
+<circle cx="420.0" cy="70.0" r="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="430.0" y="74.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">d′</text>
+<path d="M460.0 248.0 L460.0 152.0" style="stroke:var(--warm);stroke-width:1.6;fill:none" marker-end="url(#d02-5-mwarm)"/>
+<text x="468.0" y="205.0" class="t t-xs" text-anchor="start" style="fill:var(--warm)">(I − H)d</text>
+<path d="M408 250 L408 238 L420 238" style="stroke:var(--ink);stroke-width:1;fill:none"/>
+<text x="90.0" y="270.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<rect x="40.0" y="290.0" width="680.0" height="44.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="380.0" y="310.0" class="t t-s t-b" text-anchor="middle">Var(d′y) = σ²‖d‖² = σ²‖Hc‖² + σ²‖(I − H)d‖² ≥ Var(λ′b)</text>
+<text x="380.0" y="326.0" class="t t-xs t-m" text-anchor="middle">todos comparten la proyección Hc; lo que sobra fuera de col(X) solo agrega varianza</text>
+</svg></div><figcaption><b>Por qué el MELI vive en <span class="math">\operatorname{col}(X)</span>.</b> En <span class="math">\mathbb R^N</span>, dibujado como un plano: una recta horizontal azul es <span class="math">\operatorname{col}(X)</span>. Los vectores <span class="math">d</span> de los estimadores insesgados (<span class="math">X^\top d=\lambda</span>) forman una recta vertical punteada que corta a <span class="math">\operatorname{col}(X)</span> en el punto <span class="math">Hc</span>. Tres vectores <span class="math">d</span> desde el origen hasta esa recta: el más corto termina en <span class="math">Hc</span> (verde, el MELI); los otros dos tienen la misma componente <span class="math">Hc</span> más un tramo rojo <span class="math">(I-H)d</span> perpendicular. Rótulo: varianza <span class="math">=\sigma^2\|d\|^2=\sigma^2\|Hc\|^2+\sigma^2\|(I-H)d\|^2</span>.</figcaption></figure><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Escribe una combinación lineal de los efectos y mira si es estimable: el laboratorio verifica si está en el espacio de filas de X</h3></div><p class="hint">Elige los coeficientes de <span class="math">\lambda^\top\beta=\lambda_0\mu+\lambda_1\tau_1+\lambda_2\tau_2+\lambda_3\tau_3</span> con los botones de cada uno (de −3 a 3), o usa los ejemplos (<span class="math">\tau_2-\tau_1</span>, <span class="math">\mu+\tau_2</span>, <span class="math">\tau_1</span>, <span class="math">\mu</span>, <span class="math">2\tau_2-\tau_1-\tau_3</span>). Antes de comprobar, apuesta si es estimable. El laboratorio escalona la matriz <span class="math">X</span> con la fila <span class="math">\lambda</span> agregada y compara rangos: si el rango no sube, <span class="math">\lambda</span> está en el espacio de filas. La gráfica muestra <span class="math">\lambda^\top b</span> calculado con cinco soluciones distintas de las ecuaciones normales: cinco barras iguales si es estimable, cinco distintas si no; la lectura da además <span class="math">\lambda^\top n</span> y, si es estimable, el valor, su error estándar <span class="math">s\sqrt{\lambda^\top G\lambda}</span> y su intervalo del 95 %.</p><style>
+[id="02-lab-2"] canvas{max-width:720px;margin:0 auto;display:block}
+[id="02-lab-2"] .e2b-expr{font:600 1rem var(--f-mono);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow-wrap:anywhere}
+</style>
+<div class="ctls">
+  <label class="ctl">coeficiente de μ, λ₀ = <output id="e2b-l0-o"></output><input id="e2b-l0" type="range" min="-3" max="3" step="1" value="0"></label>
+  <label class="ctl">de τ₁ (panadera), λ₁ = <output id="e2b-l1-o"></output><input id="e2b-l1" type="range" min="-3" max="3" step="1" value="-1"></label>
+  <label class="ctl">de τ₂ (fuerza), λ₂ = <output id="e2b-l2-o"></output><input id="e2b-l2" type="range" min="-3" max="3" step="1" value="1"></label>
+  <label class="ctl">de τ₃ (integral), λ₃ = <output id="e2b-l3-o"></output><input id="e2b-l3" type="range" min="-3" max="3" step="1" value="0"></label>
+</div>
+<div class="btns">
+  <button type="button" id="e2b-p1">τ₂ − τ₁</button>
+  <button type="button" id="e2b-p2">μ + τ₂</button>
+  <button type="button" id="e2b-p3">τ₁</button>
+  <button type="button" id="e2b-p4">μ</button>
+  <button type="button" id="e2b-p5">2τ₂ − τ₁ − τ₃</button>
+</div>
+<p class="e2b-expr" id="e2b-expr"></p>
+<div class="btns">
+  <button type="button" id="e2b-si" aria-pressed="false">Apuesto: es estimable</button>
+  <button type="button" id="e2b-no" aria-pressed="false">Apuesto: no es estimable</button>
+  <button type="button" class="primary" id="e2b-comp">Comprobar</button>
+</div>
+<canvas id="e2b-cv" role="img" aria-label="Cinco barras con el valor de lambda por b calculado con cinco soluciones distintas de las ecuaciones normales: iguales si la función es estimable, distintas si no lo es. Antes de comprobar, las barras están ocultas."></canvas>
+<div class="readout texto" id="e2b-out" aria-live="polite"></div></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La matriz de diseño construida: agrega tratamientos y réplicas y mira la columna que es suma de las otras, el rango y la dimensión del espacio de funciones estimables</h3></div><p class="hint">Mueve el número de tratamientos <span class="math">a</span> (de 2 a 6) y de réplicas <span class="math">r</span> (de 1 a 6), o desbalancea quitando unidades a un tratamiento. La gráfica dibuja <span class="math">X</span> como una cuadrícula de colores, con la columna <span class="math">\mathbf 1</span> partida en los tramos de cada indicadora para que se vea que es su suma, y <span class="math">X^\top X</span> al lado. La lectura da <span class="math">N</span>, el número de columnas, el rango (calculado por eliminación), la dimensión del núcleo, la de las funciones estimables (el rango) y la de los contrastes (<span class="math">a-1</span>), y los grados de libertad del error, <span class="math">N-a</span>. Prueba <span class="math">r=1</span>: todo sigue estimable, pero el error se queda sin grados de libertad.</p><style>
+[id="02-lab-3"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Tratamientos, a = <output id="e2c-a-o"></output><input id="e2c-a" type="range" min="2" max="6" step="1" value="3"></label>
+  <label class="ctl">Réplicas, r = <output id="e2c-r-o"></output><input id="e2c-r" type="range" min="1" max="6" step="1" value="3"></label>
+  <label class="ctl">Unidades que le quitas al tratamiento 1 = <output id="e2c-q-o"></output><input id="e2c-q" type="range" min="0" max="4" step="1" value="0"></label>
+</div>
+<div class="btns">
+  <button type="button" id="e2c-pan">La panadería: a = 3, r = 6</button>
+  <button type="button" id="e2c-uno">Una réplica: r = 1</button>
+</div>
+<canvas id="e2c-cv" role="img" aria-label="La matriz de diseño X dibujada como cuadrícula: una fila por unidad y una columna por parámetro; los unos de cada indicadora en el color de su tratamiento, y la columna de unos partida en tramos del mismo color para mostrar que es la suma de las indicadoras. A la derecha, la matriz X transpuesta por X."></canvas>
+<div class="readout texto" id="e2c-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 312" role="img" aria-label="Flujo de decisión: se escribe la pregunta como lambda por beta; si lambda no está en el espacio de filas de X, no es estimable y hay que reformularla como contraste; si está, se estima con cualquier inversa generalizada, con su error estándar y su intervalo t, y si son varias a la vez se pasa a F, Tukey o Scheffé." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-6-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-6-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-6-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-6-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="230.0" y="14.0" width="300.0" height="46.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="32.0" class="t t-s t-b" text-anchor="middle">λ′β</text>
+<text x="380.0" y="48.0" class="t t-s" text-anchor="middle">la pregunta, escrita con los parámetros</text>
+<path d="M380.0 62.0 L380.0 88.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d02-6-m)"/>
+<path d="M380 92 L560 132 L380 172 L200 132 Z" style="stroke:var(--c-tra);stroke-width:1.6;fill:var(--c-tra-s)"/>
+<text x="380.0" y="126.0" class="t t-s t-b" text-anchor="middle">¿λ en el espacio de filas de X?</text>
+<text x="380.0" y="144.0" class="t t-xs" text-anchor="middle">(un factor: λ₀ = λ₁ + … + λₐ)</text>
+<path d="M200.0 132.0 L130.0 132.0" style="stroke:var(--warm);stroke-width:1.6;fill:none" marker-end="url(#d02-6-mwarm)"/>
+<text x="165.0" y="124.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="12.0" y="160.0" width="236.0" height="100.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="130.0" y="178.0" class="t t-s t-b" text-anchor="middle">no es estimable</text>
+<text x="130.0" y="194.0" class="t t-s" text-anchor="middle">ningún programa la estima,</text>
+<text x="130.0" y="208.0" class="t t-s" text-anchor="middle">aunque imprima un número;</text>
+<text x="130.0" y="222.0" class="t t-s" text-anchor="middle">reformularla como contraste</text>
+<path d="M380.0 172.0 L380.0 196.0" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#d02-6-mgood)"/>
+<text x="392.0" y="188.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="270.0" y="200.0" width="220.0" height="100.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="218.0" class="t t-s t-b" text-anchor="middle">es estimable</text>
+<text x="380.0" y="234.0" class="t t-s" text-anchor="middle">λ′b con cualquier G</text>
+<text x="380.0" y="248.0" class="t t-s" text-anchor="middle">error estándar s√(λ′Gλ)</text>
+<text x="380.0" y="262.0" class="t t-s" text-anchor="middle">intervalo con t de N − rango gl</text>
+<path d="M492.0 250.0 L528.0 250.0" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d02-6-m)"/>
+<rect x="532.0" y="200.0" width="216.0" height="100.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="640.0" y="218.0" class="t t-s t-b" text-anchor="middle">¿varias a la vez?</text>
+<text x="640.0" y="234.0" class="t t-s" text-anchor="middle">contrastes planeados: F</text>
+<text x="640.0" y="248.0" class="t t-s" text-anchor="middle">todas las parejas: Tukey</text>
+<text x="640.0" y="262.0" class="t t-s" text-anchor="middle">cualquier contraste: Scheffé</text>
+</svg></div><figcaption><b>¿Se puede estimar esto?</b> Un flujo de arriba abajo. Escribir la pregunta como <span class="math">\lambda^\top\beta</span>. ¿<span class="math">\lambda</span> está en el espacio de filas de <span class="math">X</span> (en un factor: ¿<span class="math">\lambda_0=\sum\lambda_i</span>?)? Si no: no es estimable; ningún programa la estima, aunque imprima un número; reformular como contraste o agregar una restricción solo para fijar la escala. Si sí: tomar cualquier solución <span class="math">b=GX^\top y</span>; informar <span class="math">\lambda^\top b</span> con su error estándar <span class="math">s\sqrt{\lambda^\top G\lambda}</span> y su intervalo <span class="math">t_{N-\operatorname{rango}X}</span>; si son varias a la vez, pasar a la sección de inferencia simultánea.</figcaption></figure></section>
+<section><h2>Restricciones de identificación y por qué no cambian lo estimable</h2><div class="prose"><p>Los programas no muestran infinitas soluciones: eligen una agregando una <b>restricción de identificación</b> (<i>identifiability constraint</i>), una condición lineal que deja una sola. Las tres más comunes en un factor son la de <b>suma cero</b> (<i>sum-to-zero</i>), <span class="math">\sum_i\tau_i=0</span>, en la que <span class="math">\mu</span> es la media general y <span class="math">\tau_i</span> es lo que cada tratamiento se aparta de ella; la de <b>tratamiento de referencia</b> (<i>treatment coding</i>), <span class="math">\tau_1=0</span>, que usa R por omisión y en la que <span class="math">\mu</span> es la media de la referencia, y la de <b>último nivel cero</b>, <span class="math">\tau_a=0</span>, la de algunos programas comerciales como SAS (un paquete estadístico comercial). El <a href="https://aaramirez.github.io/mate-modelos-lineales/10-variables-cualitativas.html" target="_blank" rel="noopener">cap. 10 de Modelos lineales</a> las trata como codificaciones de las indicadoras; aquí interesa por qué ninguna cambia lo que se puede estimar.</p></div><div class="enunciado enunciado-teorema" id="dde02-identificacion"><p class="enunciado-t"><b>Teorema 2.11</b> <span class="nombre">(restricciones de identificación)</span></p><p>Sea <span class="math">X</span> de <span class="math">N\times p</span> con rango <span class="math">k&lt;p</span> y sea <span class="math">R</span> una matriz de <span class="math">(p-k)\times p</span> tal que la matriz apilada <span class="math">\binom XR</span> tiene rango <span class="math">p</span>. Entonces hay exactamente una solución de las ecuaciones normales que cumple <span class="math">Rb=0</span>, y para toda función estimable <span class="math">\lambda^\top\beta</span>, <span class="math">\lambda^\top b</span> es el mismo que con cualquier otra solución.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-identificacion">Teorema 2.11</a></summary><p>Sea <span class="math">b_0</span> una solución. Por el <a class="ref" href="#dde02-solucion">Lema 2.4</a>, las soluciones son <span class="math">b_0+t</span> con <span class="math">t\in\mathcal N(X)</span>, el núcleo de <span class="math">X</span>, de dimensión <span class="math">p-k</span>. Considera la función lineal <span class="math">t\mapsto Rt</span> de <span class="math">\mathcal N(X)</span> en <span class="math">\mathbb R^{p-k}</span>. Es inyectiva: si <span class="math">t\in\mathcal N(X)</span> y <span class="math">Rt=0</span>, entonces <span class="math">\binom XRt=0</span> y <span class="math">t=0</span>, porque la matriz apilada tiene rango <span class="math">p</span>. Una función lineal inyectiva entre espacios de la misma dimensión <span class="math">p-k</span> es biyectiva, así que hay un único <span class="math">t</span> con <span class="math">Rt=-Rb_0</span>, y <span class="math">b_0+t</span> es la única solución con <span class="math">Rb=0</span>. La segunda parte es el <a class="ref" href="#dde02-invariancia">Teorema 2.9</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La condición sobre <span class="math">R</span> dice que la restricción no debe ser estimable: si una fila de <span class="math">R</span> estuviera en el espacio de filas de <span class="math">X</span>, la restricción le pondría un valor a algo que los datos sí determinan, y la apilada no ganaría rango. En un factor, <span class="math">R=(0,1,\dots,1)</span> (suma cero) funciona porque <span class="math">R\,n=-a\neq0</span>: la restricción corta la recta de soluciones en un punto.</p></div><figure class="fig fig-comparacion" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 346" role="img" aria-label="Tabla con cuatro restricciones de identificación en columnas: sin mu, suma cero, panadera de referencia como R e integral de referencia como SAS. Arriba, en gris, mu y los tres efectos, distintos en cada columna. Abajo, en verde, idénticos en las cuatro: tau dos menos tau uno 1,14; tau dos menos tau tres 1,6817; tau uno menos tau tres 0,5417 y mu más tau dos 11,0833." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-7-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-7-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-7-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-7-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="380.0" y="22.0" class="t t-s t-b" text-anchor="middle">cuatro restricciones de identificación, los mismos 18 panes</text>
+<rect x="133.0" y="44.0" width="149.0" height="26.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="207.5" y="61.0" class="t t-xs t-b" text-anchor="middle">sin μ (μ = 0)</text>
+<rect x="288.0" y="44.0" width="149.0" height="26.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="362.5" y="61.0" class="t t-xs t-b" text-anchor="middle">suma cero</text>
+<rect x="443.0" y="44.0" width="149.0" height="26.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="517.5" y="61.0" class="t t-xs t-b" text-anchor="middle">panadera = 0 (R)</text>
+<rect x="598.0" y="44.0" width="149.0" height="26.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="672.5" y="61.0" class="t t-xs t-b" text-anchor="middle">integral = 0 (SAS)</text>
+<text x="120.0" y="96.0" class="t t-xs" text-anchor="end">μ</text>
+<rect x="133.0" y="80.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="207.5" y="96.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="288.0" y="80.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="362.5" y="96.0" class="t t-xs t-mono t-m" text-anchor="middle">10,1428</text>
+<rect x="443.0" y="80.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="517.5" y="96.0" class="t t-xs t-mono t-m" text-anchor="middle">9,9433</text>
+<rect x="598.0" y="80.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="672.5" y="96.0" class="t t-xs t-mono t-m" text-anchor="middle">9,4017</text>
+<text x="120.0" y="124.0" class="t t-xs" text-anchor="end">τ₁ panadera</text>
+<rect x="133.0" y="108.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="207.5" y="124.0" class="t t-xs t-mono t-m" text-anchor="middle">9,9433</text>
+<rect x="288.0" y="108.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="362.5" y="124.0" class="t t-xs t-mono t-m" text-anchor="middle">−0,1994</text>
+<rect x="443.0" y="108.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="517.5" y="124.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="598.0" y="108.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="672.5" y="124.0" class="t t-xs t-mono t-m" text-anchor="middle">0,5417</text>
+<text x="120.0" y="152.0" class="t t-xs" text-anchor="end">τ₂ fuerza</text>
+<rect x="133.0" y="136.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="207.5" y="152.0" class="t t-xs t-mono t-m" text-anchor="middle">11,0833</text>
+<rect x="288.0" y="136.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="362.5" y="152.0" class="t t-xs t-mono t-m" text-anchor="middle">0,9406</text>
+<rect x="443.0" y="136.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="517.5" y="152.0" class="t t-xs t-mono t-m" text-anchor="middle">1,14</text>
+<rect x="598.0" y="136.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="672.5" y="152.0" class="t t-xs t-mono t-m" text-anchor="middle">1,6817</text>
+<text x="120.0" y="180.0" class="t t-xs" text-anchor="end">τ₃ integral</text>
+<rect x="133.0" y="164.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="207.5" y="180.0" class="t t-xs t-mono t-m" text-anchor="middle">9,4017</text>
+<rect x="288.0" y="164.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="362.5" y="180.0" class="t t-xs t-mono t-m" text-anchor="middle">−0,7411</text>
+<rect x="443.0" y="164.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="517.5" y="180.0" class="t t-xs t-mono t-m" text-anchor="middle">−0,5417</text>
+<rect x="598.0" y="164.0" width="149.0" height="24.0" rx="3" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="672.5" y="180.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<path d="M20.0 198.0 L740.0 198.0" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<text x="380.0" y="334.0" class="t t-xs t-m" text-anchor="middle">arriba (gris) depende de la restricción · abajo (verde) no depende</text>
+<text x="120.0" y="222.0" class="t t-xs t-b" text-anchor="end">τ₂ − τ₁</text>
+<rect x="133.0" y="206.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="207.5" y="222.0" class="t t-xs t-mono t-b" text-anchor="middle">1,14</text>
+<rect x="288.0" y="206.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="362.5" y="222.0" class="t t-xs t-mono t-b" text-anchor="middle">1,14</text>
+<rect x="443.0" y="206.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="517.5" y="222.0" class="t t-xs t-mono t-b" text-anchor="middle">1,14</text>
+<rect x="598.0" y="206.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="672.5" y="222.0" class="t t-xs t-mono t-b" text-anchor="middle">1,14</text>
+<text x="120.0" y="250.0" class="t t-xs t-b" text-anchor="end">τ₂ − τ₃</text>
+<rect x="133.0" y="234.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="207.5" y="250.0" class="t t-xs t-mono t-b" text-anchor="middle">1,6817</text>
+<rect x="288.0" y="234.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="362.5" y="250.0" class="t t-xs t-mono t-b" text-anchor="middle">1,6817</text>
+<rect x="443.0" y="234.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="517.5" y="250.0" class="t t-xs t-mono t-b" text-anchor="middle">1,6817</text>
+<rect x="598.0" y="234.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="672.5" y="250.0" class="t t-xs t-mono t-b" text-anchor="middle">1,6817</text>
+<text x="120.0" y="278.0" class="t t-xs t-b" text-anchor="end">τ₁ − τ₃</text>
+<rect x="133.0" y="262.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="207.5" y="278.0" class="t t-xs t-mono t-b" text-anchor="middle">0,5417</text>
+<rect x="288.0" y="262.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="362.5" y="278.0" class="t t-xs t-mono t-b" text-anchor="middle">0,5417</text>
+<rect x="443.0" y="262.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="517.5" y="278.0" class="t t-xs t-mono t-b" text-anchor="middle">0,5417</text>
+<rect x="598.0" y="262.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="672.5" y="278.0" class="t t-xs t-mono t-b" text-anchor="middle">0,5417</text>
+<text x="120.0" y="306.0" class="t t-xs t-b" text-anchor="end">μ + τ₂</text>
+<rect x="133.0" y="290.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="207.5" y="306.0" class="t t-xs t-mono t-b" text-anchor="middle">11,0833</text>
+<rect x="288.0" y="290.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="362.5" y="306.0" class="t t-xs t-mono t-b" text-anchor="middle">11,0833</text>
+<rect x="443.0" y="290.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="517.5" y="306.0" class="t t-xs t-mono t-b" text-anchor="middle">11,0833</text>
+<rect x="598.0" y="290.0" width="149.0" height="24.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="672.5" y="306.0" class="t t-xs t-mono t-b" text-anchor="middle">11,0833</text>
+</svg></div><figcaption><b>Cuatro restricciones, los mismos contrastes.</b> Una tabla de cuatro columnas: sin <span class="math">\mu</span> (<span class="math">\mu=0</span>), suma cero, panadera de referencia (R) e integral de referencia (último nivel). Filas de arriba, en gris: <span class="math">\mu</span>, <span class="math">\tau_1</span>, <span class="math">\tau_2</span>, <span class="math">\tau_3</span>, con valores distintos en cada columna (por ejemplo, <span class="math">\mu</span> = 0; 10,1428; 9,9433; 9,4017). Filas de abajo, en verde, idénticas en las cuatro: <span class="math">\tau_2-\tau_1=1{,}14</span>, <span class="math">\tau_2-\tau_3=1{,}6817</span>, <span class="math">\tau_1-\tau_3=0{,}5417</span>, <span class="math">\mu+\tau_2=11{,}0833</span>. Una línea separa lo que depende de la restricción de lo que no.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Dos soluciones de las ecuaciones normales con NumPy</h3></div><p>Vas a resolver las ecuaciones normales del experimento de las tres harinas con la pseudoinversa de <code>numpy.linalg.pinv</code>, con la restricción de suma cero y con la panadera de referencia, y a comparar. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>inversas_generalizadas.py</code> dentro de <code>diseno-de-experimentos</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las ecuaciones normales del diseño de un factor (los 18 panes de dca), sin solución única.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python inversas_generalizadas.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py)</span>
+<span class="ln">"""</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln">d = cargar("dca")</span>
+<span class="ln">HARINAS = ["panadera", "fuerza", "integral"]</span>
+<span class="ln">y = d["altura"].to_numpy()</span>
+<span class="ln">X = np.column_stack([np.ones(len(d))] + [(d["harina"] == h).to_numpy(float) for h in HARINAS])</span>
+<span class="ln">print("X es de", X.shape, "y tiene rango", np.linalg.matrix_rank(X))</span>
+<span class="ln">XtX, Xty = X.T @ X, X.T @ y</span>
+<span class="ln"></span>
+<span class="ln"># 1. Moore-Penrose: la solución de norma mínima</span>
+<span class="ln">b_mp = np.linalg.pinv(X) @ y</span>
+<span class="ln"></span>
+<span class="ln"># 2. Restricción de suma cero: agregar la fila (0, 1, 1, 1) con respuesta 0 da rango completo</span>
+<span class="ln">Xr = np.vstack([X, [0, 1, 1, 1]])</span>
+<span class="ln">b_sc = np.linalg.solve(Xr.T @ Xr, Xr.T @ np.append(y, 0))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Otra inversa generalizada: invertir el bloque sin la columna de panadera (la de R)</span>
+<span class="ln">G = np.zeros((4, 4))</span>
+<span class="ln">quedan = [0, 2, 3]</span>
+<span class="ln">G[np.ix_(quedan, quedan)] = np.linalg.inv(XtX[np.ix_(quedan, quedan)])</span>
+<span class="ln">print("G cumple X'X G X'X = X'X:", np.allclose(XtX @ G @ XtX, XtX))</span>
+<span class="ln">b_r = G @ Xty</span>
+<span class="ln"></span>
+<span class="ln">nombres = ["mu", "tau panadera", "tau fuerza", "tau integral"]</span>
+<span class="ln">print(f"\n{'':14s}{'pinv':&gt;10s}{'suma cero':&gt;11s}{'panadera=0':&gt;12s}")</span>
+<span class="ln">for k, n in enumerate(nombres):</span>
+<span class="ln">    print(f"{n:14s}{b_mp[k]:10.4f}{b_sc[k]:11.4f}{b_r[k]:12.4f}")</span>
+<span class="ln"></span>
+<span class="ln"># Lo que no cambia: las funciones estimables</span>
+<span class="ln">for b, rotulo in ((b_mp, "pinv"), (b_sc, "suma cero"), (b_r, "panadera=0")):</span>
+<span class="ln">    print(f"{rotulo:11s} tau1 - tau2 = {b[1] - b[2]:.4f}   mu + tau2 = {b[0] + b[2]:.4f}"</span>
+<span class="ln">          f"   ajustados iguales: {np.allclose(X @ b, X @ b_mp)}")</span>
+<span class="ln"></span>
+<span class="ln"># Todas las soluciones: b_mp + t (1, -1, -1, -1), la dirección del núcleo de X</span>
+<span class="ln">n = np.array([1, -1, -1, -1])</span>
+<span class="ln">print("mayor |X n| =", np.abs(X @ n).max(), "(cero: n esta en el nucleo de X)")</span>
+<span class="ln">t = np.linspace(-8, 4, 100)</span>
+<span class="ln">plt.plot(b_mp[0] + t, b_mp[1] - t, label="soluciones: (mu, tau panadera)")</span>
+<span class="ln">for b, rotulo in ((b_mp, "pinv"), (b_sc, "suma cero"), (b_r, "panadera = 0")):</span>
+<span class="ln">    plt.plot(b[0], b[1], "o", label=rotulo)</span>
+<span class="ln">plt.xlabel("mu")</span>
+<span class="ln">plt.ylabel("tau panadera")</span>
+<span class="ln">plt.title("En toda la recta, mu + tau panadera = 9,9433")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.savefig("inversas_generalizadas.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 52 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python inversas_generalizadas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> <span class="math">X</span> es de <span class="math">18\times4</span> con rango 3. La tabla muestra tres soluciones distintas: <span class="math">\mu</span> vale <span class="math">7{,}6071</span> con la pseudoinversa, <span class="math">10{,}1428</span> con suma cero y <span class="math">9{,}9433</span> con la panadera de referencia, y el efecto de la panadera, <span class="math">2{,}3362</span>, <span class="math">-0{,}1994</span> y <span class="math">0</span>. Pero las tres líneas siguientes dan lo mismo: <span class="math">\tau_1-\tau_2=-1{,}1400</span> y <span class="math">\mu+\tau_2=11{,}0833</span> (la media de la harina de fuerza), y los ajustados son idénticos. La gráfica pone las tres soluciones sobre una misma recta de pendiente −1: es el núcleo de <span class="math">X</span> visto en el plano de <span class="math">\mu</span> y <span class="math">\tau_1</span>.</p></div></section>
+<section><h2>La hipótesis lineal general en un diseño</h2><div class="prose"><p>La prueba F del <a href="https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html" target="_blank" rel="noopener">cap. 5 de Modelos lineales</a> suponía <span class="math">X</span> de rango completo. Con rango incompleto funciona igual, con una condición: que la hipótesis hable solo de cosas estimables.</p></div><div class="enunciado enunciado-definicion" id="dde02-probable"><p class="enunciado-t"><b>Definición 2.12</b> <span class="nombre">(hipótesis contrastable)</span></p><p>Una hipótesis <span class="math">H_0:C\beta=0</span>, con <span class="math">C</span> de <span class="math">q\times p</span> y rango <span class="math">q</span>, es <b>contrastable</b> (<i>testable</i>) si cada fila de <span class="math">C</span> está en el espacio de filas de <span class="math">X</span>, es decir, si cada <span class="math">c_j^\top\beta</span> es estimable.</p></div><div class="enunciado enunciado-teorema" id="dde02-f"><p class="enunciado-t"><b>Teorema 2.13</b> <span class="nombre">(la prueba F con rango incompleto)</span></p><p>Sea <span class="math">y\sim N_N(X\beta,\sigma^2I)</span>, con <span class="math">X</span> de rango <span class="math">k</span>, y <span class="math">H_0:C\beta=0</span> contrastable con <span class="math">C</span> de rango <span class="math">q</span>. Con cualquier inversa generalizada <span class="math">G</span> de <span class="math">X^\top X</span> y <span class="math">b=GX^\top y</span>, la matriz <span class="math">CGC^\top</span> es invertible, no depende de <span class="math">G</span>, y bajo <span class="math">H_0</span></p><div class="math-display" id="eq:dde02-F">F=\frac{(Cb)^\top(CGC^\top)^{-1}(Cb)/q}{\text{SCE}/(N-k)}\sim F_{q,\,N-k}.\tag{2.3}</div><p>El numerador es la diferencia <span class="math">\text{SCE}_0-\text{SCE}</span> entre el modelo restringido por <span class="math">H_0</span> y el completo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-f">Teorema 2.13</a></summary><p><b>No depende de <span class="math">G</span>.</b> Como las filas de <span class="math">C</span> están en el espacio de filas, <span class="math">C=LX</span> para alguna <span class="math">L</span> de <span class="math">q\times N</span>. Entonces <span class="math">Cb=LHy</span> y <span class="math">CGC^\top=LXGX^\top L^\top=LHL^\top</span>, y <span class="math">H</span> no depende de <span class="math">G</span> (<a class="ref" href="#dde02-solucion">Lema 2.4</a>).</p><p><b>Es invertible.</b> <span class="math">CGC^\top=LHL^\top=(HL^\top)^\top(HL^\top)</span>, porque <span class="math">H</span> es simétrica e idempotente, y <span class="math">HL^\top=XGX^\top L^\top=XGC^\top</span>. Su rango es el de <span class="math">HL^\top</span>. Si <span class="math">HL^\top a=0</span>, entonces <span class="math">C^\top a=X^\top L^\top a=X^\top HL^\top a=0</span> (porque <span class="math">X^\top H=X^\top</span>), y <span class="math">a=0</span> porque las filas de <span class="math">C</span> son independientes. Luego <span class="math">HL^\top</span> tiene rango <span class="math">q</span> y <span class="math">CGC^\top</span>, de <span class="math">q\times q</span>, es invertible.</p><p><b>Se reduce al caso de rango completo.</b> Elige <span class="math">k</span> columnas independientes de <span class="math">X</span> y llama <span class="math">X_1</span> a la matriz que forman: <span class="math">\operatorname{col}(X_1)=\operatorname{col}(X)</span> y cada columna de <span class="math">X</span> es <span class="math">X_1</span> por algo, así que <span class="math">X=X_1T</span> con <span class="math">T</span> de <span class="math">k\times p</span> y rango <span class="math">k</span>. El modelo es <span class="math">y=X_1\gamma+\varepsilon</span> con <span class="math">\gamma=T\beta</span>, de rango completo. Como <span class="math">C=LX=(LX_1)T</span>, la hipótesis es <span class="math">C_1\gamma=0</span> con <span class="math">C_1=LX_1</span> de rango <span class="math">q</span> (porque <span class="math">C</span> lo tiene). Para ese modelo, el <a href="https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html" target="_blank" rel="noopener">cap. 5 de Modelos lineales</a> prueba que <span class="math">(C_1\hat\gamma)^\top(C_1(X_1^\top X_1)^{-1}C_1^\top)^{-1}(C_1\hat\gamma)=\text{SCE}_0-\text{SCE}</span> y que la F tiene distribución <span class="math">F_{q,N-k}</span>. Y <span class="math">C_1\hat\gamma=LX_1\hat\gamma=LHy=Cb</span>, <span class="math">C_1(X_1^\top X_1)^{-1}C_1^\top=LX_1(X_1^\top X_1)^{-1}X_1^\top L^\top=LHL^\top=CGC^\top</span>, porque la proyección sobre <span class="math">\operatorname{col}(X_1)=\operatorname{col}(X)</span> es <span class="math">H</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde02-ej-f"><p class="enunciado-t"><b>Ejemplo 2.14</b> <span class="nombre">(las tres harinas valen lo mismo)</span></p><p><span class="math">H_0:\tau_1=\tau_2=\tau_3</span> se escribe con dos filas estimables, <span class="math">C=\begin{pmatrix}0&amp;1&amp;-1&amp;0\\0&amp;1&amp;0&amp;-1\end{pmatrix}</span>, de rango <span class="math">q=2</span>. Con <span class="math">G_0</span>, <span class="math">Cb=(\bar y_{1\cdot}-\bar y_{2\cdot},\,\bar y_{1\cdot}-\bar y_{3\cdot})=(-1{,}14;\,0{,}5417)</span> y <span class="math">CG_0C^\top=\tfrac16\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span>, cuya inversa es <span class="math">2\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}</span>. El numerador sin dividir vale <span class="math">(Cb)^\top(CG_0C^\top)^{-1}Cb=8{,}842</span>, la suma de cuadrados de las harinas, y</p><div class="math-display">F=\frac{8{,}842/2}{5{,}2096/15}=\frac{4{,}421}{0{,}3473}=12{,}73</div><p>con 2 y 15 grados de libertad, valor p <span class="math">0{,}0006</span>: las harinas no dan la misma altura. Es la tabla ANOVA (<i>analysis of variance</i>, análisis de varianza) del <a href="03-completamente-aleatorizado.html">cap. 3</a>.</p></div><div class="prose"><p>¿Y si la hipótesis no es contrastable? «<span class="math">\tau_1=0</span>» no lo es: imponerla es solo elegir la restricción de la panadera de referencia, que no cambia los ajustados, así que <span class="math">\text{SCE}_0=\text{SCE}</span> y no hay nada que probar. Un programa que acepte la hipótesis y devuelva un número está contestando otra pregunta, la que implica su codificación (en R, «la panadera vale lo mismo que la referencia»), y conviene saber cuál.</p></div></section>
+<section><h2>Contrastes ortogonales y la partición de la suma de cuadrados</h2><div class="prose"><p>Un contraste <span class="math">L=\sum_ic_i\tau_i</span> se estima con <span class="math">\hat L=\sum_ic_i\bar y_{i\cdot}</span>, que con <span class="math">r</span> réplicas tiene varianza <span class="math">\sigma^2\sum_ic_i^2/r</span>. Su suma de cuadrados (<i>sum of squares</i>, SC) es el numerador de su F con un grado de libertad:</p><div class="math-display" id="eq:dde02-sc-contraste">\text{SC}(L)=\frac{\hat L^2}{\sum_ic_i^2/r}.\tag{2.4}</div></div><div class="enunciado enunciado-definicion" id="dde02-ortogonales"><p class="enunciado-t"><b>Definición 2.15</b> <span class="nombre">(contrastes ortogonales)</span></p><p>Dos contrastes <span class="math">\sum c_i\tau_i</span> y <span class="math">\sum d_i\tau_i</span> de un diseño balanceado son <b>ortogonales</b> (<i>orthogonal</i>) si <span class="math">\sum_ic_id_i=0</span>. (Con <span class="math">n_i</span> réplicas distintas, la condición es <span class="math">\sum_ic_id_i/n_i=0</span>.)</p></div><div class="prose"><p>Bajo normalidad, dos contrastes ortogonales tienen estimadores independientes: <span class="math">\operatorname{Cov}(\hat L_c,\hat L_d)=\sigma^2\sum_ic_id_i/r=0</span>, y dos normales conjuntas sin correlación son independientes. Por eso sus sumas de cuadrados se pueden sumar.</p></div><div class="enunciado enunciado-teorema" id="dde02-particion"><p class="enunciado-t"><b>Teorema 2.16</b> <span class="nombre">(la partición de la suma de cuadrados de tratamientos)</span></p><p>En el diseño de un factor con <span class="math">a</span> tratamientos y <span class="math">r</span> réplicas, si <span class="math">c_1,\dots,c_{a-1}</span> son contrastes ortogonales dos a dos y no nulos, entonces</p><div class="math-display" id="eq:dde02-particion">\text{SC}_{\text{trat}}=r\sum_{i=1}^a(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2=\sum_{k=1}^{a-1}\text{SC}(c_k).\tag{2.5}</div></div><div class="prose"><p>La idea: los contrastes normalizados son una base ortonormal del plano de los vectores que suman cero, y la suma de cuadrados de tratamientos es la norma al cuadrado de un vector de ese plano; Pitágoras hace el resto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde02-particion">Teorema 2.16</a></summary><p>Sea <span class="math">S=\{v\in\mathbb R^a:\sum_iv_i=0\}</span>, de dimensión <span class="math">a-1</span>, y sea <span class="math">v=\sqrt r\,(\bar y_{1\cdot}-\bar y_{\cdot\cdot},\dots,\bar y_{a\cdot}-\bar y_{\cdot\cdot})^\top</span>. Como el diseño es balanceado, <span class="math">\bar y_{\cdot\cdot}</span> es el promedio de las <span class="math">\bar y_{i\cdot}</span>, así que <span class="math">v\in S</span> y <span class="math">\|v\|^2=\text{SC}_{\text{trat}}</span>. Cada <span class="math">c_k</span> está en <span class="math">S</span> y los <span class="math">u_k=c_k/\|c_k\|</span> son ortonormales; <span class="math">a-1</span> vectores ortonormales en un espacio de dimensión <span class="math">a-1</span> son una base. Por Pitágoras, <span class="math">\|v\|^2=\sum_k(u_k^\top v)^2</span>. Y como <span class="math">\sum_ic_{ki}=0</span>, el término <span class="math">\bar y_{\cdot\cdot}</span> se cancela:</p><div class="math-display">u_k^\top v=\frac{\sqrt r}{\|c_k\|}\sum_ic_{ki}\bar y_{i\cdot}=\frac{\sqrt r\,\hat L_k}{\|c_k\|},\qquad(u_k^\top v)^2=\frac{\hat L_k^2}{\sum_ic_{ki}^2/r}=\text{SC}(c_k).\qquad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde02-ej-contrastes"><p class="enunciado-t"><b>Ejemplo 2.17</b> <span class="nombre">(fuerza contra las demás)</span></p><p>Con las harinas en el orden panadera, fuerza, integral, dos preguntas naturales son «¿la de fuerza supera al promedio de las otras dos?», <span class="math">c_1=(-1,2,-1)</span>, y «¿difieren la panadera y la integral?», <span class="math">c_2=(1,0,-1)</span>. Son ortogonales: <span class="math">-1+0+1=0</span>. Con <span class="math">r=6</span>:</p><ul><li><span class="math">\hat L_1=-9{,}9433+2\cdot11{,}0833-9{,}4017=2{,}8217</span>, <span class="math">\text{SC}(c_1)=2{,}8217^2/(6/6)=7{,}9618</span>, <span class="math">F=7{,}9618/0{,}3473=22{,}93</span>, valor p <span class="math">0{,}0002</span>.</li><li><span class="math">\hat L_2=9{,}9433-9{,}4017=0{,}5417</span>, <span class="math">\text{SC}(c_2)=0{,}5417^2/(2/6)=0{,}8802</span>, <span class="math">F=2{,}53</span>, valor p <span class="math">0{,}13</span>.</li></ul><p>Y <span class="math">7{,}9618+0{,}8802=8{,}8420</span>, la SC de las harinas. Toda la diferencia entre harinas está en la de fuerza; la panadera y la integral no se distinguen con estos datos. Con dos contrastes no ortogonales, como fuerza − panadera, <span class="math">(−1,1,0)</span>, con <span class="math">\text{SC}=3{,}8988</span>, y panadera − integral, <span class="math">\text{SC}=0{,}8802</span>, la suma da <span class="math">4{,}779</span>, no <span class="math">8{,}842</span>: comparten información y la partición se rompe.</p></div><figure class="fig fig-esquema" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="El plano de los vectores de coeficientes que suman cero, con los ejes de las tres harinas a 120 grados. Dos flechas verdes en ángulo recto: c uno igual a menos 1, 2, menos 1, fuerza contra las demás, y c dos igual a 1, 0, menos 1, panadera contra integral. Una flecha roja, fuerza menos panadera, a 30 grados de c uno y 120 de c dos: no es ortogonal a c dos." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-8-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-8-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-8-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-8-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-8-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M170.1 265.0 L429.9 115.0" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<text x="442.9" y="111.5" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<path d="M429.9 265.0 L170.1 115.0" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<text x="157.1" y="111.5" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<path d="M300.0 40.0 L300.0 340.0" style="stroke:var(--grid);stroke-width:1.2;fill:none"/>
+<text x="300.0" y="359.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<path d="M300.0 190.0 L168.5 114.1" style="stroke:var(--good);stroke-width:2.6;fill:none" marker-end="url(#d02-8-mgood)"/>
+<text x="166.5" y="136.1" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">c₁ = (−1, 2, −1)</text>
+<path d="M300.0 190.0 L343.8 114.1" style="stroke:var(--good);stroke-width:2.6;fill:none" marker-end="url(#d02-8-mgood)"/>
+<text x="353.8" y="128.1" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">c₂ = (1, 0, −1)</text>
+<path d="M300.0 190.0 L212.3 190.0" style="stroke:var(--warm);stroke-width:2;fill:none" marker-end="url(#d02-8-mwarm)"/>
+<text x="204.3" y="206.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--warm)">(−1, 1, 0)</text>
+<path d="M286.1 182.0 L294.1 168.1 L308.0 176.1" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<rect x="520.0" y="40.0" width="228.0" height="150.0" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="634.0" y="62.0" class="t t-s t-b" text-anchor="middle">plano c₁ + c₂ + c₃ = 0</text>
+<text x="634.0" y="84.0" class="t t-xs" text-anchor="middle">c₁ ⟂ c₂, porque</text>
+<text x="634.0" y="102.0" class="t t-xs t-mono" text-anchor="middle">(−1)(1) + 2(0) + (−1)(−1) = 0</text>
+<text x="634.0" y="126.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">(−1, 1, 0) forma 30° con c₁</text>
+<text x="634.0" y="142.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">y 120° con c₂: no es ortogonal</text>
+<text x="634.0" y="170.0" class="t t-xs t-m" text-anchor="middle">un par ortogonal es una base</text>
+</svg></div><figcaption><b>Contrastes en el plano de suma cero.</b> El plano <span class="math">S=\{c\in\mathbb R^3:c_1+c_2+c_3=0\}</span> visto de frente, con los tres ejes del triángulo (panadera, fuerza, integral) a 120°. Dos flechas verdes en ángulo recto: <span class="math">c_1=(-1,2,-1)</span>, «fuerza contra las demás», y <span class="math">c_2=(1,0,-1)</span>, «panadera contra integral». Una flecha roja, <span class="math">(-1,1,0)</span>, «fuerza contra panadera», a 30° de <span class="math">c_1</span> y 120° de <span class="math">c_2</span>: no es perpendicular a <span class="math">c_2</span>. Rótulo: un par ortogonal es una base del plano y reparte la SC sin sobrantes.</figcaption></figure><figure class="fig fig-comparacion" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 280" role="img" aria-label="Tres barras horizontales. Arriba, la suma de cuadrados de harinas, 8,842 con 2 grados de libertad. En el medio, dos contrastes ortogonales, 7,9618 y 0,8802, que la llenan exacta. Abajo, dos contrastes no ortogonales, 3,8988 y 0,8802, que suman 4,779 y dejan un hueco." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-9-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-9-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-9-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-9-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-9-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="160.0" y="62.0" class="t t-s t-b" text-anchor="end">SC de harinas (2 gl)</text>
+<rect x="170.0" y="40.0" width="528.6" height="34.0" rx="3" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="434.3" y="62.0" class="t t-xs t-b" text-anchor="middle">8,842</text>
+<text x="160.0" y="142.0" class="t t-s t-b" text-anchor="end">ortogonales</text>
+<rect x="170.0" y="120.0" width="476.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="408.0" y="142.0" class="t t-xs t-b" text-anchor="middle">7,9618 fuerza vs. demás</text>
+<rect x="646.0" y="120.0" width="52.6" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="672.3" y="142.0" class="t t-xs t-b" text-anchor="middle">0,8802</text>
+<text x="170.0" y="174.0" class="t t-s" text-anchor="start" style="fill:var(--good)">7,9618 + 0,8802 = 8,8420 exacto</text>
+<text x="160.0" y="222.0" class="t t-s t-b" text-anchor="end">no ortogonales</text>
+<rect x="170.0" y="200.0" width="233.1" height="34.0" rx="3" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="286.5" y="222.0" class="t t-xs t-b" text-anchor="middle">3,8988 fuerza − panadera</text>
+<rect x="403.1" y="200.0" width="52.6" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="429.4" y="222.0" class="t t-xs t-b" text-anchor="middle">0,8802</text>
+<rect x="455.7" y="200" width="242.9" height="34" rx="3" style="fill:none;stroke:var(--warm);stroke-width:1.4;stroke-dasharray:4 3"/>
+<text x="577.1" y="222.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">hueco: 4,063</text>
+<text x="170.0" y="254.0" class="t t-s" text-anchor="start" style="fill:var(--warm)">suman 4,779 ≠ 8,842</text>
+<path d="M698.6 30.0 L698.6 240.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:5 4"/>
+</svg></div><figcaption><b>La partición de la suma de cuadrados de harinas.</b> Arriba, una barra de largo 8,8420 (SC de harinas, 2 gl). En el medio, la misma barra partida en dos tramos ortogonales: 7,9618 (fuerza contra las demás, verde) y 0,8802 (panadera contra integral, azul), que llenan la barra exacta. Abajo, dos tramos no ortogonales: 3,8988 (fuerza − panadera) y 0,8802 (panadera − integral), que suman 4,779 y dejan un hueco rayado: la suma no es la SC de harinas.</figcaption></figure><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contrastes ortogonales: elige dos contrastes entre tres harinas y mira cómo sus sumas de cuadrados suman exactamente la de tratamientos; prueba unos no ortogonales y mira que ya no</h3></div><p class="hint">Con los 18 panes del experimento de las tres harinas, elige los coeficientes de dos contrastes (el tercero de cada uno se ajusta solo para que sumen cero) o usa los pares guardados: Helmert (fuerza contra las demás y panadera contra integral), polinomial, y uno no ortogonal. La gráfica dibuja los dos contrastes como flechas en el plano de suma cero, con el ángulo entre ellos, y una barra con sus dos SC frente a la SC de harinas, 8,8420. La lectura da cada <span class="math">\hat L</span>, su SC, su F y su valor p, el producto <span class="math">\sum c_id_i</span> y la diferencia entre la suma de las SC y la SC de harinas.</p><style>
+[id="02-lab-4"] canvas{max-width:720px;margin:0 auto;display:block}
+[id="02-lab-4"] .e2d-nota{font-size:13px;color:var(--muted);margin:4px 0 8px}
+</style>
+<div class="ctls">
+  <label class="ctl">Contraste c: panadera c₁ = <output id="e2d-c1-o"></output><input id="e2d-c1" type="range" min="-3" max="3" step="1" value="-1"></label>
+  <label class="ctl">fuerza c₂ = <output id="e2d-c2-o"></output><input id="e2d-c2" type="range" min="-3" max="3" step="1" value="2"></label>
+  <label class="ctl">Contraste d: panadera d₁ = <output id="e2d-d1-o"></output><input id="e2d-d1" type="range" min="-3" max="3" step="1" value="1"></label>
+  <label class="ctl">fuerza d₂ = <output id="e2d-d2-o"></output><input id="e2d-d2" type="range" min="-3" max="3" step="1" value="0"></label>
+</div>
+<p class="e2d-nota">El coeficiente de la integral se ajusta solo para que cada contraste sume cero: c = (<output id="e2d-cv-o"></output>), d = (<output id="e2d-dv-o"></output>).</p>
+<div class="btns">
+  <button type="button" id="e2d-helm">Helmert: fuerza contra las demás · panadera contra integral</button>
+  <button type="button" id="e2d-pol">Polinomial: (−1, 0, 1) · (1, −2, 1)</button>
+  <button type="button" id="e2d-no">No ortogonales: fuerza − panadera · panadera − integral</button>
+</div>
+<canvas id="e2d-cv" role="img" aria-label="A la izquierda, el plano de los vectores de coeficientes que suman cero, con los dos contrastes como flechas y el ángulo entre ellos. A la derecha, una barra con las sumas de cuadrados de los dos contrastes apiladas frente a la suma de cuadrados de harinas, 8,842."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>contraste c</span><span><i style="background:var(--accent)"></i>contraste d</span><span><i style="background:var(--muted)"></i>SC de harinas 8,842</span></div>
+<div class="readout texto" id="e2d-out" aria-live="polite"></div></div><div class="prose"><p>Si los dos contrastes se eligen después de mirar los datos (por ejemplo, porque la fuerza salió la más alta), la F de cada uno ya no tiene la distribución que dice la tabla: el valor p está sesgado hacia abajo. Para preguntas planeadas antes del experimento, los contrastes ortogonales son la herramienta natural. Para preguntas sugeridas por los datos, se necesita la inferencia simultánea de la sección siguiente.</p></div></section>
+<section><h2>Inferencia simultánea en el diseño (los métodos de Tukey y Scheffé están en Modelos lineales)</h2><div class="prose"><p>Los métodos de comparaciones múltiples (Bonferroni, Tukey, Scheffé) están demostrados en el <a href="https://aaramirez.github.io/mate-modelos-lineales/06-comparaciones-multiples.html" target="_blank" rel="noopener">cap. 6 de Modelos lineales</a>. Lo que el diseño agrega es qué familia de comparaciones tiene sentido, y eso lo dice este capítulo: solo las funciones estimables. En un factor, la familia natural son los contrastes, que forman un espacio de dimensión <span class="math">a-1</span>, y esa dimensión es la que aparece en la constante de Scheffé.</p></div><div class="enunciado enunciado-proposicion" id="dde02-scheffe"><p class="enunciado-t"><b>Proposición 2.18</b> <span class="nombre">(Scheffé sobre los contrastes estimables)</span></p><p>En el modelo de un factor con <span class="math">a</span> tratamientos, <span class="math">r</span> réplicas y errores normales, con probabilidad <span class="math">1-\alpha</span>, simultáneamente para todos los contrastes <span class="math">\sum c_i\tau_i</span>,</p><div class="math-display">\sum_ic_i\tau_i\in\sum_ic_i\bar y_{i\cdot}\pm\sqrt{(a-1)F_{a-1,N-a;\alpha}}\;s\sqrt{\textstyle\sum_ic_i^2/r}.</div></div><div class="prose"><p>La justificación es la del <a href="https://aaramirez.github.io/mate-modelos-lineales/06-comparaciones-multiples.html" target="_blank" rel="noopener">cap. 6 de Modelos lineales</a> con el espacio de contrastes en el lugar del espacio de coeficientes: por Cauchy-Schwarz, el máximo de la <span class="math">t</span> de un contraste, sobre todos los contrastes, es la raíz de <span class="math">(a-1)</span> veces la F de la <a class="ref" href="#dde02-f">Teorema 2.13</a> con <span class="math">q=a-1</span>, así que el intervalo de Scheffé falla para algún contraste exactamente cuando esa F rechaza.</p></div><div class="enunciado enunciado-ejemplo" id="dde02-ej-simultanea"><p class="enunciado-t"><b>Ejemplo 2.19</b> <span class="nombre">(las tres diferencias de harinas a la vez)</span></p><p>Con <span class="math">s^2=0{,}3473</span>, 15 grados de libertad y error estándar de una diferencia <span class="math">s\sqrt{2/6}=0{,}3402</span>, los semianchos de los intervalos del 95 % para las tres diferencias son:</p><div class="tbl"><table><thead><tr><th>método</th><th>constante</th><th>semiancho</th></tr></thead><tbody><tr><td><span class="math">t</span> individual (sin corregir)</td><td><span class="math">t_{15;0{,}025}=2{,}131</span></td><td>0,725</td></tr><tr><td>Tukey</td><td><span class="math">q_{3,15;0{,}05}/\sqrt2=2{,}597</span></td><td>0,884</td></tr><tr><td>Bonferroni (3 comparaciones)</td><td><span class="math">t_{15;0{,}05/6}=2{,}694</span></td><td>0,917</td></tr><tr><td>Scheffé (todos los contrastes)</td><td><span class="math">\sqrt{2F_{2,15;0{,}05}}=2{,}714</span></td><td>0,923</td></tr></tbody></table></div><p>Con Tukey: fuerza − panadera <span class="math">1{,}14\pm0{,}884</span>, de <span class="math">0{,}256</span> a <span class="math">2{,}024</span>; fuerza − integral <span class="math">1{,}6817\pm0{,}884</span>, de <span class="math">0{,}798</span> a <span class="math">2{,}566</span>; panadera − integral <span class="math">0{,}5417\pm0{,}884</span>, que contiene el cero. La de fuerza supera a las dos y las otras dos no se distinguen, como dijo la partición. Scheffé es el más ancho para pares, pero cubre además cualquier contraste: «fuerza contra el promedio de las otras dos», <span class="math">1{,}4108\pm0{,}800</span>, que no estaba en la lista de Tukey.</p></div><figure class="fig fig-comparacion" id="02-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 352" role="img" aria-label="Intervalos del 95 por ciento para las tres diferencias entre harinas, cada una con cuatro intervalos del mismo centro: t individual más o menos 0,725, Tukey 0,884, Bonferroni 0,917 y Scheffé 0,923. Solo los de panadera menos integral cruzan el cero." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d02-10-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d02-10-mgood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="d02-10-mwarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="d02-10-maccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="d02-10-mink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<path d="M190.0 30.0 L190.0 300.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="190.0" y="318.0" class="t t-xs t-m" text-anchor="middle">−0,5</text>
+<path d="M271.8 30.0 L271.8 300.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="271.8" y="318.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M353.6 30.0 L353.6 300.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="353.6" y="318.0" class="t t-xs t-m" text-anchor="middle">0,5</text>
+<path d="M435.5 30.0 L435.5 300.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="435.5" y="318.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<path d="M517.3 30.0 L517.3 300.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="517.3" y="318.0" class="t t-xs t-m" text-anchor="middle">1,5</text>
+<path d="M599.1 30.0 L599.1 300.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="599.1" y="318.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<path d="M680.9 30.0 L680.9 300.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="680.9" y="318.0" class="t t-xs t-m" text-anchor="middle">2,5</text>
+<path d="M271.8 30.0 L271.8 300.0" style="stroke:var(--ink);stroke-width:1.4;fill:none"/>
+<text x="178.0" y="78.0" class="t t-s t-b" text-anchor="end">fuerza − panadera</text>
+<text x="178.0" y="94.0" class="t t-xs t-m" text-anchor="end">1,14</text>
+<path d="M339.7 52.0 L577.0 52.0" style="stroke:var(--muted);stroke-width:3;fill:none"/>
+<circle cx="458.4" cy="52.0" r="3.5" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.4"/>
+<path d="M313.7 70.0 L603.0 70.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<circle cx="458.4" cy="70.0" r="3.5" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<path d="M308.3 88.0 L608.4 88.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<circle cx="458.4" cy="88.0" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M307.3 106.0 L609.4 106.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<circle cx="458.4" cy="106.0" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="178.0" y="166.0" class="t t-s t-b" text-anchor="end">fuerza − integral</text>
+<text x="178.0" y="182.0" class="t t-xs t-m" text-anchor="end">1,6817</text>
+<path d="M428.4 140.0 L665.6 140.0" style="stroke:var(--muted);stroke-width:3;fill:none"/>
+<circle cx="547.0" cy="140.0" r="3.5" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.4"/>
+<path d="M402.4 158.0 L691.7 158.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<circle cx="547.0" cy="158.0" r="3.5" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<path d="M397.0 176.0 L697.1 176.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<circle cx="547.0" cy="176.0" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M396.0 194.0 L698.0 194.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<circle cx="547.0" cy="194.0" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<text x="178.0" y="254.0" class="t t-s t-b" text-anchor="end">panadera − integral</text>
+<text x="178.0" y="270.0" class="t t-xs t-m" text-anchor="end">0,5417</text>
+<path d="M241.8 228.0 L479.1 228.0" style="stroke:var(--muted);stroke-width:3;fill:none"/>
+<circle cx="360.5" cy="228.0" r="3.5" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.4"/>
+<path d="M215.8 246.0 L505.1 246.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<circle cx="360.5" cy="246.0" r="3.5" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<path d="M210.4 264.0 L510.5 264.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<circle cx="360.5" cy="264.0" r="3.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M209.4 282.0 L511.5 282.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<circle cx="360.5" cy="282.0" r="3.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4"/>
+<path d="M40.0 338.0 L64.0 338.0" style="stroke:var(--muted);stroke-width:3;fill:none"/>
+<text x="70.0" y="342.0" class="t t-xs" text-anchor="start">t individual ±0,725</text>
+<path d="M220.0 338.0 L244.0 338.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<text x="250.0" y="342.0" class="t t-xs" text-anchor="start">Tukey ±0,884</text>
+<path d="M400.0 338.0 L424.0 338.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<text x="430.0" y="342.0" class="t t-xs" text-anchor="start">Bonferroni ±0,917</text>
+<path d="M580.0 338.0 L604.0 338.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<text x="610.0" y="342.0" class="t t-xs" text-anchor="start">Scheffé ±0,923</text>
+</svg></div><figcaption><b>Cuatro maneras de proteger tres comparaciones.</b> Un gráfico de intervalos con las tres diferencias en filas (fuerza − panadera 1,14; fuerza − integral 1,68; panadera − integral 0,54) y el eje horizontal de −0,5 a 2,8 cm con una línea vertical en el cero. En cada fila, cuatro intervalos apilados con el mismo centro: <span class="math">t</span> individual (±0,725, gris), Tukey (±0,884, verde), Bonferroni (±0,917, azul) y Scheffé (±0,923, rojo). Solo los de panadera − integral cruzan el cero.</figcaption></figure><div class="prose"><p>La regla práctica: si las comparaciones son todas las parejas, Tukey; si son unas pocas planeadas, Bonferroni o contrastes ortogonales con su F; si se buscan en los datos, Scheffé. Y en cualquier caso, solo funciones estimables: un intervalo para «el efecto de la panadera» no tiene sentido, porque depende de la restricción que eligió el programa.</p></div><div class="ml"><b>En la práctica</b><p><b>El rango incompleto en el software.</b> NumPy resuelve con <code>numpy.linalg.lstsq</code> o <code>pinv</code>, que dan la solución de Moore-Penrose; <code>statsmodels</code> con fórmulas (<code>ols("altura ~ C(harina)")</code>) quita una columna con la codificación de referencia, y <code>C(harina, Sum)</code> usa la de suma cero; R hace lo mismo con <code>contrasts(f) &lt;- contr.sum</code>, y <code>lm</code> marca con <code>NA</code> los coeficientes de las columnas que sobran si la matriz tiene más dependencias de las previstas. SAS usa una inversa generalizada que pone en cero el último nivel e imprime la advertencia «the X'X matrix has been found to be singular»: es la forma de avisar que los coeficientes sueltos no son estimables. Las bibliotecas de aprendizaje automático tienen el mismo problema con la <b>codificación one-hot</b> (<i>one-hot encoding</i>) completa más un intercepto, la «trampa de las variables ficticias», y la resuelven con <code>drop="first"</code> o con regularización, que elige la solución de norma mínima como la pseudoinversa.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En el modelo de un factor con <span class="math">a=4</span> tratamientos, ¿cuáles son estimables? (a) <span class="math">\tau_1-\tau_3</span>; (b) <span class="math">\mu+\tfrac14\sum_i\tau_i</span>; (c) <span class="math">\tau_1+\tau_2</span>; (d) <span class="math">2\mu+\tau_1+\tau_4</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:dde02-condicion">(2.2)</a>: <span class="math">\lambda_0=\lambda_1+\lambda_2+\lambda_3+\lambda_4</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí: <span class="math">0=1-1</span>. (b) Sí: <span class="math">1=4\cdot\frac14</span>; es la media de las cuatro medias de tratamiento. (c) No: <span class="math">0\neq2</span>. (d) Sí: <span class="math">2=1+1</span>; es <span class="math">(\mu+\tau_1)+(\mu+\tau_4)</span>.</p></details><div class="ejercicio" id="dde02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con los datos de la panadería, calcula <span class="math">\text{SC}</span> y <span class="math">F</span> del contraste «fuerza contra integral», <span class="math">(0,1,-1)</span>, y di si es ortogonal a «fuerza contra panadera», <span class="math">(-1,1,0)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\text{SC}=\hat L^2/(\sum c_i^2/r)</span> con <span class="math">r=6</span>, y la ortogonalidad es <span class="math">\sum c_id_i=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\hat L=11{,}0833-9{,}4017=1{,}6817</span>, <span class="math">\text{SC}=1{,}6817^2/(2/6)=8{,}484</span> y <span class="math">F=8{,}484/0{,}3473=24{,}43</span>. El producto es <span class="math">0\cdot(-1)+1\cdot1+(-1)\cdot0=1\neq0</span>: no son ortogonales.</p></details><div class="ejercicio" id="dde02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Verifica que <span class="math">G_0=\operatorname{diag}(0,\tfrac16,\tfrac16,\tfrac16)</span> es una inversa generalizada de la <span class="math">X^\top X</span> de la panadería, calcula <span class="math">b=G_0X^\top y</span> y comprueba que no es la de Moore-Penrose.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica <span class="math">X^\top XG_0</span> primero: sus columnas son fáciles.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">X^\top XG_0</span> tiene primera columna nula y las otras tres son las columnas 2 a 4 de <span class="math">X^\top X</span> divididas entre 6: <span class="math">(1,1,0,0)^\top</span>, <span class="math">(1,0,1,0)^\top</span> y <span class="math">(1,0,0,1)^\top</span>. Multiplicada por <span class="math">X^\top X</span>, la primera columna del producto es <span class="math">(1,1,0,0)^\top6+(1,0,1,0)^\top6+(1,0,0,1)^\top6=(18,6,6,6)^\top</span> y las otras dan las columnas 2 a 4 de <span class="math">X^\top X</span>: se recupera <span class="math">X^\top X</span>. <span class="math">b=G_0X^\top y=(0;\,9{,}9433;\,11{,}0833;\,9{,}4017)</span>. No es la de Moore-Penrose, porque esa exige que <span class="math">X^\top XG</span> sea simétrica, y <span class="math">X^\top XG_0</span> tiene la primera columna nula y la primera fila igual a <span class="math">(0,1,1,1)</span>.</p></details><div class="ejercicio" id="dde02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Encuentra un tercer contraste ortogonal a <span class="math">c_1=(-1,2,-1)</span> en el caso de las tres harinas, distinto de múltiplos de <span class="math">c_2=(1,0,-1)</span>, o demuestra que no existe.</p></div><details class="pista"><summary>Pista</summary><p>El plano de suma cero tiene dimensión 2.</p></details><details class="solucion"><summary>Solución</summary><p>No existe. Los contrastes viven en <span class="math">S</span>, de dimensión <span class="math">a-1=2</span>; los perpendiculares a <span class="math">c_1</span> dentro de <span class="math">S</span> forman una recta, que es la de <span class="math">c_2</span>. Por eso la partición <a class="ref" href="#eq:dde02-particion">(2.5)</a> usa exactamente <span class="math">a-1</span> contrastes.</p></details><div class="ejercicio" id="dde02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">\lambda^\top\beta</span> y <span class="math">\gamma^\top\beta</span> son estimables, <span class="math">\operatorname{Cov}(\lambda^\top b,\gamma^\top b)=\sigma^2\lambda^\top G\gamma</span>, sin importar <span class="math">G</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">\lambda=X^\top c</span> y <span class="math">\gamma=X^\top e</span>, y usa que <span class="math">\lambda^\top b=c^\top Hy</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Cov}(c^\top Hy,e^\top Hy)=\sigma^2c^\top HHe=\sigma^2c^\top He=\sigma^2c^\top XGX^\top e=\sigma^2\lambda^\top G\gamma</span>. Como <span class="math">H</span> no depende de <span class="math">G</span>, tampoco el resultado.</p></details><div class="ejercicio" id="dde02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con réplicas desiguales <span class="math">n_1,\dots,n_a</span>, demuestra que <span class="math">\operatorname{Var}(\sum c_i\bar y_{i\cdot})=\sigma^2\sum c_i^2/n_i</span> y que dos contrastes tienen estimadores incorrelacionados si y solo si <span class="math">\sum c_id_i/n_i=0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Las medias de tratamientos distintos son independientes, con varianza <span class="math">\sigma^2/n_i</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Var}(\sum c_i\bar y_{i\cdot})=\sum c_i^2\sigma^2/n_i</span> por independencia. <span class="math">\operatorname{Cov}(\sum c_i\bar y_{i\cdot},\sum d_i\bar y_{i\cdot})=\sum_ic_id_i\operatorname{Var}\bar y_{i\cdot}=\sigma^2\sum c_id_i/n_i</span>, que es cero si y solo si <span class="math">\sum c_id_i/n_i=0</span>.</p></details><div class="ejercicio" id="dde02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la pseudoinversa da la solución de norma mínima: si <span class="math">b^+=X^+y</span> y <span class="math">b</span> es otra solución de las ecuaciones normales, <span class="math">\|b\|\ge\|b^+\|</span>. Úsalo para explicar por qué, en la panadería, <span class="math">\mu^+=\tfrac34\bar y_{\cdot\cdot}</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">b^+</span> está en el espacio de filas de <span class="math">X</span> y <span class="math">b-b^+</span> en el núcleo. Para la segunda parte, minimiza <span class="math">\|b^++tn\|^2</span> en <span class="math">t</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">X^+=X^\top(XX^\top)^+</span>, así que <span class="math">b^+=X^\top w</span> está en el espacio de filas, perpendicular al núcleo, y <span class="math">b-b^+\in\mathcal N(X)</span>. Por Pitágoras <span class="math">\|b\|^2=\|b^+\|^2+\|b-b^+\|^2\ge\|b^+\|^2</span>. En la panadería, las soluciones son <span class="math">(t,\bar y_{1\cdot}-t,\bar y_{2\cdot}-t,\bar y_{3\cdot}-t)</span>; la norma al cuadrado <span class="math">t^2+\sum_i(\bar y_{i\cdot}-t)^2</span> tiene derivada <span class="math">2t-2\sum_i(\bar y_{i\cdot}-t)=8t-6\bar y_{\cdot\cdot}</span>, que se anula en <span class="math">t=\tfrac34\bar y_{\cdot\cdot}=\tfrac34\cdot10{,}1428=7{,}6071</span>.</p></details><div class="ejercicio" id="dde02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En un diseño en bloques completos, <span class="math">y_{ij}=\mu+\tau_i+\beta_j+\varepsilon_{ij}</span> con <span class="math">a</span> tratamientos y <span class="math">b</span> bloques. Demuestra que el rango de <span class="math">X</span> es <span class="math">a+b-1</span> y que <span class="math">\tau_1-\tau_2</span> es estimable pero <span class="math">\tau_1+\beta_1</span> no.</p></div><details class="pista"><summary>Pista</summary><p>Hay dos columnas sobrantes: <span class="math">\mathbf 1</span> es la suma de las indicadoras de tratamiento y también la suma de las de bloque. El núcleo lo generan <span class="math">(1,-\mathbf 1_a,0)</span> y <span class="math">(1,0,-\mathbf 1_b)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">X=[\mathbf 1\;Z_\tau\;Z_\beta]</span> con <span class="math">1+a+b</span> columnas. Los vectores <span class="math">n_1=(1,-\mathbf 1_a,\mathbf 0_b)</span> y <span class="math">n_2=(1,\mathbf 0_a,-\mathbf 1_b)</span> están en el núcleo y son independientes. Si <span class="math">X(\mu,\tau,\beta)=0</span>, la celda <span class="math">(i,j)</span> da <span class="math">\mu+\tau_i+\beta_j=0</span> para todo <span class="math">i,j</span>; restando celdas, <span class="math">\tau_i=\tau_1</span> y <span class="math">\beta_j=\beta_1</span>, y el vector es <span class="math">(\mu,\tau_1\mathbf 1,\beta_1\mathbf 1)</span> con <span class="math">\mu=-\tau_1-\beta_1</span>, una combinación de <span class="math">n_1</span> y <span class="math">n_2</span>. El núcleo tiene dimensión 2 y el rango es <span class="math">a+b-1</span>. <span class="math">\tau_1-\tau_2</span>, con <span class="math">\lambda=(0,1,-1,0,\dots,0)</span>, es perpendicular a <span class="math">n_1</span> y a <span class="math">n_2</span>: estimable. <span class="math">\tau_1+\beta_1</span> tiene <span class="math">\lambda^\top n_1=-1\neq0</span>: no. El <a href="04-bloques-completos-al-azar.html">cap. 4</a> usa este modelo.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Es estimable?</h3></div><div class="code-copia"><pre><code>Dame funciones lineales de los parámetros de un modelo de un factor o de bloques completos (por ejemplo, $\mu+\tau_2$, $\tau_1-\beta_2$, $\tau_1+\tau_2-2\tau_3$) de a una. Yo diré si son estimables y por qué, usando el espacio de filas o el núcleo. Corrígeme sin darme la respuesta antes de que conteste.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Te voy a pasar mi demostración de que $\lambda^\top b$ no depende de la inversa generalizada cuando $\lambda^\top\beta$ es estimable. Revisa dónde uso que $XGX^\top$ no depende de $G$ y si probé eso o lo supuse. Señala el primer paso flojo sin darme la demostración.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>En un diseño, el modelo con una media y un efecto por tratamiento tiene una columna de más: la de unos es la suma de las indicadoras, y la matriz <span class="math">X</span> pierde rango. Las ecuaciones normales tienen infinitas soluciones, una por cada inversa generalizada o por cada restricción de identificación, y todas dan los mismos ajustados, porque <span class="math">XGX^\top</span> es siempre la proyección sobre <span class="math">\operatorname{col}(X)</span>. Lo que los datos determinan son las funciones estimables, las que están en el espacio de filas de <span class="math">X</span>: en un factor, las medias de tratamiento y los contrastes. Para ellas el estimador no depende de la solución, es el mejor lineal insesgado y entra en las pruebas F y en los intervalos simultáneos. <b>En un diseño solo se estima lo que está en el espacio de filas de X: los contrastes, no los efectos sueltos.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la matriz de diseño de un factor con intercepto no tiene rango completo?</summary><p>Porque la columna de unos es la suma de las indicadoras de los tratamientos.</p></details><details><summary>¿Qué cosas no cambian al cambiar la inversa generalizada?</summary><p>Los ajustados, los residuos, la SCE y toda función estimable con su varianza.</p></details><details><summary>¿Cómo se reconoce una función estimable en un factor?</summary><p><span class="math">\lambda_0=\lambda_1+\dots+\lambda_a</span>: el coeficiente de <span class="math">\mu</span> es la suma de los de los <span class="math">\tau_i</span>.</p></details><details><summary>¿Por qué el efecto <span class="math">\tau_1</span> de la panadera no es estimable?</summary><p>Porque sumar <span class="math">t</span> a <span class="math">\mu</span> y restarlo a todos los <span class="math">\tau_i</span> no cambia los ajustados, y <span class="math">\tau_1</span> cambia.</p></details><details><summary>¿Cuántos contrastes ortogonales parten la SC de tratamientos con <span class="math">a</span> tratamientos?</summary><p><span class="math">a-1</span>, los grados de libertad de los tratamientos.</p></details><details><summary>¿Por qué Scheffé usa <span class="math">a-1</span> en su constante?</summary><p>Porque es la dimensión del espacio de contrastes estimables.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la descomposición en valores singulares (SVD, <i>singular value decomposition</i>) y cómo se usa para calcular la pseudoinversa en la práctica numérica?<small>Pista: busca «SVD pseudoinverse numerical rank tolerance».</small></li><li>¿Qué es la inversa generalizada reflexiva y en qué se diferencia de la de mínimos cuadrados?<small>Pista: busca «reflexive generalized inverse least squares g-inverse Rao».</small></li><li>¿Por qué la regularización de cresta da, en el límite de penalización cero, la solución de Moore-Penrose?<small>Pista: busca «ridge regression limit minimum norm solution».</small></li><li>¿Qué son las funciones estimables en los modelos de efectos aleatorios y cómo cambia la pregunta en un modelo mixto?<small>Pista: busca «estimable functions mixed models SAS ESTIMATE statement».</small></li><li>¿Qué son las codificaciones de Helmert y polinomial en R y cómo se relacionan con contrastes ortogonales?<small>Pista: busca «contr.helmert contr.poly orthogonal».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Generalized_inverse" target="_blank" rel="noopener">Generalized inverse <small>tipos de inversas generalizadas y sus propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Moore%E2%80%93Penrose_inverse" target="_blank" rel="noopener">Moore–Penrose inverse <small>la pseudoinversa y la solución de norma mínima, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Contrast_%28statistics%29" target="_blank" rel="noopener">Contrast (statistics) <small>contrastes y contrastes ortogonales, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Scheff%C3%A9%27s_method" target="_blank" rel="noopener">Scheffé's method <small>intervalos simultáneos para todos los contrastes, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.pinv.html" target="_blank" rel="noopener">numpy.linalg.pinv <small>la pseudoinversa en NumPy, en inglés</small></a><a class="vid" href="https://www.statsmodels.org/stable/contrasts.html" target="_blank" rel="noopener">Contrasts en statsmodels <small>codificaciones de tratamiento, suma, Helmert y polinomial, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const s=v.toFixed(d);return (/^-0[.]?0*$/.test(s)?s.slice(1):s).replace('.',',').replace('-','−');};
+  // Los 18 panes del experimento dca de panaderia.py (semilla 2026): harina 0 panadera, 1 fuerza, 2 integral.
+  const HAR=[0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2];
+  const ALT=[10.36,9.96,9.94,10.11,9.57,9.72,11.58,11.11,10.24,10.87,11.66,11.04,9.10,9.65,10.48,8.70,10.14,8.34];
+  const X=HAR.map(h=>[1,h===0?1:0,h===1?1:0,h===2?1:0]);
+  const tr=A=>A[0].map((_,j)=>A.map(f=>f[j]));
+  const mul=(A,B)=>A.map(f=>B[0].map((_,j)=>f.reduce((s,v,k)=>s+v*B[k][j],0)));
+  const mv=(A,x)=>A.map(f=>f.reduce((s,v,j)=>s+v*x[j],0));
+  function inv(A){const n=A.length,M=A.map((f,i)=>f.concat(Array.from({length:n},(_,j)=>i===j?1:0)));
+    for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];if(Math.abs(d)<1e-12)return null;
+      for(let j=0;j<2*n;j++)M[c][j]/=d;for(let r=0;r<n;r++){if(r===c)continue;const f=M[r][c];if(f)for(let j=0;j<2*n;j++)M[r][j]-=f*M[c][j];}}return M.map(f=>f.slice(n));}
+  // Pseudoinversa de una simétrica por Jacobi (valores y vectores propios)
+  function pinvSim(A){const n=A.length;let a=A.map(f=>f.slice()),V=A.map((_,i)=>A.map((_,j)=>i===j?1:0));
+    for(let it=0;it<60;it++){let off=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)off+=a[i][j]**2;if(off<1e-22)break;
+      for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(a[p][q])<1e-15)continue;const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+        for(let k=0;k<n;k++){const akp=a[k][p],akq=a[k][q];a[k][p]=c*akp-s*akq;a[k][q]=s*akp+c*akq;}
+        for(let k=0;k<n;k++){const apk=a[p][k],aqk=a[q][k];a[p][k]=c*apk-s*aqk;a[q][k]=s*apk+c*aqk;}
+        for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq;}}}
+    const G=A.map(()=>new Array(n).fill(0));for(let k=0;k<n;k++){const l=a[k][k];if(Math.abs(l)<1e-9)continue;for(let i=0;i<n;i++)for(let j=0;j<n;j++)G[i][j]+=V[i][k]*V[j][k]/l;}return G;}
+  const XtX=mul(tr(X),X),Xty=mv(tr(X),ALT);
+  function borrar(k){const q=[0,1,2,3].filter(i=>i!==k),S=inv(q.map(i=>q.map(j=>XtX[i][j]))),G=[0,1,2,3].map(()=>[0,0,0,0]);q.forEach((i,a)=>q.forEach((j,b)=>{G[i][j]=S[a][b];}));return G;}
+  const R=[0,1,1,1],XtXR=XtX.map((f,i)=>f.map((v,j)=>v+R[i]*R[j]));
+  const GS={mp:pinvSim(XtX),mu:borrar(0),r1:borrar(1),r2:borrar(2),r3:borrar(3),sc:inv(XtXR)};
+  const B={};Object.keys(GS).forEach(k=>{B[k]=mv(GS[k],Xty);});
+  const N=[1,-1,-1,-1],bmp=B.mp;
+  const tDe=k=>B[k][0]-bmp[0];
+  let actual='mp',tExacta=0;
+  const tVal=()=>{const v=+$('#e2a-t').value;return Math.abs(v-tExacta)<0.006?tExacta:v;};
+  const sol=t=>bmp.map((v,i)=>v+t*N[i]);
+  const ajust=b=>X.map(f=>f.reduce((s,v,j)=>s+v*b[j],0));
+  const sce=b=>ajust(b).reduce((s,v,i)=>s+(ALT[i]-v)**2,0);
+  const dib=canvasWidget($('#e2a-cv'),w=>w<520?0.9:0.5,(ctx,w,h)=>{
+    const t=tVal(),b=sol(t);ctx.clearRect(0,0,w,h);
+    const izq=[['μ',b[0],'--muted'],['τ₁',b[1],'--accent'],['τ₂',b[2],'--good'],['τ₃',b[3],'--warm']];
+    const der=[['τ₂−τ₁',b[2]-b[1],'--good'],['τ₂−τ₃',b[2]-b[3],'--good'],['τ₁−τ₃',b[1]-b[3],'--accent'],['μ+τ₁',b[0]+b[1],'--accent'],['μ+τ₂',b[0]+b[2],'--good'],['μ+τ₃',b[0]+b[3],'--warm']];
+    const nar=w<520,y0=-6,y1=14,pt=24,pb=nar?36:26,Y=v=>pt+(y1-v)/(y1-y0)*(h-pt-pb);
+    const corte=w*0.42;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=-6;v<=14;v+=2){ctx.beginPath();ctx.moveTo(30,Y(v));ctx.lineTo(w-6,Y(v));ctx.stroke();ctx.fillText(String(v).replace('-','−'),26,Y(v));}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(30,Y(0));ctx.lineTo(w-6,Y(0));ctx.stroke();
+    ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(corte,pt-14);ctx.lineTo(corte,h-6);ctx.stroke();ctx.setLineDash([]);
+    const grupo=(L,x0,x1,tit)=>{const bw=(x1-x0)/L.length;ctx.textAlign='center';ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-display');ctx.fillText(tit,(x0+x1)/2,10);
+      L.forEach(([n,v,c],k)=>{const x=x0+k*bw+bw*0.18,ww=bw*0.64,vv=Math.max(y0,Math.min(y1,v));ctx.fillStyle=tok(c);ctx.globalAlpha=0.8;ctx.fillRect(x,Math.min(Y(0),Y(vv)),ww,Math.abs(Y(vv)-Y(0)));ctx.globalAlpha=1;
+        ctx.fillStyle=tok('--ink');ctx.font=(nar?'10px ':'11px ')+tok('--f-mono');ctx.fillText(n,x+ww/2,nar?h-24+(k%2)*13:h-12);ctx.fillText(coma(v,nar?1:2),x+ww/2,v>=0?Y(vv)-8:Y(vv)+9);});};
+    grupo(izq,34,corte-4,nar?'cambian':'cambian con la solución');grupo(der,corte+4,w-6,nar?'no cambian':'no cambian (estimables)');
+  });
+  function fmtG(G){return '<table class="e2a-mat">'+G.map(f=>'<tr>'+f.map(v=>'<td>'+coma(Math.abs(v)<1e-10?0:v,4)+'</td>').join('')+'</tr>').join('')+'</table>';}
+  function leer(){const t=tVal();$('#e2a-t-o').textContent=coma(t,4);const b=sol(t);
+    const enG=Object.keys(GS).find(k=>Math.abs(tDe(k)-t)<1e-9);
+    let h='<span class="big">b = ('+b.map(v=>coma(v,4)).join('; ')+')</span>';
+    if(enG){const G=GS[enG],chk=mul(mul(XtX,G),XtX),err=Math.max(...chk.flatMap((f,i)=>f.map((v,j)=>Math.abs(v-XtX[i][j]))));
+      h+='<span>Esta solución es b = G X′y con la inversa generalizada G de abajo. Comprobación: el mayor |X′XGX′X − X′X| vale '+coma(err,10)+'.</span>'+fmtG(G);}
+    else h+='<span>Esta solución está entre las elegidas: también es b = G X′y para alguna inversa generalizada, porque toda solución de las ecuaciones normales lo es.</span>';
+    h+='<span>Diferencias: τ₂ − τ₁ = '+coma(b[2]-b[1],4)+', τ₂ − τ₃ = '+coma(b[2]-b[3],4)+', τ₁ − τ₃ = '+coma(b[1]-b[3],4)+'. Medias: μ + τᵢ = '+coma(b[0]+b[1],4)+'; '+coma(b[0]+b[2],4)+'; '+coma(b[0]+b[3],4)+'. SCE = '+coma(sce(b),4)+' con 15 gl.</span>';
+    if(Math.abs(t)<1e-9)h+='<span class="ok">La de Moore-Penrose es la de norma mínima: ‖b‖ = '+coma(Math.hypot(...b),4)+'. Cualquier otra t da una b más larga.</span>';
+    else h+='<span>‖b‖ = '+coma(Math.hypot(...b),4)+' (la mínima, con t = 0, es '+coma(Math.hypot(...bmp),4)+').</span>';
+    $('#e2a-out').innerHTML=h;dib();}
+  $('#e2a-g').addEventListener('change',()=>{actual=$('#e2a-g').value;tExacta=tDe(actual);$('#e2a-t').value=tExacta.toFixed(2);leer();});
+  $('#e2a-t').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const s=v.toFixed(d);return (/^-0[.]?0*$/.test(s)?s.slice(1):s).replace('.',',').replace('-','−');};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+  const tsf2=(t,v)=>betai(v/2,0.5,v/(v+t*t));
+  function tq(v){let lo=0,hi=50;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(tsf2(m,v)>0.05)lo=m;else hi=m;}return (lo+hi)/2;}
+  // Los 18 panes del experimento dca de panaderia.py (semilla 2026): harina 0 panadera, 1 fuerza, 2 integral.
+  const HAR=[0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2];
+  const ALT=[10.36,9.96,9.94,10.11,9.57,9.72,11.58,11.11,10.24,10.87,11.66,11.04,9.10,9.65,10.48,8.70,10.14,8.34];
+  const X=HAR.map(h=>[1,h===0?1:0,h===1?1:0,h===2?1:0]);
+  // Rango por eliminación gaussiana
+  function rango(A){const M=A.map(f=>f.slice());let r=0;const m=M.length,n=M[0].length;
+    for(let c=0;c<n&&r<m;c++){let p=r;for(let i=r+1;i<m;i++)if(Math.abs(M[i][c])>Math.abs(M[p][c]))p=i;if(Math.abs(M[p][c])<1e-10)continue;[M[r],M[p]]=[M[p],M[r]];
+      for(let i=0;i<m;i++){if(i===r)continue;const f=M[i][c]/M[r][c];if(f)for(let j=c;j<n;j++)M[i][j]-=f*M[r][j];}r++;}return r;}
+  const medias=[0,1,2].map(i=>{let s=0;HAR.forEach((h,k)=>{if(h===i)s+=ALT[k];});return s/6;});
+  // Cinco soluciones: b(t) = (t, m1 − t, m2 − t, m3 − t)
+  const SOLS=[['Moore-Penrose',0.75*medias.reduce((a,b)=>a+b)/3],['μ = 0',0],['τ₁ = 0',medias[0]],['τ₃ = 0',medias[2]],['suma cero',medias.reduce((a,b)=>a+b)/3]];
+  const CORTO=['M-P','μ = 0','τ₁ = 0','τ₃ = 0','Σ = 0'];
+  const solucion=t=>[t,medias[0]-t,medias[1]-t,medias[2]-t];
+  let sce=0;HAR.forEach((h,k)=>{sce+=(ALT[k]-medias[h])**2;});const s2=sce/15;
+  const G0=[[0,0,0,0],[0,1/6,0,0],[0,0,1/6,0],[0,0,0,1/6]];
+  let apuesta=null,revelado=false;
+  const L=()=>[0,1,2,3].map(i=>+$('#e2b-l'+i).value);
+  function texto(l){const n=['μ','τ₁','τ₂','τ₃'];let s='';l.forEach((c,i)=>{if(!c)return;const sg=c<0?' − ':(s?' + ':'');const a=Math.abs(c);s+=(s||c>=0?sg:'−')+(a===1?'':a)+n[i];});return 'λ′β = '+(s||'0');}
+  const dib=canvasWidget($('#e2b-cv'),w=>w<520?0.7:0.4,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);const l=L();
+    const vals=SOLS.map(([n,t])=>{const b=solucion(t);return l.reduce((s,c,i)=>s+c*b[i],0);});
+    const lo=Math.min(0,...vals)-1,hi=Math.max(0,...vals)+1,pt=14,pb=30,Y=v=>pt+(hi-v)/(hi-lo)*(h-pt-pb);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(8,Y(0));ctx.lineTo(w-8,Y(0));ctx.stroke();
+    const bw=(w-16)/SOLS.length;
+    SOLS.forEach(([n],k)=>{const x=8+k*bw+bw*0.2,ww=bw*0.6,v=vals[k];
+      if(revelado){ctx.fillStyle=tok(estimable(l)?'--good':'--warm');ctx.globalAlpha=0.8;ctx.fillRect(x,Math.min(Y(0),Y(v)),ww,Math.abs(Y(v)-Y(0)));ctx.globalAlpha=1;
+        ctx.fillStyle=tok('--ink');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.fillText(coma(v,3),x+ww/2,v>=0?Y(v)-8:Y(v)+10);}
+      else{ctx.strokeStyle=tok('--line');ctx.setLineDash([4,4]);ctx.strokeRect(x,pt,ww,h-pt-pb);ctx.setLineDash([]);ctx.fillStyle=tok('--muted');ctx.font='600 16px '+tok('--f-display');ctx.textAlign='center';ctx.fillText('?',x+ww/2,(pt+h-pb)/2);}
+      ctx.fillStyle=tok('--ink');ctx.font='11px '+tok('--f-display');ctx.textAlign='center';ctx.fillText(w<520?CORTO[k]:n,x+ww/2,h-12);});
+  });
+  const estimable=l=>Math.abs(l[0]-l[1]-l[2]-l[3])<1e-9;
+  function leer(){const l=L();l.forEach((v,i)=>{$('#e2b-l'+i+'-o').textContent=String(v).replace('-','−');});
+    $('#e2b-expr').textContent=texto(l);
+    $('#e2b-si').setAttribute('aria-pressed',apuesta===true?'true':'false');$('#e2b-no').setAttribute('aria-pressed',apuesta===false?'true':'false');
+    let h='';
+    if(!revelado){h+='<span class="big">'+(apuesta===null?'Apuesta antes de comprobar':'Apostaste: '+(apuesta?'estimable':'no estimable'))+'</span><span>Las barras siguen ocultas. «Comprobar» calcula el rango y λ′b con cinco soluciones.</span>';}
+    else{const est=estimable(l),rX=rango(X),rXl=rango(X.concat([l])),ln=l[0]-l[1]-l[2]-l[3];
+      h+='<span class="big">'+(l.every(v=>v===0)?'λ = 0: trivialmente estimable (vale 0)':(est?'Estimable':'No estimable'))+(apuesta===null?'':(apuesta===est?' · acertaste':' · no acertaste'))+'</span>';
+      h+='<span>Rango de X = '+rX+'; rango de X con la fila λ agregada = '+rXl+(rXl===rX?': no sube, λ está en el espacio de filas.':': sube, λ no está en el espacio de filas.')+' λ′n = λ₀ − λ₁ − λ₂ − λ₃ = '+String(ln).replace('-','−')+'.</span>';
+      if(est){const b=solucion(0),v=l.reduce((s,c,i)=>s+c*b[i],0),q=l.reduce((s,c,i)=>s+c*G0[i].reduce((a,g,j)=>a+g*l[j],0),0),se=Math.sqrt(s2*q),t=tq(15);
+        h+='<span class="ok">Las cinco soluciones dan λ′b = '+coma(v,4)+'. Error estándar s√(λ′Gλ) = '+coma(se,4)+' (λ′Gλ = '+coma(q,4)+'), intervalo del 95 % con t₁₅ = '+coma(t,3)+': ('+coma(v-t*se,3)+'; '+coma(v+t*se,3)+').</span>';}
+      else h+='<span class="warn">Cada solución da un número distinto: lo que imprime un programa depende de la restricción que eligió. Para que sea estimable, el coeficiente de μ debe ser la suma de los de los τᵢ.</span>';}
+    $('#e2b-out').innerHTML=h;dib();}
+  const poner=v=>{v.forEach((x,i)=>{$('#e2b-l'+i).value=x;});apuesta=null;revelado=false;leer();};
+  [0,1,2,3].forEach(i=>$('#e2b-l'+i).addEventListener('input',()=>{apuesta=null;revelado=false;leer();}));
+  $('#e2b-p1').addEventListener('click',()=>poner([0,-1,1,0]));
+  $('#e2b-p2').addEventListener('click',()=>poner([1,0,1,0]));
+  $('#e2b-p3').addEventListener('click',()=>poner([0,1,0,0]));
+  $('#e2b-p4').addEventListener('click',()=>poner([1,0,0,0]));
+  $('#e2b-p5').addEventListener('click',()=>poner([0,-1,2,-1]));
+  $('#e2b-si').addEventListener('click',()=>{if(!revelado){apuesta=true;leer();}});
+  $('#e2b-no').addEventListener('click',()=>{if(!revelado){apuesta=false;leer();}});
+  $('#e2b-comp').addEventListener('click',()=>{revelado=true;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const COL=['--accent','--good','--warm','--c-tra','--c-fis','--c-apl'];
+  function rango(A){const M=A.map(f=>f.slice());let r=0;const m=M.length,n=M[0].length;
+    for(let c=0;c<n&&r<m;c++){let p=r;for(let i=r+1;i<m;i++)if(Math.abs(M[i][c])>Math.abs(M[p][c]))p=i;if(Math.abs(M[p][c])<1e-10)continue;[M[r],M[p]]=[M[p],M[r]];
+      for(let i=0;i<m;i++){if(i===r)continue;const f=M[i][c]/M[r][c];if(f)for(let j=c;j<n;j++)M[i][j]-=f*M[r][j];}r++;}return r;}
+  function armar(){const a=+$('#e2c-a').value,r=+$('#e2c-r').value,q=Math.min(+$('#e2c-q').value,r-1);
+    const ni=Array.from({length:a},(_,i)=>i===0?r-q:r),trat=[];ni.forEach((n,i)=>{for(let k=0;k<n;k++)trat.push(i);});
+    const X=trat.map(i=>[1].concat(Array.from({length:a},(_,j)=>j===i?1:0)));return {a,r,q,ni,trat,X};}
+  const dib=canvasWidget($('#e2c-cv'),w=>w<520?1.05:0.55,(ctx,w,h)=>{const D=armar();ctx.clearRect(0,0,w,h);
+    const N=D.X.length,p=D.a+1,anchoX=w<520?w*0.55:w*0.5,cel=Math.min(26,(anchoX-20)/p,(h-40)/N),x0=10,y0=26;
+    ctx.font='600 11px '+tok('--f-display');ctx.textAlign='center';ctx.fillStyle=tok('--ink');
+    for(let j=0;j<p;j++)ctx.fillText(j===0?'1':'τ'+j,x0+j*cel+cel/2,y0-10);
+    D.X.forEach((f,i)=>f.forEach((v,j)=>{const x=x0+j*cel,y=y0+i*cel;
+      if(v){ctx.fillStyle=tok(COL[D.trat[i]%6]);ctx.globalAlpha=j===0?0.45:0.85;ctx.fillRect(x+1,y+1,cel-2,cel-2);ctx.globalAlpha=1;}
+      else{ctx.strokeStyle=tok('--grid');ctx.strokeRect(x+1.5,y+1.5,cel-3,cel-3);}
+      if(cel>=14){ctx.fillStyle=tok(v?'--ink':'--muted');ctx.font=(cel>=20?'11px ':'9.5px ')+tok('--f-mono');ctx.fillText(String(v),x+cel/2,y+cel/2+4);}}));
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.strokeRect(x0,y0,cel,N*cel);ctx.lineWidth=1;
+    // X'X a la derecha
+    const XtX=Array.from({length:p},(_,i)=>Array.from({length:p},(_,j)=>D.X.reduce((s,f)=>s+f[i]*f[j],0)));
+    const xm=x0+p*cel+24,cw=Math.min(34,(w-xm-8)/p);ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.font='600 12px '+tok('--f-display');ctx.fillText('X′X',xm,y0-10);
+    XtX.forEach((f,i)=>f.forEach((v,j)=>{const x=xm+j*cw,y=y0+i*cw;ctx.strokeStyle=tok('--line');ctx.strokeRect(x,y,cw,cw);
+      ctx.fillStyle=tok(i===0||j===0?'--muted':(i===j?COL[(i-1)%6]:'--muted'));ctx.font=(cw>=26?'11px ':'9.5px ')+tok('--f-mono');ctx.textAlign='center';ctx.fillText(String(v),x+cw/2,y+cw/2+4);}));
+    ctx.textAlign='left';ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-display');
+    const yl=y0+p*cw+20;ctx.fillText('fila 1 = suma de las demás',xm,yl);ctx.fillText('columna 1 = suma de las demás',xm,yl+16);
+  });
+  function leer(){const D=armar();['a','r'].forEach(k=>{$('#e2c-'+k+'-o').textContent=D[k];});$('#e2c-q-o').textContent=D.q;
+    const N=D.X.length,p=D.a+1,rk=rango(D.X),gl=N-rk;
+    let h='<span class="big">X es de '+N+' × '+p+' y tiene rango '+rk+'</span>';
+    h+='<span>Núcleo de dimensión '+(p-rk)+', generado por (1, −1, …, −1). Funciones estimables: un espacio de dimensión '+rk+' (las '+D.a+' medias μ + τᵢ); contrastes: dimensión '+(D.a-1)+'. Grados de libertad del error: N − rango = '+N+' − '+rk+' = '+gl+'.</span>';
+    h+='<span>Réplicas por tratamiento: '+D.ni.join(', ')+(D.q?' (desbalanceado: el rango no cambia, pero los contrastes ya no tienen la misma precisión)':'')+'.</span>';
+    if(gl===0)h+='<span class="warn">Con una réplica, todo sigue siendo estimable, pero no queda ningún grado de libertad para estimar σ²: no hay prueba F posible.</span>';
+    else if(D.a===3&&D.r===6&&!D.q)h+='<span class="ok">Es la matriz del experimento de las tres harinas: 18 panes, rango 3 y 15 grados de libertad del error.</span>';
+    $('#e2c-out').innerHTML=h;dib();}
+  ['#e2c-a','#e2c-r','#e2c-q'].forEach(x=>$(x).addEventListener('input',leer));
+  $('#e2c-pan').addEventListener('click',()=>{$('#e2c-a').value=3;$('#e2c-r').value=6;$('#e2c-q').value=0;leer();});
+  $('#e2c-uno').addEventListener('click',()=>{$('#e2c-r').value=1;$('#e2c-q').value=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,arrow}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const s=v.toFixed(d);return (/^-0[.]?0*$/.test(s)?s.slice(1):s).replace('.',',').replace('-','−');};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+  const fsf=(x,a,b)=>x<=0?1:1-betai(a/2,b/2,a*x/(a*x+b));
+  const pfmt=p=>p<0.0001?'< 0,0001':coma(p,4);
+  // Los 18 panes del experimento dca de panaderia.py (semilla 2026): 6 panadera, 6 fuerza, 6 integral.
+  const ALT=[10.36,9.96,9.94,10.11,9.57,9.72,11.58,11.11,10.24,10.87,11.66,11.04,9.10,9.65,10.48,8.70,10.14,8.34];
+  const r=6,M=[0,1,2].map(i=>ALT.slice(6*i,6*i+6).reduce((a,b)=>a+b)/r),g=M.reduce((a,b)=>a+b)/3;
+  let sce=0;ALT.forEach((v,k)=>{sce+=(v-M[Math.floor(k/6)])**2;});const cme=sce/15,SCT=r*M.reduce((s,m)=>s+(m-g)**2,0);
+  const vec=p=>{const a=+$('#e2d-'+p+'1').value,b=+$('#e2d-'+p+'2').value;return [a,b,-a-b];};
+  const est=c=>{const L=c.reduce((s,v,i)=>s+v*M[i],0),q=c.reduce((s,v)=>s+v*v,0);if(!q)return null;const sc=L*L/(q/r);return {L,sc,F:sc/cme,p:fsf(sc/cme,1,15)};};
+  // Base ortonormal del plano de suma cero: u = (1,−1,0)/√2, v = (1,1,−2)/√6
+  const plano=c=>[(c[0]-c[1])/Math.SQRT2,(c[0]+c[1]-2*c[2])/Math.sqrt(6)];
+  const dib=canvasWidget($('#e2d-cv'),w=>w<520?1.1:0.5,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);const c=vec('c'),d=vec('d');
+    const ancho=w<520?w:w*0.55,alto=w<520?h*0.62:h,cx=ancho/2,cy=alto/2,R=Math.min(ancho,alto)/2-24,esc=R/Math.max(2.5,Math.hypot(...plano(c)),Math.hypot(...plano(d)))*0.92;
+    // ejes de las tres harinas (proyecciones de e1, e2, e3)
+    const ejes=[[1,0,0,'panadera','--accent'],[0,1,0,'fuerza','--good'],[0,0,1,'integral','--warm']];
+    ejes.forEach(([a,b,e,n,col])=>{const v=[a-1/3,b-1/3,e-1/3],P=plano(v),L=Math.hypot(...P);ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-P[0]/L*R,cy+P[1]/L*R);ctx.lineTo(cx+P[0]/L*R,cy-P[1]/L*R);ctx.stroke();
+      ctx.fillStyle=tok(col);ctx.font='11px '+tok('--f-display');ctx.textAlign='center';ctx.fillText(n,cx+P[0]/L*R,cy-P[1]/L*R+(P[1]<0?14:-6));});
+    const flecha=(v,col)=>{const P=plano(v);if(Math.hypot(...P)<1e-9)return;arrow(ctx,cx,cy,cx+P[0]*esc,cy-P[1]*esc,col,3);};
+    flecha(c,tok('--good'));flecha(d,tok('--accent'));
+    const Pc=plano(c),Pd=plano(d),nc=Math.hypot(...Pc),nd=Math.hypot(...Pd);
+    if(nc>0&&nd>0){const ang=Math.acos(Math.max(-1,Math.min(1,(Pc[0]*Pd[0]+Pc[1]*Pd[1])/(nc*nd))))*180/Math.PI;ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-display');ctx.textAlign='left';ctx.fillText('ángulo '+coma(ang,1)+'°',8,16);}
+    // barra de sumas de cuadrados
+    const ec=est(c),ed=est(d),x0=w<520?40:ancho+30,x1=w-14,yb=w<520?alto+30:alto*0.35,hb=26,max=Math.max(SCT,(ec?ec.sc:0)+(ed?ed.sc:0))*1.05,X=v=>x0+(x1-x0)*v/max;
+    ctx.fillStyle=tok('--muted');ctx.globalAlpha=0.35;ctx.fillRect(x0,yb,X(SCT)-x0,hb);ctx.globalAlpha=1;ctx.fillStyle=tok('--ink');ctx.font='11px '+tok('--f-mono');ctx.textAlign='left';ctx.fillText('SC harinas = '+coma(SCT,4),x0,yb-6);
+    let x=x0;[[ec,'--good'],[ed,'--accent']].forEach(([e,col])=>{if(!e)return;ctx.fillStyle=tok(col);ctx.globalAlpha=0.8;ctx.fillRect(x,yb+hb+10,X(e.sc)-x0,hb);ctx.globalAlpha=1;x+=X(e.sc)-x0;});
+    ctx.fillStyle=tok('--ink');ctx.fillText('SC(c) + SC(d) = '+coma((ec?ec.sc:0)+(ed?ed.sc:0),4),x0,yb+2*hb+28);
+    ctx.strokeStyle=tok('--ink');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(X(SCT),yb-2);ctx.lineTo(X(SCT),yb+2*hb+14);ctx.stroke();ctx.setLineDash([]);
+  });
+  function leer(){const c=vec('c'),d=vec('d');['c','d'].forEach(p=>{const v=vec(p);[0,1].forEach(i=>{$('#e2d-'+p+(i+1)+'-o').textContent=String(v[i]).replace('-','−');});$('#e2d-'+p+'v-o').textContent=v.join(', ').replace(/-/g,'−');});
+    const ec=est(c),ed=est(d),pr=c.reduce((s,v,i)=>s+v*d[i],0);let h='';
+    if(!ec||!ed){h+='<span class="warn">Un contraste con todos los coeficientes en cero no compara nada: mueve sus deslizadores.</span>';}
+    else{const suma=ec.sc+ed.sc,par=Math.abs(c[0]*d[1]-c[1]*d[0])<1e-9;
+      h+='<span class="big">SC(c) + SC(d) = '+coma(suma,4)+' frente a SC de harinas = '+coma(SCT,4)+' · Σcᵢdᵢ = '+String(pr).replace('-','−')+'</span>';
+      h+='<span>c = ('+c.join(', ').replace(/-/g,'−')+'): estimación L = '+coma(ec.L,4)+', SC = '+coma(ec.sc,4)+', F = '+coma(ec.F,2)+' (1 y 15 gl), p = '+pfmt(ec.p)+'.</span>';
+      h+='<span>d = ('+d.join(', ').replace(/-/g,'−')+'): estimación L = '+coma(ed.L,4)+', SC = '+coma(ed.sc,4)+', F = '+coma(ed.F,2)+', p = '+pfmt(ed.p)+'. CME = '+coma(cme,4)+'.</span>';
+      if(par)h+='<span class="warn">Los dos contrastes son proporcionales: hacen la misma pregunta, y sumar sus SC cuenta dos veces lo mismo.</span>';
+      else if(pr===0)h+='<span class="ok">Ortogonales: las dos SC parten exactamente la SC de harinas (diferencia '+coma(suma-SCT,6)+').</span>';
+      else h+='<span class="warn">No ortogonales: comparten información, y la suma se aleja de la SC de harinas en '+coma(suma-SCT,4)+'.</span>';}
+    $('#e2d-out').innerHTML=h;dib();}
+  const poner=(a,b)=>{$('#e2d-c1').value=a[0];$('#e2d-c2').value=a[1];$('#e2d-d1').value=b[0];$('#e2d-d2').value=b[1];leer();};
+  ['c1','c2','d1','d2'].forEach(k=>$('#e2d-'+k).addEventListener('input',leer));
+  $('#e2d-helm').addEventListener('click',()=>poner([-1,2],[1,0]));
+  $('#e2d-pol').addEventListener('click',()=>poner([-1,0],[1,-2]));
+  $('#e2d-no').addEventListener('click',()=>poner([-1,1],[1,0]));
+  leer();
+})();
+</script>
+</body>
+</html>

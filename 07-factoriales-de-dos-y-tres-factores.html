@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factoriales · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="factoriales-de-dos-y-tres-factores">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 12</span><h1>Diseño de tratamientos con dos y tres factores</h1><p class="lede">¿Qué harina y cuánta levadura dan el pan más alto? Probar primero las harinas con la levadura de siempre y después la levadura con la harina ganadora parece prudente, pero gasta más panes y puede pasar de largo la mejor receta. Este capítulo cruza todos los niveles de los factores en un experimento factorial, define los efectos principales y la interacción, la dibuja en el gráfico de interacción, reparte la suma de cuadrados en piezas ortogonales con su F y su esperanza, y sube a tres factores con las interacciones de segundo y tercer orden. Con los 27 panes de harina por levadura de la panadería, la interacción sale significativa: la harina de fuerza aprovecha la levadura y la integral no.</p><p class="descargas"><a href="07-factoriales-de-dos-y-tres-factores.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Los capítulos 3 a 6 tenían un solo factor de tratamiento, la harina, y se ocupaban de controlar el ruido: aleatorizar en el <a href="03-completamente-aleatorizado.html">cap. 3</a>, bloquear por horno en el <a href="04-bloques-completos-al-azar.html">cap. 4</a>, por horno y día en el <a href="05-cuadrados-latinos.html">cap. 5</a>. Aquí cambia la pregunta. La panadería quiere decidir varias cosas a la vez (harina, levadura, temperatura) y le interesa saber si una decisión depende de otra. Es lo que el <a href="01-metodo-experimental.html">cap. 1</a> llamó <b>diseño de tratamientos</b> (<i>treatment design</i>): qué combinaciones se prueban, aparte de cómo se reparten entre las unidades. El modelo de rango incompleto del <a href="02-modelo-de-rango-incompleto.html">cap. 2</a> sigue siendo la herramienta, y las codificaciones e interacciones de <a href="https://aaramirez.github.io/mate-modelos-lineales/10-variables-cualitativas.html" target="_blank" rel="noopener">Modelos lineales cap. 10</a> se usan sin repetirlas.</p></div></section>
+<section><h2>Un factor a la vez frente al factorial: por qué cruzar ahorra pruebas</h2><div class="analogia"><b>Imagínalo así</b><p>Una ducha con dos llaves, la fría y la caliente. Si abres solo la caliente hasta que el agua está tibia y después mueves solo la fría, nunca encuentras el punto bueno: cada llave cambia lo que hace la otra. Las dos llaves <b>interactúan</b>, y la única manera de verlo es moverlas juntas.</p></div><div class="prose"><p>El método de <b>un factor a la vez</b> (<i>one factor at a time</i>, OFAT) parece el más cuidadoso: se fija todo en la receta de siempre, se cambia un factor, se elige su mejor nivel, se deja fijo y se pasa al siguiente. Tiene dos defectos. Gasta más pruebas para la misma precisión y, si los factores interactúan, puede quedarse lejos de la mejor receta sin enterarse.</p><p>El <b>experimento factorial</b> (<i>factorial experiment</i>) prueba todas las combinaciones de los niveles. Con dos factores de dos niveles son cuatro recetas; cada pan participa en la estimación de los dos efectos a la vez, porque cada pan tiene un nivel de cada factor.</p></div><div class="enunciado enunciado-proposicion" id="dde07-ofat"><p class="enunciado-t"><b>Proposición 7.1</b> <span class="nombre">(cuánto ahorra el factorial)</span></p><p>Sean <span class="math">k</span> factores de dos niveles sin interacción, con observaciones independientes de varianza <span class="math">\sigma^2</span>. Un factorial <span class="math">2^k</span> con <span class="math">N</span> corridas, <span class="math">N/2^k</span> en cada combinación, estima cada efecto principal con varianza <span class="math">4\sigma^2/N</span>. Un plan de un factor a la vez con <span class="math">k+1</span> recetas (la base y una por cada factor cambiado) y <span class="math">m</span> panes en cada una necesita <span class="math">m=N/2</span>, es decir, <span class="math">(k+1)N/2</span> panes en total, para estimar cada efecto con esa misma varianza. El cociente de panes es <span class="math">(k+1)/2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde07-ofat">Proposición 7.1</a></summary><p><b>Factorial.</b> Sin interacción, el efecto del factor <span class="math">j</span> se estima con la media de los <span class="math">N/2</span> panes que lo tienen en el nivel alto menos la de los <span class="math">N/2</span> que lo tienen en el bajo; en cada mitad los demás factores están balanceados, así que su efecto se cancela. Son dos medias independientes de <span class="math">N/2</span> observaciones: la varianza es <span class="math">\sigma^2/(N/2)+\sigma^2/(N/2)=4\sigma^2/N</span>.</p><p><b>Un factor a la vez.</b> El efecto del factor <span class="math">j</span> es la media de la receta con <span class="math">j</span> cambiado menos la de la receta base, dos medias independientes de <span class="math">m</span> panes: varianza <span class="math">2\sigma^2/m</span>. Igualar <span class="math">2\sigma^2/m=4\sigma^2/N</span> da <span class="math">m=N/2</span>, y con <span class="math">k+1</span> recetas el total es <span class="math">(k+1)N/2</span>. Dividido entre <span class="math">N</span> queda <span class="math">(k+1)/2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con dos factores el plan de un factor a la vez gasta 50 % más panes; con tres, el doble; con siete, cuatro veces más. Y eso sin interacción: con ella, el plan ni siquiera estima lo que importa, porque nunca prueba juntas las dos llaves cambiadas. Además, los <span class="math">k</span> efectos de ese plan comparten la receta base y salen correlacionados, con covarianza <span class="math">\sigma^2/m</span>.</p></div><figure class="fig fig-comparacion" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="Dos cuadrículas de 3 por 3 con la harina en las filas (panadera, fuerza, integral) y la levadura en las columnas (15, 20 y 25 g/kg), con la altura verdadera de cada receta cuando la interacción es fuerte. A la izquierda, el camino de un factor a la vez: empieza en panadera con 15 g, prueba las tres harinas en esa columna, elige la integral (9,53) y recorre su fila sin mejorar; visita 5 recetas y se queda en 9,53. A la derecha, el factorial prueba las 9 recetas y encuentra la mejor, fuerza con 25 g (13,03), marcada con una estrella.">
+<defs><marker id="g07d1-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="212.0" y="40.0" class="t t-b" text-anchor="middle">Un factor a la vez (18 panes)</text>
+<text x="118.0" y="62.0" class="t t-xs t-m" text-anchor="middle">15 g/kg</text>
+<text x="202.0" y="62.0" class="t t-xs t-m" text-anchor="middle">20 g/kg</text>
+<text x="286.0" y="62.0" class="t t-xs t-m" text-anchor="middle">25 g/kg</text>
+<text x="78.0" y="106.0" class="t t-s" text-anchor="end" style="fill:var(--accent)">panadera</text>
+<rect x="86.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.10"/>
+<rect x="86.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="118.0" y="100.0" class="t t-s t-b" text-anchor="middle">8,73</text>
+<text x="118.0" y="118.0" class="t t-xs t-m" text-anchor="middle">base</text>
+<rect x="170.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.30"/>
+<rect x="170.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--line);stroke-width:1"/>
+<text x="202.0" y="100.0" class="t t-s t-b" text-anchor="middle">10,60</text>
+<text x="202.0" y="118.0" class="t t-xs t-m" text-anchor="middle"></text>
+<rect x="254.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.23"/>
+<rect x="254.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--line);stroke-width:1"/>
+<text x="286.0" y="100.0" class="t t-s t-b" text-anchor="middle">9,94</text>
+<text x="286.0" y="118.0" class="t t-xs t-m" text-anchor="middle"></text>
+<text x="78.0" y="190.0" class="t t-s" text-anchor="end" style="fill:var(--good)">fuerza</text>
+<rect x="86.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.14"/>
+<rect x="86.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="118.0" y="184.0" class="t t-s t-b" text-anchor="middle">9,09</text>
+<text x="118.0" y="202.0" class="t t-xs t-m" text-anchor="middle">4 panes</text>
+<rect x="170.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.34"/>
+<rect x="170.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--line);stroke-width:1"/>
+<text x="202.0" y="184.0" class="t t-s t-b" text-anchor="middle">10,96</text>
+<text x="202.0" y="202.0" class="t t-xs t-m" text-anchor="middle"></text>
+<rect x="254.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.56"/>
+<rect x="254.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--line);stroke-width:1"/>
+<text x="286.0" y="184.0" class="t t-s t-b" text-anchor="middle">13,03</text>
+<text x="286.0" y="202.0" class="t t-xs t-m" text-anchor="middle"></text>
+<text x="78.0" y="274.0" class="t t-s" text-anchor="end" style="fill:var(--warm)">integral</text>
+<rect x="86.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.19"/>
+<rect x="86.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="118.0" y="268.0" class="t t-s t-b" text-anchor="middle">9,53</text>
+<text x="118.0" y="286.0" class="t t-xs t-m" text-anchor="middle">4 panes</text>
+<rect x="170.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.14"/>
+<rect x="170.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="202.0" y="268.0" class="t t-s t-b" text-anchor="middle">9,11</text>
+<text x="202.0" y="286.0" class="t t-xs t-m" text-anchor="middle">3 panes</text>
+<rect x="254.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.06"/>
+<rect x="254.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="286.0" y="268.0" class="t t-s t-b" text-anchor="middle">8,36</text>
+<text x="286.0" y="286.0" class="t t-xs t-m" text-anchor="middle">3 panes</text>
+<path d="M118.0 135.0 L118.0 153.0" class="ln" style="stroke:var(--ink);stroke-width:2;fill:none" marker-end="url(#g07d1-m0)"/>
+<path d="M118.0 219.0 L118.0 237.0" class="ln" style="stroke:var(--ink);stroke-width:2;fill:none" marker-end="url(#g07d1-m0)"/>
+<path d="M151.0 270.0 L169.0 270.0" class="ln" style="stroke:var(--ink);stroke-width:2;fill:none" marker-end="url(#g07d1-m0)"/>
+<path d="M235.0 270.0 L253.0 270.0" class="ln" style="stroke:var(--ink);stroke-width:2;fill:none" marker-end="url(#g07d1-m0)"/>
+<text x="141.0" y="252.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">★</text>
+<text x="592.0" y="40.0" class="t t-b" text-anchor="middle">Factorial (18 panes)</text>
+<text x="498.0" y="62.0" class="t t-xs t-m" text-anchor="middle">15 g/kg</text>
+<text x="582.0" y="62.0" class="t t-xs t-m" text-anchor="middle">20 g/kg</text>
+<text x="666.0" y="62.0" class="t t-xs t-m" text-anchor="middle">25 g/kg</text>
+<text x="458.0" y="106.0" class="t t-s" text-anchor="end" style="fill:var(--accent)">panadera</text>
+<rect x="466.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.10"/>
+<rect x="466.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="498.0" y="100.0" class="t t-s t-b" text-anchor="middle">8,73</text>
+<text x="498.0" y="118.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<rect x="550.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.30"/>
+<rect x="550.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="582.0" y="100.0" class="t t-s t-b" text-anchor="middle">10,60</text>
+<text x="582.0" y="118.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<rect x="634.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.23"/>
+<rect x="634.0" y="70.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="666.0" y="100.0" class="t t-s t-b" text-anchor="middle">9,94</text>
+<text x="666.0" y="118.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<text x="458.0" y="190.0" class="t t-s" text-anchor="end" style="fill:var(--good)">fuerza</text>
+<rect x="466.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.14"/>
+<rect x="466.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="498.0" y="184.0" class="t t-s t-b" text-anchor="middle">9,09</text>
+<text x="498.0" y="202.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<rect x="550.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.34"/>
+<rect x="550.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="582.0" y="184.0" class="t t-s t-b" text-anchor="middle">10,96</text>
+<text x="582.0" y="202.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<rect x="634.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.56"/>
+<rect x="634.0" y="154.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="666.0" y="184.0" class="t t-s t-b" text-anchor="middle">13,03</text>
+<text x="666.0" y="202.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<text x="458.0" y="274.0" class="t t-s" text-anchor="end" style="fill:var(--warm)">integral</text>
+<rect x="466.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.19"/>
+<rect x="466.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="498.0" y="268.0" class="t t-s t-b" text-anchor="middle">9,53</text>
+<text x="498.0" y="286.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<rect x="550.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.14"/>
+<rect x="550.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="582.0" y="268.0" class="t t-s t-b" text-anchor="middle">9,11</text>
+<text x="582.0" y="286.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<rect x="634.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:var(--accent);fill-opacity:0.06"/>
+<rect x="634.0" y="238.0" width="64.0" height="64.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="666.0" y="268.0" class="t t-s t-b" text-anchor="middle">8,36</text>
+<text x="666.0" y="286.0" class="t t-xs t-m" text-anchor="middle">2 panes</text>
+<text x="689.0" y="168.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">★</text>
+<text x="212.0" y="336.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">elige integral con 15 g: 9,53 cm</text>
+<text x="592.0" y="336.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">elige fuerza con 25 g: 13,03 cm</text>
+<text x="380.0" y="356.0" class="t t-xs t-m" text-anchor="middle">★ = receta elegida · color más intenso = pan más alto (interacción tres veces la de la panadería)</text>
+</svg></div><figcaption><b>Un factor a la vez contra el factorial.</b> Dos cuadrículas de 3 × 3 con la harina en las filas (panadera, fuerza, integral) y la levadura en las columnas (15, 20 y 25 g/kg), coloreadas según la altura verdadera del pan. A la izquierda, el camino de un factor a la vez: parte de panadera con 15 g, prueba las tres harinas en esa columna, se queda con la mejor y recorre su fila: visita 5 de las 9 recetas. A la derecha, el factorial: las 9 recetas con dos panes cada una. Si la interacción es fuerte, la estrella de la mejor receta queda fuera del camino de la izquierda.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un factor a la vez contra factorial: con el mismo número de pruebas, mira cuál encuentra la mejor receta</h3></div><p class="hint">Las dos estrategias gastan 18 panes en la cuadrícula de harina por levadura. El factorial hornea las 9 recetas dos veces; el plan de un factor a la vez hornea 4 panes de cada harina con 15 g de levadura, elige la más alta y hornea 3 panes de esa harina con 20 g y 3 con 25 g. Las alturas verdaderas son las medias de la panadería con la interacción multiplicada por el factor que eliges. Mueve la interacción y la dispersión de los panes: el laboratorio repite el experimento 2000 veces con semilla fija y cuenta cuántas veces cada estrategia elige la receta que de verdad es la mejor. La cuadrícula muestra un experimento: el camino del plan de un factor a la vez y la receta que eligió cada uno.</p><style>
+[id="07-lab-2"] canvas{max-width:760px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Interacción × <output id="e7b-l-o"></output><input id="e7b-l" type="range" min="0" max="4" step="0.1" value="1"></label>
+  <label class="ctl">σ, dispersión de un pan (cm) = <output id="e7b-s-o"></output><input id="e7b-s" type="range" min="0.1" max="1" step="0.05" value="0.4"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e7b-sem">Otra semilla</button>
+  <button type="button" id="e7b-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e7b-fuerte">Interacción fuerte (× 3)</button>
+</div>
+<canvas id="e7b-cv" role="img" aria-label="A la izquierda, la cuadrícula de 3 por 3 de harina por levadura coloreada según la altura verdadera, con el camino del plan de un factor a la vez dibujado con flechas y las recetas elegidas por cada estrategia marcadas. A la derecha, dos barras con el porcentaje de las 2000 repeticiones en que cada estrategia eligió la mejor receta verdadera."></canvas>
+<p class="hint">Las dos estrategias gastan 18 panes. Factorial: 9 recetas × 2 panes. Un factor a la vez: 3 harinas × 4 panes con 15 g, y luego 3 + 3 panes de la harina ganadora con 20 y 25 g.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>un factor a la vez</span><span><i style="background:var(--good)"></i>factorial</span><span><i style="background:var(--ink)"></i>mejor receta verdadera</span></div>
+<div class="readout texto" id="e7b-out" aria-live="polite"></div></div></section>
+<section><h2>El factorial completamente aleatorizado con dos factores</h2><div class="prose"><p>Un factorial de dos factores tiene un factor A con <span class="math">a</span> niveles y un factor B con <span class="math">b</span> niveles; sus <span class="math">ab</span> combinaciones son los <b>tratamientos</b>. Con <span class="math">n</span> réplicas hacen falta <span class="math">abn</span> unidades. Si las unidades son homogéneas, se aleatoriza como en el <a href="03-completamente-aleatorizado.html">cap. 3</a>: las <span class="math">abn</span> etiquetas de tratamiento, <span class="math">n</span> de cada una, se permutan al azar y se asignan a las unidades (aquí, al orden de horneado). El factorial es un diseño de tratamientos, y el <b>factorial completamente aleatorizado</b> es ese diseño de tratamientos montado sobre el diseño completamente aleatorizado; el mismo cruce se puede montar sobre bloques, como se ve al final del capítulo.</p></div><div class="enunciado enunciado-observacion" id="dde07-panaderia"><p class="enunciado-t"><b>Observación 7.2</b> <span class="nombre">(La panadería)</span></p><p>El experimento <code>factorial</code>: las tres harinas (panadera, de fuerza e integral) cruzadas con tres dosis de levadura (15, 20 y 25 g por kg de harina), 3 réplicas, 27 panes horneados en un orden al azar. La respuesta es la altura del pan en centímetros. Los datos son ficticios y salen de <code>panaderia.py</code> con la semilla 2026.</p></div><div class="prose"><div class="tbl"><table><thead><tr><th>harina</th><th>15 g/kg</th><th>20 g/kg</th><th>25 g/kg</th><th>media</th></tr></thead><tbody><tr><td>panadera</td><td>8,8733</td><td>10,2333</td><td>10,1633</td><td>9,7567</td></tr><tr><td>fuerza</td><td>9,8367</td><td>11,2000</td><td>12,0367</td><td>11,0244</td></tr><tr><td>integral</td><td>8,6367</td><td>9,2367</td><td>9,1333</td><td>9,0022</td></tr><tr><td>media</td><td>9,1156</td><td>10,2233</td><td>10,4444</td><td>9,9278</td></tr></tbody></table></div><p>Cada celda es la media de tres panes; la última fila y la última columna son las <b>medias marginales</b>.</p></div><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Mesa de 27 casillas numeradas del 1 al 27 según el orden de horneado sorteado. Cada casilla tiene el color de su harina (panadera azul, fuerza verde, integral naranja) y la dosis de levadura escrita. Las harinas y las dosis quedan repartidas a lo largo del día, sin amontonarse al principio ni al final.">
+<defs><marker id="g07d2-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="380.0" y="26.0" class="t t-b" text-anchor="middle">Orden de horneado de los 27 panes (sorteado)</text>
+<rect x="30.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="42.0" y="64.0" class="t t-xs t-b" text-anchor="start">1</text>
+<text x="66.0" y="88.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="66.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="110.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="122.0" y="64.0" class="t t-xs t-b" text-anchor="start">2</text>
+<text x="146.0" y="88.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="146.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="190.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="202.0" y="64.0" class="t t-xs t-b" text-anchor="start">3</text>
+<text x="226.0" y="88.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="226.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="270.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="282.0" y="64.0" class="t t-xs t-b" text-anchor="start">4</text>
+<text x="306.0" y="88.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="306.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="350.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="362.0" y="64.0" class="t t-xs t-b" text-anchor="start">5</text>
+<text x="386.0" y="88.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="386.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="430.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="442.0" y="64.0" class="t t-xs t-b" text-anchor="start">6</text>
+<text x="466.0" y="88.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="466.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="510.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="522.0" y="64.0" class="t t-xs t-b" text-anchor="start">7</text>
+<text x="546.0" y="88.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="546.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="590.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="602.0" y="64.0" class="t t-xs t-b" text-anchor="start">8</text>
+<text x="626.0" y="88.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="626.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="670.0" y="48.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="682.0" y="64.0" class="t t-xs t-b" text-anchor="start">9</text>
+<text x="706.0" y="88.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="706.0" y="106.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="30.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="42.0" y="146.0" class="t t-xs t-b" text-anchor="start">10</text>
+<text x="66.0" y="170.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="66.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="110.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="122.0" y="146.0" class="t t-xs t-b" text-anchor="start">11</text>
+<text x="146.0" y="170.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="146.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="190.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="202.0" y="146.0" class="t t-xs t-b" text-anchor="start">12</text>
+<text x="226.0" y="170.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="226.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="270.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="282.0" y="146.0" class="t t-xs t-b" text-anchor="start">13</text>
+<text x="306.0" y="170.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="306.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="350.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="362.0" y="146.0" class="t t-xs t-b" text-anchor="start">14</text>
+<text x="386.0" y="170.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="386.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="430.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="442.0" y="146.0" class="t t-xs t-b" text-anchor="start">15</text>
+<text x="466.0" y="170.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="466.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="510.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="522.0" y="146.0" class="t t-xs t-b" text-anchor="start">16</text>
+<text x="546.0" y="170.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="546.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="590.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="602.0" y="146.0" class="t t-xs t-b" text-anchor="start">17</text>
+<text x="626.0" y="170.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="626.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="670.0" y="130.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="682.0" y="146.0" class="t t-xs t-b" text-anchor="start">18</text>
+<text x="706.0" y="170.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="706.0" y="188.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="30.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="42.0" y="228.0" class="t t-xs t-b" text-anchor="start">19</text>
+<text x="66.0" y="252.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="66.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="110.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="122.0" y="228.0" class="t t-xs t-b" text-anchor="start">20</text>
+<text x="146.0" y="252.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="146.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="190.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="202.0" y="228.0" class="t t-xs t-b" text-anchor="start">21</text>
+<text x="226.0" y="252.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="226.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="270.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="282.0" y="228.0" class="t t-xs t-b" text-anchor="start">22</text>
+<text x="306.0" y="252.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="306.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="350.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="362.0" y="228.0" class="t t-xs t-b" text-anchor="start">23</text>
+<text x="386.0" y="252.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="386.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<rect x="430.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="442.0" y="228.0" class="t t-xs t-b" text-anchor="start">24</text>
+<text x="466.0" y="252.0" class="t t-s t-b" text-anchor="middle">20 g</text>
+<text x="466.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="510.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="522.0" y="228.0" class="t t-xs t-b" text-anchor="start">25</text>
+<text x="546.0" y="252.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="546.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<rect x="590.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="602.0" y="228.0" class="t t-xs t-b" text-anchor="start">26</text>
+<text x="626.0" y="252.0" class="t t-s t-b" text-anchor="middle">15 g</text>
+<text x="626.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<rect x="670.0" y="212.0" width="72.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="682.0" y="228.0" class="t t-xs t-b" text-anchor="start">27</text>
+<text x="706.0" y="252.0" class="t t-s t-b" text-anchor="middle">25 g</text>
+<text x="706.0" y="270.0" class="t t-xs" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<text x="30.0" y="316.0" class="t t-xs t-m" text-anchor="start">primer pan</text>
+<text x="730.0" y="316.0" class="t t-xs t-m" text-anchor="end">último pan</text>
+<path d="M110.0 312.0 L650.0 312.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d2-m0)"/>
+</svg></div><figcaption><b>Los 27 panes en el orden en que se hornearon.</b> Una mesa de 27 casillas numeradas del 1 al 27, el orden de horneado sorteado. Cada casilla lleva el color de su harina (panadera azul, fuerza verde, integral naranja) y la dosis de levadura escrita (15, 20 o 25). Ninguna harina ni dosis se amontona al principio o al final: si el horno se calienta a lo largo del día, ese calentamiento se reparte entre las nueve recetas en lugar de cargarse a una.</figcaption></figure><div class="prose"><p>El modelo es el de la notación del curso:</p><div class="math-display" id="eq:dde07-modelo">y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\varepsilon_{ijk},\qquad i=1,\dots,a,\ j=1,\dots,b,\ k=1,\dots,n,\tag{7.1}</div><p>con <span class="math">\varepsilon_{ijk}</span> independientes <span class="math">N(0,\sigma^2)</span>. Su matriz de diseño tiene <span class="math">1+a+b+ab</span> columnas, pero las indicadoras de las <span class="math">ab</span> celdas ya generan todo: el rango es <span class="math">ab</span>, y por el <a href="02-modelo-de-rango-incompleto.html">cap. 2</a> solo son estimables las funciones de las medias de celda <span class="math">\mu_{ij}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}</span>. Con las <b>restricciones de suma cero</b> <span class="math">\sum_i\tau_i=\sum_j\beta_j=0</span> y <span class="math">\sum_i(\tau\beta)_{ij}=\sum_j(\tau\beta)_{ij}=0</span>, cada parámetro queda identificado y es una combinación de las <span class="math">\mu_{ij}</span>.</p></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Flujo de arriba abajo del factorial completamente aleatorizado: planear los factores, los niveles y las réplicas; aleatorizar permutando las a por b por n etiquetas; correr sin cambiar el orden; analizar con la tabla ANOVA de A, B y AB; verificar los supuestos con los residuos; decidir con los efectos simples si AB es significativa o con los principales si no. Una flecha vuelve de verificar a analizar por si hay que transformar la respuesta.">
+<defs><marker id="g07d3-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="g07d3-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="150.0" y="20.0" width="400.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="350.0" y="45.0" class="t t-s t-b" text-anchor="middle">1. planear</text>
+<text x="350.0" y="62.0" class="t t-s" text-anchor="middle">factores, niveles y réplicas (potencia, cap. 3)</text>
+<path d="M350.0 78.0 L350.0 92.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d3-m0)"/>
+<rect x="150.0" y="94.0" width="400.0" height="58.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="350.0" y="119.0" class="t t-s t-b" text-anchor="middle">2. aleatorizar</text>
+<text x="350.0" y="136.0" class="t t-s" text-anchor="middle">permutar las abn etiquetas y asignar el orden</text>
+<path d="M350.0 152.0 L350.0 166.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d3-m0)"/>
+<rect x="150.0" y="168.0" width="400.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="350.0" y="193.0" class="t t-s t-b" text-anchor="middle">3. correr</text>
+<text x="350.0" y="210.0" class="t t-s" text-anchor="middle">hornear y medir en el orden sorteado</text>
+<path d="M350.0 226.0 L350.0 240.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d3-m0)"/>
+<rect x="150.0" y="242.0" width="400.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="350.0" y="267.0" class="t t-s t-b" text-anchor="middle">4. analizar</text>
+<text x="350.0" y="284.0" class="t t-s" text-anchor="middle">tabla ANOVA con A, B y AB</text>
+<path d="M350.0 300.0 L350.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d3-m0)"/>
+<rect x="150.0" y="316.0" width="400.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="350.0" y="341.0" class="t t-s t-b" text-anchor="middle">5. verificar supuestos</text>
+<text x="350.0" y="358.0" class="t t-s" text-anchor="middle">residuos: ajustados, cuantiles, orden de corrida</text>
+<path d="M350.0 374.0 L350.0 388.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d3-m0)"/>
+<rect x="150.0" y="390.0" width="400.0" height="58.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="350.0" y="415.0" class="t t-s t-b" text-anchor="middle">6. decidir</text>
+<text x="350.0" y="432.0" class="t t-s" text-anchor="middle">AB significativa: efectos simples; si no, principales</text>
+<path d="M550 345 C640 345 640 271 554 271" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4" marker-end="url(#g07d3-m1)"/>
+<text x="655.0" y="312.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">¿transformar</text>
+<text x="655.0" y="326.0" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">la respuesta?</text>
+</svg></div><figcaption><b>El factorial completamente aleatorizado, de principio a fin.</b> Seis cajas de arriba abajo: planear (factores, niveles, número de réplicas con la potencia del cap. 3); aleatorizar (permutar las <span class="math">abn</span> etiquetas y asignarlas al orden de horneado); correr (hornear y medir sin cambiar el orden); analizar (tabla ANOVA con A, B y AB); verificar supuestos (residuos contra ajustados, gráfico cuantil-cuantil, residuos contra el orden de corrida); decidir (si AB es significativa, comparar celdas; si no, efectos principales). Una flecha de regreso de «verificar» a «analizar» por si hay que transformar la respuesta.</figcaption></figure></section>
+<section><h2>Efectos principales e interacción, y el gráfico de interacción</h2><div class="enunciado enunciado-definicion" id="dde07-efectos"><p class="enunciado-t"><b>Definición 7.3</b> <span class="nombre">(efectos simples, principales e interacción)</span></p><p>En el modelo <a class="ref" href="#eq:dde07-modelo">(7.1)</a> con medias de celda <span class="math">\mu_{ij}</span>, sean <span class="math">\bar\mu_{i\cdot}</span>, <span class="math">\bar\mu_{\cdot j}</span> y <span class="math">\bar\mu_{\cdot\cdot}</span> los promedios por fila, por columna y general.</p><ol class="steps"><li><span>El <b>efecto simple</b> (<i>simple effect</i>) de A en el nivel <span class="math">j</span> de B es una comparación entre las <span class="math">\mu_{ij}</span> de la columna <span class="math">j</span>, por ejemplo <span class="math">\mu_{2j}-\mu_{1j}</span>.</span></li><li><span>El <b>efecto principal</b> (<i>main effect</i>) del nivel <span class="math">i</span> de A es <span class="math">\tau_i=\bar\mu_{i\cdot}-\bar\mu_{\cdot\cdot}</span>: el efecto promediado sobre los niveles de B.</span></li><li><span>La <b>interacción</b> (<i>interaction</i>) de los niveles <span class="math">i</span> y <span class="math">j</span> es</span></li></ol><div class="math-display" id="eq:dde07-inter">(\tau\beta)_{ij}=\mu_{ij}-\bar\mu_{i\cdot}-\bar\mu_{\cdot j}+\bar\mu_{\cdot\cdot}.\tag{7.2}</div></div><div class="prose"><p>La interacción es lo que queda de la media de celda después de sumar la media general y los dos efectos principales. Si es cero para todas las celdas, el modelo es <b>aditivo</b> (<i>additive</i>): <span class="math">\mu_{ij}=\mu+\tau_i+\beta_j</span>, y el efecto de cambiar la levadura es el mismo con cualquier harina.</p></div><div class="enunciado enunciado-ejemplo" id="dde07-ej-efectos"><p class="enunciado-t"><b>Ejemplo 7.4</b> <span class="nombre">(los efectos de la panadería)</span></p><p>Con las medias de la tabla, los efectos principales estimados de la harina son <span class="math">\hat\tau_{\text{fuerza}}=11{,}0244-9{,}9278=1{,}0967</span>, <span class="math">\hat\tau_{\text{panadera}}=-0{,}1711</span> y <span class="math">\hat\tau_{\text{integral}}=-0{,}9256</span>; los de la levadura, <span class="math">-0{,}8122</span>, <span class="math">0{,}2956</span> y <span class="math">0{,}5167</span> para 15, 20 y 25 g. La interacción de fuerza con 25 g es</p><div class="math-display">12{,}0367-11{,}0244-10{,}4444+9{,}9278=0{,}4956,</div><p>y la de integral con 25 g, <span class="math">-0{,}3856</span>: con mucha levadura, la de fuerza crece medio centímetro más de lo que predice el modelo aditivo, y la integral casi cuatro décimas menos. Las nueve interacciones suman cero por filas y por columnas.</p></div><div class="enunciado enunciado-proposicion" id="dde07-paralelas"><p class="enunciado-t"><b>Proposición 7.5</b> <span class="nombre">(líneas paralelas)</span></p><p>Dibuja, para cada nivel <span class="math">i</span> de A, la poligonal que une los puntos <span class="math">(j,\mu_{ij})</span>, <span class="math">j=1,\dots,b</span>. Todas las poligonales son paralelas (cada una es la otra desplazada verticalmente) si y solo si <span class="math">(\tau\beta)_{ij}=0</span> para todo <span class="math">i</span> y <span class="math">j</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde07-paralelas">Proposición 7.5</a></summary><p>Si <span class="math">(\tau\beta)_{ij}=0</span>, <span class="math">\mu_{ij}=\mu+\tau_i+\beta_j</span> y la poligonal <span class="math">i</span> es la poligonal <span class="math">j\mapsto\mu+\beta_j</span> subida <span class="math">\tau_i</span>: todas son traslados verticales de la misma. Recíprocamente, si <span class="math">\mu_{ij}=c_i+g_j</span> para ciertos <span class="math">c_i</span> y <span class="math">g_j</span>, promediar en <span class="math">j</span> da <span class="math">\bar\mu_{i\cdot}=c_i+\bar g</span>, en <span class="math">i</span> da <span class="math">\bar\mu_{\cdot j}=\bar c+g_j</span>, y en los dos, <span class="math">\bar\mu_{\cdot\cdot}=\bar c+\bar g</span>. Sustituyendo en <a class="ref" href="#eq:dde07-inter">(7.2)</a>, <span class="math">(\tau\beta)_{ij}=c_i+g_j-c_i-\bar g-\bar c-g_j+\bar c+\bar g=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El <b>gráfico de interacción</b> (<i>interaction plot</i>) dibuja esas poligonales con las medias observadas. Líneas casi paralelas sugieren aditividad; líneas que se abren, interacción <b>ordinal</b> (<i>ordinal</i>, el orden de los niveles no cambia); líneas que se cruzan, interacción <b>cruzada</b> o desordinal (<i>disordinal</i>), la más peligrosa, porque la mejor harina depende de la levadura. El gráfico no decide: las medias tienen ruido, y la tabla ANOVA dice si la falta de paralelismo es más grande que lo que el ruido explica.</p></div><figure class="fig fig-comparacion" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Tres paneles con la levadura en el eje horizontal y la altura en el vertical, dos líneas por panel. Izquierda: líneas paralelas, sin interacción. Centro: líneas que se abren sin cruzarse, interacción ordinal. Derecha: líneas que se cruzan, interacción cruzada; la mejor harina cambia según la dosis.">
+<text x="145.0" y="30.0" class="t t-s t-b" text-anchor="middle">sin interacción</text>
+<path d="M50.0 220.0 L240.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M50.0 50.0 L50.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="145.0" y="250.0" class="t t-xs t-m" text-anchor="middle">levadura: baja → alta</text>
+<text x="34.0" y="135.0" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 34.0 135.0)">altura</text>
+<path d="M75.0 186.0 L215.0 145.2" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="75.0" cy="186.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="215.0" cy="145.2" r="4.5" style="fill:var(--accent)"/>
+<path d="M75.0 138.4 L215.0 97.6" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="75.0" cy="138.4" r="4.5" style="fill:var(--good)"/>
+<circle cx="215.0" cy="97.6" r="4.5" style="fill:var(--good)"/>
+<text x="390.0" y="30.0" class="t t-s t-b" text-anchor="middle">ordinal</text>
+<path d="M295.0 220.0 L485.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M295.0 50.0 L295.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="390.0" y="250.0" class="t t-xs t-m" text-anchor="middle">levadura: baja → alta</text>
+<text x="279.0" y="135.0" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 279.0 135.0)">altura</text>
+<path d="M320.0 186.0 L460.0 158.8" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="320.0" cy="186.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="460.0" cy="158.8" r="4.5" style="fill:var(--accent)"/>
+<path d="M320.0 145.2 L460.0 70.4" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="320.0" cy="145.2" r="4.5" style="fill:var(--good)"/>
+<circle cx="460.0" cy="70.4" r="4.5" style="fill:var(--good)"/>
+<text x="635.0" y="30.0" class="t t-s t-b" text-anchor="middle">cruzada</text>
+<path d="M540.0 220.0 L730.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M540.0 50.0 L540.0 220.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="635.0" y="250.0" class="t t-xs t-m" text-anchor="middle">levadura: baja → alta</text>
+<text x="524.0" y="135.0" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 524.0 135.0)">altura</text>
+<path d="M565.0 179.2 L705.0 90.8" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="565.0" cy="179.2" r="4.5" style="fill:var(--accent)"/>
+<circle cx="705.0" cy="90.8" r="4.5" style="fill:var(--accent)"/>
+<path d="M565.0 111.2 L705.0 165.6" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="565.0" cy="111.2" r="4.5" style="fill:var(--good)"/>
+<circle cx="705.0" cy="165.6" r="4.5" style="fill:var(--good)"/>
+<text x="380.0" y="286.0" class="t t-xs t-m" text-anchor="middle">azul: panadera · verde: fuerza</text>
+</svg></div><figcaption><b>Tres formas de interacción.</b> Tres paneles con la levadura en el eje horizontal y la altura en el vertical, dos líneas por panel (dos harinas). A la izquierda, líneas paralelas: sin interacción, el efecto de la levadura es igual para las dos harinas. Al centro, líneas que se abren sin cruzarse: interacción ordinal, una harina aprovecha más la levadura pero sigue siempre arriba. A la derecha, líneas que se cruzan: interacción cruzada, la mejor harina cambia según la dosis y el efecto principal de la harina, promediado, puede salir casi cero.</figcaption></figure><figure class="fig fig-esquema" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Gráfico de interacción de la panadería: la levadura (15, 20 y 25 g/kg) en el eje horizontal, la altura de 8,5 a 12,5 cm en el vertical, una poligonal por harina. Fuerza sube de 9,84 a 11,20 y 12,04; panadera de 8,87 a 10,23 y 10,16; integral de 8,64 a 9,24 y 9,13. Las líneas se abren hacia la derecha: interacción ordinal. Barras de más y menos un error estándar de una media de celda, 0,17 cm.">
+<path d="M90.0 340.0 L610.0 340.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="344.0" class="t t-xs t-m" text-anchor="end">8,5</text>
+<path d="M90.0 301.2 L610.0 301.2" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="305.2" class="t t-xs t-m" text-anchor="end">9,0</text>
+<path d="M90.0 262.5 L610.0 262.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="266.5" class="t t-xs t-m" text-anchor="end">9,5</text>
+<path d="M90.0 223.8 L610.0 223.8" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="227.8" class="t t-xs t-m" text-anchor="end">10,0</text>
+<path d="M90.0 185.0 L610.0 185.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="189.0" class="t t-xs t-m" text-anchor="end">10,5</text>
+<path d="M90.0 146.2 L610.0 146.2" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="150.2" class="t t-xs t-m" text-anchor="end">11,0</text>
+<path d="M90.0 107.5 L610.0 107.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="111.5" class="t t-xs t-m" text-anchor="end">11,5</text>
+<path d="M90.0 68.8 L610.0 68.8" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="72.8" class="t t-xs t-m" text-anchor="end">12,0</text>
+<path d="M90.0 30.0 L610.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="82.0" y="34.0" class="t t-xs t-m" text-anchor="end">12,5</text>
+<path d="M90.0 340.0 L610.0 340.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="150.0" y="360.0" class="t t-xs t-m" text-anchor="middle">15 g/kg</text>
+<text x="350.0" y="360.0" class="t t-xs t-m" text-anchor="middle">20 g/kg</text>
+<text x="550.0" y="360.0" class="t t-xs t-m" text-anchor="middle">25 g/kg</text>
+<text x="40" y="185.0" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 40 185.0)">altura media (cm)</text>
+<path d="M150.0 311.1 L350.0 205.7 L550.0 211.1" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M150.0 297.8 L150.0 324.3" class="ln" style="stroke:var(--accent);stroke-width:1.4;fill:none"/>
+<circle cx="150.0" cy="311.1" r="5.0" style="fill:var(--accent)"/>
+<path d="M350.0 192.4 L350.0 218.9" class="ln" style="stroke:var(--accent);stroke-width:1.4;fill:none"/>
+<circle cx="350.0" cy="205.7" r="5.0" style="fill:var(--accent)"/>
+<path d="M550.0 197.8 L550.0 224.3" class="ln" style="stroke:var(--accent);stroke-width:1.4;fill:none"/>
+<circle cx="550.0" cy="211.1" r="5.0" style="fill:var(--accent)"/>
+<text x="566.0" y="215.1" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">panadera 10,16</text>
+<text x="136.0" y="315.1" class="t t-xs" text-anchor="end" style="fill:var(--accent)">8,87</text>
+<path d="M150.0 236.4 L350.0 130.7 L550.0 65.9" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<path d="M150.0 223.2 L150.0 249.7" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none"/>
+<circle cx="150.0" cy="236.4" r="5.0" style="fill:var(--good)"/>
+<path d="M350.0 117.5 L350.0 144.0" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none"/>
+<circle cx="350.0" cy="130.7" r="5.0" style="fill:var(--good)"/>
+<path d="M550.0 52.7 L550.0 79.2" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none"/>
+<circle cx="550.0" cy="65.9" r="5.0" style="fill:var(--good)"/>
+<text x="566.0" y="69.9" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">fuerza 12,04</text>
+<text x="136.0" y="240.4" class="t t-xs" text-anchor="end" style="fill:var(--good)">9,84</text>
+<path d="M150.0 329.4 L350.0 282.9 L550.0 290.9" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M150.0 316.2 L150.0 342.7" class="ln" style="stroke:var(--warm);stroke-width:1.4;fill:none"/>
+<circle cx="150.0" cy="329.4" r="5.0" style="fill:var(--warm)"/>
+<path d="M350.0 269.7 L350.0 296.2" class="ln" style="stroke:var(--warm);stroke-width:1.4;fill:none"/>
+<circle cx="350.0" cy="282.9" r="5.0" style="fill:var(--warm)"/>
+<path d="M550.0 277.7 L550.0 304.2" class="ln" style="stroke:var(--warm);stroke-width:1.4;fill:none"/>
+<circle cx="550.0" cy="290.9" r="5.0" style="fill:var(--warm)"/>
+<text x="566.0" y="294.9" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">integral 9,13</text>
+<text x="136.0" y="333.4" class="t t-xs" text-anchor="end" style="fill:var(--warm)">8,64</text>
+</svg></div><figcaption><b>El gráfico de interacción de la panadería.</b> Las nueve medias de celda: la levadura (15, 20 y 25 g/kg) en el eje horizontal, la altura de 8,5 a 12,5 cm en el vertical, una poligonal por harina con su color. La de fuerza sube de 9,84 a 12,04 sin aplanarse; la panadera sube de 8,87 a 10,23 y se queda; la integral apenas se mueve (8,64; 9,24; 9,13). Las líneas se abren hacia la derecha: interacción ordinal. Barras verticales de ±1 error estándar de una media de celda (<span class="math">\sqrt{0{,}0877/3}=0{,}17</span> cm).</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Harina × levadura: mueve la interacción y mira cómo las líneas del gráfico dejan de ser paralelas</h3></div><p class="hint">El laboratorio parte de los 27 panes de la panadería y descompone cada altura en media general, efecto de la harina, efecto de la levadura, interacción y residuo. El deslizador multiplica la interacción por un factor entre 0 y 3 y deja todo lo demás igual: con 0 el gráfico es aditivo y las líneas son paralelas; con 1 están los datos reales; con más de 2 las líneas se cruzan. La lectura da la tabla ANOVA, la F y el valor p de la interacción y dice si la interacción es ordinal o cruzada. Activa «Mostrar el modelo aditivo» para ver, punteadas, las líneas paralelas que el modelo sin interacción ajustaría.</p><style>
+[id="07-lab-1"] canvas{max-width:680px;margin:0 auto;display:block}
+[id="07-lab-1"] .e7a-tab{border-collapse:collapse;font-size:.82rem;width:auto}
+[id="07-lab-1"] .e7a-tab td,[id="07-lab-1"] .e7a-tab th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:right}
+[id="07-lab-1"] .e7a-tab td:first-child,[id="07-lab-1"] .e7a-tab th:first-child{text-align:left}
+[id="07-lab-1"] .e7a-chk{display:flex;gap:8px;align-items:center;font:500 .86rem var(--f-display)}
+</style>
+<div class="ctls">
+  <label class="ctl">Interacción × <output id="e7a-l-o"></output><input id="e7a-l" type="range" min="0" max="3" step="0.05" value="1"></label>
+</div>
+<div class="btns">
+  <button type="button" id="e7a-cero">Sin interacción (× 0)</button>
+  <button type="button" class="primary" id="e7a-real">Datos reales (× 1)</button>
+  <button type="button" id="e7a-tres">Interacción triplicada (× 3)</button>
+</div>
+<label class="e7a-chk"><input type="checkbox" id="e7a-ad"> Mostrar el modelo aditivo (líneas paralelas punteadas)</label>
+<canvas id="e7a-cv" role="img" aria-label="Gráfico de interacción: la levadura en el eje horizontal (15, 20 y 25 g/kg), la altura media en el vertical, una poligonal por harina (panadera azul, fuerza verde, integral naranja) y los 27 panes como puntos tenues. Al mover el deslizador, las líneas pasan de paralelas a abiertas y luego a cruzadas."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>panadera</span><span><i style="background:var(--good)"></i>fuerza</span><span><i style="background:var(--warm)"></i>integral</span><span><i style="background:var(--muted)"></i>modelo aditivo</span></div>
+<div class="readout texto" id="e7a-out" aria-live="polite"></div></div></section>
+<section><h2>Análisis confirmatorio sin interacción y con interacción</h2><div class="prose"><p>Con datos balanceados, la variación total se parte en cuatro piezas ortogonales, como en el <a href="03-completamente-aleatorizado.html">cap. 3</a> se partía en dos.</p></div><div class="enunciado enunciado-teorema" id="dde07-anova"><p class="enunciado-t"><b>Teorema 7.6</b> <span class="nombre">(el análisis de la varianza de dos factores)</span></p><p>En el modelo <a class="ref" href="#eq:dde07-modelo">(7.1)</a> con restricciones de suma cero y <span class="math">n</span> réplicas por celda, sean</p><div class="math-display">\begin{aligned}
+\text{SCA}&amp;=bn\textstyle\sum_i(\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot})^2, \qquad \text{SCB}=an\textstyle\sum_j(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})^2,\\
+\text{SCAB}&amp;=n\textstyle\sum_{i,j}(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})^2, \qquad \text{SCE}=\textstyle\sum_{i,j,k}(y_{ijk}-\bar y_{ij\cdot})^2 .
+\end{aligned}</div><p>Entonces:</p><ol class="steps"><li><span><span class="math">\text{SCT}=\sum_{i,j,k}(y_{ijk}-\bar y_{\cdot\cdot\cdot})^2=\text{SCA}+\text{SCB}+\text{SCAB}+\text{SCE}</span>, con <span class="math">a-1</span>, <span class="math">b-1</span>, <span class="math">(a-1)(b-1)</span> y <span class="math">ab(n-1)</span> grados de libertad.</span></li><li><span>Los cuadrados medios tienen esperanzas</span></li></ol><div class="math-display" id="eq:dde07-ecm">E\,\text{CMA}=\sigma^2+\frac{bn\sum_i\tau_i^2}{a-1},\quad E\,\text{CMB}=\sigma^2+\frac{an\sum_j\beta_j^2}{b-1},\quad E\,\text{CMAB}=\sigma^2+\frac{n\sum_{i,j}(\tau\beta)_{ij}^2}{(a-1)(b-1)},\quad E\,\text{CME}=\sigma^2 .\tag{7.3}</div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Las cuatro sumas divididas por <span class="math">\sigma^2</span> son χ² independientes (no centrales, con parámetro igual al segundo sumando de su esperanza por sus grados de libertad, dividido entre <span class="math">\sigma^2</span>), y cada <span class="math">F=\text{CM}/\text{CME}</span> tiene ley <span class="math">F</span> central si su efecto es nulo.</span></li></ol></div><div class="prose"><p>La idea: cada pieza es la proyección del vector de datos sobre un subespacio, los cuatro subespacios son perpendiculares, y la esperanza de una proyección al cuadrado es ruido por dimensión más señal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde07-anova">Teorema 7.6</a></summary><p><b>Los subespacios.</b> En <span class="math">\mathbb R^{abn}</span> sean <span class="math">V_A</span> los vectores que solo dependen de <span class="math">i</span> y suman cero, <span class="math">v_{ijk}=c_i</span> con <span class="math">\sum_ic_i=0</span> (dimensión <span class="math">a-1</span>); <span class="math">V_B</span>, lo mismo con <span class="math">j</span> (dimensión <span class="math">b-1</span>); <span class="math">V_{AB}</span>, los <span class="math">v_{ijk}=d_{ij}</span> con <span class="math">\sum_id_{ij}=\sum_jd_{ij}=0</span> (dimensión <span class="math">(a-1)(b-1)</span>, porque fijando libremente las <span class="math">d_{ij}</span> con <span class="math">i&lt;a</span> y <span class="math">j&lt;b</span> las demás quedan determinadas), y <span class="math">V_E</span>, los vectores que suman cero dentro de cada celda (dimensión <span class="math">ab(n-1)</span>). Con <span class="math">\mathbf 1</span> suman <span class="math">1+(a-1)+(b-1)+(a-1)(b-1)+ab(n-1)=abn</span>.</p><p><b>Son perpendiculares.</b> Un vector de <span class="math">V_E</span> suma cero en cada celda y los de los otros tres son constantes en cada celda: su producto escalar es cero. Para <span class="math">c\in V_A</span> y <span class="math">d\in V_{AB}</span>, <span class="math">\sum_{ijk}c_id_{ij}=n\sum_ic_i\sum_jd_{ij}=0</span>; para <span class="math">c\in V_A</span> y <span class="math">e\in V_B</span>, <span class="math">\sum_{ijk}c_ie_j=n(\sum c_i)(\sum e_j)=0</span>; los demás pares son iguales.</p><p><b>Las piezas son las proyecciones.</b> El vector <span class="math">u_A</span> de entradas <span class="math">\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot}</span> está en <span class="math">V_A</span>, y <span class="math">y-u_A</span> es perpendicular a <span class="math">V_A</span>: para <span class="math">c\in V_A</span>, <span class="math">\sum_{ijk}(y_{ijk}-\bar y_{i\cdot\cdot}+\bar y_{\cdot\cdot\cdot})c_i=\sum_ic_i\,bn(\bar y_{i\cdot\cdot}-\bar y_{i\cdot\cdot}+\bar y_{\cdot\cdot\cdot})=bn\bar y_{\cdot\cdot\cdot}\sum_ic_i=0</span>. Luego <span class="math">u_A=P_{V_A}y</span> y <span class="math">\text{SCA}=\|P_{V_A}y\|^2</span>. La misma cuenta, con las sumas en <span class="math">j</span> o en <span class="math">k</span>, da <span class="math">\text{SCB}</span>, <span class="math">\text{SCAB}</span> y <span class="math">\text{SCE}</span> como normas de las proyecciones sobre <span class="math">V_B</span>, <span class="math">V_{AB}</span> y <span class="math">V_E</span>. Como <span class="math">y-\bar y_{\cdot\cdot\cdot}\mathbf 1</span> es la suma de las cuatro proyecciones perpendiculares, Pitágoras da el punto 1.</p><p><b>Las esperanzas.</b> Si <span class="math">P</span> es la proyección sobre un subespacio <span class="math">W</span> de dimensión <span class="math">w</span> y <span class="math">y=m+\varepsilon</span> con <span class="math">E\varepsilon=0</span> y <span class="math">\operatorname{Var}\varepsilon=\sigma^2I</span>, entonces <span class="math">E\|Py\|^2=\|Pm\|^2+E\|P\varepsilon\|^2=\|Pm\|^2+\sigma^2\operatorname{tr}P=\|Pm\|^2+\sigma^2w</span> (el término cruzado tiene media cero). Aquí <span class="math">m_{ijk}=\mu_{ij}</span>, y con las restricciones de suma cero <span class="math">P_{V_A}m</span> tiene entradas <span class="math">\bar\mu_{i\cdot}-\bar\mu_{\cdot\cdot}=\tau_i</span>, así que <span class="math">\|P_{V_A}m\|^2=bn\sum_i\tau_i^2</span>; del mismo modo <span class="math">\|P_{V_B}m\|^2=an\sum_j\beta_j^2</span>, <span class="math">\|P_{V_{AB}}m\|^2=n\sum_{ij}(\tau\beta)_{ij}^2</span> y <span class="math">P_{V_E}m=0</span>. Dividir entre la dimensión da <a class="ref" href="#eq:dde07-ecm">(7.3)</a>.</p><p><b>Las leyes.</b> Con <span class="math">\varepsilon</span> normal, el teorema de Cochran (<a href="https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html" target="_blank" rel="noopener">Modelos lineales cap. 3</a>) aplicado a la suma directa ortogonal da cuatro χ² independientes con esas dimensiones como grados de libertad, centrales cuando <span class="math">P m=0</span>. El cociente de dos de ellas divididas por sus grados de libertad es <span class="math">F</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde07-ej-tabla"><p class="enunciado-t"><b>Ejemplo 7.7</b> <span class="nombre">(la tabla ANOVA de harina por levadura)</span></p><div class="tbl"><table><thead><tr><th>fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr></thead><tbody><tr><td>harina (A)</td><td>2</td><td>18,7975</td><td>9,3988</td><td>107,2</td><td>1·10⁻¹⁰</td></tr><tr><td>levadura (B)</td><td>2</td><td>9,1260</td><td>4,5630</td><td>52,0</td><td>3·10⁻⁸</td></tr><tr><td>interacción (AB)</td><td>4</td><td>2,4086</td><td>0,6022</td><td>6,87</td><td>0,0015</td></tr><tr><td>error</td><td>18</td><td>1,5787</td><td>0,0877</td><td></td><td></td></tr><tr><td>total</td><td>26</td><td>31,9108</td><td></td><td></td><td></td></tr></tbody></table></div><p>El valor crítico de <span class="math">F_{4,18}</span> al 5 % es 2,93: la interacción es significativa. Los tres efectos lo son.</p></div><figure class="fig fig-comparacion" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Barra de la suma de cuadrados total, 31,91, partida en harina 18,80 (59 por ciento, 2 gl), levadura 9,13 (29 por ciento, 2 gl), interacción 2,41 (8 por ciento, 4 gl) y error 1,58 (5 por ciento, 18 gl). Debajo, los cuadrados medios en escala logarítmica con su F al dividir entre el CME 0,0877: harina 107,2, levadura 52,0, interacción 6,87.">
+<text x="380.0" y="26.0" class="t t-b" text-anchor="middle">SCT = 31,91 repartida en cuatro piezas ortogonales</text>
+<rect x="30.0" y="44.0" width="412.3" height="46.0" rx="2" style="fill:var(--good);fill-opacity:0.8"/>
+<text x="236.2" y="72.0" class="t t-s t-b" text-anchor="middle">18,80</text>
+<text x="236.2" y="108.0" class="t t-xs" text-anchor="middle">harina: 2 gl</text>
+<rect x="442.3" y="44.0" width="200.2" height="46.0" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="542.4" y="72.0" class="t t-s t-b" text-anchor="middle">9,13</text>
+<text x="542.4" y="108.0" class="t t-xs" text-anchor="middle">levadura: 2 gl</text>
+<rect x="642.5" y="44.0" width="52.8" height="46.0" rx="2" style="fill:var(--c-tra);fill-opacity:0.8"/>
+<path d="M669.0 92.0 L669.0 118.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="665.0" y="130.0" class="t t-xs" text-anchor="end">interacción: 2,41, 4 gl</text>
+<rect x="695.4" y="44.0" width="34.6" height="46.0" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<path d="M712.7 92.0 L712.7 136.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="708.7" y="148.0" class="t t-xs" text-anchor="end">error: 1,58, 18 gl</text>
+<text x="30.0" y="176.0" class="t t-s t-b" text-anchor="start">Cuadrados medios (escala logarítmica) y su F = CM / CME</text>
+<text x="150.0" y="212.0" class="t t-s" text-anchor="end">harina</text>
+<rect x="160.0" y="196.0" width="399.5" height="26.0" rx="2" style="fill:var(--good);fill-opacity:0.8"/>
+<text x="565.5" y="214.0" class="t t-s" text-anchor="start">9,3988</text>
+<text x="700.0" y="214.0" class="t t-s t-b" text-anchor="end">F = 107,2</text>
+<text x="150.0" y="256.0" class="t t-s" text-anchor="end">levadura</text>
+<rect x="160.0" y="240.0" width="348.8" height="26.0" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="514.8" y="258.0" class="t t-s" text-anchor="start">4,5630</text>
+<text x="700.0" y="258.0" class="t t-s t-b" text-anchor="end">F = 52,0</text>
+<text x="150.0" y="300.0" class="t t-s" text-anchor="end">interacción</text>
+<rect x="160.0" y="284.0" width="206.7" height="26.0" rx="2" style="fill:var(--c-tra);fill-opacity:0.8"/>
+<text x="372.7" y="302.0" class="t t-s" text-anchor="start">0,6022</text>
+<text x="700.0" y="302.0" class="t t-s t-b" text-anchor="end">F = 6,87</text>
+<text x="150.0" y="344.0" class="t t-s" text-anchor="end">error (CME)</text>
+<rect x="160.0" y="328.0" width="71.6" height="26.0" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<text x="237.6" y="346.0" class="t t-s" text-anchor="start">0,0877</text>
+</svg></div><figcaption><b>La tabla ANOVA como diagrama.</b> Una barra horizontal de largo SCT = 31,91 partida en cuatro tramos: harina 18,80 (59 %), levadura 9,13 (29 %), interacción 2,41 (8 %) y error 1,58 (5 %), con sus grados de libertad debajo (2, 2, 4, 18). Debajo, los cuadrados medios en escala logarítmica, cada uno con una flecha hacia su F dividiendo entre CME = 0,0877: 107,2; 52,0 y 6,87. La lección: la interacción es una pieza chica de la suma de cuadrados, pero muy grande frente al error por grado de libertad.</figcaption></figure><div class="prose"><p><b>Con interacción significativa</b>, el efecto principal de la harina es un promedio sobre las tres dosis de levadura que no describe a ninguna: la ventaja de la de fuerza sobre la integral es de 1,20 cm con 15 g y de 2,90 cm con 25 g. Lo que se informa son los <b>efectos simples</b>: las comparaciones de harinas dentro de cada dosis, o de dosis dentro de cada harina. Con Tukey sobre las tres harinas dentro de una dosis (<a href="https://aaramirez.github.io/mate-modelos-lineales/06-comparaciones-multiples.html" target="_blank" rel="noopener">Modelos lineales cap. 6</a>), la diferencia mínima significativa es <span class="math">q_{3,18;0{,}05}\sqrt{\text{CME}/3}=3{,}61\cdot0{,}171=0{,}62</span> cm: con 15 g la de fuerza supera a las otras dos, y la panadera y la integral no se distinguen (8,87 contra 8,64); con 25 g las tres difieren.</p><p>Como la levadura es cuantitativa, los polinomios ortogonales del <a href="03-completamente-aleatorizado.html">cap. 3</a> parten también la interacción. Con los coeficientes <span class="math">(-1,0,1)</span> y <span class="math">(1,-2,1)</span> sobre las tres dosis, la interacción harina × levadura lineal tiene SC 2,1794 (2 gl, <span class="math">F=12{,}43</span>, <span class="math">p=0{,}0004</span>) y la harina × levadura cuadrática, 0,2292 (2 gl, <span class="math">F=1{,}31</span>, <span class="math">p=0{,}30</span>). Lo que cambia de una harina a otra es la <b>pendiente</b>: la de fuerza gana 1,10 cm por cada 5 g, la panadera 0,65 y la integral 0,25. La curvatura es común.</p><p><b>Sin interacción</b>, el modelo aditivo <span class="math">y_{ijk}=\mu+\tau_i+\beta_j+\varepsilon_{ijk}</span> junta la SCAB con el error. Aquí sería un error: el error crecería a <span class="math">1{,}5787+2{,}4086=3{,}9873</span> con 22 gl, el CME pasaría de 0,0877 a 0,1812 y todas las F se achicarían a la mitad, con un error que ya no estima <span class="math">\sigma^2</span> sino <span class="math">\sigma^2</span> más la interacción. Juntar la interacción con el error solo se defiende si la F de la interacción es claramente chica y hay pocos grados de libertad de error. Con una sola réplica, <span class="math">n=1</span>, no hay SCE y el modelo aditivo es obligatorio; la prueba de no aditividad de Tukey del <a href="04-bloques-completos-al-azar.html">cap. 4</a> sirve para revisarlo.</p></div><figure class="fig fig-flujo" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Flujo para analizar un factorial de dos factores. Ajustar el modelo con interacción y mirar la F de AB. Si es significativa: no interpretar los efectos principales solos, dibujar el gráfico de interacción, comparar efectos simples con Tukey y partir la interacción en componentes polinomiales si un factor es cuantitativo. Si no: interpretar los efectos principales con las medias marginales, comparar niveles con Tukey y juntar AB con el error solo si su F es muy chica y hay pocos gl de error. Al final, verificar los supuestos.">
+<defs><marker id="g07d7-m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="230.0" y="16.0" width="300.0" height="54.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="39.0" class="t t-s t-b" text-anchor="middle">ajustar y ~ A * B</text>
+<text x="380.0" y="57.0" class="t t-s" text-anchor="middle">mirar la F de la interacción AB</text>
+<path d="M380.0 70.0 L380.0 92.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d7-m0)"/>
+<polygon points="380.0,94.0 520.0,134.0 380.0,174.0 240.0,134.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="380.0" y="132.0" class="t t-s t-b" text-anchor="middle">¿AB significativa?</text>
+<text x="380.0" y="150.0" class="t t-xs t-m" text-anchor="middle">(F de AB contra F crítica)</text>
+<path d="M240.0 134.0 L160.0 134.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M160.0 134.0 L160.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d7-m0)"/>
+<text x="196.0" y="126.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">sí</text>
+<path d="M520.0 134.0 L600.0 134.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M600.0 134.0 L600.0 196.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d7-m0)"/>
+<text x="560.0" y="126.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">no</text>
+<rect x="30.0" y="198.0" width="260.0" height="150.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="160.0" y="222.0" class="t t-s t-b" text-anchor="middle">no leer A ni B solos</text>
+<text x="160.0" y="244.0" class="t t-s" text-anchor="middle">gráfico de interacción</text>
+<text x="160.0" y="266.0" class="t t-s t-b" text-anchor="middle">efectos simples con Tukey</text>
+<text x="160.0" y="288.0" class="t t-s" text-anchor="middle">(harinas en cada dosis)</text>
+<text x="160.0" y="310.0" class="t t-s t-b" text-anchor="middle">componentes polinomiales</text>
+<text x="160.0" y="332.0" class="t t-s" text-anchor="middle">si un factor es cuantitativo</text>
+<rect x="470.0" y="198.0" width="260.0" height="150.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="600.0" y="222.0" class="t t-s t-b" text-anchor="middle">efectos principales</text>
+<text x="600.0" y="244.0" class="t t-s" text-anchor="middle">con las medias marginales</text>
+<text x="600.0" y="266.0" class="t t-s t-b" text-anchor="middle">comparar niveles con Tukey</text>
+<text x="600.0" y="288.0" class="t t-s" text-anchor="middle">juntar AB con el error solo</text>
+<text x="600.0" y="310.0" class="t t-s t-b" text-anchor="middle">si F(AB) es muy chica y</text>
+<text x="600.0" y="332.0" class="t t-s" text-anchor="middle">hay pocos gl de error</text>
+<path d="M160.0 348.0 L160.0 390.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M600.0 348.0 L600.0 390.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M160.0 390.0 L600.0 390.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M380.0 390.0 L380.0 408.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#g07d7-m0)"/>
+<rect x="230.0" y="410.0" width="300.0" height="46.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="438.0" class="t t-s t-b" text-anchor="middle">verificar los supuestos con los residuos</text>
+</svg></div><figcaption><b>Cómo analizar un factorial de dos factores.</b> Un flujo de arriba abajo. Ajustar el modelo con interacción y mirar la F de AB. Si AB es significativa: no interpretar los efectos principales solos; dibujar el gráfico de interacción, comparar los efectos simples (harinas dentro de cada dosis) con Tukey y, si un factor es cuantitativo, partir la interacción en componentes polinomiales. Si AB no es significativa: interpretar los efectos principales con las medias marginales, comparar niveles con Tukey y, solo si la F de AB es muy chica y hay pocos gl de error, juntar AB con el error. Al final de las dos ramas, verificar los supuestos con los residuos.</figcaption></figure><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Predice la tabla ANOVA: mira el gráfico de interacción, apuesta qué efectos saldrán significativos y compruébalo</h3></div><p class="hint">Cada situación es un experimento de dos harinas por tres dosis de levadura con tres panes por celda, simulado con semilla: los efectos de la harina, de la levadura y de la interacción y la dispersión cambian de una situación a otra. Solo ves el gráfico de interacción con las medias de celda. Marca qué efectos crees que serán significativos al 5 % (harina, levadura, interacción) y pulsa «Comprobar»: aparecen la tabla ANOVA, los puntos de cada pan y tu marcador. Fíjate en lo que engaña al ojo: líneas que parecen no paralelas pero con mucha dispersión, y efectos principales que se esconden cuando la interacción es cruzada.</p><style>
+[id="07-lab-4"] canvas{max-width:680px;margin:0 auto;display:block}
+[id="07-lab-4"] .e7d-tab{border-collapse:collapse;font-size:.82rem;width:auto}
+[id="07-lab-4"] .e7d-tab td,[id="07-lab-4"] .e7d-tab th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:right}
+[id="07-lab-4"] .e7d-tab td:first-child,[id="07-lab-4"] .e7d-tab th:first-child{text-align:left}
+</style>
+<p class="hint">Marca los efectos que crees que serán significativos al 5 % (los que no marques, apuestas a que no lo son) y luego pulsa «Comprobar».</p>
+<div class="btns">
+  <button type="button" id="e7d-A" aria-pressed="false">Harina significativa</button>
+  <button type="button" id="e7d-B" aria-pressed="false">Levadura significativa</button>
+  <button type="button" id="e7d-AB" aria-pressed="false">Interacción significativa</button>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e7d-ver">Comprobar</button>
+  <button type="button" id="e7d-otra">Otra situación</button>
+  <button type="button" id="e7d-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="e7d-cv" role="img" aria-label="Gráfico de interacción simulado: la levadura (15, 20 y 25 g/kg) en el eje horizontal y una línea por harina (panadera y fuerza) con las medias de celda. Al comprobar aparecen los tres panes de cada celda como puntos."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>panadera</span><span><i style="background:var(--good)"></i>fuerza</span></div>
+<div class="readout texto" id="e7d-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El factorial de harina por levadura en <code>statsmodels</code></h3></div><p>Vas a ajustar el modelo con interacción, compararlo con el aditivo y dibujar el gráfico de interacción. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>interaccion_harina.py</code> en esa carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Harina x levadura: el factorial de dos factores de la panadería.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python interaccion_harina.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py)</span>
+<span class="ln">"""</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import statsmodels.formula.api as smf</span>
+<span class="ln">from statsmodels.graphics.factorplots import interaction_plot</span>
+<span class="ln">from statsmodels.stats.anova import anova_lm</span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln">d = cargar("factorial")</span>
+<span class="ln">print(d.pivot_table(index="harina", columns="levadura", values="altura").round(4))</span>
+<span class="ln"></span>
+<span class="ln">con = smf.ols("altura ~ C(harina) * C(levadura)", data=d).fit()</span>
+<span class="ln">print("\nCon interacción:")</span>
+<span class="ln">print(anova_lm(con, typ=2).round(4))</span>
+<span class="ln"></span>
+<span class="ln">aditivo = smf.ols("altura ~ C(harina) + C(levadura)", data=d).fit()</span>
+<span class="ln">print("\nModelo aditivo (la interacción se va al error):")</span>
+<span class="ln">print(anova_lm(aditivo, typ=2).round(4))</span>
+<span class="ln">print(f"\nCME con interacción = {con.mse_resid:.4f}, sin interacción = {aditivo.mse_resid:.4f}")</span>
+<span class="ln"></span>
+<span class="ln"># Efectos simples: la diferencia fuerza - integral en cada dosis</span>
+<span class="ln">m = d.groupby(["harina", "levadura"])["altura"].mean().unstack()</span>
+<span class="ln">print("\nfuerza - integral en cada dosis:", (m.loc["fuerza"] - m.loc["integral"]).round(4).to_dict())</span>
+<span class="ln"></span>
+<span class="ln">fig, ax = plt.subplots(figsize=(6, 4))</span>
+<span class="ln">interaction_plot(d["levadura"], d["harina"], d["altura"], ax=ax,</span>
+<span class="ln">                 colors=["tab:green", "tab:orange", "tab:blue"], markers=["o", "s", "^"])</span>
+<span class="ln">ax.set_xlabel("levadura (g/kg)")</span>
+<span class="ln">ax.set_ylabel("altura media (cm)")</span>
+<span class="ln">ax.set_title("Harina x levadura")</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("interaccion_harina.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python interaccion_harina.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la tabla con interacción da SC de harina 18,7975, de levadura 9,1260, de la interacción 2,4086 con 4 gl (<span class="math">F=6{,}87</span>, <span class="math">p=0{,}0015</span>) y de error 1,5787 con 18 gl. En el aditivo, las SC de harina y de levadura son las mismas (el diseño es balanceado y las piezas son ortogonales), pero el error sube a 3,9874 con 22 gl y el CME de 0,0877 a 0,1812. La diferencia de la de fuerza con la integral es 1,20 cm con 15 g, 1,96 con 20 g y 2,90 con 25 g: cuando la interacción es significativa, el efecto principal de la harina deja de tener una sola interpretación. En el gráfico, la línea de la de fuerza se aleja de las otras hacia la derecha.</p></div></section>
+<section><h2>Tres factores: interacciones de segundo y tercer orden</h2><div class="prose"><p>Con tres factores A, B y C de <span class="math">a</span>, <span class="math">b</span> y <span class="math">c</span> niveles y <span class="math">n</span> réplicas, el modelo agrega tres interacciones de dos factores y una de tres:</p><div class="math-display" id="eq:dde07-tres">y_{ijlk}=\mu+\tau_i+\beta_j+\gamma_l+(\tau\beta)_{ij}+(\tau\gamma)_{il}+(\beta\gamma)_{jl}+(\tau\beta\gamma)_{ijl}+\varepsilon_{ijlk}.\tag{7.4}</div><p>Las de dos factores se llaman <b>interacciones de segundo orden</b> (<i>two-factor interactions</i>) y la de tres, <b>de tercer orden</b> (<i>three-factor interaction</i>); hay textos que las numeran desde cero y las llaman de primero y segundo orden. Con la misma construcción del <a class="ref" href="#dde07-anova">Teorema 7.6</a>, la SCT se parte en siete piezas ortogonales más el error, con <span class="math">abc(n-1)</span> grados de libertad.</p></div><div class="enunciado enunciado-definicion" id="dde07-abc"><p class="enunciado-t"><b>Definición 7.8</b> <span class="nombre">(interacción de tercer orden)</span></p><p>En un factorial de tres factores, la <b>interacción de tercer orden</b> ABC mide cuánto cambia la interacción AB de un nivel de C a otro. Es nula si y solo si la interacción AB es la misma en todos los niveles de C; la definición es simétrica, así que equivale a que AC sea la misma en todos los niveles de B, o BC en todos los de A.</p></div><div class="enunciado enunciado-observacion" id="dde07-f2a3"><p class="enunciado-t"><b>Observación 7.9</b> <span class="nombre">(La panadería en tres factores)</span></p><p>El experimento <code>f2a3</code> cruza A, la harina (panadera o de fuerza), B, la levadura (15 o 25 g/kg) y C, la temperatura del horno (180 o 220 °C), con 2 réplicas: 16 panes. Es un factorial <span class="math">2^3</span>; su notación y su álgebra son del <a href="08-factoriales-2n-3n.html">cap. 8</a>. Las medias de celda:</p><div class="tbl"><table><thead><tr><th>temperatura</th><th>panadera, 15</th><th>panadera, 25</th><th>fuerza, 15</th><th>fuerza, 25</th></tr></thead><tbody><tr><td>180 °C</td><td>9,535</td><td>9,415</td><td>10,455</td><td>11,735</td></tr><tr><td>220 °C</td><td>8,865</td><td>9,420</td><td>9,375</td><td>11,085</td></tr></tbody></table></div></div><div class="prose"><p>Con dos niveles, la interacción AB en un nivel de C se mide con la mitad de la diferencia de diferencias. A 180 °C: la levadura le suma a la de fuerza <span class="math">11{,}735-10{,}455=1{,}28</span> cm y a la panadera <span class="math">-0{,}12</span>, y la interacción es <span class="math">(1{,}28+0{,}12)/2=0{,}70</span>. A 220 °C: <span class="math">1{,}71</span> y <span class="math">0{,}555</span>, interacción <span class="math">0{,}5775</span>. La interacción ABC es la mitad de la diferencia entre las dos, <span class="math">(0{,}5775-0{,}70)/2=-0{,}0612</span>: la interacción harina × levadura casi no cambia con la temperatura.</p></div><figure class="fig fig-comparacion" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Dos paneles, 180 y 220 grados, con la levadura de 15 y 25 g/kg en el eje horizontal y una línea por harina. A 180 grados la panadera pasa de 9,54 a 9,42 y la de fuerza de 10,46 a 11,74. A 220 grados la panadera pasa de 8,87 a 9,42 y la de fuerza de 9,38 a 11,09. Las dos figuras tienen casi la misma forma: la interacción de tercer orden es casi cero.">
+<text x="220.0" y="30.0" class="t t-b" text-anchor="middle">180 °C</text>
+<path d="M80.0 230.0 L360.0 230.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="74.0" y="234.0" class="t t-xs t-m" text-anchor="end">9</text>
+<path d="M80.0 170.0 L360.0 170.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="74.0" y="174.0" class="t t-xs t-m" text-anchor="end">10</text>
+<path d="M80.0 110.0 L360.0 110.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="74.0" y="114.0" class="t t-xs t-m" text-anchor="end">11</text>
+<path d="M80.0 50.0 L360.0 50.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="74.0" y="54.0" class="t t-xs t-m" text-anchor="end">12</text>
+<path d="M80.0 260.0 L360.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="120.0" y="278.0" class="t t-xs t-m" text-anchor="middle">15 g/kg</text>
+<text x="320.0" y="278.0" class="t t-xs t-m" text-anchor="middle">25 g/kg</text>
+<path d="M120.0 197.9 L320.0 205.1" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="120.0" cy="197.9" r="5.0" style="fill:var(--accent)"/>
+<circle cx="320.0" cy="205.1" r="5.0" style="fill:var(--accent)"/>
+<text x="112.0" y="201.9" class="t t-xs" text-anchor="end" style="fill:var(--accent)">9,54</text>
+<text x="330.0" y="209.1" class="t t-xs" text-anchor="start" style="fill:var(--accent)">9,42</text>
+<path d="M120.0 142.7 L320.0 65.9" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="120.0" cy="142.7" r="5.0" style="fill:var(--good)"/>
+<circle cx="320.0" cy="65.9" r="5.0" style="fill:var(--good)"/>
+<text x="112.0" y="146.7" class="t t-xs" text-anchor="end" style="fill:var(--good)">10,46</text>
+<text x="330.0" y="69.9" class="t t-xs" text-anchor="start" style="fill:var(--good)">11,74</text>
+<text x="220.0" y="304.0" class="t t-s t-b" text-anchor="middle">AB = 0,70</text>
+<text x="580.0" y="30.0" class="t t-b" text-anchor="middle">220 °C</text>
+<path d="M440.0 230.0 L720.0 230.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="434.0" y="234.0" class="t t-xs t-m" text-anchor="end">9</text>
+<path d="M440.0 170.0 L720.0 170.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="434.0" y="174.0" class="t t-xs t-m" text-anchor="end">10</text>
+<path d="M440.0 110.0 L720.0 110.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="434.0" y="114.0" class="t t-xs t-m" text-anchor="end">11</text>
+<path d="M440.0 50.0 L720.0 50.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="434.0" y="54.0" class="t t-xs t-m" text-anchor="end">12</text>
+<path d="M440.0 260.0 L720.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="480.0" y="278.0" class="t t-xs t-m" text-anchor="middle">15 g/kg</text>
+<text x="680.0" y="278.0" class="t t-xs t-m" text-anchor="middle">25 g/kg</text>
+<path d="M480.0 238.1 L680.0 204.8" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="480.0" cy="238.1" r="5.0" style="fill:var(--accent)"/>
+<circle cx="680.0" cy="204.8" r="5.0" style="fill:var(--accent)"/>
+<text x="472.0" y="242.1" class="t t-xs" text-anchor="end" style="fill:var(--accent)">8,87</text>
+<text x="690.0" y="208.8" class="t t-xs" text-anchor="start" style="fill:var(--accent)">9,42</text>
+<path d="M480.0 207.5 L680.0 104.9" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="480.0" cy="207.5" r="5.0" style="fill:var(--good)"/>
+<circle cx="680.0" cy="104.9" r="5.0" style="fill:var(--good)"/>
+<text x="472.0" y="211.5" class="t t-xs" text-anchor="end" style="fill:var(--good)">9,38</text>
+<text x="690.0" y="108.9" class="t t-xs" text-anchor="start" style="fill:var(--good)">11,09</text>
+<text x="580.0" y="304.0" class="t t-s t-b" text-anchor="middle">AB = 0,58</text>
+<text x="380.0" y="338.0" class="t t-s" text-anchor="middle" style="fill:var(--muted)">ABC = (0,5775 − 0,70)/2 = −0,0612 · azul: panadera · verde: fuerza</text>
+</svg></div><figcaption><b>La interacción harina × levadura a cada temperatura.</b> Dos paneles lado a lado, 180 °C y 220 °C, con la levadura (15 y 25 g/kg) en el eje horizontal y una línea por harina (panadera azul, fuerza verde). A 180 °C, la panadera baja un poco (9,54 a 9,42) y la de fuerza sube (10,46 a 11,74). A 220 °C, todo está más abajo, pero el dibujo se repite: la panadera sube poco (8,87 a 9,42) y la de fuerza mucho (9,38 a 11,09). Las dos figuras tienen casi la misma forma: ABC es casi cero.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="dde07-ej-tres"><p class="enunciado-t"><b>Ejemplo 7.10</b> <span class="nombre">(la tabla ANOVA del 2³)</span></p><p>Con CME <span class="math">=0{,}0979</span> y 8 grados de libertad de error, cada efecto tiene 1 gl. Las F son: harina 74,9; levadura 29,9; harina × levadura 16,7; temperatura 14,6; harina × temperatura 2,90 (<span class="math">p=0{,}13</span>); levadura × temperatura 3,12 (<span class="math">p=0{,}12</span>); y la triple, 0,15 (<span class="math">p=0{,}71</span>). El valor crítico de <span class="math">F_{1,8}</span> al 5 % es 5,32. La harina, la levadura, su interacción y la temperatura importan; la temperatura actúa igual sobre todas las recetas (baja el pan unos 0,6 cm) y no cambia la interacción harina × levadura.</p></div><figure class="fig fig-esquema" id="07-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Diagrama en tres pisos de las fuentes de variación de un factorial de tres factores. Abajo, A, B y C con a menos 1, b menos 1 y c menos 1 grados de libertad. En el medio, AB, AC y BC unidas a los efectos de los que nacen. Arriba, ABC unida a las tres de abajo. Al costado, el error con abc por n menos 1 grados de libertad. En el 2 al cubo de la panadería cada caja tiene 1 gl y el error 8.">
+<path d="M120.0 168.0 L120.0 246.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M120.0 168.0 L300.0 246.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M300.0 70.0 L120.0 128.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M300.0 168.0 L120.0 246.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M300.0 168.0 L480.0 246.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M300.0 70.0 L300.0 128.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M480.0 168.0 L300.0 246.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M480.0 168.0 L480.0 246.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M300.0 70.0 L480.0 128.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<rect x="220.0" y="22.0" width="160.0" height="50.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="300.0" y="44.0" class="t t-s t-b" text-anchor="middle">ABC (tercer orden)</text>
+<text x="300.0" y="62.0" class="t t-xs" text-anchor="middle">(a−1)(b−1)(c−1) gl</text>
+<rect x="50.0" y="126.0" width="140.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="120.0" y="147.0" class="t t-s t-b" text-anchor="middle">AB (segundo orden)</text>
+<text x="120.0" y="165.0" class="t t-xs" text-anchor="middle">(a−1)(b−1) gl</text>
+<rect x="230.0" y="126.0" width="140.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="300.0" y="147.0" class="t t-s t-b" text-anchor="middle">AC (segundo orden)</text>
+<text x="300.0" y="165.0" class="t t-xs" text-anchor="middle">(a−1)(c−1) gl</text>
+<rect x="410.0" y="126.0" width="140.0" height="48.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="480.0" y="147.0" class="t t-s t-b" text-anchor="middle">BC (segundo orden)</text>
+<text x="480.0" y="165.0" class="t t-xs" text-anchor="middle">(b−1)(c−1) gl</text>
+<rect x="60.0" y="244.0" width="120.0" height="48.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="120.0" y="265.0" class="t t-s t-b" text-anchor="middle">A (principal)</text>
+<text x="120.0" y="283.0" class="t t-xs" text-anchor="middle">a − 1 gl</text>
+<rect x="240.0" y="244.0" width="120.0" height="48.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="300.0" y="265.0" class="t t-s t-b" text-anchor="middle">B (principal)</text>
+<text x="300.0" y="283.0" class="t t-xs" text-anchor="middle">b − 1 gl</text>
+<rect x="420.0" y="244.0" width="120.0" height="48.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="480.0" y="265.0" class="t t-s t-b" text-anchor="middle">C (principal)</text>
+<text x="480.0" y="283.0" class="t t-xs" text-anchor="middle">c − 1 gl</text>
+<rect x="590.0" y="126.0" width="150.0" height="48.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="665.0" y="147.0" class="t t-s t-b" text-anchor="middle">error</text>
+<text x="665.0" y="165.0" class="t t-xs" text-anchor="middle">abc(n − 1) gl</text>
+<text x="665.0" y="210.0" class="t t-xs t-m" text-anchor="middle">2³ de la panadería:</text>
+<text x="665.0" y="226.0" class="t t-xs t-m" text-anchor="middle">1 gl en cada caja,</text>
+<text x="665.0" y="242.0" class="t t-xs t-m" text-anchor="middle">8 gl de error</text>
+</svg></div><figcaption><b>Las fuentes de variación de un factorial de tres factores.</b> Un diagrama en tres pisos. Abajo, tres cajas con los efectos principales A, B y C y sus grados de libertad <span class="math">a-1</span>, <span class="math">b-1</span>, <span class="math">c-1</span>. En el medio, tres cajas con las interacciones de segundo orden AB, AC y BC, cada una unida por líneas a los dos efectos de los que nace, con <span class="math">(a-1)(b-1)</span>, <span class="math">(a-1)(c-1)</span> y <span class="math">(b-1)(c-1)</span> gl. Arriba, la de tercer orden ABC, unida a las tres de abajo, con <span class="math">(a-1)(b-1)(c-1)</span> gl. Al costado, el error, <span class="math">abc(n-1)</span>. Para el <span class="math">2^3</span> de la panadería, cada caja tiene 1 gl y el error, 8.</figcaption></figure><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La interacción de tres factores: mueve la interacción triple y mira cómo cambia el gráfico harina × levadura de una temperatura del horno a la otra</h3></div><p class="hint">El laboratorio toma las ocho medias del <span class="math">2^3</span> de la panadería y las escribe como media general más siete efectos. Mueve el efecto ABC (el real es <span class="math">-0{,}06</span>) entre <span class="math">-1{,}5</span> y <span class="math">1{,}5</span> cm, y mira los dos gráficos de interacción, a 180 y a 220 °C: con ABC = 0 tienen la misma forma; con ABC grande, a una temperatura las líneas se abren y a la otra se cierran o se cruzan. La lectura da la interacción AB en cada temperatura, ABC como la mitad de su diferencia y la F de ABC con el CME real. Con «Mover también AB» puedes ver que AB es el promedio de las dos interacciones.</p><style>
+[id="07-lab-3"] canvas{max-width:760px;margin:0 auto;display:block}
+[id="07-lab-3"] .e7c-chk{display:flex;gap:8px;align-items:center;font:500 .86rem var(--f-display)}
+</style>
+<div class="ctls">
+  <label class="ctl">Efecto ABC (cm) = <output id="e7c-abc-o"></output><input id="e7c-abc" type="range" min="-1.5" max="1.5" step="0.00125" value="-0.06125"></label>
+  <label class="ctl">Efecto AB (cm) = <output id="e7c-ab-o"></output><input id="e7c-ab" type="range" min="-1.5" max="1.5" step="0.00125" value="0.63875" disabled></label>
+</div>
+<label class="e7c-chk"><input type="checkbox" id="e7c-mover"> Mover también AB</label>
+<div class="btns">
+  <button type="button" class="primary" id="e7c-real">Datos reales</button>
+  <button type="button" id="e7c-cero">ABC = 0</button>
+  <button type="button" id="e7c-grande">ABC = 1</button>
+</div>
+<canvas id="e7c-cv" role="img" aria-label="Dos gráficos de interacción lado a lado, a 180 y a 220 grados, con la levadura de 15 y 25 g/kg en el eje horizontal y una línea por harina (panadera azul, fuerza verde). Con la interacción triple en cero los dos dibujos tienen la misma forma; con una interacción triple grande, en una temperatura las líneas se abren y en la otra se cierran o se cruzan."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>panadera (A bajo)</span><span><i style="background:var(--good)"></i>fuerza (A alto)</span></div>
+<div class="readout texto" id="e7c-out" aria-live="polite"></div></div><div class="prose"><p>En la práctica, las interacciones de tercer orden suelen ser chicas y difíciles de interpretar, y las de orden mayor todavía más. Es el <b>principio de jerarquía</b> (<i>hierarchical ordering principle</i>): los efectos principales tienden a ser más grandes que las interacciones de dos factores, y estas más que las de tres. El <a href="08-factoriales-2n-3n.html">cap. 8</a> lo usa para analizar un factorial sin réplicas, y el <a href="10-factoriales-fraccionales.html">cap. 10</a>, para decidir qué se puede sacrificar.</p></div></section>
+<section><h2>Otros experimentos factoriales y factores con varios niveles</h2><div class="prose"><p>El cruce de factores es un diseño de tratamientos, y se puede montar sobre cualquier diseño de experimentos:</p><ul><li><b>Factorial en bloques.</b> Si los 27 panes no caben en un horno, cada horno es un bloque con una réplica completa de las nueve recetas, aleatorizadas dentro de él (<a href="04-bloques-completos-al-azar.html">cap. 4</a>). El modelo suma <span class="math">\rho_k</span> por el bloque, y su SC sale del error. Si ni una réplica cabe en un bloque, se sacrifica una interacción alta: la <b>confusión</b> del <a href="09-confusion.html">cap. 9</a>.</li><li><b>Factores difíciles de cambiar.</b> La temperatura del horno no se cambia pan por pan sino una vez por hornada. Un factorial así no está completamente aleatorizado: es una parcela dividida, con dos errores, del <a href="11-factores-aleatorios-y-parcelas-divididas.html">cap. 11</a>.</li><li><b>Muchos factores de dos niveles.</b> El <span class="math">2^k</span> y su álgebra de signos son del <a href="08-factoriales-2n-3n.html">cap. 8</a>; cuando <span class="math">2^k</span> corridas son demasiadas, se corre una fracción (<a href="10-factoriales-fraccionales.html">cap. 10</a>).</li><li><b>Factores cuantitativos con tres o más niveles.</b> Los efectos y las interacciones se parten en componentes polinomiales, como se hizo con la levadura; con muchos niveles, la superficie de respuesta del <a href="12-superficies-de-respuesta.html">cap. 12</a> los trata como variables continuas.</li><li><b>Datos desbalanceados.</b> Si se pierde un pan, las piezas dejan de ser ortogonales y las sumas de cuadrados dependen del orden: hay que elegir entre las de tipo I, II y III (<a href="https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html" target="_blank" rel="noopener">Modelos lineales cap. 5</a> y <a href="https://aaramirez.github.io/mate-modelos-lineales/10-variables-cualitativas.html" target="_blank" rel="noopener">cap. 10</a>).</li></ul><p>Con <span class="math">k</span> factores, el modelo completo tiene <span class="math">\binom{k}{1}</span> efectos principales, <span class="math">\binom k2</span> interacciones de segundo orden, <span class="math">\binom k3</span> de tercero y así hasta una de orden <span class="math">k</span>; con dos niveles por factor son <span class="math">2^k-1</span> efectos, uno por grado de libertad.</p></div><figure class="fig fig-comparacion" id="07-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Barras del número de tratamientos de un factorial completo con 2 a 7 factores, en escala logarítmica. Con dos niveles: 4, 8, 16, 32, 64 y 128. Con tres niveles: 9, 27, 81, 243, 729 y 2187. Una línea horizontal marca 27 panes, lo que la panadería hornea en una semana.">
+<path d="M80.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="294.0" class="t t-xs t-m" text-anchor="end">1</text>
+<path d="M80.0 215.2 L720.0 215.2" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="219.2" class="t t-xs t-m" text-anchor="end">10</text>
+<path d="M80.0 140.5 L720.0 140.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="144.5" class="t t-xs t-m" text-anchor="end">100</text>
+<path d="M80.0 65.7 L720.0 65.7" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="72.0" y="69.7" class="t t-xs t-m" text-anchor="end">1.000</text>
+<rect x="108.0" y="245.0" width="22.0" height="45.0" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="119.0" y="240.0" class="t t-xs" text-anchor="middle">4</text>
+<rect x="134.0" y="218.6" width="22.0" height="71.4" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<text x="145.0" y="213.6" class="t t-xs" text-anchor="middle">9</text>
+<text x="130.0" y="308.0" class="t t-xs t-m" text-anchor="middle">k = 2</text>
+<rect x="213.0" y="222.5" width="22.0" height="67.5" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="224.0" y="217.5" class="t t-xs" text-anchor="middle">8</text>
+<rect x="239.0" y="183.0" width="22.0" height="107.0" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<text x="250.0" y="178.0" class="t t-xs" text-anchor="middle">27</text>
+<text x="235.0" y="308.0" class="t t-xs t-m" text-anchor="middle">k = 3</text>
+<rect x="318.0" y="200.0" width="22.0" height="90.0" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="329.0" y="195.0" class="t t-xs" text-anchor="middle">16</text>
+<rect x="344.0" y="147.3" width="22.0" height="142.7" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<text x="355.0" y="142.3" class="t t-xs" text-anchor="middle">81</text>
+<text x="340.0" y="308.0" class="t t-xs t-m" text-anchor="middle">k = 4</text>
+<rect x="423.0" y="177.5" width="22.0" height="112.5" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="434.0" y="172.5" class="t t-xs" text-anchor="middle">32</text>
+<rect x="449.0" y="111.6" width="22.0" height="178.4" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<text x="460.0" y="106.6" class="t t-xs" text-anchor="middle">243</text>
+<text x="445.0" y="308.0" class="t t-xs t-m" text-anchor="middle">k = 5</text>
+<rect x="528.0" y="154.9" width="22.0" height="135.1" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="539.0" y="149.9" class="t t-xs" text-anchor="middle">64</text>
+<rect x="554.0" y="75.9" width="22.0" height="214.1" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<text x="565.0" y="70.9" class="t t-xs" text-anchor="middle">729</text>
+<text x="550.0" y="308.0" class="t t-xs t-m" text-anchor="middle">k = 6</text>
+<rect x="633.0" y="132.4" width="22.0" height="157.6" rx="2" style="fill:var(--accent);fill-opacity:0.8"/>
+<text x="644.0" y="127.4" class="t t-xs" text-anchor="middle">128</text>
+<rect x="659.0" y="40.3" width="22.0" height="249.7" rx="2" style="fill:var(--warm);fill-opacity:0.8"/>
+<text x="670.0" y="35.3" class="t t-xs" text-anchor="middle">2.187</text>
+<text x="655.0" y="308.0" class="t t-xs t-m" text-anchor="middle">k = 7</text>
+<path d="M80.0 183.0 L720.0 183.0" class="ln" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:6 4"/>
+<text x="86.0" y="177.0" class="t t-xs" text-anchor="start">27 panes por semana</text>
+<rect x="250.0" y="322.0" width="14.0" height="14.0" rx="2" style="fill:var(--accent)"/>
+<text x="270.0" y="333.0" class="t t-xs" text-anchor="start">dos niveles: 2ᵏ</text>
+<rect x="400.0" y="322.0" width="14.0" height="14.0" rx="2" style="fill:var(--warm)"/>
+<text x="420.0" y="333.0" class="t t-xs" text-anchor="start">tres niveles: 3ᵏ</text>
+</svg></div><figcaption><b>Cuántas recetas pide un factorial completo.</b> Barras del número de tratamientos de un factorial completo con <span class="math">k=2</span> a 7 factores, en escala logarítmica: con dos niveles, 4, 8, 16, 32, 64 y 128; con tres niveles, 9, 27, 81, 243, 729 y 2187. Una línea horizontal marca 27 panes, lo que la panadería hornea en una semana. Rótulo: «más allá de cuatro o cinco factores, el factorial completo no cabe; se fracciona (cap. 10)».</figcaption></figure></section>
+<section><h2>Ventajas y desventajas</h2><div class="prose"><p><b>Ventajas.</b></p><ul><li>Cada unidad sirve para estimar todos los efectos: para la misma precisión, el factorial pide <span class="math">2/(k+1)</span> de las corridas del plan de un factor a la vez (<a class="ref" href="#dde07-ofat">Proposición 7.1</a>).</li><li>Estima las interacciones, que el plan de un factor a la vez no ve y que pueden cambiar la decisión.</li><li>Las conclusiones valen en un rango más amplio de condiciones: el efecto de la harina se mide con tres dosis de levadura, no con una.</li><li>Con datos balanceados las piezas son ortogonales: la tabla ANOVA no depende del orden de los términos.</li></ul><p><b>Desventajas.</b></p><ul><li>El número de tratamientos crece como el producto de los niveles: con muchos factores, el factorial completo es impracticable sin fraccionarlo.</li><li>Muchas unidades homogéneas a la vez son difíciles de conseguir: hacen falta bloques, y entonces confusión.</li><li>Las interacciones de orden alto se estiman, pero rara vez se interpretan, y con una sola réplica no queda error para probarlas.</li><li>Si un factor es difícil de cambiar, aleatorizar por completo es caro; el diseño honesto es una parcela dividida.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>Factoriales en el software y en la industria.</b> En Python, <code>statsmodels</code> ajusta <code>altura ~ C(harina) * C(levadura)</code> (el <code>*</code> expande a efectos principales e interacción) y <code>anova_lm</code> da la tabla; <code>interaction_plot</code> dibuja el gráfico; <code>pyDOE3.fullfact([3, 3])</code> genera las nueve combinaciones. En R, <code>aov(altura ~ harina * levadura)</code>, <code>interaction.plot</code> y el paquete <code>agricolae</code> para los diseños con su aleatorización. En la industria, el factorial es la base del diseño de experimentos de Six Sigma y de la planta piloto; en agronomía, los ensayos de fertilización cruzan nitrógeno, fósforo y potasio desde los experimentos de Rothamsted. En las plataformas de experimentación en línea, las <b>pruebas multivariantes</b> (<i>multivariate tests</i>, MVT) cruzan dos o más cambios de una página (el titular y el botón, por ejemplo) en un factorial; los artículos públicos de Kohavi y colegas discuten cuándo las interacciones entre experimentos simultáneos son lo bastante grandes para importar, y concluyen que en la práctica suelen ser raras.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde07-ejr-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con las medias de la tabla de la panadería, calcula la interacción estimada de la harina panadera con 20 g/kg de levadura.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:dde07-inter">(7.2)</a> con las medias observadas: celda menos media de fila menos media de columna más media general.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">10{,}2333-9{,}7567-10{,}2233+9{,}9278=0{,}1811</span>.</p></details><div class="ejercicio" id="dde07-ejr-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un factorial tiene A con 4 niveles, B con 3 y 2 réplicas. ¿Cuántas unidades necesita y cuántos grados de libertad tienen A, B, AB y el error?</p></div><details class="pista"><summary>Pista</summary><p>Son <span class="math">abn</span> unidades; el error tiene <span class="math">ab(n-1)</span> grados de libertad.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">4\cdot3\cdot2=24</span> unidades. A: 3; B: 2; AB: 6; error: <span class="math">12\cdot1=12</span>. Suman <span class="math">23=24-1</span>.</p></details><div class="ejercicio" id="dde07-ejr-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la tabla ANOVA de harina por levadura, calcula la F de la harina en el modelo aditivo y explica por qué la SC de la harina no cambia al quitar la interacción.</p></div><details class="pista"><summary>Pista</summary><p>En el aditivo, el error es <span class="math">\text{SCE}+\text{SCAB}</span> con <span class="math">18+4</span> gl.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\text{CME}=(1{,}5787+2{,}4086)/22=0{,}1812</span> y <span class="math">F=9{,}3988/0{,}1812=51{,}9</span>. La SC de la harina es <span class="math">\|P_{V_A}y\|^2</span>, y <span class="math">V_A</span> es perpendicular a <span class="math">V_{AB}</span> en un diseño balanceado (<a class="ref" href="#dde07-anova">Teorema 7.6</a>): quitar <span class="math">V_{AB}</span> del modelo no cambia la proyección sobre <span class="math">V_A</span>, solo pasa <span class="math">\|P_{V_{AB}}y\|^2</span> al error.</p></details><div class="ejercicio" id="dde07-ejr-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que las restricciones de suma cero hacen que <span class="math">(\tau\beta)_{ij}</span> de <a class="ref" href="#eq:dde07-inter">(7.2)</a> cumpla <span class="math">\sum_i(\tau\beta)_{ij}=0</span> para cada <span class="math">j</span>, y que si una celda tiene interacción positiva, otra de su misma fila la tiene negativa.</p></div><details class="pista"><summary>Pista</summary><p>Suma <a class="ref" href="#eq:dde07-inter">(7.2)</a> en <span class="math">i</span> y usa la definición de <span class="math">\bar\mu_{\cdot j}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum_i(\tau\beta)_{ij}=\sum_i\mu_{ij}-\sum_i\bar\mu_{i\cdot}-a\bar\mu_{\cdot j}+a\bar\mu_{\cdot\cdot}=a\bar\mu_{\cdot j}-a\bar\mu_{\cdot\cdot}-a\bar\mu_{\cdot j}+a\bar\mu_{\cdot\cdot}=0</span>. Lo mismo vale sumando en <span class="math">j</span>. Si en la fila <span class="math">i</span> hay un término positivo, para que la suma de la fila sea cero tiene que haber otro negativo.</p></details><div class="ejercicio" id="dde07-ejr-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">k=3</span> factores de dos niveles y la misma varianza por efecto, ¿cuántos panes pide el plan de un factor a la vez si el factorial usa 16? ¿Y con <span class="math">k=5</span> y 32?</p></div><details class="pista"><summary>Pista</summary><p>El cociente es <span class="math">(k+1)/2</span> (<a class="ref" href="#dde07-ofat">Proposición 7.1</a>).</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">k=3</span>: <span class="math">16\cdot4/2=32</span> panes (4 recetas de 8 panes). Con <span class="math">k=5</span>: <span class="math">32\cdot6/2=96</span> (6 recetas de 16).</p></details><div class="ejercicio" id="dde07-ejr-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En el <span class="math">2^3</span> de la panadería, calcula la interacción harina × temperatura a cada dosis de levadura con las medias de celda de la observación «La panadería en tres factores» y comprueba que la mitad de su diferencia es otra vez <span class="math">-0{,}0612</span>.</p></div><details class="pista"><summary>Pista</summary><p>Con 15 g, la temperatura le cambia a la de fuerza <span class="math">9{,}375-10{,}455</span> y a la panadera <span class="math">8{,}865-9{,}535</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con 15 g: <span class="math">\big((9{,}375-10{,}455)-(8{,}865-9{,}535)\big)/2=(-1{,}08+0{,}67)/2=-0{,}205</span>. Con 25 g: <span class="math">\big((11{,}085-11{,}735)-(9{,}42-9{,}415)\big)/2=(-0{,}65-0{,}005)/2=-0{,}3275</span>. La mitad de la diferencia: <span class="math">(-0{,}3275+0{,}205)/2=-0{,}0612</span>. Es la simetría de la <a class="ref" href="#dde07-abc">Definición 7.8</a>.</p></details><div class="ejercicio" id="dde07-ejr-7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en el modelo <a class="ref" href="#eq:dde07-modelo">(7.1)</a> sin restricciones la diferencia <span class="math">\tau_1-\tau_2</span> no es estimable, y que <span class="math">\bar\mu_{1\cdot}-\bar\mu_{2\cdot}=\tau_1-\tau_2+\overline{(\tau\beta)}_{1\cdot}-\overline{(\tau\beta)}_{2\cdot}</span> sí lo es.</p></div><details class="pista"><summary>Pista</summary><p>Una función es estimable si es combinación lineal de las medias de celda <span class="math">\mu_{ij}</span> (<a href="02-modelo-de-rango-incompleto.html">cap. 2</a>). Busca dos vectores de parámetros con las mismas <span class="math">\mu_{ij}</span> y distinta <span class="math">\tau_1-\tau_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Toma un vector de parámetros y súmale <span class="math">c</span> a <span class="math">\tau_1</span> y <span class="math">-c</span> a cada <span class="math">(\tau\beta)_{1j}</span>: las <span class="math">\mu_{ij}</span> no cambian, pero <span class="math">\tau_1-\tau_2</span> cambia en <span class="math">c</span>. Como dos parámetros con la misma media de las observaciones dan la misma ley a los datos, ninguna función lineal de <span class="math">y</span> puede tener esperanza <span class="math">\tau_1-\tau_2</span> para los dos: no es estimable. En cambio, <span class="math">\bar\mu_{1\cdot}-\bar\mu_{2\cdot}=\frac1b\sum_j(\mu_{1j}-\mu_{2j})</span> es combinación de las <span class="math">\mu_{ij}</span>, y desarrollando <span class="math">\mu_{ij}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}</span> se obtiene la expresión del enunciado. Con las restricciones de suma cero, los promedios de la interacción por fila son cero y queda <span class="math">\tau_1-\tau_2</span>.</p></details><div class="ejercicio" id="dde07-ejr-8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">E\,\text{CMAB}=\sigma^2+n\sum_{ij}(\tau\beta)_{ij}^2/((a-1)(b-1))</span> calculando directamente <span class="math">E\sum_{ij}(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})^2</span>, sin proyecciones.</p></div><details class="pista"><summary>Pista</summary><p>Escribe el término como <span class="math">(\tau\beta)_{ij}+(\bar\varepsilon_{ij\cdot}-\bar\varepsilon_{i\cdot\cdot}-\bar\varepsilon_{\cdot j\cdot}+\bar\varepsilon_{\cdot\cdot\cdot})</span> y calcula la varianza de la parte aleatoria con las covarianzas entre medias anidadas.</p></details><details class="solucion"><summary>Solución</summary><p>La parte de los errores, <span class="math">D_{ij}</span>, tiene media cero. Con <span class="math">\operatorname{Var}\bar\varepsilon_{ij\cdot}=\sigma^2/n</span>, <span class="math">\operatorname{Var}\bar\varepsilon_{i\cdot\cdot}=\sigma^2/(bn)</span>, <span class="math">\operatorname{Var}\bar\varepsilon_{\cdot j\cdot}=\sigma^2/(an)</span>, <span class="math">\operatorname{Var}\bar\varepsilon_{\cdot\cdot\cdot}=\sigma^2/(abn)</span>, la covarianza de una media con otra que la contiene es la varianza de la más grande, y la de <span class="math">\bar\varepsilon_{i\cdot\cdot}</span> con <span class="math">\bar\varepsilon_{\cdot j\cdot}</span> es <span class="math">\sigma^2/(abn)</span> porque comparten solo la celda <span class="math">ij</span>. Juntando los diez términos, <span class="math">\operatorname{Var}D_{ij}=\frac{\sigma^2}{n}\big(1-\frac1b-\frac1a+\frac1{ab}\big)=\frac{\sigma^2(a-1)(b-1)}{nab}</span>. Sumando sobre las <span class="math">ab</span> celdas y multiplicando por <span class="math">n</span>: <span class="math">E\,\text{SCAB}=n\sum(\tau\beta)_{ij}^2+(a-1)(b-1)\sigma^2</span> (el término cruzado tiene media cero). Dividir entre <span class="math">(a-1)(b-1)</span> da el resultado.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Interpreta conmigo un gráfico de interacción</h3></div><div class="code-copia"><pre><code>Te voy a describir las medias de celda de un experimento de dos factores (por ejemplo, tres harinas y tres dosis de levadura). Antes de que yo calcule nada, dime si ves interacción, si es ordinal o cruzada y qué efecto simple informarías. Después yo calculo la tabla ANOVA y tú me ayudas a ver si el gráfico engañaba. No me des la tabla tú.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de la partición de dos factores</h3></div><div class="code-copia"><pre><code>Te voy a pasar mi demostración de que SCT = SCA + SCB + SCAB + SCE en un factorial balanceado. Revisa dónde uso el balance, las restricciones de suma cero y la perpendicularidad de los subespacios. Señala el primer paso flojo sin darme la demostración correcta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un factorial cruza todos los niveles de los factores, y por eso cada unidad informa sobre todos los efectos a la vez: con dos niveles por factor, el plan de un factor a la vez pide <span class="math">(k+1)/2</span> veces más pruebas para la misma precisión. Con datos balanceados la suma de cuadrados se parte en piezas ortogonales (efectos principales, interacciones de segundo y tercer orden y error), cada una con su F y su esperanza de ruido más señal. La interacción es lo que no explican los efectos principales; en el gráfico se ve como líneas que dejan de ser paralelas, y cuando es significativa los efectos principales dejan de tener una sola lectura y se informan los efectos simples. <b>Una interacción significa que el efecto de un factor depende del nivel del otro: solo se ve si se cruzan.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la interacción <span class="math">(\tau\beta)_{ij}</span> en términos de las medias de celda?</summary><p>Lo que queda de <span class="math">\mu_{ij}</span> al quitarle la media general y los dos efectos principales: <span class="math">\mu_{ij}-\bar\mu_{i\cdot}-\bar\mu_{\cdot j}+\bar\mu_{\cdot\cdot}</span>.</p></details><details><summary>¿Qué se ve en el gráfico de interacción cuando no hay interacción?</summary><p>Líneas paralelas: cada una es otra desplazada verticalmente.</p></details><details><summary>¿Por qué el plan de un factor a la vez gasta más pruebas?</summary><p>Porque cada pan informa sobre un solo efecto; en el factorial cada pan entra en todos los efectos a la vez.</p></details><details><summary>¿Qué se informa si la interacción es significativa?</summary><p>Los efectos simples, por ejemplo las harinas comparadas dentro de cada dosis de levadura, no el efecto principal promediado.</p></details><details><summary>¿Cuántos grados de libertad tiene la interacción de tres factores de 3, 2 y 2 niveles?</summary><p><span class="math">(3-1)(2-1)(2-1)=2</span>.</p></details><details><summary>¿Por qué la SC de la harina no cambia al quitar la interacción en un diseño balanceado?</summary><p>Porque sus subespacios son perpendiculares: la proyección sobre el de la harina no depende de los demás términos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los diseños de Taguchi con factores de ruido y por qué buscan interacciones entre un factor de control y uno de ruido?<small>Pista: busca «robust parameter design control by noise interaction».</small></li><li>¿Qué dice la llamada «heredity principle» sobre qué interacciones conviene buscar cuando un efecto principal es nulo?<small>Pista: busca «effect heredity principle Hamada Wu».</small></li><li>¿Cómo se transforma la respuesta para que una interacción desaparezca, y cuándo una interacción es solo un artefacto de la escala?<small>Pista: busca «removable interaction transformation».</small></li><li>¿Cómo se calcula la potencia de la prueba de la interacción en un factorial de dos factores?<small>Pista: busca «power analysis two-way ANOVA interaction noncentrality».</small></li><li>¿Qué problemas trae ajustar un factorial cuando faltan celdas enteras, no solo panes sueltos?<small>Pista: busca «empty cells two-way ANOVA estimability».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Factorial_experiment" target="_blank" rel="noopener">Factorial experiment <small>el experimento factorial, su historia y su notación, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Interaction_%28statistics%29" target="_blank" rel="noopener">Interaction (statistics) <small>la interacción, con ejemplos y gráficos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/One-factor-at-a-time_method" target="_blank" rel="noopener">One-factor-at-a-time method <small>el plan de un factor a la vez y sus límites, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm" target="_blank" rel="noopener">Full factorial designs (NIST) <small>el manual de ingeniería estadística del NIST sobre factoriales completos, en inglés</small></a><a class="vid" href="https://www.statsmodels.org/stable/generated/statsmodels.graphics.factorplots.interaction_plot.html" target="_blank" rel="noopener">interaction_plot en statsmodels <small>el gráfico de interacción en Python, en inglés</small></a><a class="vid" href="https://online.stat.psu.edu/stat503/lesson/5" target="_blank" rel="noopener">STAT 503: factorial designs <small>la lección de factoriales del curso de diseño de experimentos de Penn State, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  // Medias de celda del experimento «factorial» (filas: panadera, fuerza, integral; columnas: 15, 20, 25 g/kg)
+  const CEL=[[8.8733,10.2333,10.1633],[9.8367,11.2,12.0367],[8.6367,9.2367,9.1333]];
+  const HAR=['panadera','fuerza','integral'],LEV=[15,20,25],NREP=2000;
+  const g=CEL.flat().reduce((s,v)=>s+v,0)/9,tau=CEL.map(r=>r.reduce((s,v)=>s+v,0)/3-g),bet=[0,1,2].map(j=>(CEL[0][j]+CEL[1][j]+CEL[2][j])/3-g);
+  const INT=CEL.map((r,i)=>r.map((v,j)=>v-g-tau[i]-bet[j]));
+  let semilla=2026,R=null;
+  const media=(r,mu,sig,k)=>{let s=0;for(let q=0;q<k;q++)s+=mu+sig*normal(r);return s/k;};
+  function simular(){
+    const lam=+$('#e7b-l').value,sig=+$('#e7b-s').value,r=mulberry32(semilla);
+    const T=CEL.map((row,i)=>row.map((v,j)=>g+tau[i]+bet[j]+lam*INT[i][j]));
+    let best=[0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(T[i][j]>T[best[0]][best[1]])best=[i,j];
+    let okF=0,okO=0,altF=0,altO=0,ej=null;
+    for(let k=0;k<NREP;k++){
+      // factorial: 9 recetas x 2 panes
+      let bf=[0,0],bv=-Infinity;for(let i=0;i<3;i++)for(let j=0;j<3;j++){const m=media(r,T[i][j],sig,2);if(m>bv){bv=m;bf=[i,j];}}
+      // un factor a la vez: harinas con 15 g (4 panes c/u), luego la ganadora con 20 y 25 g (3 panes c/u)
+      const m1=[0,1,2].map(i=>media(r,T[i][0],sig,4));const hi=m1.indexOf(Math.max(...m1));
+      const m2=[m1[hi],media(r,T[hi][1],sig,3),media(r,T[hi][2],sig,3)];const lj=m2.indexOf(Math.max(...m2));
+      const bo=[hi,lj];
+      if(bf[0]===best[0]&&bf[1]===best[1])okF++;if(bo[0]===best[0]&&bo[1]===best[1])okO++;
+      altF+=T[bf[0]][bf[1]];altO+=T[bo[0]][bo[1]];
+      if(k===0)ej={bf,bo,hi};
+    }
+    R={T,best,okF:okF/NREP,okO:okO/NREP,altF:altF/NREP,altO:altO/NREP,ej,lam,sig};
+  }
+  const dib=canvasWidget($('#e7b-cv'),w=>w<560?1.35:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!R)return;
+    const estrecho=w<560,gw=estrecho?w:w*0.56,cs=Math.min((gw-90)/3,estrecho?(h*0.6-40)/3:(h-50)/3),x0=80,y0=30;
+    const T=R.T;let lo=Infinity,hi=-Infinity;T.flat().forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v);});
+    const ac=hexRgb(tok('--accent'));
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    LEV.forEach((l,j)=>{ctx.fillStyle=tok('--muted');ctx.fillText(l+' g',x0+j*cs+cs/2,y0-12);});
+    for(let i=0;i<3;i++){ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText(HAR[i],x0-6,y0+i*cs+cs/2);ctx.textAlign='center';
+      for(let j=0;j<3;j++){const a=0.08+0.55*(T[i][j]-lo)/((hi-lo)||1);ctx.fillStyle='rgba('+ac.join(',')+','+a.toFixed(2)+')';
+        ctx.fillRect(x0+j*cs+2,y0+i*cs+2,cs-4,cs-4);ctx.fillStyle=tok('--ink');ctx.font='600 13px '+tok('--f-body');ctx.fillText(coma(T[i][j],2),x0+j*cs+cs/2,y0+i*cs+cs/2);ctx.font='11px '+tok('--f-mono');}}
+    const caja=([i,j],c,ins)=>{ctx.strokeStyle=c;ctx.lineWidth=3;ctx.strokeRect(x0+j*cs+ins,y0+i*cs+ins,cs-2*ins,cs-2*ins);};
+    caja(R.best,tok('--ink'),2);caja(R.ej.bf,tok('--good'),7);caja(R.ej.bo,tok('--warm'),12);
+    // camino del plan de un factor a la vez
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();
+    const cx=j=>x0+j*cs+cs*0.22,cy=i=>y0+i*cs+cs*0.22;
+    ctx.moveTo(cx(0),cy(0));ctx.lineTo(cx(0),cy(2));ctx.moveTo(cx(0),cy(R.ej.hi));ctx.lineTo(cx(2),cy(R.ej.hi));ctx.stroke();ctx.setLineDash([]);
+    // barras de aciertos
+    const bx=estrecho?60:gw+40,by=estrecho?y0+3*cs+50:y0,bw=estrecho?w-90:w-gw-70,bh=estrecho?h-by-30:h-y0-40;
+    ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText('eligió la mejor receta',bx,by-12);
+    [['un factor a la vez',R.okO,'--warm'],['factorial',R.okF,'--good']].forEach(([n,p,c],k)=>{
+      const y=by+10+k*(bh/2);ctx.fillStyle=tok('--grid');ctx.fillRect(bx,y,bw,bh/2-28);
+      ctx.fillStyle=tok(c);ctx.fillRect(bx,y,bw*p,bh/2-28);
+      ctx.fillStyle=tok('--ink');ctx.font='600 13px '+tok('--f-body');ctx.textAlign='left';ctx.fillText(n+': '+coma(100*p,1)+' %',bx,y+bh/2-16);ctx.font='11px '+tok('--f-mono');});
+  });
+  function leer(){
+    $('#e7b-l-o').textContent=coma(+$('#e7b-l').value,1);$('#e7b-s-o').textContent=coma(+$('#e7b-s').value,2);
+    simular();const T=R.T,b=R.best;
+    let h='<span class="big">Aciertos en '+NREP+' repeticiones: factorial '+coma(100*R.okF,1)+' % · un factor a la vez '+coma(100*R.okO,1)+' %</span>';
+    h+='<span>Mejor receta verdadera: '+HAR[b[0]]+' con '+LEV[b[1]]+' g ('+coma(T[b[0]][b[1]],2)+' cm). Altura verdadera media de la receta elegida: factorial '+coma(R.altF,2)+' cm, un factor a la vez '+coma(R.altO,2)+' cm. Semilla '+semilla+'.</span>';
+    h+='<span>En el experimento dibujado, el factorial eligió '+HAR[R.ej.bf[0]]+' con '+LEV[R.ej.bf[1]]+' g y el plan de un factor a la vez, '+HAR[R.ej.bo[0]]+' con '+LEV[R.ej.bo[1]]+' g.</span>';
+    if(T[2][0]>T[1][0]&&b[0]===1)h+='<span class="warn">Con 15 g la integral supera a la de fuerza: el plan de un factor a la vez se queda con la integral y nunca prueba la de fuerza con más levadura.</span>';
+    else if(R.okF>R.okO+0.05)h+='<span class="ok">El factorial acierta más: prueba las nueve recetas, y cada pan informa sobre la harina y la levadura a la vez.</span>';
+    else h+='<span>Con esta interacción las dos estrategias aciertan parecido; el factorial, además, estima la interacción, que el otro plan no ve.</span>';
+    $('#e7b-out').innerHTML=h;dib();
+  }
+  ['#e7b-l','#e7b-s'].forEach(x=>$(x).addEventListener('input',leer));
+  $('#e7b-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);leer();});
+  $('#e7b-reset').addEventListener('click',()=>{semilla=2026;leer();});
+  $('#e7b-fuerte').addEventListener('click',()=>{$('#e7b-l').value=3;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻³⁰⁰';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  // Los 27 panes del experimento «factorial» de panaderia.py: [harina, levadura, altura]
+  const DATOS=[['p',15,8.88],['p',15,9.3],['p',15,8.44],['p',20,10.56],['p',20,10.26],['p',20,9.88],['p',25,10.08],['p',25,10.32],['p',25,10.09],['f',15,9.61],['f',15,9.99],['f',15,9.91],['f',20,11.17],['f',20,11.17],['f',20,11.26],['f',25,11.85],['f',25,11.94],['f',25,12.32],['i',15,8.85],['i',15,8.35],['i',15,8.71],['i',20,9.46],['i',20,9.11],['i',20,9.14],['i',25,9.16],['i',25,9.63],['i',25,8.61]];
+  const HAR=['p','f','i'],NOM={p:'panadera',f:'fuerza',i:'integral'},COL={p:'--accent',f:'--good',i:'--warm'},LEV=[15,20,25];
+  const cel=HAR.map(()=>[0,0,0]);DATOS.forEach(([h,l,y])=>{cel[HAR.indexOf(h)][LEV.indexOf(l)]+=y/3;});
+  const g=cel.flat().reduce((s,v)=>s+v,0)/9;
+  const tau=cel.map(r=>r.reduce((s,v)=>s+v,0)/3-g),bet=[0,1,2].map(j=>(cel[0][j]+cel[1][j]+cel[2][j])/3-g);
+  const inter=cel.map((r,i)=>r.map((v,j)=>v-g-tau[i]-bet[j]));
+  let Y=[],M=[];
+  function construir(lam){
+    Y=DATOS.map(([h,l,y])=>{const i=HAR.indexOf(h),j=LEV.indexOf(l);return [i,j,g+tau[i]+bet[j]+lam*inter[i][j]+(y-cel[i][j])];});
+    M=cel.map((r,i)=>r.map((v,j)=>g+tau[i]+bet[j]+lam*inter[i][j]));
+  }
+  function anova(){
+    const gm=Y.reduce((s,r)=>s+r[2],0)/27;let sca=0,scb=0,scab=0,sce=0;
+    const ri=[0,1,2].map(i=>M[i].reduce((s,v)=>s+v,0)/3),cj=[0,1,2].map(j=>(M[0][j]+M[1][j]+M[2][j])/3);
+    ri.forEach(v=>sca+=9*(v-gm)**2);cj.forEach(v=>scb+=9*(v-gm)**2);
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++)scab+=3*(M[i][j]-ri[i]-cj[j]+gm)**2;
+    Y.forEach(([i,j,y])=>sce+=(y-M[i][j])**2);
+    return {sca,scb,scab,sce};
+  }
+  const dib=canvasWidget($('#e7a-cv'),w=>w<520?0.85:0.55,(ctx,w,h)=>{
+    if(!M.length)return;
+    let lo=Infinity,hi=-Infinity;Y.forEach(r=>{lo=Math.min(lo,r[2]);hi=Math.max(hi,r[2]);});
+    lo=Math.min(7.5,Math.floor(lo*2)/2);hi=Math.max(13,Math.ceil(hi*2)/2);
+    const F=frame(ctx,w,h,{x0:12.5,x1:27.5,y0:lo,y1:hi,sx:5,etiqueta:v=>coma(v,v%1?1:0)});
+    F.clip();
+    Y.forEach(([i,j,y])=>{ctx.globalAlpha=0.35;dot(ctx,F.X(LEV[j]+(i-1)*0.6),F.Y(y),tok(COL[HAR[i]]),3);ctx.globalAlpha=1;});
+    if($('#e7a-ad').checked){ctx.setLineDash([6,5]);ctx.lineWidth=1.6;
+      for(let i=0;i<3;i++){ctx.strokeStyle=tok(COL[HAR[i]]);ctx.beginPath();for(let j=0;j<3;j++){const yy=g+tau[i]+bet[j];j?ctx.lineTo(F.X(LEV[j]),F.Y(yy)):ctx.moveTo(F.X(LEV[j]),F.Y(yy));}ctx.stroke();}
+      ctx.setLineDash([]);}
+    for(let i=0;i<3;i++){const c=tok(COL[HAR[i]]);ctx.strokeStyle=c;ctx.lineWidth=2.8;ctx.beginPath();
+      for(let j=0;j<3;j++){j?ctx.lineTo(F.X(LEV[j]),F.Y(M[i][j])):ctx.moveTo(F.X(LEV[j]),F.Y(M[i][j]));}ctx.stroke();
+      for(let j=0;j<3;j++)dot(ctx,F.X(LEV[j]),F.Y(M[i][j]),c,5);}
+    ctx.restore();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('levadura (g/kg)',w-12,h-26);
+    ctx.textAlign='left';ctx.fillText('altura (cm)',40,18);
+  });
+  function leer(){
+    const lam=+$('#e7a-l').value;$('#e7a-l-o').textContent=coma(lam,2);
+    construir(lam);const a=anova(),cme=a.sce/18;
+    const fA=a.sca/2/cme,fB=a.scb/2/cme,fAB=a.scab/4/cme,pAB=fsf(fAB,4,18);
+    // ¿se cruzan? algún par de harinas cambia de orden entre dosis
+    let cruz=false;for(let i=0;i<3;i++)for(let k=i+1;k<3;k++){const s=[0,1,2].map(j=>Math.sign(M[i][j]-M[k][j]));if(s.some(v=>v!==s[0]&&v!==0))cruz=true;}
+    let h='<span class="big">Interacción F = '+coma(fAB,2)+' con 4 y 18 gl · p = '+pcoma(pAB)+'</span>';
+    h+='<table class="e7a-tab"><tr><th>fuente</th><th>gl</th><th>SC</th><th>F</th></tr>'+
+      '<tr><td>harina</td><td>2</td><td>'+coma(a.sca,4)+'</td><td>'+coma(fA,1)+'</td></tr>'+
+      '<tr><td>levadura</td><td>2</td><td>'+coma(a.scb,4)+'</td><td>'+coma(fB,1)+'</td></tr>'+
+      '<tr><td>interacción</td><td>4</td><td>'+coma(a.scab,4)+'</td><td>'+coma(fAB,2)+'</td></tr>'+
+      '<tr><td>error</td><td>18</td><td>'+coma(a.sce,4)+'</td><td>CME '+coma(cme,4)+'</td></tr></table>';
+    h+='<span>La SC de la interacción es '+coma(lam,2)+'² × 2,4086; las de harina, levadura y error no cambian, porque sus piezas son ortogonales a la de la interacción.</span>';
+    if(lam<0.02)h+='<span class="ok">Sin interacción: las tres líneas son paralelas, cada una es otra desplazada hacia arriba o hacia abajo.</span>';
+    else if(cruz)h+='<span class="warn">Interacción cruzada: alguna harina cambia de lugar de una dosis a otra. El efecto principal de la harina ya no dice cuál es mejor.</span>';
+    else h+='<span>Interacción ordinal: las líneas se abren, pero ninguna harina cambia de lugar.</span>';
+    h+=pAB<0.05?'<span class="ok">Al 5 %, la interacción es significativa.</span>':'<span>Al 5 %, la falta de paralelismo no supera lo que explica el ruido.</span>';
+    $('#e7a-out').innerHTML=h;dib();
+  }
+  $('#e7a-l').addEventListener('input',leer);$('#e7a-ad').addEventListener('change',leer);
+  $('#e7a-cero').addEventListener('click',()=>{$('#e7a-l').value=0;leer();});
+  $('#e7a-real').addEventListener('click',()=>{$('#e7a-l').value=1;leer();});
+  $('#e7a-tres').addEventListener('click',()=>{$('#e7a-l').value=3;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻³⁰⁰';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const LEV=[15,20,25],COL=['--accent','--good'],NOM=['panadera','fuerza'];
+  let semilla=2026,S=null,visto=false,aciertos=0,total=0;
+  function situacion(){
+    const r=mulberry32(semilla);
+    const efA=r()<0.5?0:(0.3+0.9*r())*(r()<0.5?-1:1);
+    const pend=r()<0.4?0:0.2+0.6*r();
+    const efAB=r()<0.5?0:0.2+0.8*r();
+    const sig=0.25+0.55*r();
+    const pat=[r()<0.5?1:-1,r()*2-1];
+    const Y=[];const mu=[[0,0,0],[0,0,0]];
+    for(let i=0;i<2;i++)for(let j=0;j<3;j++){
+      const ai=i?efA/2:-efA/2,bj=pend*(j-1),ij=(i?1:-1)*efAB*(j===0?pat[0]:j===1?pat[1]*0.5:-pat[0]-pat[1]*0.5)/1.5;
+      for(let k=0;k<3;k++){const y=10+ai+bj+ij+sig*normal(r);Y.push([i,j,y]);mu[i][j]+=y/3;}}
+    // tabla ANOVA balanceada: a = 2, b = 3, n = 3
+    const gm=Y.reduce((s,q)=>s+q[2],0)/18,ri=[0,1].map(i=>mu[i].reduce((s,v)=>s+v,0)/3),cj=[0,1,2].map(j=>(mu[0][j]+mu[1][j])/2);
+    let sca=0,scb=0,scab=0,sce=0;ri.forEach(v=>sca+=9*(v-gm)**2);cj.forEach(v=>scb+=6*(v-gm)**2);
+    for(let i=0;i<2;i++)for(let j=0;j<3;j++)scab+=3*(mu[i][j]-ri[i]-cj[j]+gm)**2;
+    Y.forEach(([i,j,y])=>sce+=(y-mu[i][j])**2);
+    const cme=sce/12,fa=sca/cme,fb=scb/2/cme,fab=scab/2/cme;
+    S={Y,mu,sig,sca,scb,scab,sce,cme,fa,fb,fab,pa:fsf(fa,1,12),pb:fsf(fb,2,12),pab:fsf(fab,2,12)};
+    visto=false;['#e7d-A','#e7d-B','#e7d-AB'].forEach(x=>$(x).setAttribute('aria-pressed','false'));
+  }
+  const dib=canvasWidget($('#e7d-cv'),w=>w<520?0.85:0.55,(ctx,w,h)=>{
+    if(!S)return;let lo=Infinity,hi=-Infinity;S.Y.forEach(q=>{lo=Math.min(lo,q[2]);hi=Math.max(hi,q[2]);});
+    lo=Math.floor(lo*2)/2-0.5;hi=Math.ceil(hi*2)/2+0.5;
+    const F=frame(ctx,w,h,{x0:12.5,x1:27.5,y0:lo,y1:hi,sx:5,etiqueta:v=>coma(v,v%1?1:0)});
+    F.clip();
+    if(visto)S.Y.forEach(([i,j,y])=>{ctx.globalAlpha=0.5;dot(ctx,F.X(LEV[j]+(i?0.5:-0.5)),F.Y(y),tok(COL[i]),3.5);ctx.globalAlpha=1;});
+    for(let i=0;i<2;i++){const c=tok(COL[i]);ctx.strokeStyle=c;ctx.lineWidth=2.8;ctx.beginPath();
+      for(let j=0;j<3;j++){j?ctx.lineTo(F.X(LEV[j]),F.Y(S.mu[i][j])):ctx.moveTo(F.X(LEV[j]),F.Y(S.mu[i][j]));}ctx.stroke();
+      for(let j=0;j<3;j++)dot(ctx,F.X(LEV[j]),F.Y(S.mu[i][j]),c,5);}
+    ctx.restore();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('levadura (g/kg)',w-12,h-26);
+    ctx.textAlign='left';ctx.fillText('altura (cm)',40,18);
+  });
+  function leer(){
+    const ap=k=>$('#e7d-'+k).getAttribute('aria-pressed')==='true';
+    let h='<span>Situación con semilla '+semilla+'. Marcador: '+aciertos+' de '+total+' apuestas acertadas.</span>';
+    if(!visto){h='<span class="big">¿Qué efectos serán significativos al 5 %? Marca y pulsa «Comprobar».</span>'+h;}
+    else{
+      const fila=(n,gl,sc,F,p,k)=>{const sig=p<0.05,ok=ap(k)===sig;return '<tr><td>'+n+'</td><td>'+gl+'</td><td>'+coma(sc,3)+'</td><td>'+coma(F,2)+'</td><td>'+pcoma(p)+'</td><td>'+(sig?'sí':'no')+'</td><td>'+(ok?'✓ acertaste':'✗')+'</td></tr>';};
+      h='<span class="big">La tabla ANOVA (σ verdadera = '+coma(S.sig,2)+' cm, CME = '+coma(S.cme,3)+')</span>'+
+        '<table class="e7d-tab"><tr><th>fuente</th><th>gl</th><th>SC</th><th>F</th><th>p</th><th>signif.</th><th>tu apuesta</th></tr>'+
+        fila('harina',1,S.sca,S.fa,S.pa,'A')+fila('levadura',2,S.scb,S.fb,S.pb,'B')+fila('interacción',2,S.scab,S.fab,S.pab,'AB')+
+        '<tr><td>error</td><td>12</td><td>'+coma(S.sce,3)+'</td><td></td><td></td><td></td><td></td></tr></table>'+h;
+      if(S.pab<0.05&&S.pa>=0.05)h+='<span class="warn">La interacción es significativa y la harina no: las líneas se cruzan, y promediadas sobre las dosis las harinas casi empatan. Lo que importa es qué harina va con qué dosis.</span>';
+      else if(S.pab>=0.05&&S.cme>0.3)h+='<span>Con mucha dispersión, una falta de paralelismo que se ve a simple vista puede ser solo ruido: mira los puntos de cada pan.</span>';
+      else h+='<span>Compara la separación de las líneas con la dispersión de los puntos: esa es la cuenta que hace la F.</span>';
+    }
+    $('#e7d-out').innerHTML=h;dib();
+  }
+  ['A','B','AB'].forEach(k=>$('#e7d-'+k).addEventListener('click',()=>{if(visto)return;const b=$('#e7d-'+k);b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');leer();}));
+  $('#e7d-ver').addEventListener('click',()=>{if(visto)return;visto=true;const ap=k=>$('#e7d-'+k).getAttribute('aria-pressed')==='true';
+    [['A',S.pa],['B',S.pb],['AB',S.pab]].forEach(([k,p])=>{total++;if(ap(k)===(p<0.05))aciertos++;});leer();});
+  $('#e7d-otra').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);situacion();leer();});
+  $('#e7d-reset').addEventListener('click',()=>{semilla=2026;situacion();leer();});
+  situacion();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻³⁰⁰';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  // Los 16 panes del experimento «f2a3» de panaderia.py: [tratamiento, altura]
+  const DATOS=[['(1)',9.43],['a',10.55],['b',8.89],['ab',11.91],['c',9.01],['ac',9.33],['bc',9.33],['abc',11.27],['(1)',9.64],['a',10.36],['b',9.94],['ab',11.56],['c',8.72],['ac',9.42],['bc',9.51],['abc',10.9]];
+  const CME=0.09791875;
+  const TR=['(1)','a','b','ab','c','ac','bc','abc'];
+  const med={};TR.forEach(t=>med[t]=0);DATOS.forEach(([t,y])=>med[t]+=y/2);
+  const xs=t=>[t.includes('a')?1:-1,t.includes('b')?1:-1,t.includes('c')?1:-1];
+  const EF={};const SETS={A:[0],B:[1],AB:[0,1],C:[2],AC:[0,2],BC:[1,2],ABC:[0,1,2]};
+  const mu=TR.reduce((s,t)=>s+med[t],0)/8;
+  Object.entries(SETS).forEach(([k,S])=>{EF[k]=TR.reduce((s,t)=>{const x=xs(t);return s+S.reduce((p,q)=>p*x[q],1)*med[t];},0)/4;});
+  const REAL={AB:EF.AB,ABC:EF.ABC};
+  function celda(t,ef){const x=xs(t);let v=mu;Object.entries(SETS).forEach(([k,S])=>{v+=ef[k]/2*S.reduce((p,q)=>p*x[q],1);});return v;}
+  let ef={...EF};
+  const dib=canvasWidget($('#e7c-cv'),w=>w<560?1.2:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const estrecho=w<560;
+    let lo=Infinity,hi=-Infinity;TR.forEach(t=>{const v=celda(t,ef);lo=Math.min(lo,v);hi=Math.max(hi,v);});
+    lo=Math.min(8,Math.floor(lo));hi=Math.max(12.5,Math.ceil(hi));
+    [[-1,'180 °C'],[1,'220 °C']].forEach(([c,tit],k)=>{
+      const pw=estrecho?w:w/2,ph=estrecho?h/2:h,ox=estrecho?0:k*pw,oy=estrecho?k*ph:0;
+      ctx.save();ctx.translate(ox,oy);
+      const F=frame(ctx,pw,ph,{x0:10,x1:30,y0:lo,y1:hi,sx:10,sy:1,etiqueta:v=>coma(v,0)});
+      ctx.clearRect(F.p.l+1,0,pw,8);
+      ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.fillText(tit,F.p.l+F.pw/2,F.p.t+14);
+      [[-1,'--accent'],[1,'--good']].forEach(([a,col])=>{
+        const t1=(a>0?'a':'')+(c>0?'c':''),t2=(a>0?'a':'')+'b'+(c>0?'c':'');
+        const v1=celda(t1||'(1)',ef),v2=celda(t2,ef),cc=tok(col);
+        ctx.strokeStyle=cc;ctx.lineWidth=2.8;ctx.beginPath();ctx.moveTo(F.X(15),F.Y(v1));ctx.lineTo(F.X(25),F.Y(v2));ctx.stroke();
+        dot(ctx,F.X(15),F.Y(v1),cc,5);dot(ctx,F.X(25),F.Y(v2),cc,5);
+        ctx.font='11px '+tok('--f-mono');ctx.fillStyle=cc;ctx.textAlign='right';ctx.fillText(coma(v1,2),F.X(15)-8,F.Y(v1)+4);ctx.textAlign='left';ctx.fillText(coma(v2,2),F.X(25)+8,F.Y(v2)+4);
+      });
+      const abc=ef.AB+c*ef.ABC;
+      ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText('AB a '+tit+' = '+coma(abc,4),F.p.l+F.pw/2,F.p.t+F.ph-10);
+      ctx.restore();
+    });
+  });
+  function leer(){
+    const mover=$('#e7c-mover').checked;$('#e7c-ab').disabled=!mover;if(!mover)$('#e7c-ab').value=REAL.AB;
+    ef={...EF,AB:+$('#e7c-ab').value,ABC:+$('#e7c-abc').value};
+    $('#e7c-abc-o').textContent=coma(ef.ABC,4);$('#e7c-ab-o').textContent=coma(ef.AB,4);
+    const ab180=ef.AB-ef.ABC,ab220=ef.AB+ef.ABC,sc=4*ef.ABC*ef.ABC,F=sc/CME,p=fsf(F,1,8);
+    let h='<span class="big">AB a 180 °C = '+coma(ab180,4)+' · AB a 220 °C = '+coma(ab220,4)+' · ABC = ('+coma(ab220,4)+' − '+coma(ab180,4)+')/2 = '+coma(ef.ABC,4)+'</span>';
+    h+='<span>AB es el promedio de las dos: ('+coma(ab180,4)+' + '+coma(ab220,4)+')/2 = '+coma(ef.AB,4)+'. SC de ABC = r·2ⁿ·(efecto/2)² = '+coma(sc,4)+'; F = '+coma(F,2)+' con 1 y 8 gl (CME = 0,0979), p = '+pcoma(p)+'.</span>';
+    if(Math.abs(ef.ABC)<0.1)h+='<span class="ok">Con ABC casi cero, la interacción harina × levadura es la misma a las dos temperaturas: los dos dibujos tienen la misma forma, solo desplazada.</span>';
+    else if(Math.sign(ab180)!==Math.sign(ab220))h+='<span class="warn">La interacción AB cambia de signo con la temperatura: a una la de fuerza aprovecha más la levadura y a la otra, menos. Informar AB promediado sería engañoso.</span>';
+    else h+='<span>La interacción AB tiene el mismo signo a las dos temperaturas, pero distinto tamaño: eso es la interacción de tercer orden.</span>';
+    h+=p<0.05?'<span class="ok">Con el error de la panadería, este ABC sería significativo al 5 %.</span>':'<span>Con el error de la panadería, este ABC no sería significativo al 5 %.</span>';
+    $('#e7c-out').innerHTML=h;dib();
+  }
+  ['#e7c-abc','#e7c-ab'].forEach(x=>$(x).addEventListener('input',leer));$('#e7c-mover').addEventListener('change',leer);
+  $('#e7c-real').addEventListener('click',()=>{$('#e7c-abc').value=REAL.ABC;$('#e7c-ab').value=REAL.AB;leer();});
+  $('#e7c-cero').addEventListener('click',()=>{$('#e7c-abc').value=0;leer();});
+  $('#e7c-grande').addEventListener('click',()=>{$('#e7c-abc').value=1;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

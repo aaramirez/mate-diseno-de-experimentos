@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloques completos · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="bloques-completos-al-azar">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 12</span><h1>El diseño en bloques completos al azar</h1><p class="lede">La panadería tiene cuatro hornos y el 1 calienta más que el 4. Si hornea las tres harinas al azar entre los cuatro, la diferencia entre hornos se mete en el error y tapa la de las harinas: la F da 1,60 y p = 0,25. Si en cambio pone las tres harinas en cada horno y sortea solo las bandejas, la misma comparación da F = 23,06 y p = 0,0015. Este capítulo arma el diseño en bloques completos al azar: cómo se aleatoriza dentro de cada bloque, el modelo aditivo y su análisis con las demostraciones, la eficiencia relativa que mide cuánto ganó el bloqueo, cómo se estima un pan perdido y la prueba de no aditividad de Tukey.</p><p class="descargas"><a href="04-bloques-completos-al-azar.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="03-completamente-aleatorizado.html">cap. 3</a> supuso unidades homogéneas y dejó toda su variación en el error. Este capítulo usa el segundo principio de Fisher del <a href="01-metodo-experimental.html">cap. 1</a>, <b>bloquear</b>: si se sabe de antemano qué separa a las unidades, se las agrupa por esa causa y se compara dentro de cada grupo. El modelo es de rango incompleto, como todos los del curso, y las funciones estimables del <a href="02-modelo-de-rango-incompleto.html">cap. 2</a> dicen qué se puede estimar.</p></div></section>
+<section><h2>Descripción y condiciones para su uso</h2><div class="analogia"><b>Imagínalo así</b><p>Para comparar dos materiales de suela de zapato, una fábrica podría darle un material a cada niño y medir el desgaste después de un mes. Pero unos niños corren mucho y otros casi nada, y esa diferencia taparía la de los materiales. Mejor es ponerle a cada niño un zapato de cada material, sorteando cuál va en el pie izquierdo. Cada niño es un <b>bloque</b>: se compara el desgaste de los dos zapatos del mismo niño, y lo mucho o poco que corre se cancela.</p></div><div class="enunciado enunciado-observacion" id="dde04-panaderia"><p class="enunciado-t"><b>Observación 4.1</b> <span class="nombre">(La panadería)</span></p><p>Los datos de este capítulo son ficticios y salen de <code>panaderia.py</code> con semilla 2026 (el <a href="01-metodo-experimental.html">cap. 1</a> lo escribe). La panadería tiene <b>cuatro hornos</b>: el 1 calienta más y el 4, menos. En el experimento <code>bloques</code> hornea las tres harinas, <b>panadera</b>, <b>de fuerza</b> e <b>integral</b>, una vez en cada horno, en tres bandejas cuyo orden se sorteó dentro de cada horno; la respuesta es la altura del pan en centímetros.</p></div><div class="enunciado enunciado-definicion" id="dde04-dbca"><p class="enunciado-t"><b>Definición 4.2</b> <span class="nombre">(diseño en bloques completos al azar)</span></p><p>Un <b>bloque</b> (<i>block</i>) es un grupo de unidades experimentales parecidas entre sí. Un <b>diseño en bloques completos al azar</b> (<i>randomized complete block design</i>, RCBD en inglés) con <span class="math">a</span> tratamientos y <span class="math">b</span> bloques tiene <span class="math">a</span> unidades en cada bloque, aplica <b>cada tratamiento una vez en cada bloque</b> y asigna los tratamientos a las unidades de cada bloque con un sorteo independiente por bloque, todas las permutaciones igual de probables.</p></div><div class="prose"><p>El bloque es <b>completo</b> porque tiene lugar para todos los tratamientos. Las condiciones para usarlo son tres. Hay una fuente de variación conocida que agrupa a las unidades (el horno, el día, el lote de harina, la parcela de tierra, el paciente). Cada grupo tiene al menos tantas unidades como tratamientos; si no, el bloque queda incompleto y se usa el <a href="06-bloques-incompletos.html">cap. 6</a>. Y el efecto del bloque es <b>aditivo</b>: el horno caliente le suma lo mismo a todas las harinas, no las agranda en proporción; la última sección prueba ese supuesto. Si las fuentes de variación son dos y se cruzan, como el día y el horno, toca el cuadrado latino del <a href="05-cuadrados-latinos.html">cap. 5</a>.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Cuatro hornos dibujados como cajas de colores, del horno 1, el que más calienta, al horno 4, el que menos. Cada horno tiene tres bandejas, una por harina, en el orden que sorteó la panadería dentro de ese horno, con la altura obtenida: horno 1 fuerza 12,48, panadera 10,84, integral 11,39; horno 2 panadera 10,20, fuerza 11,09, integral 9,81; horno 3 panadera 9,65, fuerza 10,48, integral 8,78; horno 4 fuerza 9,76, panadera 8,59, integral 8,06. Debajo, la media de cada horno baja de 11,57 a 8,80.">
+<rect x="20.0" y="30.0" width="170.0" height="230.0" rx="12" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="105.0" y="54.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-apl)">horno 1</text>
+<text x="105.0" y="72.0" class="t t-xs t-m" text-anchor="middle">el más caliente</text>
+<rect x="34.0" y="84.0" width="142.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="42.0" y="103.0" class="t t-xs t-m" text-anchor="start">bandeja 1</text>
+<text x="42.0" y="121.0" class="t t-s t-b" text-anchor="start">fuerza</text>
+<text x="168.0" y="114.0" class="t t-s t-b" text-anchor="end">12,48</text>
+<rect x="34.0" y="140.0" width="142.0" height="46.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="42.0" y="159.0" class="t t-xs t-m" text-anchor="start">bandeja 2</text>
+<text x="42.0" y="177.0" class="t t-s t-b" text-anchor="start">panadera</text>
+<text x="168.0" y="170.0" class="t t-s t-b" text-anchor="end">10,84</text>
+<rect x="34.0" y="196.0" width="142.0" height="46.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="42.0" y="215.0" class="t t-xs t-m" text-anchor="start">bandeja 3</text>
+<text x="42.0" y="233.0" class="t t-s t-b" text-anchor="start">integral</text>
+<text x="168.0" y="226.0" class="t t-s t-b" text-anchor="end">11,39</text>
+<text x="105.0" y="290.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-apl)">media 11,57 cm</text>
+<rect x="205.0" y="30.0" width="170.0" height="230.0" rx="12" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="290.0" y="54.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-fis)">horno 2</text>
+<text x="290.0" y="72.0" class="t t-xs t-m" text-anchor="middle"></text>
+<rect x="219.0" y="84.0" width="142.0" height="46.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="227.0" y="103.0" class="t t-xs t-m" text-anchor="start">bandeja 1</text>
+<text x="227.0" y="121.0" class="t t-s t-b" text-anchor="start">panadera</text>
+<text x="353.0" y="114.0" class="t t-s t-b" text-anchor="end">10,20</text>
+<rect x="219.0" y="140.0" width="142.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="227.0" y="159.0" class="t t-xs t-m" text-anchor="start">bandeja 2</text>
+<text x="227.0" y="177.0" class="t t-s t-b" text-anchor="start">fuerza</text>
+<text x="353.0" y="170.0" class="t t-s t-b" text-anchor="end">11,09</text>
+<rect x="219.0" y="196.0" width="142.0" height="46.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="227.0" y="215.0" class="t t-xs t-m" text-anchor="start">bandeja 3</text>
+<text x="227.0" y="233.0" class="t t-s t-b" text-anchor="start">integral</text>
+<text x="353.0" y="226.0" class="t t-s t-b" text-anchor="end">9,81</text>
+<text x="290.0" y="290.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-fis)">media 10,37 cm</text>
+<rect x="390.0" y="30.0" width="170.0" height="230.0" rx="12" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="475.0" y="54.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-red)">horno 3</text>
+<text x="475.0" y="72.0" class="t t-xs t-m" text-anchor="middle"></text>
+<rect x="404.0" y="84.0" width="142.0" height="46.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="412.0" y="103.0" class="t t-xs t-m" text-anchor="start">bandeja 1</text>
+<text x="412.0" y="121.0" class="t t-s t-b" text-anchor="start">panadera</text>
+<text x="538.0" y="114.0" class="t t-s t-b" text-anchor="end">9,65</text>
+<rect x="404.0" y="140.0" width="142.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="412.0" y="159.0" class="t t-xs t-m" text-anchor="start">bandeja 2</text>
+<text x="412.0" y="177.0" class="t t-s t-b" text-anchor="start">fuerza</text>
+<text x="538.0" y="170.0" class="t t-s t-b" text-anchor="end">10,48</text>
+<rect x="404.0" y="196.0" width="142.0" height="46.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="412.0" y="215.0" class="t t-xs t-m" text-anchor="start">bandeja 3</text>
+<text x="412.0" y="233.0" class="t t-s t-b" text-anchor="start">integral</text>
+<text x="538.0" y="226.0" class="t t-s t-b" text-anchor="end">8,78</text>
+<text x="475.0" y="290.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-red)">media 9,64 cm</text>
+<rect x="575.0" y="30.0" width="170.0" height="230.0" rx="12" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="660.0" y="54.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-enl)">horno 4</text>
+<text x="660.0" y="72.0" class="t t-xs t-m" text-anchor="middle">el más frío</text>
+<rect x="589.0" y="84.0" width="142.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="597.0" y="103.0" class="t t-xs t-m" text-anchor="start">bandeja 1</text>
+<text x="597.0" y="121.0" class="t t-s t-b" text-anchor="start">fuerza</text>
+<text x="723.0" y="114.0" class="t t-s t-b" text-anchor="end">9,76</text>
+<rect x="589.0" y="140.0" width="142.0" height="46.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="597.0" y="159.0" class="t t-xs t-m" text-anchor="start">bandeja 2</text>
+<text x="597.0" y="177.0" class="t t-s t-b" text-anchor="start">panadera</text>
+<text x="723.0" y="170.0" class="t t-s t-b" text-anchor="end">8,59</text>
+<rect x="589.0" y="196.0" width="142.0" height="46.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="597.0" y="215.0" class="t t-xs t-m" text-anchor="start">bandeja 3</text>
+<text x="597.0" y="233.0" class="t t-s t-b" text-anchor="start">integral</text>
+<text x="723.0" y="226.0" class="t t-s t-b" text-anchor="end">8,06</text>
+<text x="660.0" y="290.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--c-enl)">media 8,80 cm</text>
+<text x="380.0" y="318.0" class="t t-s t-m" text-anchor="middle">cada horno es un bloque: las tres harinas se comparan dentro de él</text>
+</svg></div><figcaption><b>Los hornos como bloques.</b> Cuatro hornos, del 1 (el más caliente) al 4 (el más frío), cada uno con tres bandejas en el orden que se sorteó dentro de él, y la altura de cada pan. Debajo, la media de cada horno, que baja de 11,57 a 8,80 cm: más de 2,7 cm de diferencia, que no tiene nada que ver con la harina.</figcaption></figure><figure class="fig fig-flujo" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Diagrama de decisión para elegir el diseño según las fuentes de variación. Pregunta inicial: ¿hay fuentes de variación conocidas que agrupen las unidades? Si no, las unidades son homogéneas: diseño completamente aleatorizado, capítulo 3. Si hay una, la siguiente pregunta es si cada bloque tiene lugar para todos los tratamientos: si sí, bloques completos al azar, capítulo 4; si no, bloques incompletos, capítulo 6. Si hay dos fuentes cruzadas, como el día y el horno, cuadrado latino, capítulo 5. Si un factor es difícil de cambiar, parcelas divididas, capítulo 11.">
+<defs><marker id="d04f3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="200.0" y="16.0" width="360.0" height="60.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="42.0" class="t t-s t-b" text-anchor="middle">¿hay fuentes de variación conocidas</text>
+<text x="380.0" y="60.0" class="t t-s" text-anchor="middle">que agrupen las unidades?</text>
+<path d="M270.0 76.0 L120.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f3-muted)"/>
+<text x="178.0" y="104.0" class="t t-xs t-b" text-anchor="end">ninguna</text>
+<path d="M380.0 76.0 L380.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f3-muted)"/>
+<text x="390.0" y="108.0" class="t t-xs t-b" text-anchor="start">una</text>
+<path d="M490.0 76.0 L640.0 130.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f3-muted)"/>
+<text x="578.0" y="104.0" class="t t-xs t-b" text-anchor="start">dos, cruzadas</text>
+<rect x="20.0" y="132.0" width="200.0" height="74.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="120.0" y="157.0" class="t t-s t-b" text-anchor="middle">completamente</text>
+<text x="120.0" y="175.0" class="t t-s" text-anchor="middle">aleatorizado</text>
+<text x="120.0" y="192.0" class="t t-s" text-anchor="middle">cap. 3</text>
+<rect x="280.0" y="132.0" width="200.0" height="74.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="157.0" class="t t-s t-b" text-anchor="middle">¿el bloque tiene lugar</text>
+<text x="380.0" y="175.0" class="t t-s" text-anchor="middle">para todos los</text>
+<text x="380.0" y="192.0" class="t t-s" text-anchor="middle">tratamientos?</text>
+<rect x="540.0" y="132.0" width="200.0" height="74.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="640.0" y="157.0" class="t t-s t-b" text-anchor="middle">cuadrado latino</text>
+<text x="640.0" y="175.0" class="t t-s" text-anchor="middle">día × horno</text>
+<text x="640.0" y="192.0" class="t t-s" text-anchor="middle">cap. 5</text>
+<path d="M330.0 206.0 L250.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f3-muted)"/>
+<text x="280.0" y="240.0" class="t t-xs t-b" text-anchor="end">sí</text>
+<path d="M430.0 206.0 L510.0 262.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f3-muted)"/>
+<text x="480.0" y="240.0" class="t t-xs t-b" text-anchor="start">no</text>
+<rect x="140.0" y="264.0" width="220.0" height="74.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="250.0" y="289.0" class="t t-s t-b" text-anchor="middle">bloques completos</text>
+<text x="250.0" y="307.0" class="t t-s" text-anchor="middle">al azar</text>
+<text x="250.0" y="324.0" class="t t-s" text-anchor="middle">este capítulo</text>
+<rect x="400.0" y="264.0" width="220.0" height="74.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="510.0" y="289.0" class="t t-s t-b" text-anchor="middle">bloques incompletos</text>
+<text x="510.0" y="307.0" class="t t-s" text-anchor="middle">balanceados</text>
+<text x="510.0" y="324.0" class="t t-s" text-anchor="middle">cap. 6</text>
+<rect x="40.0" y="370.0" width="680.0" height="80.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;stroke-dasharray:5 4"/>
+<text x="380.0" y="398.0" class="t t-s" text-anchor="middle">y aparte: si un factor es difícil de cambiar (la temperatura del horno por hornada),</text>
+<text x="380.0" y="420.0" class="t t-s" text-anchor="middle">parcelas divididas (cap. 11); si son muchos factores a la vez, factoriales (caps. 7 a 10)</text>
+</svg></div><figcaption><b>Qué diseño elegir según las fuentes de variación.</b> Un árbol de decisión: sin fuentes de variación conocidas, completamente aleatorizado (cap. 3); con una, bloques completos si el bloque tiene lugar para todos los tratamientos (este capítulo) o incompletos si no (cap. 6); con dos cruzadas, cuadrado latino (cap. 5). Aparte, los factores difíciles de cambiar llevan a parcelas divididas (cap. 11).</figcaption></figure></section>
+<section><h2>Aleatorización dentro de cada bloque</h2><div class="prose"><p>En el diseño completamente aleatorizado se sortea una sola permutación de todas las unidades. Aquí se sortean <span class="math">b</span> permutaciones, una por bloque: en cada horno, las tres harinas se reparten al azar entre las bandejas 1, 2 y 3. Es una <b>aleatorización restringida</b> (<i>restricted randomization</i>): solo se admiten las asignaciones que ponen cada harina una vez en cada horno. Hay <span class="math">(a!)^b=6^4=1296</span> de ellas, frente a las <span class="math">12!/(4!)^3=34\,650</span> que tendría un diseño completamente aleatorizado de 12 panes.</p><p>En Python basta un sorteo por bloque, <code>[rng.permutation(harinas) for horno in range(4)]</code> con <code>rng = np.random.default_rng(2026)</code>; en R, <code>agricolae::design.rcbd</code> arma el plan. Con la semilla del curso, a la panadería le tocó fuerza, panadera, integral en el horno 1; panadera, fuerza, integral en los hornos 2 y 3, y fuerza, panadera, integral en el 4.</p><p>¿Para qué sortear dentro del horno si el horno ya está bloqueado? Porque dentro de un horno también hay diferencias: la bandeja de arriba recibe más calor que la de abajo, la del fondo más que la de la puerta. Nadie las mide, y si la panadería pusiera siempre la de fuerza arriba, le regalaría ese calor. El sorteo hace con esas diferencias lo mismo que en el <a href="03-completamente-aleatorizado.html">cap. 3</a>: las vuelve parte del error, igual para todas las harinas. <b>Se bloquea lo que se conoce y se aleatoriza lo que no.</b></p></div><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 560" role="img" aria-label="Flujo del diseño en bloques completos al azar, de arriba abajo: planear (identificar la fuente de variación, el horno, y armar bloques con tantas unidades como tratamientos), aleatorizar dentro de cada bloque (un sorteo independiente por horno), correr, analizar (modelo aditivo, tabla con tratamientos, bloques y error), verificar supuestos (residuos y la prueba de no aditividad de Tukey) y decidir (Tukey entre harinas, eficiencia relativa para planear el próximo). Al costado, el camino si falta un pan: estimarlo y restar un grado de libertad al error.">
+<defs><marker id="d04f2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="d04f2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40.0" y="16.0" width="420.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="250.0" y="40.0" class="t t-s t-b" text-anchor="middle">1. planear</text>
+<text x="250.0" y="58.0" class="t t-s" text-anchor="middle">fuente de variación: el horno</text>
+<text x="250.0" y="75.0" class="t t-s" text-anchor="middle">b = 4 bloques de a = 3 bandejas</text>
+<path d="M250.0 88.0 L250.0 104.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f2-muted)"/>
+<rect x="40.0" y="106.0" width="420.0" height="72.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="250.0" y="130.0" class="t t-s t-b" text-anchor="middle">2. aleatorizar dentro de cada bloque</text>
+<text x="250.0" y="148.0" class="t t-s" text-anchor="middle">un sorteo independiente por horno</text>
+<text x="250.0" y="165.0" class="t t-s" text-anchor="middle">3! = 6 órdenes por horno, 6⁴ = 1296 en total</text>
+<path d="M250.0 178.0 L250.0 194.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f2-muted)"/>
+<rect x="40.0" y="196.0" width="420.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="250.0" y="228.0" class="t t-s t-b" text-anchor="middle">3. correr</text>
+<text x="250.0" y="246.0" class="t t-s" text-anchor="middle">hornear y anotar horno, bandeja y altura</text>
+<path d="M250.0 268.0 L250.0 284.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f2-muted)"/>
+<rect x="40.0" y="286.0" width="420.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="250.0" y="310.0" class="t t-s t-b" text-anchor="middle">4. analizar</text>
+<text x="250.0" y="328.0" class="t t-s" text-anchor="middle">yᵢⱼ = μ + τᵢ + βⱼ + εᵢⱼ</text>
+<text x="250.0" y="345.0" class="t t-s" text-anchor="middle">harina F = 23,06 · hornos F = 41,27</text>
+<path d="M250.0 358.0 L250.0 374.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f2-muted)"/>
+<rect x="40.0" y="376.0" width="420.0" height="72.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="250.0" y="400.0" class="t t-s t-b" text-anchor="middle">5. verificar supuestos</text>
+<text x="250.0" y="418.0" class="t t-s" text-anchor="middle">residuos contra ajustados</text>
+<text x="250.0" y="435.0" class="t t-s" text-anchor="middle">no aditividad de Tukey: p = 0,63</text>
+<path d="M250.0 448.0 L250.0 464.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f2-muted)"/>
+<rect x="40.0" y="466.0" width="420.0" height="72.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="250.0" y="490.0" class="t t-s t-b" text-anchor="middle">6. decidir</text>
+<text x="250.0" y="508.0" class="t t-s" text-anchor="middle">Tukey: la de fuerza es la más alta</text>
+<text x="250.0" y="525.0" class="t t-s" text-anchor="middle">eficiencia relativa 11,98: valió la pena</text>
+<path d="M460.0 232.0 L520.0 232.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4" marker-end="url(#d04f2-warm)"/>
+<rect x="524.0" y="170.0" width="226.0" height="110.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="637.0" y="196.0" class="t t-s t-b" text-anchor="middle">¿se perdió un pan?</text>
+<text x="637.0" y="218.0" class="t t-s" text-anchor="middle">estimarlo con la fórmula</text>
+<text x="637.0" y="238.0" class="t t-s" text-anchor="middle">(aT + bB − G)/((a−1)(b−1))</text>
+<text x="637.0" y="262.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">y restar 1 gl al error</text>
+<path d="M637.0 280.0 L637.0 316.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<path d="M637.0 316.0 L464.0 316.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4" marker-end="url(#d04f2-warm)"/>
+</svg></div><figcaption><b>El diseño en bloques completos al azar, paso a paso.</b> Planear (identificar el horno como fuente de variación y armar cuatro bloques de tres bandejas), aleatorizar dentro de cada bloque (un sorteo por horno), correr, analizar con el modelo aditivo, verificar los supuestos con los residuos y la prueba de Tukey, y decidir. Al costado, el camino si se pierde un pan: estimarlo con la fórmula y restar un grado de libertad al error.</figcaption></figure></section>
+<section><h2>El modelo aditivo y su análisis: estimación y pruebas</h2><div class="enunciado enunciado-definicion" id="dde04-modelo"><p class="enunciado-t"><b>Definición 4.3</b> <span class="nombre">(modelo aditivo de bloques)</span></p><p>El <b>modelo aditivo</b> (<i>additive model</i>) del diseño en bloques completos es</p><div class="math-display" id="eq:dde04-modelo">y_{ij}=\mu+\tau_i+\beta_j+\varepsilon_{ij},\qquad i=1,\dots,a,\quad j=1,\dots,b,\tag{4.1}</div><p>donde <span class="math">\tau_i</span> es el efecto del tratamiento <span class="math">i</span>, <span class="math">\beta_j</span> el <b>efecto del bloque</b> (<i>block effect</i>) <span class="math">j</span> y los <span class="math">\varepsilon_{ij}</span> son independientes con media 0 y varianza <span class="math">\sigma^2</span> (normales, para las pruebas exactas). Se usan las restricciones <span class="math">\sum_i\tau_i=0</span> y <span class="math">\sum_j\beta_j=0</span>.</p></div><div class="prose"><p>La matriz de diseño tiene <span class="math">1+a+b</span> columnas y rango <span class="math">a+b-1</span>: las indicadoras de los tratamientos suman <span class="math">\mathbf 1</span> y las de los bloques también. Son estimables las diferencias <span class="math">\tau_i-\tau_k</span>, las <span class="math">\beta_j-\beta_l</span> y las medias de celda <span class="math">\mu+\tau_i+\beta_j</span> (<a href="02-modelo-de-rango-incompleto.html">cap. 2</a>). Con las restricciones, el mismo argumento de la proposición de estimadores del <a href="03-completamente-aleatorizado.html">cap. 3</a> da <span class="math">\hat\mu=\bar y_{\cdot\cdot}</span>, <span class="math">\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}</span> y <span class="math">\hat\beta_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}</span>, y el residuo de la celda <span class="math">(i,j)</span> es <span class="math">e_{ij}=y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y_{\cdot\cdot}</span>.</p></div><div class="enunciado enunciado-teorema" id="dde04-particion"><p class="enunciado-t"><b>Teorema 4.4</b> <span class="nombre">(partición de la suma de cuadrados en bloques)</span></p><p>Sean la suma de cuadrados (SC) de los tratamientos <span class="math">\text{SC}_{\text{trat}}=b\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2</span>, <span class="math">\text{SC}_{\text{bloq}}=a\sum_j(\bar y_{\cdot j}-\bar y_{\cdot\cdot})^2</span>, la del error <span class="math">\text{SCE}=\sum_i\sum_je_{ij}^2</span> y la total <span class="math">\text{SCT}=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2</span>. Entonces</p><div class="math-display" id="eq:dde04-particion">\text{SCT}=\text{SC}_{\text{trat}}+\text{SC}_{\text{bloq}}+\text{SCE},\tag{4.2}</div><p>con <span class="math">a-1</span>, <span class="math">b-1</span> y <span class="math">(a-1)(b-1)</span> grados de libertad, que suman <span class="math">ab-1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde04-particion">Teorema 4.4</a></summary><p>Escribe <span class="math">y_{ij}-\bar y_{\cdot\cdot}=t_i+c_j+e_{ij}</span> con <span class="math">t_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}</span>, <span class="math">c_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}</span> y <span class="math">e_{ij}</span> el residuo, eleva al cuadrado y suma en <span class="math">i</span> y <span class="math">j</span>. Los cuadrados dan <span class="math">b\sum t_i^2</span>, <span class="math">a\sum c_j^2</span> y <span class="math">\sum\sum e_{ij}^2</span>. Quedan tres términos cruzados. <span class="math">\sum_i\sum_jt_ic_j=(\sum_it_i)(\sum_jc_j)=0</span>, porque cada factor suma cero. Para los otros dos hace falta que los residuos sumen cero por fila y por columna: <span class="math">\sum_je_{ij}=b\bar y_{i\cdot}-b\bar y_{i\cdot}-b\bar y_{\cdot\cdot}+b\bar y_{\cdot\cdot}=0</span>, y del mismo modo <span class="math">\sum_ie_{ij}=0</span>. Entonces <span class="math">\sum_it_i\sum_je_{ij}=0</span> y <span class="math">\sum_jc_j\sum_ie_{ij}=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="dde04-f"><p class="enunciado-t"><b>Teorema 4.5</b> <span class="nombre">(esperanzas y prueba F en bloques)</span></p><p>En el modelo <a class="ref" href="#eq:dde04-modelo">(4.1)</a>,</p><div class="math-display" id="eq:dde04-ecm">E(\text{CM}_{\text{trat}})=\sigma^2+\frac{b\sum_i\tau_i^2}{a-1},\quad E(\text{CM}_{\text{bloq}})=\sigma^2+\frac{a\sum_j\beta_j^2}{b-1},\quad E(\text{CME})=\sigma^2,\tag{4.3}</div><p>con los cuadrados medios (CM) iguales a cada SC dividida entre sus grados de libertad, y el del error <span class="math">\text{CME}=\text{SCE}/((a-1)(b-1))</span>. Con errores normales, <span class="math">F=\text{CM}_{\text{trat}}/\text{CME}</span> tiene distribución <span class="math">F_{a-1,(a-1)(b-1)}(\lambda)</span> con <span class="math">\lambda=b\sum_i\tau_i^2/\sigma^2</span>, central si <span class="math">H_0:\tau_1=\dots=\tau_a=0</span> es cierta.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde04-f">Teorema 4.5</a></summary><p>Sea <span class="math">V</span> el espacio de las matrices <span class="math">a\times b</span> de la forma <span class="math">m+u_i+v_j</span> (el espacio columna de <span class="math">X</span>), de dimensión <span class="math">a+b-1</span>. En <span class="math">\mathbb R^{ab}</span> hay cuatro subespacios perpendiculares: <span class="math">\operatorname{span}(\mathbf 1)</span>; <span class="math">W_T</span>, las matrices <span class="math">u_i</span> constantes en cada fila con <span class="math">\sum u_i=0</span> (dimensión <span class="math">a-1</span>); <span class="math">W_B</span>, las <span class="math">v_j</span> con <span class="math">\sum v_j=0</span> (dimensión <span class="math">b-1</span>), y <span class="math">V^\perp</span>, de dimensión <span class="math">(a-1)(b-1)</span>. Son perpendiculares porque <span class="math">\sum_{ij}u_iv_j=(\sum u_i)(\sum v_j)=0</span>, y suman <span class="math">\mathbb R^{ab}</span> porque las dimensiones dan <span class="math">ab</span>. La proyección de <span class="math">y</span> sobre <span class="math">W_T</span> es la matriz de entradas <span class="math">t_i</span>; sobre <span class="math">W_B</span>, la de entradas <span class="math">c_j</span>, y sobre <span class="math">V^\perp</span>, la de residuos <span class="math">e_{ij}</span>, que es perpendicular a las otras tres porque suma cero por filas y por columnas. Así <span class="math">\text{SC}_{\text{trat}}=\|P_{W_T}y\|^2</span>, <span class="math">\text{SC}_{\text{bloq}}=\|P_{W_B}y\|^2</span> y <span class="math">\text{SCE}=\|P_{V^\perp}y\|^2</span>.</p><p>La media <span class="math">E(y)</span>, de entradas <span class="math">\mu+\tau_i+\beta_j</span>, está en <span class="math">V</span>; su proyección sobre <span class="math">W_T</span> tiene entradas <span class="math">\tau_i</span> y norma al cuadrado <span class="math">b\sum\tau_i^2</span>, y sobre <span class="math">W_B</span>, entradas <span class="math">\beta_j</span> y norma <span class="math">a\sum\beta_j^2</span>. Para cualquier subespacio <span class="math">W</span> de dimensión <span class="math">k</span>, <span class="math">E\|P_Wy\|^2=\|P_WE(y)\|^2+E\|P_W\varepsilon\|^2=\|P_WE(y)\|^2+k\sigma^2</span>, porque <span class="math">E\|P_W\varepsilon\|^2=\sigma^2\operatorname{tr}P_W=k\sigma^2</span> y el término cruzado tiene media cero. Dividiendo por las dimensiones salen las tres esperanzas. Con normalidad, el teorema de Cochran (<a href="https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html" target="_blank" rel="noopener">Modelos lineales, cap. 3</a>) da que <span class="math">\|P_{W_T}y\|^2/\sigma^2\sim\chi^2_{a-1}(\lambda)</span> y <span class="math">\text{SCE}/\sigma^2\sim\chi^2_{(a-1)(b-1)}</span> son independientes, como en el <a href="03-completamente-aleatorizado.html">cap. 3</a>, y su cociente es la F no central. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde04-ej-anova"><p class="enunciado-t"><b>Ejemplo 4.6</b> <span class="nombre">(las harinas, sin bloques y con bloques)</span></p><p>Las 12 alturas tienen totales por harina fuerza <span class="math">43{,}81</span>, integral <span class="math">38{,}04</span> y panadera <span class="math">39{,}28</span>; por horno, <span class="math">34{,}71</span>, <span class="math">31{,}10</span>, <span class="math">28{,}91</span> y <span class="math">26{,}41</span>, y en total <span class="math">G=121{,}13</span>. Si se ignora el horno y se analiza como un diseño completamente aleatorizado:</p><div class="tbl"><table><thead><tr><th>Fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr></thead><tbody><tr><td>Harina</td><td>2</td><td>4,6126</td><td>2,3063</td><td>1,60</td><td>0,25</td></tr><tr><td>Error</td><td>9</td><td>12,9839</td><td>1,4427</td><td></td><td></td></tr></tbody></table></div><p>Con el modelo de bloques:</p><div class="tbl"><table><thead><tr><th>Fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr></thead><tbody><tr><td>Harina</td><td>2</td><td>4,6126</td><td>2,3063</td><td>23,06</td><td>0,0015</td></tr><tr><td>Hornos</td><td>3</td><td>12,3837</td><td>4,1279</td><td>41,27</td><td>0,0002</td></tr><tr><td>Error</td><td>6</td><td>0,6002</td><td>0,1000</td><td></td><td></td></tr><tr><td>Total</td><td>11</td><td>17,5965</td><td></td><td></td><td></td></tr></tbody></table></div><p>La suma de cuadrados de la harina es la misma en las dos tablas: el diseño es balanceado y las columnas de harina son perpendiculares a las de horno. Lo que cambia es el error: los hornos se llevan <span class="math">12{,}38</span> de los <span class="math">12{,}98</span> que antes eran «ruido», y el CME baja de <span class="math">1{,}4427</span> a <span class="math">0{,}1000</span>.</p></div><div class="prose"><p>La F de los hornos, <span class="math">41{,}27</span>, dice que bloquear valió la pena, pero no es una prueba del mismo tipo que la de las harinas: los hornos no se asignaron al azar, así que esa F describe cuánta variación quitó el bloqueo, no prueba una hipótesis sobre una causa. Para las harinas, las comparaciones de Tukey (<a href="https://aaramirez.github.io/mate-modelos-lineales/06-comparaciones-multiples.html" target="_blank" rel="noopener">Modelos lineales</a>) usan el CME de bloques con 6 grados de libertad: la diferencia mínima es <span class="math">q_{3,6;0{,}05}\sqrt{\text{CME}/4}=4{,}339\cdot0{,}1581=0{,}686</span>. Fuerza supera a integral por <span class="math">1{,}4425</span> (<span class="math">p=0{,}0016</span>) y a panadera por <span class="math">1{,}1325</span> (<span class="math">p=0{,}0055</span>); panadera e integral difieren en <span class="math">0{,}31</span> (<span class="math">p=0{,}40</span>). Sin bloques, la diferencia mínima habría sido <span class="math">2{,}37</span> cm y ningún par habría salido distinto.</p></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Gráfico de perfiles: la altura contra el horno, del 1 al 4, con una línea por harina: fuerza en verde, integral en naranja y panadera en azul. Las tres líneas bajan del horno 1 al 4 y son casi paralelas: el horno suma o resta lo mismo a las tres harinas, que es lo que supone el modelo aditivo. La de fuerza va siempre arriba; integral y panadera se cruzan en el horno 1.">
+<path d="M80.0 293.6 L560.0 293.6" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="297.6" class="t t-xs t-m" text-anchor="end">8</text>
+<path d="M80.0 240.9 L560.0 240.9" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="244.9" class="t t-xs t-m" text-anchor="end">9</text>
+<path d="M80.0 188.2 L560.0 188.2" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="192.2" class="t t-xs t-m" text-anchor="end">10</text>
+<path d="M80.0 135.5 L560.0 135.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="139.5" class="t t-xs t-m" text-anchor="end">11</text>
+<path d="M80.0 82.7 L560.0 82.7" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="86.7" class="t t-xs t-m" text-anchor="end">12</text>
+<path d="M80.0 30.0 L560.0 30.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="73.0" y="34.0" class="t t-xs t-m" text-anchor="end">13</text>
+<path d="M120.0 320.0 L120.0 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="120.0" y="337.0" class="t t-xs t-m" text-anchor="middle">horno 1</text>
+<path d="M253.3 320.0 L253.3 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="253.3" y="337.0" class="t t-xs t-m" text-anchor="middle">horno 2</text>
+<path d="M386.7 320.0 L386.7 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="386.7" y="337.0" class="t t-xs t-m" text-anchor="middle">horno 3</text>
+<path d="M520.0 320.0 L520.0 324.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="520.0" y="337.0" class="t t-xs t-m" text-anchor="middle">horno 4</text>
+<path d="M80.0 320.0 L560.0 320.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M80.0 320.0 L80.0 30.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="80.0" y="20.0" class="t t-s t-m" text-anchor="start">altura (cm)</text>
+<path d="M120.0 57.4 L253.3 130.7 L386.7 162.9 L520.0 200.8" style="stroke:var(--good);stroke-width:2.4;fill:none"/>
+<circle cx="120.0" cy="57.4" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="253.3" cy="130.7" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="386.7" cy="162.9" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="520.0" cy="200.8" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<text x="534.0" y="204.8" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">fuerza</text>
+<path d="M120.0 114.9 L253.3 198.2 L386.7 252.5 L520.0 290.5" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<circle cx="120.0" cy="114.9" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="253.3" cy="198.2" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="386.7" cy="252.5" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="520.0" cy="290.5" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="534.0" y="302.5" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">integral</text>
+<path d="M120.0 143.9 L253.3 177.6 L386.7 206.6 L520.0 262.5" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<circle cx="120.0" cy="143.9" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="253.3" cy="177.6" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="386.7" cy="206.6" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="520.0" cy="262.5" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<text x="534.0" y="262.5" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">panadera</text>
+<rect x="590.0" y="70.0" width="160.0" height="120.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="670.0" y="96.0" class="t t-s t-b" text-anchor="middle">medias por harina</text>
+<text x="670.0" y="120.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">fuerza 10,95</text>
+<text x="670.0" y="142.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">panadera 9,82</text>
+<text x="670.0" y="164.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">integral 9,51</text>
+</svg></div><figcaption><b>Los perfiles por horno.</b> La altura de cada harina contra el horno, con una línea por harina. Las tres bajan del horno 1 al 4 casi en paralelo: el horno suma o resta lo mismo a las tres, como supone el modelo aditivo. La de fuerza va siempre arriba; integral y panadera se cruzan en el horno 1, una diferencia chica que el error explica.</figcaption></figure><figure class="fig fig-comparacion" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Dos barras del mismo largo, la suma de cuadrados total 17,60 de las 12 alturas. Arriba, el análisis sin bloques: harina 4,61 y error 12,98 con 9 grados de libertad, F 1,60 y p 0,25. Abajo, con bloques: harina 4,61, hornos 12,38 con 3 grados de libertad y error 0,60 con 6, F 23,06 y p 0,0015. La suma de cuadrados de la harina es la misma; lo que cambia es que la de los hornos sale del error.">
+<text x="60.0" y="38.0" class="t t-s t-b" text-anchor="start">sin bloques: altura ~ harina</text>
+<rect x="60.0" y="50.0" width="157.3" height="44.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="138.6" y="77.0" class="t t-s t-b" text-anchor="middle">harina 4,61</text>
+<rect x="217.3" y="50.0" width="442.7" height="44.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="438.6" y="77.0" class="t t-s t-b" text-anchor="middle">error (9 gl) 12,98</text>
+<text x="700.0" y="134.0" class="t t-s" text-anchor="end">CME = 1,4427 · F = 1,60 · p = 0,25</text>
+<text x="60.0" y="188.0" class="t t-s t-b" text-anchor="start">con bloques: altura ~ harina + horno</text>
+<rect x="60.0" y="200.0" width="157.3" height="44.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="138.6" y="227.0" class="t t-s t-b" text-anchor="middle">harina 4,61</text>
+<rect x="217.3" y="200.0" width="422.3" height="44.0" rx="3" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="428.4" y="227.0" class="t t-s t-b" text-anchor="middle">hornos (3 gl) 12,38</text>
+<rect x="639.5" y="200.0" width="20.5" height="44.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="649.8" y="262.0" class="t t-xs t-b" text-anchor="middle">error 0,60</text>
+<text x="700.0" y="284.0" class="t t-s" text-anchor="end">CME = 0,1000 (6 gl) · F = 23,06 · p = 0,0015</text>
+<path d="M217.3 100.0 L217.3 170.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 3"/>
+<text x="380.0" y="350.0" class="t t-s t-m" text-anchor="middle">la SC de la harina no cambia; los hornos se llevan casi toda la del error</text>
+</svg></div><figcaption><b>La misma suma de cuadrados, repartida de dos maneras.</b> Dos barras de largo SCT = 17,60. Sin bloques, harina 4,61 y error 12,98 (9 gl). Con bloques, harina 4,61, hornos 12,38 (3 gl) y error 0,60 (6 gl). La harina no cambia; el error se encoge.</figcaption></figure><figure class="fig fig-comparacion" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos paneles con densidades F. Izquierda, sin bloques: la F con 2 y 9 grados de libertad, el crítico 4,26 y la F observada 1,60, dentro de la zona de no rechazo, con p 0,25. Derecha, con bloques: la F con 2 y 6 grados de libertad, el crítico 5,14 y la F observada 23,06, muy a la derecha, con p 0,0015. Bloquear pierde grados de libertad del error, y por eso el crítico sube, pero achica tanto el CME que la F se multiplica por 14.">
+<path d="M60.0 260.0 L360.0 260.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="264.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M60.0 150.0 L360.0 150.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="154.0" class="t t-xs t-m" text-anchor="end">0,5</text>
+<path d="M60.0 40.0 L360.0 40.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="44.0" class="t t-xs t-m" text-anchor="end">1,0</text>
+<path d="M60.0 260.0 L60.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="60.0" y="277.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M120.0 260.0 L120.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="120.0" y="277.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<path d="M180.0 260.0 L180.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="180.0" y="277.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M240.0 260.0 L240.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="240.0" y="277.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<path d="M300.0 260.0 L300.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="300.0" y="277.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<path d="M360.0 260.0 L360.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="360.0" y="277.0" class="t t-xs t-m" text-anchor="middle">25</text>
+<path d="M60.0 260.0 L360.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M60.0 260.0 L60.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M111.1 260.0 L111.1 254.3 L114.2 255.2 L117.4 255.9 L120.5 256.5 L123.7 257.0 L126.8 257.4 L130.0 257.7 L133.1 258.0 L136.3 258.3 L139.4 258.5 L142.6 258.7 L145.7 258.8 L148.9 259.0 L152.0 259.1 L155.2 259.2 L158.3 259.3 L161.5 259.3 L164.6 259.4 L167.8 259.5 L170.9 259.5 L174.1 259.6 L177.2 259.6 L180.4 259.7 L183.5 259.7 L186.7 259.7 L189.9 259.7 L193.0 259.8 L196.2 259.8 L199.3 259.8 L202.5 259.8 L205.6 259.8 L208.8 259.8 L211.9 259.9 L215.1 259.9 L218.2 259.9 L221.4 259.9 L224.5 259.9 L227.7 259.9 L230.8 259.9 L234.0 259.9 L237.1 259.9 L240.3 259.9 L243.4 259.9 L246.6 259.9 L249.7 259.9 L252.9 259.9 L256.0 260.0 L259.2 260.0 L262.3 260.0 L265.5 260.0 L268.6 260.0 L271.8 260.0 L274.9 260.0 L278.1 260.0 L281.2 260.0 L284.4 260.0 L287.5 260.0 L290.7 260.0 L293.8 260.0 L297.0 260.0 L300.1 260.0 L303.3 260.0 L306.4 260.0 L309.6 260.0 L312.7 260.0 L315.9 260.0 L319.0 260.0 L322.2 260.0 L325.3 260.0 L328.5 260.0 L331.6 260.0 L334.8 260.0 L337.9 260.0 L341.1 260.0 L344.2 260.0 L347.4 260.0 L350.5 260.0 L353.7 260.0 L356.8 260.0 L360.0 260.0 L360.0 260.0 Z" style="stroke:none;stroke-width:0;fill:var(--warm);fill-opacity:0.3"/>
+<path d="M60.0 40.0 L61.5 70.8 L63.0 96.6 L64.5 118.3 L66.0 136.8 L67.5 152.4 L69.0 165.8 L70.5 177.2 L72.0 187.0 L73.5 195.5 L75.0 202.9 L76.5 209.2 L78.0 214.8 L79.5 219.6 L81.0 223.9 L82.5 227.6 L84.0 230.9 L85.5 233.8 L87.0 236.3 L88.5 238.6 L90.0 240.6 L91.5 242.4 L93.0 244.0 L94.5 245.5 L96.0 246.7 L97.5 247.9 L99.0 248.9 L100.5 249.9 L102.0 250.7 L103.5 251.5 L105.0 252.2 L106.5 252.8 L108.0 253.3 L109.5 253.9 L111.0 254.3 L112.5 254.7 L114.0 255.1 L115.5 255.5 L117.0 255.8 L118.5 256.1 L120.0 256.4 L121.5 256.6 L123.0 256.9 L124.5 257.1 L126.0 257.3 L127.5 257.5 L129.0 257.6 L130.5 257.8 L132.0 257.9 L133.5 258.0 L135.0 258.2 L136.5 258.3 L138.0 258.4 L139.5 258.5 L141.0 258.6 L142.5 258.7 L144.0 258.7 L145.5 258.8 L147.0 258.9 L148.5 258.9 L150.0 259.0 L151.5 259.1 L153.0 259.1 L154.5 259.2 L156.0 259.2 L157.5 259.2 L159.0 259.3 L160.5 259.3 L162.0 259.4 L163.5 259.4 L165.0 259.4 L166.5 259.4 L168.0 259.5 L169.5 259.5 L171.0 259.5 L172.5 259.6 L174.0 259.6 L175.5 259.6 L177.0 259.6 L178.5 259.6 L180.0 259.6 L181.5 259.7 L183.0 259.7 L184.5 259.7 L186.0 259.7 L187.5 259.7 L189.0 259.7 L190.5 259.7 L192.0 259.8 L193.5 259.8 L195.0 259.8 L196.5 259.8 L198.0 259.8 L199.5 259.8 L201.0 259.8 L202.5 259.8 L204.0 259.8 L205.5 259.8 L207.0 259.8 L208.5 259.8 L210.0 259.9 L211.5 259.9 L213.0 259.9 L214.5 259.9 L216.0 259.9 L217.5 259.9 L219.0 259.9 L220.5 259.9 L222.0 259.9 L223.5 259.9 L225.0 259.9 L226.5 259.9 L228.0 259.9 L229.5 259.9 L231.0 259.9 L232.5 259.9 L234.0 259.9 L235.5 259.9 L237.0 259.9 L238.5 259.9 L240.0 259.9 L241.5 259.9 L243.0 259.9 L244.5 259.9 L246.0 259.9 L247.5 259.9 L249.0 259.9 L250.5 259.9 L252.0 259.9 L253.5 259.9 L255.0 260.0 L256.5 260.0 L258.0 260.0 L259.5 260.0 L261.0 260.0 L262.5 260.0 L264.0 260.0 L265.5 260.0 L267.0 260.0 L268.5 260.0 L270.0 260.0 L271.5 260.0 L273.0 260.0 L274.5 260.0 L276.0 260.0 L277.5 260.0 L279.0 260.0 L280.5 260.0 L282.0 260.0 L283.5 260.0 L285.0 260.0 L286.5 260.0 L288.0 260.0 L289.5 260.0 L291.0 260.0 L292.5 260.0 L294.0 260.0 L295.5 260.0 L297.0 260.0 L298.5 260.0 L300.0 260.0 L301.5 260.0 L303.0 260.0 L304.5 260.0 L306.0 260.0 L307.5 260.0 L309.0 260.0 L310.5 260.0 L312.0 260.0 L313.5 260.0 L315.0 260.0 L316.5 260.0 L318.0 260.0 L319.5 260.0 L321.0 260.0 L322.5 260.0 L324.0 260.0 L325.5 260.0 L327.0 260.0 L328.5 260.0 L330.0 260.0 L331.5 260.0 L333.0 260.0 L334.5 260.0 L336.0 260.0 L337.5 260.0 L339.0 260.0 L340.5 260.0 L342.0 260.0 L343.5 260.0 L345.0 260.0 L346.5 260.0 L348.0 260.0 L349.5 260.0 L351.0 260.0 L352.5 260.0 L354.0 260.0 L355.5 260.0 L357.0 260.0 L358.5 260.0 L360.0 260.0" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<path d="M111.1 260.0 L111.1 62.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<text x="115.1" y="79.6" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">crítico 4,26</text>
+<path d="M79.2 260.0 L79.2 128.0" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<text x="85.2" y="139.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">F = 1,60</text>
+<text x="210.0" y="26.0" class="t t-s t-b" text-anchor="middle">sin bloques: F con 2 y 9 gl</text>
+<text x="210.0" y="310.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">p = 0,25</text>
+<path d="M430.0 260.0 L730.0 260.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="264.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M430.0 150.0 L730.0 150.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="154.0" class="t t-xs t-m" text-anchor="end">0,5</text>
+<path d="M430.0 40.0 L730.0 40.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="44.0" class="t t-xs t-m" text-anchor="end">1,0</text>
+<path d="M430.0 260.0 L430.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="430.0" y="277.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M490.0 260.0 L490.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="490.0" y="277.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<path d="M550.0 260.0 L550.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="550.0" y="277.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M610.0 260.0 L610.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="610.0" y="277.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<path d="M670.0 260.0 L670.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="670.0" y="277.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<path d="M730.0 260.0 L730.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="730.0" y="277.0" class="t t-xs t-m" text-anchor="middle">25</text>
+<path d="M430.0 260.0 L730.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M430.0 260.0 L430.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M491.7 260.0 L491.7 255.9 L494.7 256.4 L497.8 256.8 L500.8 257.2 L503.8 257.5 L506.8 257.7 L509.8 257.9 L512.8 258.1 L515.8 258.3 L518.9 258.5 L521.9 258.6 L524.9 258.7 L527.9 258.9 L530.9 258.9 L533.9 259.0 L537.0 259.1 L540.0 259.2 L543.0 259.3 L546.0 259.3 L549.0 259.4 L552.0 259.4 L555.1 259.5 L558.1 259.5 L561.1 259.5 L564.1 259.6 L567.1 259.6 L570.1 259.6 L573.2 259.6 L576.2 259.7 L579.2 259.7 L582.2 259.7 L585.2 259.7 L588.2 259.7 L591.3 259.8 L594.3 259.8 L597.3 259.8 L600.3 259.8 L603.3 259.8 L606.3 259.8 L609.4 259.8 L612.4 259.8 L615.4 259.8 L618.4 259.9 L621.4 259.9 L624.4 259.9 L627.4 259.9 L630.5 259.9 L633.5 259.9 L636.5 259.9 L639.5 259.9 L642.5 259.9 L645.5 259.9 L648.6 259.9 L651.6 259.9 L654.6 259.9 L657.6 259.9 L660.6 259.9 L663.6 259.9 L666.7 259.9 L669.7 259.9 L672.7 259.9 L675.7 259.9 L678.7 259.9 L681.7 259.9 L684.8 259.9 L687.8 260.0 L690.8 260.0 L693.8 260.0 L696.8 260.0 L699.8 260.0 L702.9 260.0 L705.9 260.0 L708.9 260.0 L711.9 260.0 L714.9 260.0 L717.9 260.0 L721.0 260.0 L724.0 260.0 L727.0 260.0 L730.0 260.0 L730.0 260.0 Z" style="stroke:none;stroke-width:0;fill:var(--warm);fill-opacity:0.3"/>
+<path d="M430.0 40.0 L431.5 73.1 L433.0 100.3 L434.5 122.7 L436.0 141.2 L437.5 156.8 L439.0 169.9 L440.5 181.0 L442.0 190.4 L443.5 198.5 L445.0 205.4 L446.5 211.4 L448.0 216.5 L449.5 221.1 L451.0 225.0 L452.5 228.4 L454.0 231.5 L455.5 234.2 L457.0 236.5 L458.5 238.7 L460.0 240.5 L461.5 242.2 L463.0 243.7 L464.5 245.0 L466.0 246.2 L467.5 247.3 L469.0 248.3 L470.5 249.2 L472.0 250.0 L473.5 250.7 L475.0 251.4 L476.5 252.0 L478.0 252.6 L479.5 253.1 L481.0 253.6 L482.5 254.0 L484.0 254.4 L485.5 254.7 L487.0 255.1 L488.5 255.4 L490.0 255.6 L491.5 255.9 L493.0 256.2 L494.5 256.4 L496.0 256.6 L497.5 256.8 L499.0 257.0 L500.5 257.1 L502.0 257.3 L503.5 257.4 L505.0 257.6 L506.5 257.7 L508.0 257.8 L509.5 257.9 L511.0 258.0 L512.5 258.1 L514.0 258.2 L515.5 258.3 L517.0 258.4 L518.5 258.5 L520.0 258.5 L521.5 258.6 L523.0 258.7 L524.5 258.7 L526.0 258.8 L527.5 258.8 L529.0 258.9 L530.5 258.9 L532.0 259.0 L533.5 259.0 L535.0 259.1 L536.5 259.1 L538.0 259.1 L539.5 259.2 L541.0 259.2 L542.5 259.2 L544.0 259.3 L545.5 259.3 L547.0 259.3 L548.5 259.4 L550.0 259.4 L551.5 259.4 L553.0 259.4 L554.5 259.4 L556.0 259.5 L557.5 259.5 L559.0 259.5 L560.5 259.5 L562.0 259.5 L563.5 259.6 L565.0 259.6 L566.5 259.6 L568.0 259.6 L569.5 259.6 L571.0 259.6 L572.5 259.6 L574.0 259.6 L575.5 259.7 L577.0 259.7 L578.5 259.7 L580.0 259.7 L581.5 259.7 L583.0 259.7 L584.5 259.7 L586.0 259.7 L587.5 259.7 L589.0 259.7 L590.5 259.8 L592.0 259.8 L593.5 259.8 L595.0 259.8 L596.5 259.8 L598.0 259.8 L599.5 259.8 L601.0 259.8 L602.5 259.8 L604.0 259.8 L605.5 259.8 L607.0 259.8 L608.5 259.8 L610.0 259.8 L611.5 259.8 L613.0 259.8 L614.5 259.8 L616.0 259.8 L617.5 259.9 L619.0 259.9 L620.5 259.9 L622.0 259.9 L623.5 259.9 L625.0 259.9 L626.5 259.9 L628.0 259.9 L629.5 259.9 L631.0 259.9 L632.5 259.9 L634.0 259.9 L635.5 259.9 L637.0 259.9 L638.5 259.9 L640.0 259.9 L641.5 259.9 L643.0 259.9 L644.5 259.9 L646.0 259.9 L647.5 259.9 L649.0 259.9 L650.5 259.9 L652.0 259.9 L653.5 259.9 L655.0 259.9 L656.5 259.9 L658.0 259.9 L659.5 259.9 L661.0 259.9 L662.5 259.9 L664.0 259.9 L665.5 259.9 L667.0 259.9 L668.5 259.9 L670.0 259.9 L671.5 259.9 L673.0 259.9 L674.5 259.9 L676.0 259.9 L677.5 259.9 L679.0 259.9 L680.5 259.9 L682.0 259.9 L683.5 259.9 L685.0 259.9 L686.5 259.9 L688.0 260.0 L689.5 260.0 L691.0 260.0 L692.5 260.0 L694.0 260.0 L695.5 260.0 L697.0 260.0 L698.5 260.0 L700.0 260.0 L701.5 260.0 L703.0 260.0 L704.5 260.0 L706.0 260.0 L707.5 260.0 L709.0 260.0 L710.5 260.0 L712.0 260.0 L713.5 260.0 L715.0 260.0 L716.5 260.0 L718.0 260.0 L719.5 260.0 L721.0 260.0 L722.5 260.0 L724.0 260.0 L725.5 260.0 L727.0 260.0 L728.5 260.0 L730.0 260.0" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<path d="M491.7 260.0 L491.7 62.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<text x="495.7" y="79.6" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">crítico 5,14</text>
+<path d="M706.7 260.0 L706.7 128.0" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<text x="700.7" y="139.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">F = 23,06</text>
+<text x="580.0" y="26.0" class="t t-s t-b" text-anchor="middle">con bloques: F con 2 y 6 gl</text>
+<text x="580.0" y="310.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">p = 0,0015</text>
+</svg></div><figcaption><b>Dos F, dos decisiones.</b> Izquierda: la <span class="math">F_{2,9}</span> del análisis sin bloques, con el crítico 4,26 y la F observada 1,60, lejos de la región de rechazo. Derecha: la <span class="math">F_{2,6}</span> del análisis con bloques, con un crítico mayor, 5,14, porque se perdieron tres grados de libertad del error, y la F observada 23,06, muy a la derecha.</figcaption></figure><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Aumenta la diferencia entre hornos y mira cómo el diseño sin bloques pierde la diferencia de harinas y el de bloques la conserva</h3></div><p class="hint">El laboratorio simula con semilla fija tres harinas en cuatro hornos. Mueve «Diferencia entre hornos» (multiplica los efectos de los hornos, que en la panadería van de +1,5 a −1,2 cm), «Diferencia entre harinas» y σ. La gráfica dibuja las alturas por harina con el color de su horno y, al lado, las dos F con sus críticos; la lectura da las dos tablas y sus valores p. «Los datos de la panadería» carga las 12 alturas del experimento. Lleva los hornos a cero y mira cuándo el diseño sin bloques le gana al de bloques, y por qué.</p><style>
+[id="04-lab-1"] canvas{max-width:640px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Diferencia entre hornos (× la de la panadería) = <output id="e4a-h-o"></output><input id="e4a-h" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label class="ctl">Diferencia entre harinas (× la de la panadería) = <output id="e4a-t-o"></output><input id="e4a-t" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label class="ctl">σ dentro del horno (cm) = <output id="e4a-s-o"></output><input id="e4a-s" type="range" min="0.05" max="1" step="0.05" value="0.35"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e4a-sem">Otra semilla</button>
+  <button type="button" id="e4a-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e4a-real" aria-pressed="false">Los datos de la panadería</button>
+</div>
+<canvas id="e4a-cv" role="img" aria-label="Alturas de las tres harinas, una columna por harina, con cada pan coloreado según su horno y una línea que une los panes del mismo horno."></canvas>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>horno 1</span><span><i style="background:var(--c-fis)"></i>horno 2</span><span><i style="background:var(--c-red)"></i>horno 3</span><span><i style="background:var(--c-enl)"></i>horno 4</span></div>
+<canvas id="e4a-cf" role="img" aria-label="Dos barras horizontales con la F de las harinas: la del análisis sin bloques y la del análisis con bloques, cada una con una marca en su valor crítico al 5 por ciento."></canvas>
+<p class="hint">Simulación: altura = 10 + harina + horno + ruido, con los efectos de la panadería (harina: fuerza +0,9, integral −0,6, panadera 0; horno: +1,5, +0,3, −0,6, −1,2) multiplicados por los deslizadores. Las líneas unen los panes del mismo horno: si son casi paralelas, el horno suma lo mismo a todas.</p>
+<div class="readout texto" id="e4a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El mismo experimento, analizado sin bloques y con bloques, en R y en Python</h3></div><p>Vas a analizar los datos de los hornos con <code>aov(altura ~ harina)</code> y con <code>aov(altura ~ harina + horno)</code>. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado; si no tienes <code>bloques.csv</code>, corre <code>python panaderia.py</code>, que escribe los doce archivos CSV (valores separados por comas):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En R. Si no lo tienes instalado, abre webR en el navegador (https://webr.r-wasm.org/latest/), sube <code>bloques.csv</code> con el panel de archivos y pega el guion en la consola. Con R instalado, guárdalo como <code>bloques_hornos.R</code> en la carpeta y córrelo con <code>Rscript bloques_hornos.R</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">d &lt;- read.csv("bloques.csv")</span>
+<span class="ln">d$harina &lt;- factor(d$harina)</span>
+<span class="ln">d$horno &lt;- factor(d$horno)</span>
+<span class="ln">sin &lt;- aov(altura ~ harina, data = d)            # como si fuera completamente aleatorizado</span>
+<span class="ln">con &lt;- aov(altura ~ harina + horno, data = d)    # en bloques: los hornos salen del error</span>
+<span class="ln">summary(sin)</span>
+<span class="ln">summary(con)</span>
+<span class="ln">TukeyHSD(con, "harina")</span>
+<span class="ln">tab &lt;- summary(con)[[1]]</span>
+<span class="ln">rownames(tab) &lt;- trimws(rownames(tab))</span>
+<span class="ln">cmb &lt;- tab["horno", "Mean Sq"]</span>
+<span class="ln">cme &lt;- tab["Residuals", "Mean Sq"]</span>
+<span class="ln">s2 &lt;- (3 * cmb + 4 * 2 * cme) / 11</span>
+<span class="ln">cat("CM que habría tenido un completamente aleatorizado:", round(s2, 4), "\n")</span>
+<span class="ln">cat("Eficiencia relativa:", round(s2 / cme, 2), "\n")</span>
+<span class="ln"># Prueba de no aditividad de Tukey: un grado de libertad para el producto de los efectos</span>
+<span class="ln">d$th &lt;- ave(d$altura, d$harina) - mean(d$altura)</span>
+<span class="ln">d$tb &lt;- ave(d$altura, d$horno) - mean(d$altura)</span>
+<span class="ln">summary(aov(altura ~ harina + horno + I(th * tb), data = d))</span>
+<span class="ln">with(d, interaction.plot(horno, harina, altura, ylab = "altura (cm)"))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>En Python, guarda este programa como <code>bloques_hornos.py</code> en la misma carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Tres harinas en cuatro hornos: el mismo análisis sin bloques y con bloques.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python bloques_hornos.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py)</span>
+<span class="ln">"""</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import statsmodels.formula.api as smf</span>
+<span class="ln">from statsmodels.stats.anova import anova_lm</span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln">d = cargar("bloques")</span>
+<span class="ln">print(d.pivot(index="horno", columns="harina", values="altura"))</span>
+<span class="ln"></span>
+<span class="ln">sin = smf.ols("altura ~ C(harina)", data=d).fit()                 # como si fuera completamente aleatorizado</span>
+<span class="ln">con = smf.ols("altura ~ C(harina) + C(horno)", data=d).fit()      # en bloques: los hornos salen del error</span>
+<span class="ln">print(anova_lm(sin).round(4))</span>
+<span class="ln">print(anova_lm(con).round(4))</span>
+<span class="ln"></span>
+<span class="ln">tabla = anova_lm(con)</span>
+<span class="ln">cmb, cme = tabla.loc["C(horno)", "mean_sq"], tabla.loc["Residual", "mean_sq"]</span>
+<span class="ln">a, b = 3, 4</span>
+<span class="ln">s2 = ((b - 1) * cmb + b * (a - 1) * cme) / (a * b - 1)</span>
+<span class="ln">print(f"CM que habría tenido un completamente aleatorizado: {s2:.4f}")</span>
+<span class="ln">print(f"Eficiencia relativa: {s2 / cme:.2f}")</span>
+<span class="ln"></span>
+<span class="ln"># Prueba de no aditividad de Tukey: un grado de libertad para el producto de los efectos</span>
+<span class="ln">d["th"] = d.groupby("harina")["altura"].transform("mean") - d["altura"].mean()</span>
+<span class="ln">d["tb"] = d.groupby("horno")["altura"].transform("mean") - d["altura"].mean()</span>
+<span class="ln">tukey = smf.ols("altura ~ C(harina) + C(horno) + I(th * tb)", data=d).fit()</span>
+<span class="ln">print(anova_lm(tukey).round(4))</span>
+<span class="ln"></span>
+<span class="ln">for h, g in d.groupby("harina"):</span>
+<span class="ln">    g = g.sort_values("horno")</span>
+<span class="ln">    plt.plot(g["horno"], g["altura"], "o-", label=h)</span>
+<span class="ln">plt.xticks([1, 2, 3, 4])</span>
+<span class="ln">plt.xlabel("horno")</span>
+<span class="ln">plt.ylabel("altura (cm)")</span>
+<span class="ln">plt.legend()</span>
+<span class="ln">plt.title("Perfiles casi paralelos: los hornos suman, no multiplican")</span>
+<span class="ln">plt.savefig("bloques_hornos.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 40 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python bloques_hornos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> sin bloques, la harina da <span class="math">F=1{,}599</span> con <span class="math">p=0{,}255</span> y el error tiene 9 grados de libertad y suma <span class="math">12{,}98</span>. Con bloques, la misma suma de cuadrados de la harina, <span class="math">4{,}613</span>, da <span class="math">F=23{,}06</span> con <span class="math">p=0{,}0015</span>: los hornos se llevaron <span class="math">12{,}38</span> del error, que queda en <span class="math">0{,}60</span> con 6 grados de libertad. <code>TukeyHSD</code> separa la de fuerza de las otras dos (<span class="math">p=0{,}0016</span> y <span class="math">0{,}0055</span>) y no separa integral de panadera (<span class="math">p=0{,}40</span>). La eficiencia relativa sale <span class="math">11{,}98</span> y la prueba de Tukey da <span class="math">F=0{,}267</span> con <span class="math">p=0{,}627</span>: no hay señales de interacción. Python y R escriben los mismos números; la gráfica muestra los perfiles casi paralelos.</p></div></section>
+<section><h2>Eficiencia relativa frente al completamente aleatorizado</h2><div class="prose"><p>¿Cuánto ganó la panadería al bloquear? La respuesta natural compara las varianzas del error de los dos diseños con las mismas unidades.</p></div><div class="enunciado enunciado-definicion" id="dde04-er"><p class="enunciado-t"><b>Definición 4.7</b> <span class="nombre">(eficiencia relativa)</span></p><p>La <b>eficiencia relativa</b> (<i>relative efficiency</i>, ER) del diseño en bloques frente al completamente aleatorizado es el cociente <span class="math">\text{ER}=\sigma^2_{\text{CA}}/\sigma^2_{\text{B}}</span> de las varianzas del error de los dos diseños con las mismas unidades. Si <span class="math">\text{ER}=k</span>, un diseño completamente aleatorizado necesitaría <span class="math">k</span> veces más réplicas para estimar las diferencias de tratamientos con la misma varianza.</p></div><div class="prose"><p>El problema es que solo se corrió el diseño en bloques: <span class="math">\sigma^2_{\text{B}}</span> se estima con el CME, pero <span class="math">\sigma^2_{\text{CA}}</span> no se observó. Se estima con lo que habría medido el error si los hornos no salieran de él.</p></div><div class="enunciado enunciado-proposicion" id="dde04-s2ca"><p class="enunciado-t"><b>Proposición 4.8</b> <span class="nombre">(el cuadrado medio que habría tenido el completamente aleatorizado)</span></p><p>En el diseño completamente aleatorizado con las mismas <span class="math">ab</span> unidades, el error de cada unidad incluye el efecto de su bloque, y la varianza del error es la de <span class="math">\beta_j+\varepsilon_{ij}</span> entre las unidades, <span class="math">\sigma^2_{\text{CA}}=\sigma^2+a\sum_j\beta_j^2/(ab-1)</span>. Un estimador insesgado de ella, calculado con la tabla del diseño en bloques, es</p><div class="math-display" id="eq:dde04-s2ca">s^2_{\text{CA}}=\frac{(b-1)\,\text{CM}_{\text{bloq}}+b(a-1)\,\text{CME}}{ab-1}.\tag{4.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde04-s2ca">Proposición 4.8</a></summary><p><b>La varianza de las unidades.</b> Sin tratamientos, la respuesta de la unidad <span class="math">(i,j)</span> es <span class="math">\mu+\beta_j+\varepsilon_{ij}</span>. La varianza entre las <span class="math">ab</span> unidades, con divisor <span class="math">ab-1</span>, es <span class="math">\sum_{ij}(\beta_j+\varepsilon_{ij}-\bar\varepsilon_{\cdot\cdot})^2/(ab-1)</span>, porque <span class="math">\sum_j\beta_j=0</span>. Su esperanza: el término <span class="math">\sum_{ij}\beta_j^2=a\sum_j\beta_j^2</span>, el cruzado <span class="math">2\sum_{ij}\beta_j(\varepsilon_{ij}-\bar\varepsilon_{\cdot\cdot})</span> con media cero, y <span class="math">E\sum_{ij}(\varepsilon_{ij}-\bar\varepsilon_{\cdot\cdot})^2=(ab-1)\sigma^2</span>. Dividiendo, <span class="math">\sigma^2+a\sum\beta_j^2/(ab-1)</span>: eso es lo que el CME de un diseño completamente aleatorizado estimaría con estas unidades.</p><p><b>El estimador.</b> Por <a class="ref" href="#eq:dde04-ecm">(4.3)</a>, <span class="math">E[(b-1)\text{CM}_{\text{bloq}}]=(b-1)\sigma^2+a\sum\beta_j^2</span> y <span class="math">E[b(a-1)\text{CME}]=b(a-1)\sigma^2</span>. La suma tiene esperanza <span class="math">(ab-1)\sigma^2+a\sum\beta_j^2</span>, porque <span class="math">(b-1)+b(a-1)=ab-1</span>, y al dividir entre <span class="math">ab-1</span> queda <span class="math">\sigma^2_{\text{CA}}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La idea detrás de <a class="ref" href="#eq:dde04-s2ca">(4.4)</a> es contar los grados de libertad: de los <span class="math">ab-1</span> que tiene la variación total sin tratamientos, <span class="math">b-1</span> son de bloques y los <span class="math">b(a-1)</span> restantes son de error, porque los <span class="math">a-1</span> de tratamientos se comportarían como error si los tratamientos no tuvieran efecto.</p></div><div class="enunciado enunciado-ejemplo" id="dde04-ej-er"><p class="enunciado-t"><b>Ejemplo 4.9</b> <span class="nombre">(la eficiencia de bloquear por horno)</span></p><p>Con <span class="math">\text{CM}_{\text{bloq}}=4{,}1279</span> y <span class="math">\text{CME}=0{,}1000</span>:</p><div class="math-display">s^2_{\text{CA}}=\frac{3\cdot4{,}1279+4\cdot2\cdot0{,}1000}{11}=\frac{13{,}184}{11}=1{,}1985,\qquad \text{ER}=\frac{1{,}1985}{0{,}1000}=11{,}98.</div><p>Un diseño completamente aleatorizado en los cuatro hornos habría necesitado unas doce veces más panes, unos 48 por harina en lugar de 4, para comparar las harinas con la misma precisión. Fisher propuso corregir la cuenta por la información que se pierde con menos grados de libertad del error, multiplicando por <span class="math">\frac{(f_B+1)(f_{CA}+3)}{(f_B+3)(f_{CA}+1)}</span> con <span class="math">f_B=6</span> y <span class="math">f_{CA}=9</span>: el factor es <span class="math">0{,}933</span> y la eficiencia corregida, <span class="math">11{,}18</span>. Las dos dicen lo mismo: el horno era la mayor fuente de variación del experimento.</p></div><figure class="fig fig-comparacion" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="La eficiencia relativa como diagrama. Dos barras horizontales: el cuadrado medio que habría tenido un diseño completamente aleatorizado, 1,1985, larga, y el CME del diseño en bloques, 0,1000, corta. Su cociente es la eficiencia relativa, 11,98. Debajo, lo que significa: para igualar la precisión de cuatro panes por harina en bloques, un diseño completamente aleatorizado necesitaría unos 48 panes por harina.">
+<text x="60.0" y="40.0" class="t t-s t-b" text-anchor="start">lo que estimaría σ² cada diseño con los mismos 12 panes</text>
+<rect x="60.0" y="56.0" width="520.0" height="40.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="70.0" y="81.0" class="t t-s t-b" text-anchor="start">completamente aleatorizado: 1,1985</text>
+<text x="60.0" y="170.0" class="t t-xs t-m" text-anchor="start">el primero vale [(b−1)·CMB + b(a−1)·CME] / (ab − 1)</text>
+<rect x="60.0" y="110.0" width="43.4" height="40.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="113.4" y="135.0" class="t t-s t-b" text-anchor="start">bloques: CME = 0,1000</text>
+<rect x="60.0" y="184.0" width="640.0" height="60.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="208.0" class="t t-b" text-anchor="middle">eficiencia relativa = 1,1985 / 0,1000 = 11,98</text>
+<text x="380.0" y="228.0" class="t t-s" text-anchor="middle">(con la corrección de Fisher por grados de libertad: 11,18)</text>
+<circle cx="80.0" cy="280.0" r="5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="94.0" cy="280.0" r="5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="108.0" cy="280.0" r="5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="122.0" cy="280.0" r="5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<text x="422.0" y="284.0" class="t t-s" text-anchor="start">4 panes de una harina, en bloques</text>
+<circle cx="80.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="94.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="108.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="122.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="136.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="150.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="164.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="178.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="192.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="206.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="220.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="234.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="248.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="262.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="276.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="290.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="304.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="318.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="332.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="346.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="360.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="374.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="388.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="402.0" cy="304.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="80.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="94.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="108.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="122.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="136.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="150.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="164.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="178.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="192.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="206.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="220.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="234.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="248.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="262.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="276.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="290.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="304.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="318.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="332.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="346.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="360.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="374.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="388.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="402.0" cy="318.0" r="4" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="422.0" y="314.0" class="t t-s" text-anchor="start">≈ 48 de esa harina, sin bloques</text>
+</svg></div><figcaption><b>La eficiencia relativa.</b> Dos barras: el cuadrado medio que habría tenido un diseño completamente aleatorizado, 1,1985, y el CME del diseño en bloques, 0,1000. Su cociente, 11,98 (11,18 con la corrección de Fisher). Abajo, en puntos: 4 panes de una harina en bloques valen lo que unos 48 sin bloques.</figcaption></figure><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La eficiencia relativa paso a paso: con tus datos de hornos, mira la cuenta del cuadrado medio que habría tenido un diseño completamente aleatorizado</h3></div><p class="hint">La tabla trae las 12 alturas de la panadería y se puede editar. Cambia valores (por ejemplo, haz que los cuatro hornos den lo mismo con «Hornos iguales») y mira la cuenta paso a paso: CM de bloques, CME, el numerador y el denominador de <a class="ref" href="#eq:dde04-s2ca">(4.4)</a>, la eficiencia relativa y su versión corregida. La gráfica compara los dos cuadrados medios y dibuja cuántos panes por harina necesitaría el diseño sin bloques. Busca datos donde la eficiencia salga menor que 1: ¿qué les pasa a los hornos?</p><style>
+[id="04-lab-3"] canvas{max-width:620px;margin:0 auto;display:block}
+[id="04-lab-3"] .e4c-tab{border-collapse:collapse;margin:6px auto}
+[id="04-lab-3"] .e4c-tab th{font-size:.8rem;color:var(--muted);font-weight:500;padding:2px 4px}
+[id="04-lab-3"] .e4c-tab input{width:4.4em;max-width:19vw;padding:5px 3px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;text-align:right}
+[id="04-lab-3"] .e4c-tab input.e4c-mal{border-color:var(--warm);color:var(--warm)}
+</style>
+<table class="e4c-tab" aria-label="Alturas editables por horno y harina">
+  <tr><th>horno</th><th style="color:var(--good)">fuerza</th><th style="color:var(--warm)">integral</th><th style="color:var(--accent)">panadera</th></tr>
+  <tr><th>1</th><td><input type="text" inputmode="decimal" id="e4c-v00" aria-label="horno 1, fuerza"></td><td><input type="text" inputmode="decimal" id="e4c-v01" aria-label="horno 1, integral"></td><td><input type="text" inputmode="decimal" id="e4c-v02" aria-label="horno 1, panadera"></td></tr>
+  <tr><th>2</th><td><input type="text" inputmode="decimal" id="e4c-v10" aria-label="horno 2, fuerza"></td><td><input type="text" inputmode="decimal" id="e4c-v11" aria-label="horno 2, integral"></td><td><input type="text" inputmode="decimal" id="e4c-v12" aria-label="horno 2, panadera"></td></tr>
+  <tr><th>3</th><td><input type="text" inputmode="decimal" id="e4c-v20" aria-label="horno 3, fuerza"></td><td><input type="text" inputmode="decimal" id="e4c-v21" aria-label="horno 3, integral"></td><td><input type="text" inputmode="decimal" id="e4c-v22" aria-label="horno 3, panadera"></td></tr>
+  <tr><th>4</th><td><input type="text" inputmode="decimal" id="e4c-v30" aria-label="horno 4, fuerza"></td><td><input type="text" inputmode="decimal" id="e4c-v31" aria-label="horno 4, integral"></td><td><input type="text" inputmode="decimal" id="e4c-v32" aria-label="horno 4, panadera"></td></tr>
+</table>
+<div class="btns">
+  <button type="button" class="primary" id="e4c-rest">Los datos de la panadería</button>
+  <button type="button" id="e4c-ig">Hornos iguales</button>
+  <button type="button" id="e4c-mitad">Hornos a la mitad</button>
+</div>
+<canvas id="e4c-cv" role="img" aria-label="Dos barras: el cuadrado medio que habría tenido un diseño completamente aleatorizado y el CME del diseño en bloques; debajo, en puntos, cuántos panes por harina necesitaría el diseño sin bloques para igualar a cuatro en bloques."></canvas>
+<p class="hint">Escribe alturas con coma o con punto. «Hornos iguales» le quita a cada pan la media de su horno y le suma la media general: los hornos dejan de diferir y el error queda igual. «Hornos a la mitad» reduce a la mitad la diferencia entre hornos.</p>
+<div class="readout texto" id="e4c-out" aria-live="polite"></div></div></section>
+<section><h2>Estimación de observaciones perdidas</h2><div class="prose"><p>A veces un pan se cae de la bandeja. Con un pan menos, el diseño deja de ser balanceado y la partición <a class="ref" href="#eq:dde04-particion">(4.2)</a> ya no vale tal cual. Una salida clásica, de Yates (1933), es rellenar la celda vacía con el valor que menos estorba al análisis.</p></div><div class="enunciado enunciado-proposicion" id="dde04-perdida"><p class="enunciado-t"><b>Proposición 4.10</b> <span class="nombre">(la observación perdida)</span></p><p>Si falta la observación del tratamiento <span class="math">i</span> en el bloque <span class="math">j</span>, el valor <span class="math">x</span> que, puesto en esa celda, minimiza la SCE del modelo aditivo es</p><div class="math-display" id="eq:dde04-perdida">x=\frac{aT+bB-G}{(a-1)(b-1)},\tag{4.5}</div><p>donde <span class="math">T</span> es el total del tratamiento <span class="math">i</span>, <span class="math">B</span> el del bloque <span class="math">j</span> y <span class="math">G</span> el total general, los tres <b>sin</b> la celda perdida.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde04-perdida">Proposición 4.10</a></summary><p>Con la celda rellena con <span class="math">x</span>, por la partición, <span class="math">\text{SCE}(x)=\sum\sum y^2-\sum_iy_{i\cdot}^2/b-\sum_jy_{\cdot j}^2/a+y_{\cdot\cdot}^2/(ab)</span>, donde el total del tratamiento <span class="math">i</span> es <span class="math">T+x</span>, el del bloque <span class="math">j</span> es <span class="math">B+x</span>, el general es <span class="math">G+x</span> y <span class="math">\sum\sum y^2</span> incluye <span class="math">x^2</span>. Derivando,</p><div class="math-display">\frac{d\,\text{SCE}}{dx}=2x-\frac{2(T+x)}{b}-\frac{2(B+x)}{a}+\frac{2(G+x)}{ab}.</div><p>Igualar a cero y multiplicar por <span class="math">ab/2</span> da <span class="math">abx-a(T+x)-b(B+x)+G+x=0</span>, es decir, <span class="math">x(ab-a-b+1)=aT+bB-G</span>, y <span class="math">ab-a-b+1=(a-1)(b-1)</span>. La segunda derivada es <span class="math">2(1-1/a)(1-1/b)&gt;0</span>: es un mínimo. Además, el residuo de la celda rellena es cero, así que <span class="math">x</span> es también el valor que el modelo ajustado con las otras <span class="math">ab-1</span> observaciones predice para esa celda. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde04-ej-perdida"><p class="enunciado-t"><b>Ejemplo 4.11</b> <span class="nombre">(el pan de fuerza del horno 1)</span></p><p>Supón que se perdió el pan de fuerza del horno 1 (en realidad midió 12,48). Sin él, <span class="math">T=43{,}81-12{,}48=31{,}33</span>, <span class="math">B=34{,}71-12{,}48=22{,}23</span> y <span class="math">G=121{,}13-12{,}48=108{,}65</span>. El numerador de <a class="ref" href="#eq:dde04-perdida">(4.5)</a> es <span class="math">3\cdot31{,}33+4\cdot22{,}23-108{,}65=74{,}26</span>, y</p><div class="math-display">x=\frac{74{,}26}{2\cdot3}=12{,}3767,</div><p>a 0,10 cm del valor real. Con la celda rellena, la tabla da SCE <span class="math">0{,}5948</span>, pero con <span class="math">6-1=5</span> grados de libertad: el valor inventado no aporta información. La SC de la harina sale <span class="math">4{,}4370</span>, un poco inflada; el sesgo es <span class="math">[B-(a-1)x]^2/(a(a-1))=(22{,}23-24{,}753)^2/6=1{,}0612</span>, y la SC corregida, <span class="math">3{,}3758</span>, coincide con la que da el modelo lineal sin la celda, con los hornos primero. La F exacta es <span class="math">(3{,}3758/2)/0{,}1190=14{,}19</span> con 2 y 5 grados de libertad, <span class="math">p=0{,}0087</span>.</p></div><div class="prose"><p>Hoy el atajo de Yates se usa menos, porque cualquier programa ajusta el modelo lineal con la celda faltante y da las sumas de cuadrados ajustadas sin inventar nada. Pero la fórmula sigue diciendo algo útil: el valor que «falta» es el que el modelo aditivo predice, y por eso el método solo es válido si la observación se perdió por una causa ajena al tratamiento.</p></div><figure class="fig fig-esquema" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Izquierda: la tabla de hornos por harina con la celda del horno 1 y la harina de fuerza vacía, marcada con un signo de interrogación, y los totales sin ella: T igual a 31,33 para la fuerza, B igual a 22,23 para el horno 1 y G igual a 108,65 en total. Derecha: la suma de cuadrados del error como función del valor que se ponga en la celda, una parábola con mínimo en 12,3767, la estimación; el valor real, 12,48, está muy cerca.">
+<text x="40.0" y="34.0" class="t t-xs t-m" text-anchor="start">horno</text>
+<text x="130.0" y="34.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">fuerza</text>
+<text x="210.0" y="34.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">integral</text>
+<text x="290.0" y="34.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">panadera</text>
+<text x="40.0" y="72.0" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">1</text>
+<rect x="96.0" y="48.0" width="68.0" height="34.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;stroke-dasharray:4 3"/>
+<text x="130.0" y="71.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">x = ?</text>
+<rect x="176.0" y="48.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="210.0" y="71.0" class="t t-s" text-anchor="middle">11,39</text>
+<rect x="256.0" y="48.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="71.0" class="t t-s" text-anchor="middle">10,84</text>
+<text x="40.0" y="112.0" class="t t-s t-b" text-anchor="start" style="fill:var(--c-fis)">2</text>
+<rect x="96.0" y="88.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="130.0" y="111.0" class="t t-s" text-anchor="middle">11,09</text>
+<rect x="176.0" y="88.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="210.0" y="111.0" class="t t-s" text-anchor="middle">9,81</text>
+<rect x="256.0" y="88.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="111.0" class="t t-s" text-anchor="middle">10,20</text>
+<text x="40.0" y="152.0" class="t t-s t-b" text-anchor="start" style="fill:var(--c-red)">3</text>
+<rect x="96.0" y="128.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="130.0" y="151.0" class="t t-s" text-anchor="middle">10,48</text>
+<rect x="176.0" y="128.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="210.0" y="151.0" class="t t-s" text-anchor="middle">8,78</text>
+<rect x="256.0" y="128.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="151.0" class="t t-s" text-anchor="middle">9,65</text>
+<text x="40.0" y="192.0" class="t t-s t-b" text-anchor="start" style="fill:var(--c-enl)">4</text>
+<rect x="96.0" y="168.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="130.0" y="191.0" class="t t-s" text-anchor="middle">9,76</text>
+<rect x="176.0" y="168.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="210.0" y="191.0" class="t t-s" text-anchor="middle">8,06</text>
+<rect x="256.0" y="168.0" width="68.0" height="34.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="191.0" class="t t-s" text-anchor="middle">8,59</text>
+<text x="40.0" y="238.0" class="t t-s" text-anchor="start" style="fill:var(--good)">T = 31,33 (fuerza sin x)</text>
+<text x="40.0" y="260.0" class="t t-s" text-anchor="start" style="fill:var(--c-apl)">B = 22,23 (horno 1 sin x)</text>
+<text x="40.0" y="282.0" class="t t-s" text-anchor="start">G = 108,65 (todo sin x)</text>
+<text x="40.0" y="316.0" class="t t-s t-b" text-anchor="start">x = (aT + bB − G)/((a−1)(b−1))</text>
+<text x="40.0" y="338.0" class="t t-s" text-anchor="start">= (3·31,33 + 4·22,23 − 108,65)/6</text>
+<text x="40.0" y="360.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">= 12,3767</text>
+<path d="M420.0 300.0 L720.0 300.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="413.0" y="304.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M420.0 248.0 L720.0 248.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="413.0" y="252.0" class="t t-xs t-m" text-anchor="end">0,5</text>
+<path d="M420.0 196.0 L720.0 196.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="413.0" y="200.0" class="t t-xs t-m" text-anchor="end">1,0</text>
+<path d="M420.0 144.0 L720.0 144.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="413.0" y="148.0" class="t t-xs t-m" text-anchor="end">1,5</text>
+<path d="M420.0 92.0 L720.0 92.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="413.0" y="96.0" class="t t-xs t-m" text-anchor="end">2,0</text>
+<path d="M420.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="413.0" y="44.0" class="t t-xs t-m" text-anchor="end">2,5</text>
+<path d="M457.5 300.0 L457.5 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="457.5" y="317.0" class="t t-xs t-m" text-anchor="middle">11</text>
+<path d="M532.5 300.0 L532.5 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="532.5" y="317.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M607.5 300.0 L607.5 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="607.5" y="317.0" class="t t-xs t-m" text-anchor="middle">13</text>
+<path d="M682.5 300.0 L682.5 304.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="682.5" y="317.0" class="t t-xs t-m" text-anchor="middle">14</text>
+<path d="M420.0 300.0 L720.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M420.0 300.0 L420.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="720.0" y="338.0" class="t t-s t-m" text-anchor="end">valor puesto en la celda</text>
+<text x="420.0" y="30.0" class="t t-s t-m" text-anchor="start">SCE</text>
+<path d="M420.0 55.0 L421.5 58.9 L423.0 62.7 L424.5 66.5 L426.0 70.3 L427.5 74.0 L429.0 77.7 L430.5 81.3 L432.0 84.9 L433.5 88.4 L435.0 92.0 L436.5 95.4 L438.0 98.8 L439.5 102.2 L441.0 105.6 L442.5 108.9 L444.0 112.1 L445.5 115.3 L447.0 118.5 L448.5 121.7 L450.0 124.7 L451.5 127.8 L453.0 130.8 L454.5 133.8 L456.0 136.7 L457.5 139.6 L459.0 142.4 L460.5 145.2 L462.0 148.0 L463.5 150.7 L465.0 153.4 L466.5 156.0 L468.0 158.6 L469.5 161.2 L471.0 163.7 L472.5 166.1 L474.0 168.6 L475.5 171.0 L477.0 173.3 L478.5 175.6 L480.0 177.9 L481.5 180.1 L483.0 182.3 L484.5 184.4 L486.0 186.5 L487.5 188.5 L489.0 190.5 L490.5 192.5 L492.0 194.4 L493.5 196.3 L495.0 198.2 L496.5 200.0 L498.0 201.7 L499.5 203.5 L501.0 205.1 L502.5 206.8 L504.0 208.4 L505.5 209.9 L507.0 211.4 L508.5 212.9 L510.0 214.3 L511.5 215.7 L513.0 217.1 L514.5 218.4 L516.0 219.6 L517.5 220.8 L519.0 222.0 L520.5 223.2 L522.0 224.3 L523.5 225.3 L525.0 226.3 L526.5 227.3 L528.0 228.2 L529.5 229.1 L531.0 230.0 L532.5 230.8 L534.0 231.5 L535.5 232.2 L537.0 232.9 L538.5 233.6 L540.0 234.2 L541.5 234.7 L543.0 235.2 L544.5 235.7 L546.0 236.1 L547.5 236.5 L549.0 236.9 L550.5 237.2 L552.0 237.4 L553.5 237.7 L555.0 237.8 L556.5 238.0 L558.0 238.1 L559.5 238.1 L561.0 238.1 L562.5 238.1 L564.0 238.0 L565.5 237.9 L567.0 237.8 L568.5 237.6 L570.0 237.3 L571.5 237.1 L573.0 236.7 L574.5 236.4 L576.0 236.0 L577.5 235.5 L579.0 235.1 L580.5 234.5 L582.0 234.0 L583.5 233.4 L585.0 232.7 L586.5 232.0 L588.0 231.3 L589.5 230.5 L591.0 229.7 L592.5 228.8 L594.0 227.9 L595.5 227.0 L597.0 226.0 L598.5 225.0 L600.0 223.9 L601.5 222.8 L603.0 221.6 L604.5 220.4 L606.0 219.2 L607.5 217.9 L609.0 216.6 L610.5 215.3 L612.0 213.9 L613.5 212.4 L615.0 210.9 L616.5 209.4 L618.0 207.8 L619.5 206.2 L621.0 204.6 L622.5 202.9 L624.0 201.2 L625.5 199.4 L627.0 197.6 L628.5 195.7 L630.0 193.8 L631.5 191.9 L633.0 189.9 L634.5 187.9 L636.0 185.8 L637.5 183.7 L639.0 181.5 L640.5 179.3 L642.0 177.1 L643.5 174.8 L645.0 172.5 L646.5 170.2 L648.0 167.8 L649.5 165.3 L651.0 162.8 L652.5 160.3 L654.0 157.8 L655.5 155.1 L657.0 152.5 L658.5 149.8 L660.0 147.1 L661.5 144.3 L663.0 141.5 L664.5 138.6 L666.0 135.7 L667.5 132.8 L669.0 129.8 L670.5 126.8 L672.0 123.7 L673.5 120.6 L675.0 117.5 L676.5 114.3 L678.0 111.0 L679.5 107.8 L681.0 104.5 L682.5 101.1 L684.0 97.7 L685.5 94.3 L687.0 90.8 L688.5 87.3 L690.0 83.7 L691.5 80.1 L693.0 76.5 L694.5 72.8 L696.0 69.0 L697.5 65.3 L699.0 61.4 L700.5 57.6 L702.0 53.7 L703.5 49.8 L705.0 45.8 L706.5 41.8 L708.0 37.7 L709.5 33.6 L711.0 29.4 L712.5 25.3 L714.0 21.0 L715.5 16.8 L717.0 12.4 L718.5 8.1 L720.0 3.7" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M560.8 300.0 L560.8 238.1" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3"/>
+<circle cx="560.8" cy="238.1" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<text x="577.5" y="266.7" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">mínimo en x = 12,3767</text>
+<text x="577.5" y="285.4" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">SCE = 0,5948</text>
+<circle cx="568.5" cy="237.6" r="5" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<text x="600.0" y="201.2" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">real: 12,48</text>
+<path d="M598.5 206.4 L571.5 231.6" class="ln" style="stroke:var(--good);stroke-width:1;fill:none"/>
+</svg></div><figcaption><b>El pan perdido.</b> A la izquierda, la tabla de hornos por harina con la celda del horno 1 y la de fuerza vacía, los totales sin ella y la cuenta de <a class="ref" href="#eq:dde04-perdida">(4.5)</a>. A la derecha, la SCE como función del valor que se ponga en la celda: una parábola con mínimo en 12,3767, muy cerca del valor real, 12,48.</figcaption></figure><figure class="fig fig-flujo" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Flujo de qué hacer si falta una observación en un diseño en bloques. Primero, preguntar por qué falta: si la causa tiene que ver con el tratamiento (el pan integral se desarmó por la harina), no es un dato perdido al azar y hay que analizar la causa. Si la causa es ajena (se cayó la bandeja), estimar el valor con la fórmula; si faltan varios, iterar hasta que se estabilicen. Luego, hacer la tabla con el valor estimado restando un grado de libertad al error, corregir el sesgo de la suma de cuadrados de tratamientos o ajustar el modelo lineal con hornos primero, y comparar medias sabiendo que las del tratamiento afectado son menos precisas.">
+<defs><marker id="d04f9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="200.0" y="14.0" width="360.0" height="58.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="48.0" class="t t-s t-b" text-anchor="middle">¿por qué falta el pan?</text>
+<path d="M300.0 72.0 L160.0 110.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f9-muted)"/>
+<text x="220.0" y="96.0" class="t t-xs t-b" text-anchor="end">por el tratamiento</text>
+<path d="M460.0 72.0 L560.0 110.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f9-muted)"/>
+<text x="520.0" y="96.0" class="t t-xs t-b" text-anchor="start">por algo ajeno</text>
+<rect x="20.0" y="112.0" width="280.0" height="74.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="160.0" y="137.0" class="t t-s t-b" text-anchor="middle">no es pérdida al azar</text>
+<text x="160.0" y="155.0" class="t t-s" text-anchor="middle">la falta es un resultado:</text>
+<text x="160.0" y="172.0" class="t t-s" text-anchor="middle">analizar la causa</text>
+<rect x="420.0" y="112.0" width="320.0" height="74.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="580.0" y="137.0" class="t t-s t-b" text-anchor="middle">1. estimar x con la fórmula</text>
+<text x="580.0" y="155.0" class="t t-s" text-anchor="middle">si faltan varios, iterar</text>
+<text x="580.0" y="172.0" class="t t-s" text-anchor="middle">hasta que se estabilicen</text>
+<path d="M580.0 186.0 L580.0 210.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f9-muted)"/>
+<rect x="420.0" y="212.0" width="320.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="580.0" y="237.0" class="t t-s t-b" text-anchor="middle">2. tabla con x; error con 1 gl menos</text>
+<text x="580.0" y="255.0" class="t t-s" text-anchor="middle">(a−1)(b−1) − 1 = 5 gl</text>
+<path d="M580.0 270.0 L580.0 294.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f9-muted)"/>
+<rect x="420.0" y="296.0" width="320.0" height="74.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="580.0" y="321.0" class="t t-s t-b" text-anchor="middle">3. corregir la SC de tratamientos</text>
+<text x="580.0" y="339.0" class="t t-s" text-anchor="middle">restar [B − (a−1)x]²/(a(a−1))</text>
+<text x="580.0" y="356.0" class="t t-s" text-anchor="middle">o modelo lineal con hornos primero</text>
+<path d="M580.0 370.0 L580.0 394.0" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#d04f9-muted)"/>
+<rect x="420.0" y="396.0" width="320.0" height="58.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="580.0" y="421.0" class="t t-s t-b" text-anchor="middle">4. comparar medias</text>
+<text x="580.0" y="439.0" class="t t-s" text-anchor="middle">las de la harina afectada, menos precisas</text>
+</svg></div><figcaption><b>Qué hacer si falta una observación.</b> Primero, por qué falta: si la causa es el tratamiento (el pan integral se desarmó por la harina), no es una pérdida al azar y hay que estudiar la causa. Si es ajena (se cayó la bandeja), estimar el valor con la fórmula, iterando si faltan varios; hacer la tabla con un grado de libertad menos en el error; corregir el sesgo de la SC de tratamientos o ajustar el modelo lineal, y comparar medias sabiendo que las del tratamiento afectado son menos precisas.</figcaption></figure><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Borra un pan y mira cómo se estima su valor para que el análisis siga balanceado</h3></div><p class="hint">Haz clic en cualquiera de las 12 celdas para «perder» ese pan. El laboratorio calcula <span class="math">T</span>, <span class="math">B</span> y <span class="math">G</span> sin él, el valor estimado con <a class="ref" href="#eq:dde04-perdida">(4.5)</a> y lo compara con el real. La gráfica dibuja la SCE como función del valor puesto en la celda, con el mínimo y el valor real, y la lectura da la tabla con el error de 5 grados de libertad, el sesgo de la SC de harina y la F corregida. Antes de hacer clic en «Revelar», apuesta con el deslizador qué valor estimará la fórmula.</p><style>
+[id="04-lab-2"] canvas{max-width:620px;margin:0 auto;display:block}
+[id="04-lab-2"] .e4b-tab{border-collapse:collapse;margin:6px auto;font-variant-numeric:tabular-nums}
+[id="04-lab-2"] .e4b-tab th{font-size:.8rem;color:var(--muted);font-weight:500;padding:2px 6px}
+[id="04-lab-2"] .e4b-tab td{padding:2px}
+[id="04-lab-2"] .e4b-tab button{min-width:4.2em;max-width:20vw;padding:6px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+[id="04-lab-2"] .e4b-tab button[aria-pressed="true"]{border:2px dashed var(--warm);color:var(--warm);font-weight:600}
+</style>
+<table class="e4b-tab" aria-label="Las 12 alturas por horno y harina; haz clic en una para perderla">
+  <tr><th>horno</th><th style="color:var(--good)">fuerza</th><th style="color:var(--warm)">integral</th><th style="color:var(--accent)">panadera</th></tr>
+  <tr><th>1</th><td><button type="button" id="e4b-c00"></button></td><td><button type="button" id="e4b-c01"></button></td><td><button type="button" id="e4b-c02"></button></td></tr>
+  <tr><th>2</th><td><button type="button" id="e4b-c10"></button></td><td><button type="button" id="e4b-c11"></button></td><td><button type="button" id="e4b-c12"></button></td></tr>
+  <tr><th>3</th><td><button type="button" id="e4b-c20"></button></td><td><button type="button" id="e4b-c21"></button></td><td><button type="button" id="e4b-c22"></button></td></tr>
+  <tr><th>4</th><td><button type="button" id="e4b-c30"></button></td><td><button type="button" id="e4b-c31"></button></td><td><button type="button" id="e4b-c32"></button></td></tr>
+</table>
+<div class="ctls">
+  <label class="ctl">Tu apuesta para el pan perdido (cm) = <output id="e4b-a-o"></output><input id="e4b-a" type="range" min="7" max="14" step="0.05" value="11"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e4b-rev">Revelar</button>
+  <button type="button" id="e4b-otra">Apostar de nuevo</button>
+</div>
+<canvas id="e4b-cv" role="img" aria-label="Perfiles de altura contra horno, una línea por harina; el pan perdido se dibuja en el valor de la apuesta y, después de revelar, también el valor estimado y el real."></canvas>
+<canvas id="e4b-cs" role="img" aria-label="Después de revelar: la suma de cuadrados del error como función del valor puesto en la celda perdida, una parábola con su mínimo en la estimación, y marcas en la apuesta y en el valor real."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>fuerza</span><span><i style="background:var(--warm)"></i>integral</span><span><i style="background:var(--accent)"></i>panadera</span><span><i style="background:var(--ink)"></i>tu apuesta</span><span><i style="background:var(--c-tra)"></i>estimado</span></div>
+<p class="hint">Mueve la apuesta hasta que la línea de la harina del pan perdido quede «paralela» a las otras: eso es lo que hace la fórmula. Luego pulsa «Revelar».</p>
+<div class="readout texto" id="e4b-out" aria-live="polite"></div></div></section>
+<section><h2>La prueba de no aditividad de Tukey</h2><div class="prose"><p>El modelo <a class="ref" href="#eq:dde04-modelo">(4.1)</a> supone que el horno suma lo mismo a todas las harinas. Pero puede pasar que el horno caliente <b>agrande</b> las diferencias: que la de fuerza crezca más que la integral cuando hay más calor. Entonces el efecto es multiplicativo y aparece una interacción horno × harina. Con un pan por celda no hay grados de libertad para la interacción completa: los <span class="math">(a-1)(b-1)</span> del error son justamente los de la interacción. Tukey (1949) encontró la manera de probar una interacción de forma particular con <b>un solo grado de libertad</b>.</p></div><div class="enunciado enunciado-definicion" id="dde04-tukey"><p class="enunciado-t"><b>Definición 4.12</b> <span class="nombre">(prueba de no aditividad de Tukey)</span></p><p>Se considera el modelo <span class="math">y_{ij}=\mu+\tau_i+\beta_j+\gamma\tau_i\beta_j+\varepsilon_{ij}</span>, en el que la interacción es proporcional al producto de los efectos. La <b>suma de cuadrados de no aditividad</b> (<i>sum of squares for nonadditivity</i>) es</p><div class="math-display" id="eq:dde04-scn">\text{SC}_N=\frac{\Bigl(\sum_i\sum_jy_{ij}\,t_i\,c_j\Bigr)^2}{\sum_it_i^2\,\sum_jc_j^2},\tag{4.6}</div><p>con <span class="math">t_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}</span> y <span class="math">c_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}</span>, y la prueba compara <span class="math">F=\text{SC}_N/[(\text{SCE}-\text{SC}_N)/((a-1)(b-1)-1)]</span> con <span class="math">F_{1,(a-1)(b-1)-1}</span>.</p></div><div class="prose"><p>La construcción es una regresión de los residuos sobre una sola variable nueva, el producto <span class="math">w_{ij}=t_ic_j</span>. Esa variable es perpendicular a todo el modelo aditivo, porque suma cero por filas y por columnas; por eso <span class="math">\sum y_{ij}w_{ij}=\sum e_{ij}w_{ij}</span>, el coeficiente de la regresión de los residuos sobre <span class="math">w</span> es <span class="math">\hat\gamma=\sum e_{ij}w_{ij}/\sum w_{ij}^2</span>, y la suma de cuadrados que explica es <span class="math">\hat\gamma^2\sum w_{ij}^2</span>, que es <a class="ref" href="#eq:dde04-scn">(4.6)</a>.</p></div><div class="enunciado enunciado-proposicion" id="dde04-tukeyF"><p class="enunciado-t"><b>Proposición 4.13</b> <span class="nombre">(la prueba de Tukey es exacta)</span></p><p>Bajo el modelo aditivo con errores normales, <span class="math">\text{SC}_N/\sigma^2\sim\chi^2_1</span> y <span class="math">(\text{SCE}-\text{SC}_N)/\sigma^2\sim\chi^2_{(a-1)(b-1)-1}</span> son independientes, así que la F de la definición tiene distribución <span class="math">F_{1,(a-1)(b-1)-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde04-tukeyF">Proposición 4.13</a></summary><p>La idea es que la variable <span class="math">w</span> depende de los datos, pero solo a través de las medias de fila y de columna, que son independientes de los residuos. En la notación de la demostración de <a class="ref" href="#dde04-f">Teorema 4.5</a>, <span class="math">t</span> es <span class="math">P_{W_T}y</span> y <span class="math">c</span> es <span class="math">P_{W_B}y</span>, y el residuo es <span class="math">e=P_{V^\perp}y=P_{V^\perp}\varepsilon</span> bajo el modelo aditivo. Como <span class="math">W_T</span>, <span class="math">W_B</span> y <span class="math">V^\perp</span> son perpendiculares y <span class="math">y</span> es normal, <span class="math">e</span> es independiente de <span class="math">(t,c)</span>. Condiciona en <span class="math">(t,c)</span> con <span class="math">w\neq0</span>: el vector <span class="math">w</span> queda fijo y está en <span class="math">V^\perp</span>, porque suma cero por filas y por columnas. Toma una base ortonormal de <span class="math">V^\perp</span> cuyo primer vector sea <span class="math">w/\|w\|</span>. En esa base, las coordenadas de <span class="math">e/\sigma</span> son normales estándar independientes (siguen siéndolo condicionadas, porque <span class="math">e</span> no depende de <span class="math">(t,c)</span>); el cuadrado de la primera es <span class="math">\text{SC}_N/\sigma^2\sim\chi^2_1</span> y la suma de los cuadrados de las otras <span class="math">(a-1)(b-1)-1</span> es <span class="math">(\text{SCE}-\text{SC}_N)/\sigma^2</span>. Esas leyes condicionales no dependen de <span class="math">(t,c)</span>, así que también son las incondicionales, y la independencia se mantiene. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="dde04-ej-tukey"><p class="enunciado-t"><b>Ejemplo 4.14</b> <span class="nombre">(los hornos suman)</span></p><p>Con los datos de la panadería, <span class="math">\text{SC}_N=0{,}0305</span>, de la SCE de <span class="math">0{,}6002</span>. Queda <span class="math">0{,}5697</span> con 5 grados de libertad y <span class="math">F=0{,}0305/(0{,}5697/5)=0{,}267</span> con 1 y 5 grados de libertad, <span class="math">p=0{,}63</span>. No hay señales de interacción multiplicativa: el supuesto aditivo se sostiene, como sugerían los perfiles paralelos.</p></div><div class="prose"><p>Si la prueba rechaza, Tukey mismo sugirió el remedio: el exponente <span class="math">1-\hat\gamma\bar y_{\cdot\cdot}</span> indica una potencia de la respuesta que vuelve aditivo el modelo; con efectos multiplicativos, suele bastar el logaritmo. Las transformaciones de Box-Cox (<a href="https://aaramirez.github.io/mate-modelos-lineales/07-diagnostico.html" target="_blank" rel="noopener">Modelos lineales</a>) generalizan la idea. Si la interacción es real e interesa, el experimento necesita más de un pan por celda y pasa a ser un factorial (<a href="07-factoriales-de-dos-y-tres-factores.html">cap. 7</a>).</p></div><figure class="fig fig-comparacion" id="04-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Dos gráficos de residuos contra valores ajustados del modelo aditivo, con los puntos coloreados por harina. Izquierda, los datos de los hornos: los residuos se reparten sin forma alrededor de cero; la prueba de Tukey da suma de cuadrados 0,0305, F 0,27 y p 0,63. Derecha, datos simulados con una interacción multiplicativa, el horno caliente que agranda las diferencias entre harinas: los residuos dibujan una curva en forma de U invertida o de S según el ajuste, y la prueba de Tukey la detecta con un valor p muy chico.">
+<path d="M60.0 270.0 L350.0 270.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="274.0" class="t t-xs t-m" text-anchor="end">−0,8</text>
+<path d="M60.0 212.5 L350.0 212.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="216.5" class="t t-xs t-m" text-anchor="end">−0,4</text>
+<path d="M60.0 155.0 L350.0 155.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="159.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M60.0 97.5 L350.0 97.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="101.5" class="t t-xs t-m" text-anchor="end">0,4</text>
+<path d="M60.0 40.0 L350.0 40.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="53.0" y="44.0" class="t t-xs t-m" text-anchor="end">0,8</text>
+<path d="M64.9 270.0 L64.9 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="64.9" y="287.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<path d="M125.2 270.0 L125.2 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="125.2" y="287.0" class="t t-xs t-m" text-anchor="middle">9</text>
+<path d="M185.5 270.0 L185.5 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="185.5" y="287.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M245.8 270.0 L245.8 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="245.8" y="287.0" class="t t-xs t-m" text-anchor="middle">11</text>
+<path d="M306.1 270.0 L306.1 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="306.1" y="287.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M60.0 270.0 L350.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M60.0 270.0 L60.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M60.0 155.0 L350.0 155.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none;stroke-dasharray:4 3"/>
+<circle cx="331.9" cy="147.6" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="244.9" cy="96.9" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="263.6" cy="220.5" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="259.3" cy="174.4" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="172.4" cy="151.0" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="191.1" cy="139.5" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="215.3" cy="157.2" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="128.3" cy="194.2" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="147.0" cy="113.7" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="165.1" cy="140.9" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="78.1" cy="177.9" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="96.8" cy="146.3" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<text x="205.0" y="26.0" class="t t-s t-b" text-anchor="middle">los datos de los hornos</text>
+<text x="205.0" y="318.0" class="t t-s" text-anchor="middle">SC no aditividad 0,0305 · F = 0,27</text>
+<text x="205.0" y="338.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">p = 0,6271</text>
+<path d="M430.0 270.0 L720.0 270.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="274.0" class="t t-xs t-m" text-anchor="end">−0,8</text>
+<path d="M430.0 212.5 L720.0 212.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="216.5" class="t t-xs t-m" text-anchor="end">−0,4</text>
+<path d="M430.0 155.0 L720.0 155.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="159.0" class="t t-xs t-m" text-anchor="end">0,0</text>
+<path d="M430.0 97.5 L720.0 97.5" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="101.5" class="t t-xs t-m" text-anchor="end">0,4</text>
+<path d="M430.0 40.0 L720.0 40.0" class="ln" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="423.0" y="44.0" class="t t-xs t-m" text-anchor="end">0,8</text>
+<path d="M435.9 270.0 L435.9 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="435.9" y="287.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<path d="M498.3 270.0 L498.3 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="498.3" y="287.0" class="t t-xs t-m" text-anchor="middle">9</text>
+<path d="M560.7 270.0 L560.7 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="560.7" y="287.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<path d="M623.0 270.0 L623.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="623.0" y="287.0" class="t t-xs t-m" text-anchor="middle">11</text>
+<path d="M685.4 270.0 L685.4 274.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<text x="685.4" y="287.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<path d="M430.0 270.0 L720.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M430.0 270.0 L430.0 40.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M430.0 155.0 L720.0 155.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none;stroke-dasharray:4 3"/>
+<circle cx="701.3" cy="91.1" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="614.1" cy="190.0" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="627.5" cy="183.9" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="634.9" cy="131.7" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="547.8" cy="169.0" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="561.1" cy="164.3" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="585.2" cy="178.1" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="498.0" cy="142.7" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="511.4" cy="144.2" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<circle cx="535.9" cy="219.0" r="6" style="fill:var(--good);stroke:none;stroke-width:2"/>
+<circle cx="448.7" cy="118.4" r="6" style="fill:var(--warm);stroke:none;stroke-width:2"/>
+<circle cx="462.1" cy="127.6" r="6" style="fill:var(--accent);stroke:none;stroke-width:2"/>
+<text x="575.0" y="26.0" class="t t-s t-b" text-anchor="middle">con interacción multiplicativa (simulado)</text>
+<text x="575.0" y="318.0" class="t t-s" text-anchor="middle">SC no aditividad 0,6658 · F = 348,36</text>
+<text x="575.0" y="338.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">p &lt; 0,0001</text>
+<text x="380.0" y="368.0" class="t t-xs t-m" text-anchor="middle">eje horizontal: valor ajustado (cm) · eje vertical: residuo (cm)</text>
+</svg></div><figcaption><b>Residuos contra ajustados, con y sin interacción.</b> Izquierda, los datos de los hornos: los residuos se reparten sin forma alrededor de cero y la prueba de Tukey da <span class="math">p=0{,}63</span>. Derecha, datos simulados en que el horno caliente agranda las diferencias entre harinas: los residuos dibujan una U, altos en los extremos y bajos en el medio, y la prueba de Tukey lo detecta con un valor p minúsculo.</figcaption></figure><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>No aditividad de Tukey: introduce una interacción multiplicativa horno × harina y mira cómo los residuos contra los ajustados se curvan y la prueba lo detecta</h3></div><p class="hint">El laboratorio parte de los efectos de harina y de horno de la panadería y simula con semilla fija <span class="math">y_{ij}=10+\tau_i+\beta_j+\gamma\tau_i\beta_j+\varepsilon_{ij}</span>. Mueve γ (la fuerza de la interacción) y σ. La gráfica dibuja los residuos del modelo aditivo contra los valores ajustados, con la curva que predice la interacción; la lectura da <span class="math">\text{SC}_N</span>, la F, su valor p y <span class="math">\hat\gamma</span>. La curva punteada es la parábola que mejor sigue a los residuos. Busca el γ más chico que la prueba detecta con σ = 0,3 y compáralo con el que detecta con σ = 0,1: con un pan por celda, la prueba solo ve interacciones grandes frente al ruido.</p><style>
+[id="04-lab-4"] canvas{max-width:640px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">γ, fuerza de la interacción multiplicativa = <output id="e4d-g-o"></output><input id="e4d-g" type="range" min="-1" max="1" step="0.05" value="0"></label>
+  <label class="ctl">σ (cm) = <output id="e4d-s-o"></output><input id="e4d-s" type="range" min="0.05" max="0.8" step="0.05" value="0.3"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="e4d-sem">Otra semilla</button>
+  <button type="button" id="e4d-reset">Volver a la semilla 2026</button>
+  <button type="button" id="e4d-real" aria-pressed="false">Los datos de la panadería</button>
+</div>
+<canvas id="e4d-cv" role="img" aria-label="Residuos del modelo aditivo contra los valores ajustados, coloreados por harina, con una línea en cero y una parábola punteada que sigue la forma de los residuos."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>fuerza</span><span><i style="background:var(--warm)"></i>integral</span><span><i style="background:var(--accent)"></i>panadera</span><span><i style="background:var(--c-tra)"></i>parábola de los residuos</span></div>
+<p class="hint">Simulación: altura = 10 + τᵢ + βⱼ + γ·τᵢ·βⱼ + ruido, con los efectos estimados de la panadería (harina: fuerza +0,86, integral −0,58, panadera −0,27; horno: +1,48, +0,27, −0,46, −1,29). Con γ &gt; 0 el horno caliente agranda las diferencias entre harinas; con γ &lt; 0 las achica.</p>
+<div class="readout texto" id="e4d-out" aria-live="polite"></div></div></section>
+<section><h2>Ventajas y desventajas</h2><div class="prose"><p><b>Ventajas.</b> Quita del error una fuente de variación conocida, y con ella la precisión puede multiplicarse, como el 11,98 de los hornos. Es <b>simple de analizar</b>, con una tabla de tres filas, y <b>flexible</b>: admite cualquier número de tratamientos y de bloques, siempre que el bloque tenga lugar para todos. Permite <b>ampliar el alcance</b> de las conclusiones: si la harina de fuerza gana en los cuatro hornos, la conclusión vale para hornos que calientan distinto, no solo para uno.</p><p><b>Desventajas.</b> Cada bloque <b>cuesta <span class="math">b-1</span> grados de libertad</b> del error; si los bloques no difieren, se pierden sin ganar nada y la prueba queda con menos potencia que la del diseño completamente aleatorizado. Exige que <b>el bloque tenga lugar para todos los tratamientos</b>: con siete recetas y hornos de tres bandejas no alcanza, y se pasa a los bloques incompletos del <a href="06-bloques-incompletos.html">cap. 6</a>. Supone <b>aditividad</b>: si el bloque interactúa con el tratamiento, el CME mezcla esa interacción con el error. Y una observación perdida rompe el balance, aunque se repara con <a class="ref" href="#eq:dde04-perdida">(4.5)</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Bloques en el campo, en la clínica y en la nube.</b> Los ensayos de variedades agrícolas, desde Rothamsted hasta los programas de mejoramiento de hoy, se siembran en bloques: cada bloque es un pedazo de terreno parejo con una parcela de cada variedad, y <code>agricolae::design.rcbd</code> de R arma el plan. En los ensayos clínicos, la <b>aleatorización estratificada</b> (<i>stratified randomization</i>) por centro o por gravedad es un diseño en bloques, y el diseño de pares (cada paciente con su control, o el ojo izquierdo contra el derecho) es el caso <span class="math">a=2</span>, cuyo análisis es la prueba <span class="math">t</span> pareada. En la computación, comparar algoritmos en el mismo conjunto de máquinas o de datos es bloquear por máquina o por conjunto, y las plataformas de pruebas A/B estratifican por país o por dispositivo por la misma razón. En <code>statsmodels</code>, el análisis es <code>ols("altura ~ C(harina) + C(horno)")</code> con <code>anova_lm</code>; en R, <code>aov(altura ~ harina + horno)</code>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas aleatorizaciones posibles tiene un diseño en bloques completos con 4 tratamientos y 5 bloques? ¿Y uno completamente aleatorizado con las mismas 20 unidades y 5 réplicas por tratamiento?</p></div><details class="pista"><summary>Pista</summary><p>En bloques, <span class="math">(a!)^b</span>; completamente aleatorizado, <span class="math">N!/(r!)^a</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(4!)^5=24^5=7\,962\,624</span> en bloques y <span class="math">20!/(5!)^4=11\,732\,745\,024</span> completamente aleatorizado: la restricción deja unas 1500 veces menos asignaciones.</p></details><div class="ejercicio" id="dde04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con los totales por horno (<span class="math">34{,}71</span>; <span class="math">31{,}10</span>; <span class="math">28{,}91</span>; <span class="math">26{,}41</span>) y <span class="math">G=121{,}13</span>, calcula la SC de los hornos.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\text{SC}_{\text{bloq}}=\sum_jy_{\cdot j}^2/a-G^2/(ab)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(34{,}71^2+31{,}10^2+28{,}91^2+26{,}41^2)/3-121{,}13^2/12=1235{,}09-1222{,}71=12{,}384</span>, con 3 grados de libertad.</p></details><div class="ejercicio" id="dde04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Supón que se perdió el pan integral del horno 4 (real: 8,06). Estima su valor con <a class="ref" href="#eq:dde04-perdida">(4.5)</a>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">T</span> es el total de la integral sin ese pan, <span class="math">B</span> el del horno 4 sin él y <span class="math">G=121{,}13-8{,}06</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T=38{,}04-8{,}06=29{,}98</span>, <span class="math">B=26{,}41-8{,}06=18{,}35</span> y <span class="math">G=113{,}07</span>. Entonces <span class="math">x=(3\cdot29{,}98+4\cdot18{,}35-113{,}07)/6=(89{,}94+73{,}40-113{,}07)/6=50{,}27/6=8{,}378</span>, a 0,32 cm del real.</p></details><div class="ejercicio" id="dde04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula la eficiencia relativa si los hornos no difirieran nada: <span class="math">\text{CM}_{\text{bloq}}=\text{CME}</span>. ¿Y si <span class="math">\text{CM}_{\text{bloq}}</span> fuera menor que el CME?</p></div><details class="pista"><summary>Pista</summary><p>Sustituye en <a class="ref" href="#eq:dde04-s2ca">(4.4)</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">\text{CM}_{\text{bloq}}=\text{CME}</span>, <span class="math">s^2_{\text{CA}}=[(b-1)+b(a-1)]\text{CME}/(ab-1)=\text{CME}</span> y <span class="math">\text{ER}=1</span>; con la corrección de Fisher, menos de 1, porque el diseño en bloques gastó grados de libertad. Si <span class="math">\text{CM}_{\text{bloq}}&lt;\text{CME}</span>, <span class="math">\text{ER}&lt;1</span>: bloquear empeoró la precisión.</p></details><div class="ejercicio" id="dde04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que con <span class="math">a=2</span> tratamientos la F de tratamientos del diseño en bloques es el cuadrado de la <span class="math">t</span> pareada <span class="math">t=\bar d/(s_d/\sqrt b)</span>, con <span class="math">d_j=y_{1j}-y_{2j}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Con dos tratamientos, <span class="math">t_1=-t_2=\bar d/2</span> y el residuo de la celda <span class="math">(1,j)</span> es <span class="math">(d_j-\bar d)/2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\text{SC}_{\text{trat}}=b(\bar d^2/4+\bar d^2/4)=b\bar d^2/2</span> con 1 gl. Los residuos son <span class="math">\pm(d_j-\bar d)/2</span>, así que <span class="math">\text{SCE}=2\sum_j(d_j-\bar d)^2/4=(b-1)s_d^2/2</span> con <span class="math">b-1</span> gl y <span class="math">\text{CME}=s_d^2/2</span>. Entonces <span class="math">F=(b\bar d^2/2)/(s_d^2/2)=b\bar d^2/s_d^2=t^2</span>.</p></details><div class="ejercicio" id="dde04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la varianza de <span class="math">\hat\tau_i-\hat\tau_k</span> en el diseño en bloques es <span class="math">2\sigma^2/b</span> y que no depende de los efectos de bloque.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\hat\tau_i-\hat\tau_k=\bar y_{i\cdot}-\bar y_{k\cdot}=\frac1b\sum_j(y_{ij}-y_{kj})</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">y_{ij}-y_{kj}=\tau_i-\tau_k+\varepsilon_{ij}-\varepsilon_{kj}</span>: el <span class="math">\beta_j</span> se cancela dentro de cada bloque. Los <span class="math">b</span> términos son independientes con varianza <span class="math">2\sigma^2</span>, así que el promedio tiene varianza <span class="math">2\sigma^2/b</span>. Esa es la razón del bloqueo: la diferencia de tratamientos solo ve el error dentro del bloque.</p></details><div class="ejercicio" id="dde04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en la prueba de Tukey <span class="math">\sum_i\sum_jy_{ij}t_ic_j=\sum_i\sum_je_{ij}t_ic_j</span> y que la variable <span class="math">w_{ij}=t_ic_j</span> es perpendicular a las columnas del modelo aditivo.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">y_{ij}=\bar y_{\cdot\cdot}+t_i+c_j+e_{ij}</span> y usa que <span class="math">\sum_it_i=\sum_jc_j=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum_{ij}w_{ij}=(\sum t_i)(\sum c_j)=0</span>; <span class="math">\sum_jw_{ij}=t_i\sum_jc_j=0</span> para cada fila, y <span class="math">\sum_iw_{ij}=0</span> para cada columna: <span class="math">w</span> es perpendicular a <span class="math">\mathbf 1</span>, a las indicadoras de fila y a las de columna. Entonces <span class="math">\sum y_{ij}w_{ij}=\bar y_{\cdot\cdot}\sum w_{ij}+\sum t_iw_{ij}+\sum c_jw_{ij}+\sum e_{ij}w_{ij}</span>, y los tres primeros son cero porque <span class="math">t_i</span> es constante por fila y <span class="math">c_j</span> por columna.</p></details><div class="ejercicio" id="dde04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Con las medias por harina (fuerza <span class="math">10{,}9525</span>, integral <span class="math">9{,}51</span>, panadera <span class="math">9{,}82</span>) y CME <span class="math">0{,}1000</span> con 6 gl, construye un intervalo del 95 % para <span class="math">\tau_{\text{fuerza}}-\tau_{\text{panadera}}</span> con la <span class="math">t</span> (sin ajuste por comparaciones múltiples). Compara su ancho con el que daría el análisis sin bloques.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">t_{6;0{,}025}=2{,}447</span> y <span class="math">t_{9;0{,}025}=2{,}262</span>; la varianza de la diferencia es <span class="math">2\,\text{CME}/b</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con bloques: <span class="math">1{,}1325\pm2{,}447\sqrt{2\cdot0{,}1000/4}=1{,}1325\pm0{,}547</span>, es decir, <span class="math">(0{,}585;\ 1{,}680)</span>. Sin bloques: <span class="math">1{,}1325\pm2{,}262\sqrt{2\cdot1{,}4427/4}=1{,}1325\pm1{,}921</span>, que incluye el cero. El intervalo con bloques es 3,5 veces más angosto.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Bloqueo o no bloqueo?</h3></div><div class="code-copia"><pre><code>Te voy a describir un experimento que quiero hacer: qué comparo, con qué unidades y qué sé de ellas (de qué lote vienen, en qué día o en qué máquina se procesan). Ayúdame a decidir si conviene bloquear y por qué variable, cuántos grados de libertad del error me costaría y qué eficiencia relativa haría falta para que valga la pena. Si hay dos fuentes de variación o el bloque no tiene lugar para todos los tratamientos, dímelo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de la observación perdida</h3></div><div class="code-copia"><pre><code>Te voy a pasar mi deducción de la fórmula x = (aT + bB − G)/((a − 1)(b − 1)) minimizando la suma de cuadrados del error. Revisa cómo escribí la SCE en función de x, la derivada y por qué es un mínimo. Señala el primer error sin darme la deducción completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cuando una fuente de variación conocida, como el horno, separa a las unidades, se las agrupa en bloques con una unidad por tratamiento y se sortea dentro de cada bloque. El modelo aditivo parte la variación en tratamientos, bloques y error, y la diferencia entre dos tratamientos solo ve el error de dentro del bloque, porque el efecto del bloque se cancela. Con los hornos, la misma suma de cuadrados de la harina pasó de una F de 1,60 a una de 23,06, y la eficiencia relativa dice que un diseño sin bloques habría necesitado unas doce veces más panes. El precio es perder grados de libertad y suponer que el bloque suma sin multiplicar, algo que la prueba de Tukey comprueba con un grado de libertad; un pan perdido se repara con el valor que el modelo predice. <b>Bloquear es comparar dentro de grupos parecidos: la variación entre bloques sale del error.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa que el bloque sea completo?</summary><p>Que tiene una unidad para cada tratamiento, así que todos los tratamientos aparecen en todos los bloques.</p></details><details><summary>¿Por qué se aleatoriza dentro de cada bloque si el bloque ya está controlado?</summary><p>Porque dentro del bloque quedan diferencias desconocidas (la bandeja de arriba y la de abajo), y el sorteo evita que favorezcan siempre al mismo tratamiento.</p></details><details><summary>¿Por qué la SC de la harina es la misma con bloques y sin bloques?</summary><p>Porque el diseño es balanceado y las columnas de tratamientos son perpendiculares a las de bloques: lo único que cambia es el error.</p></details><details><summary>¿Qué mide una eficiencia relativa de 12?</summary><p>Que un diseño completamente aleatorizado necesitaría unas doce veces más réplicas para la misma precisión en las comparaciones de tratamientos.</p></details><details><summary>¿Cuántos grados de libertad pierde el error por cada observación perdida que se estima?</summary><p>Uno.</p></details><details><summary>¿Qué tipo de interacción prueba la prueba de Tukey?</summary><p>Una proporcional al producto de los efectos de tratamiento y de bloque, <span class="math">\gamma\tau_i\beta_j</span>, con un solo grado de libertad.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un experimento de uniformidad y cómo lo usaban en Rothamsted para decidir la forma y el tamaño de los bloques?<small>Pista: busca «uniformity trial field plot technique».</small></li><li>¿Qué son los bloques aleatorios y cuándo conviene tratar el efecto del bloque como aleatorio?<small>Pista: busca «random block effects mixed model RCBD».</small></li><li>¿Qué es la prueba de Friedman y qué supone en lugar de la normalidad?<small>Pista: busca «Friedman test randomized block».</small></li><li>¿Cómo se manejan varias observaciones perdidas con el algoritmo EM (<i>expectation-maximization</i>) o con modelos mixtos?<small>Pista: busca «missing values randomized block design EM algorithm».</small></li><li>¿Qué es la aleatorización por minimización en los ensayos clínicos y en qué se diferencia de la estratificada?<small>Pista: busca «minimization randomization clinical trials Pocock Simon».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Randomized_block_design" target="_blank" rel="noopener">Randomized block design <small>el diseño en bloques al azar, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Blocking_%28statistics%29" target="_blank" rel="noopener">Blocking (statistics) <small>el principio de bloquear y sus ejemplos, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm" target="_blank" rel="noopener">Randomized block designs (NIST, el instituto de normas de Estados Unidos) <small>el manual de estadística de ingeniería del NIST, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Tukey%27s_test_of_additivity" target="_blank" rel="noopener">Tukey's test of additivity <small>la prueba de un grado de libertad, en inglés</small></a><a class="vid" href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html" target="_blank" rel="noopener">aov en R <small>el análisis de la varianza en R, en inglés</small></a><a class="vid" href="https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.anova_lm.html" target="_blank" rel="noopener">anova_lm en statsmodels <small>tablas del análisis de la varianza en Python, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  // Experimento bloques de panaderia.py (semilla 2026): filas hornos 1 a 4, columnas fuerza, integral, panadera
+  const BLQ=[[12.48,11.39,10.84],[11.09,9.81,10.20],[10.48,8.78,9.65],[9.76,8.06,8.59]];
+  const HAR=['fuerza','integral','panadera'],COLH=['--good','--warm','--accent'],COLB=['--c-apl','--c-fis','--c-red','--c-enl'];
+  // análisis de la varianza de bloques completos: Y[j][i], j bloque (b filas), i tratamiento (a columnas)
+  function anova2(Y){const b=Y.length,a=Y[0].length;let G=0;const ti=new Array(a).fill(0),bj=new Array(b).fill(0);
+    for(let j=0;j<b;j++)for(let i=0;i<a;i++){G+=Y[j][i];ti[i]+=Y[j][i];bj[j]+=Y[j][i];}
+    const gm=G/(a*b),mt=ti.map(v=>v/b),mb=bj.map(v=>v/a);let sct=0,sce=0;const res=[],fit=[];
+    for(let j=0;j<b;j++){res.push([]);fit.push([]);for(let i=0;i<a;i++){const f=mt[i]+mb[j]-gm;sct+=(Y[j][i]-gm)**2;sce+=(Y[j][i]-f)**2;res[j].push(Y[j][i]-f);fit[j].push(f);}}
+    const sctr=b*mt.reduce((s,v)=>s+(v-gm)**2,0),scb=a*mb.reduce((s,v)=>s+(v-gm)**2,0);
+    const glt=a-1,glb=b-1,gle=(a-1)*(b-1),cmt=sctr/glt,cmb=scb/glb,cme=sce/gle;
+    // el mismo experimento analizado como completamente aleatorizado
+    const sce0=sct-sctr,gle0=a*b-a,cme0=sce0/gle0;
+    return {a,b,G,gm,ti,bj,mt,mb,sct,sctr,scb,sce,cmt,cmb,cme,F:cmt/cme,p:fsf(cmt/cme,glt,gle),Fb:cmb/cme,pb:fsf(cmb/cme,glb,gle),gle,
+      sce0,cme0,F0:cmt/cme0,p0:fsf(cmt/cme0,glt,gle0),gle0,res,fit};}
+
+  const EH=[1.5,0.3,-0.6,-1.2],ET=[0.9,-0.6,0];
+  let semilla=2026,real=false,Z=[],Y=null,R=null;
+  function ruidos(){const r=mulberry32(semilla);Z=[];for(let j=0;j<4;j++){Z.push([]);for(let i=0;i<3;i++)Z[j].push(normal(r));}}
+  function datos(){
+    if(real){Y=BLQ.map(f=>f.slice());return;}
+    const kh=+$('#e4a-h').value,kt=+$('#e4a-t').value,s=+$('#e4a-s').value;
+    Y=EH.map((h,j)=>ET.map((t,i)=>10+kt*t+kh*h+s*Z[j][i]));
+  }
+  const dib=canvasWidget($('#e4a-cv'),w=>w<520?0.75:0.5,(ctx,w,h)=>{if(!R)return;
+    const v=Y.flat();let lo=Math.floor(Math.min(...v,8)),hi=Math.ceil(Math.max(...v,12));
+    const F0=frame(ctx,w,h,{x0:100,x1:103,y0:lo,y1:hi,sx:1,sy:hi-lo>6?2:1,etiqueta:x=>x>=100?'':coma(x,0)});
+    const X=x=>F0.X(x+100);
+    F0.clip();
+    for(let j=0;j<4;j++){ctx.strokeStyle=tok(COLB[j]);ctx.globalAlpha=0.5;ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<3;i++){const x=X(i+0.5),y=F0.Y(Y[j][i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.globalAlpha=1;
+      for(let i=0;i<3;i++)dot(ctx,X(i+0.5),F0.Y(Y[j][i]),tok(COLB[j]),6);}
+    R.mt.forEach((m,i)=>{ctx.strokeStyle=tok(COLH[i]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(i+0.3),F0.Y(m));ctx.lineTo(X(i+0.7),F0.Y(m));ctx.stroke();});
+    ctx.restore();
+    ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';
+    HAR.forEach((n,i)=>{ctx.fillStyle=tok(COLH[i]);ctx.fillText(n+' (media '+coma(R.mt[i],2)+')',X(i+0.5),F0.p.t+3);});
+  });
+  const c9=fcrit(2,9,0.05),c6=fcrit(2,6,0.05);
+  const dibF=canvasWidget($('#e4a-cf'),w=>w<520?0.4:0.22,(ctx,w,h)=>{if(!R)return;
+    ctx.clearRect(0,0,w,h);const x0=110,W=w-130,xm=Math.max(30,Math.ceil(Math.max(R.F,R.F0)/10)*10),X=v=>x0+W*Math.min(v,xm)/xm;
+    const filas=[['sin bloques',R.F0,c9,R.p0],['con bloques',R.F,c6,R.p]];
+    ctx.font='12px '+tok('--f-body');ctx.textBaseline='middle';
+    filas.forEach(([n,F,c,p],k)=>{const y=h*(0.3+0.4*k),hh=h*0.2;
+      ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.fillText(n,x0-8,y);
+      ctx.fillStyle=tok(F>c?'--good':'--warm');ctx.globalAlpha=0.75;ctx.fillRect(x0,y-hh/2,X(F)-x0,hh);ctx.globalAlpha=1;
+      ctx.strokeStyle=tok('--ink');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(X(c),y-hh);ctx.lineTo(X(c),y+hh);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.fillText('F = '+coma(F,2)+' · p = '+pcoma(p),Math.min(X(F)+6,w-150),y-hh*0.95);});
+    ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('rayas: crítico al 5 % ('+coma(c9,2)+' y '+coma(c6,2)+') · escala 0 a '+xm,w-8,h-2);
+  });
+  function leer(){
+    $('#e4a-h-o').textContent=coma(+$('#e4a-h').value,2);$('#e4a-t-o').textContent=coma(+$('#e4a-t').value,2);$('#e4a-s-o').textContent=coma(+$('#e4a-s').value,2);
+    $('#e4a-real').setAttribute('aria-pressed',real?'true':'false');
+    datos();R=anova2(Y);
+    const s2=(3*R.cmb+8*R.cme)/11;
+    let h='<span class="big">Sin bloques: F = '+coma(R.F0,2)+' (p '+pcoma(R.p0)+') · con bloques: F = '+coma(R.F,2)+' (p '+pcoma(R.p)+')</span>';
+    h+='<span>Sin bloques: SC harina '+coma(R.sctr,4)+', SCE '+coma(R.sce0,4)+' con 9 gl, CME '+coma(R.cme0,4)+'.</span>';
+    h+='<span>Con bloques: SC harina '+coma(R.sctr,4)+', SC hornos '+coma(R.scb,4)+' (F '+coma(R.Fb,2)+'), SCE '+coma(R.sce,4)+' con 6 gl, CME '+coma(R.cme,4)+'. Eficiencia relativa '+coma(s2/R.cme,2)+'.</span>';
+    h+='<span>'+(real?'Datos del experimento bloques de la panadería.':'Simulación con semilla '+semilla+'.')+'</span>';
+    if(R.p<0.05&&R.p0>=0.05)h+='<span class="ok">Solo el análisis con bloques ve la diferencia de harinas: los hornos inflaban el error del otro.</span>';
+    else if(R.p0<0.05&&R.p>=0.05)h+='<span class="warn">Aquí gana el análisis sin bloques: los hornos casi no difieren y bloquear solo costó 3 grados de libertad del error.</span>';
+    else if(R.p<0.05)h+='<span class="ok">Los dos análisis rechazan; el de bloques con más margen si los hornos difieren.</span>';
+    else h+='<span class="warn">Ninguno rechaza: la diferencia de harinas es chica frente a σ.</span>';
+    $('#e4a-out').innerHTML=h;dib();dibF();
+  }
+  ['#e4a-h','#e4a-t','#e4a-s'].forEach(x=>$(x).addEventListener('input',()=>{real=false;leer();}));
+  $('#e4a-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);real=false;ruidos();leer();});
+  $('#e4a-reset').addEventListener('click',()=>{semilla=2026;real=false;ruidos();leer();});
+  $('#e4a-real').addEventListener('click',()=>{real=!real;leer();});
+  ruidos();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  // Experimento bloques de panaderia.py (semilla 2026): filas hornos 1 a 4, columnas fuerza, integral, panadera
+  const BLQ=[[12.48,11.39,10.84],[11.09,9.81,10.20],[10.48,8.78,9.65],[9.76,8.06,8.59]];
+  const HAR=['fuerza','integral','panadera'],COLH=['--good','--warm','--accent'],COLB=['--c-apl','--c-fis','--c-red','--c-enl'];
+  // análisis de la varianza de bloques completos: Y[j][i], j bloque (b filas), i tratamiento (a columnas)
+  function anova2(Y){const b=Y.length,a=Y[0].length;let G=0;const ti=new Array(a).fill(0),bj=new Array(b).fill(0);
+    for(let j=0;j<b;j++)for(let i=0;i<a;i++){G+=Y[j][i];ti[i]+=Y[j][i];bj[j]+=Y[j][i];}
+    const gm=G/(a*b),mt=ti.map(v=>v/b),mb=bj.map(v=>v/a);let sct=0,sce=0;const res=[],fit=[];
+    for(let j=0;j<b;j++){res.push([]);fit.push([]);for(let i=0;i<a;i++){const f=mt[i]+mb[j]-gm;sct+=(Y[j][i]-gm)**2;sce+=(Y[j][i]-f)**2;res[j].push(Y[j][i]-f);fit[j].push(f);}}
+    const sctr=b*mt.reduce((s,v)=>s+(v-gm)**2,0),scb=a*mb.reduce((s,v)=>s+(v-gm)**2,0);
+    const glt=a-1,glb=b-1,gle=(a-1)*(b-1),cmt=sctr/glt,cmb=scb/glb,cme=sce/gle;
+    // el mismo experimento analizado como completamente aleatorizado
+    const sce0=sct-sctr,gle0=a*b-a,cme0=sce0/gle0;
+    return {a,b,G,gm,ti,bj,mt,mb,sct,sctr,scb,sce,cmt,cmb,cme,F:cmt/cme,p:fsf(cmt/cme,glt,gle),Fb:cmb/cme,pb:fsf(cmb/cme,glb,gle),gle,
+      sce0,cme0,F0:cmt/cme0,p0:fsf(cmt/cme0,glt,gle0),gle0,res,fit};}
+
+  let Y=BLQ.map(f=>f.slice()),R=null,ok=true;
+  const id=(j,i)=>'#e4c-v'+j+i;
+  function escribir(){for(let j=0;j<4;j++)for(let i=0;i<3;i++){const e=$(id(j,i));e.value=coma(Y[j][i],2);e.classList.remove('e4c-mal');}}
+  function leerTabla(){ok=true;for(let j=0;j<4;j++)for(let i=0;i<3;i++){const e=$(id(j,i)),v=parseFloat(String(e.value).replace('−','-').replace(',','.'));if(isFinite(v)){Y[j][i]=v;e.classList.remove('e4c-mal');}else{ok=false;e.classList.add('e4c-mal');}}}
+  const dib=canvasWidget($('#e4c-cv'),w=>w<520?0.62:0.36,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!R)return;
+    const s2=(3*R.cmb+8*R.cme)/11,er=s2/R.cme,mx=Math.max(s2,R.cme)||1,x0=12,W=w-24;
+    ctx.font='12px '+tok('--f-body');ctx.textBaseline='middle';ctx.textAlign='left';
+    ctx.fillStyle=tok('--warm');ctx.globalAlpha=0.8;ctx.fillRect(x0,14,W*s2/mx,26);ctx.globalAlpha=1;
+    ctx.fillStyle=tok('--good');ctx.globalAlpha=0.8;ctx.fillRect(x0,50,Math.max(2,W*R.cme/mx),26);ctx.globalAlpha=1;
+    ctx.fillStyle=tok('--ink');ctx.fillText('sin bloques (estimado): '+coma(s2,4),x0+6,27);
+    ctx.fillText('bloques, CME: '+coma(R.cme,4),Math.min(x0+W*R.cme/mx+6,w-170),63);
+    const n=Math.min(200,Math.max(1,Math.round(4*er)));
+    ctx.fillStyle=tok('--muted');ctx.fillText('panes por harina sin bloques para igualar 4 en bloques: '+(isFinite(er)?coma(4*er,1):'—')+(4*er>200?' (se dibujan 200)':''),x0,96);
+    const por=Math.floor((W)/9);for(let k=0;k<n;k++){dot(ctx,x0+5+(k%por)*9,114+Math.floor(k/por)*9,tok(k<4?'--good':'--warm'),3);}
+  });
+  function leer(){
+    leerTabla();R=anova2(Y);
+    const s2=(3*R.cmb+8*R.cme)/11,er=s2/R.cme,fc=(7*12)/(9*10);
+    let h='<span class="big">Eficiencia relativa = '+coma(er,2)+' (corregida por gl: '+coma(er*fc,2)+')</span>';
+    h+='<span>1. Tabla de bloques: SC hornos '+coma(R.scb,4)+' con 3 gl → CM hornos = '+coma(R.cmb,4)+'; SCE '+coma(R.sce,4)+' con 6 gl → CME = '+coma(R.cme,4)+'.</span>';
+    h+='<span>2. Numerador: (b − 1)·CM hornos + b(a − 1)·CME = 3·'+coma(R.cmb,4)+' + 8·'+coma(R.cme,4)+' = '+coma(3*R.cmb+8*R.cme,4)+'.</span>';
+    h+='<span>3. Dividido entre ab − 1 = 11: s²(completamente aleatorizado) = '+coma(s2,4)+'.</span>';
+    h+='<span>4. ER = '+coma(s2,4)+' / '+coma(R.cme,4)+' = '+coma(er,2)+'; con la corrección de Fisher, × (7·12)/(9·10) = 0,933 → '+coma(er*fc,2)+'.</span>';
+    if(!ok)h+='<span class="warn">Hay celdas que no son números: se usa el último valor válido.</span>';
+    if(er<1)h+='<span class="warn">Menor que 1: el CM de los hornos es menor que el CME. Bloquear no ayudó; con estos datos convenía no bloquear.</span>';
+    else if(er*fc<1)h+='<span class="warn">Casi 1: los hornos no difieren y el bloqueo solo costó grados de libertad.</span>';
+    else h+='<span class="ok">Bloquear rindió: un diseño sin bloques necesitaría '+coma(er,1)+' veces más panes.</span>';
+    $('#e4c-out').innerHTML=h;dib();
+  }
+  for(let j=0;j<4;j++)for(let i=0;i<3;i++)$(id(j,i)).addEventListener('input',leer);
+  $('#e4c-rest').addEventListener('click',()=>{Y=BLQ.map(f=>f.slice());escribir();leer();});
+  $('#e4c-ig').addEventListener('click',()=>{leerTabla();const A=anova2(Y);Y=Y.map((f,j)=>f.map(v=>v-A.mb[j]+A.gm));escribir();leer();});
+  $('#e4c-mitad').addEventListener('click',()=>{leerTabla();const A=anova2(Y);Y=Y.map((f,j)=>f.map(v=>v-(A.mb[j]-A.gm)/2));escribir();leer();});
+  escribir();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  // Experimento bloques de panaderia.py (semilla 2026): filas hornos 1 a 4, columnas fuerza, integral, panadera
+  const BLQ=[[12.48,11.39,10.84],[11.09,9.81,10.20],[10.48,8.78,9.65],[9.76,8.06,8.59]];
+  const HAR=['fuerza','integral','panadera'],COLH=['--good','--warm','--accent'],COLB=['--c-apl','--c-fis','--c-red','--c-enl'];
+  // análisis de la varianza de bloques completos: Y[j][i], j bloque (b filas), i tratamiento (a columnas)
+  function anova2(Y){const b=Y.length,a=Y[0].length;let G=0;const ti=new Array(a).fill(0),bj=new Array(b).fill(0);
+    for(let j=0;j<b;j++)for(let i=0;i<a;i++){G+=Y[j][i];ti[i]+=Y[j][i];bj[j]+=Y[j][i];}
+    const gm=G/(a*b),mt=ti.map(v=>v/b),mb=bj.map(v=>v/a);let sct=0,sce=0;const res=[],fit=[];
+    for(let j=0;j<b;j++){res.push([]);fit.push([]);for(let i=0;i<a;i++){const f=mt[i]+mb[j]-gm;sct+=(Y[j][i]-gm)**2;sce+=(Y[j][i]-f)**2;res[j].push(Y[j][i]-f);fit[j].push(f);}}
+    const sctr=b*mt.reduce((s,v)=>s+(v-gm)**2,0),scb=a*mb.reduce((s,v)=>s+(v-gm)**2,0);
+    const glt=a-1,glb=b-1,gle=(a-1)*(b-1),cmt=sctr/glt,cmb=scb/glb,cme=sce/gle;
+    // el mismo experimento analizado como completamente aleatorizado
+    const sce0=sct-sctr,gle0=a*b-a,cme0=sce0/gle0;
+    return {a,b,G,gm,ti,bj,mt,mb,sct,sctr,scb,sce,cmt,cmb,cme,F:cmt/cme,p:fsf(cmt/cme,glt,gle),Fb:cmb/cme,pb:fsf(cmb/cme,glb,gle),gle,
+      sce0,cme0,F0:cmt/cme0,p0:fsf(cmt/cme0,glt,gle0),gle0,res,fit};}
+
+  let mj=0,mi=0,rev=false;
+  const cuentas=()=>{let T=0,B=0,G=0;for(let j=0;j<4;j++)for(let i=0;i<3;i++){if(j===mj&&i===mi)continue;G+=BLQ[j][i];if(i===mi)T+=BLQ[j][i];if(j===mj)B+=BLQ[j][i];}
+    const x=(3*T+4*B-G)/6;return {T,B,G,x};};
+  const conX=x=>BLQ.map((f,j)=>f.map((v,i)=>j===mj&&i===mi?x:v));
+  const dib=canvasWidget($('#e4b-cv'),w=>w<520?0.7:0.45,(ctx,w,h)=>{
+    const ap=+$('#e4b-a').value,C=cuentas(),Y=conX(ap);
+    const F=frame(ctx,w,h,{x0:0.6,x1:4.4,y0:7,y1:14,sx:1,sy:1,etiqueta:v=>coma(v,0)});
+    for(let i=0;i<3;i++){ctx.strokeStyle=tok(COLH[i]);ctx.lineWidth=2;ctx.setLineDash(i===mi?[6,4]:[]);ctx.beginPath();for(let j=0;j<4;j++){const x=F.X(j+1),y=F.Y(Y[j][i]);j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.setLineDash([]);
+      for(let j=0;j<4;j++)if(!(j===mj&&i===mi))dot(ctx,F.X(j+1),F.Y(Y[j][i]),tok(COLH[i]),5);}
+    dot(ctx,F.X(mj+1),F.Y(ap),tok('--ink'),7);dot(ctx,F.X(mj+1),F.Y(ap),tok('--card'),3);
+    if(rev){dot(ctx,F.X(mj+1),F.Y(C.x),tok('--c-tra'),6);ctx.strokeStyle=tok(COLH[mi]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(F.X(mj+1),F.Y(BLQ[mj][mi]),8,0,2*Math.PI);ctx.stroke();}
+    ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='bottom';
+    for(let j=0;j<4;j++)ctx.fillText('horno '+(j+1),F.X(j+1),F.p.t+F.ph-2);
+  });
+  const sceDe=x=>anova2(conX(x)).sce;
+  const dibS=canvasWidget($('#e4b-cs'),w=>w<520?0.5:0.3,(ctx,w,h)=>{
+    if(!rev){ctx.clearRect(0,0,w,h);ctx.font='13px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('La curva de la SCE aparece al revelar.',w/2,h/2);return;}
+    const C=cuentas(),ap=+$('#e4b-a').value,lo=Math.min(C.x,ap,BLQ[mj][mi])-1.2,hi=Math.max(C.x,ap,BLQ[mj][mi])+1.2;
+    const ymax=Math.max(sceDe(lo),sceDe(hi));
+    const F=frame(ctx,w,h,{x0:lo,x1:hi,y0:0,y1:ymax*1.05,sx:1,sy:ymax>4?1:0.5,etiqueta:v=>coma(v,v%1?1:0)});
+    curve(ctx,F,sceDe,tok('--accent'),2.4);
+    dot(ctx,F.X(C.x),F.Y(sceDe(C.x)),tok('--c-tra'),6);dot(ctx,F.X(ap),F.Y(sceDe(ap)),tok('--ink'),5);dot(ctx,F.X(BLQ[mj][mi]),F.Y(sceDe(BLQ[mj][mi])),tok(COLH[mi]),5);
+    ctx.font='12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('SCE según el valor puesto en la celda',F.p.l+6,F.p.t+2);
+  });
+  function leer(){
+    $('#e4b-a-o').textContent=coma(+$('#e4b-a').value,2);
+    for(let j=0;j<4;j++)for(let i=0;i<3;i++){const b=$('#e4b-c'+j+i),m=j===mj&&i===mi;b.textContent=m?(rev?coma(BLQ[j][i],2):'?'):coma(BLQ[j][i],2);b.setAttribute('aria-pressed',m?'true':'false');}
+    const C=cuentas(),ap=+$('#e4b-a').value;
+    let h='<span class="big">Perdiste el pan de '+HAR[mi]+' del horno '+(mj+1)+'.</span>';
+    h+='<span>Sin él: T = '+coma(C.T,2)+' (total de '+HAR[mi]+'), B = '+coma(C.B,2)+' (total del horno '+(mj+1)+'), G = '+coma(C.G,2)+'. Tu apuesta: '+coma(ap,2)+' cm.</span>';
+    if(rev){const R=anova2(conX(C.x)),sesgo=(C.B-2*C.x)**2/6,scc=R.sctr-sesgo,cme5=R.sce/5,Fc=(scc/2)/cme5;
+      h+='<span class="ok">Estimado: x = (3·'+coma(C.T,2)+' + 4·'+coma(C.B,2)+' − '+coma(C.G,2)+')/6 = '+coma(C.x,4)+' · real '+coma(BLQ[mj][mi],2)+' · tu apuesta se alejó '+coma(Math.abs(ap-C.x),2)+' cm de la fórmula.</span>';
+      h+='<span>Con x en la celda: SC harina '+coma(R.sctr,4)+', SC hornos '+coma(R.scb,4)+', SCE '+coma(R.sce,4)+' con 5 gl (no 6), CME '+coma(cme5,4)+'.</span>';
+      h+='<span>Sesgo de la SC de harina [B − 2x]²/6 = '+coma(sesgo,4)+'; SC corregida '+coma(scc,4)+'; F = '+coma(Fc,2)+' con 2 y 5 gl, p '+pcoma(fsf(Fc,2,5))+'. Con todos los datos: F = 23,06.</span>';}
+    else h+='<span>Pulsa «Revelar» para ver la estimación, la curva de la SCE y la tabla corregida.</span>';
+    $('#e4b-out').innerHTML=h;dib();dibS();
+  }
+  for(let j=0;j<4;j++)for(let i=0;i<3;i++)$('#e4b-c'+j+i).addEventListener('click',()=>{mj=j;mi=i;rev=false;leer();});
+  $('#e4b-a').addEventListener('input',leer);
+  $('#e4b-rev').addEventListener('click',()=>{rev=true;leer();});
+  $('#e4b-otra').addEventListener('click',()=>{rev=false;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const normal=r=>{let u=r();if(u<1e-300)u=1e-300;return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const nuevaSemilla=s=>(Math.imul(s,1103515245)+12345>>>0)%100000;
+  const coma=(v,d)=>{if(!isFinite(v))return '—';const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  const pcoma=v=>{if(!isFinite(v))return '—';if(v<1e-4){if(v<=0)return '< 10⁻¹⁵';const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const sup=String(e).replace('-','⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return coma(m,1)+'·10'+sup;}return coma(v,4);};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  // Beta incompleta regularizada por la fracción continua de Lentz
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break;}return h;}
+  function betaiParts(a,b,x){const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?[bt*betacf(a,b,x)/a,false]:[bt*betacf(b,a,1-x)/b,true];}
+  function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const [v,inv]=betaiParts(a,b,x);return inv?1-v:v;}
+  function betaiC(a,b,x){if(x<=0)return 1;if(x>=1)return 0;const [v,inv]=betaiParts(a,b,x);return inv?v:1-v;}
+  const fsf=(x,a,b)=>x<=0?1:betaiC(a/2,b/2,a*x/(a*x+b));
+  const fpdf=(x,a,b)=>x<=0?0:Math.exp(lgam((a+b)/2)-lgam(a/2)-lgam(b/2)+(a/2)*Math.log(a/b)+(a/2-1)*Math.log(x)-(a+b)/2*Math.log(1+a*x/b));
+  function fcrit(a,b,al){let lo=0,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fsf(m,a,b)>al)lo=m;else hi=m;}return (lo+hi)/2;}
+  // F no central: mezcla de Poisson(λ/2) de F centrales con m + 2k grados de libertad en el numerador
+  function poisW(l,K){const w=[];const h=l/2;for(let k=0;k<K;k++)w.push(Math.exp(-h+k*Math.log(h||1e-300)-lgam(k+1)));if(l===0){w.fill(0);w[0]=1;}return w;}
+  function ncfsf(x,m,n,l){if(x<=0)return 1;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K),y=m*x/(m*x+n);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16)s+=w[k]*betaiC(m/2+k,n/2,y);return s;}
+  function ncfpdf(x,m,n,l){if(x<=0)return 0;const K=Math.max(60,Math.ceil(l/2+12*Math.sqrt(l/2+1))+20),w=poisW(l,K);let s=0;for(let k=0;k<K;k++)if(w[k]>1e-16){const mk=m+2*k;s+=w[k]*(m/mk)*fpdf(x*m/mk,mk,n);}return s;}
+  // análisis de la varianza de un factor: y valores, g índices de grupo 0..a-1
+  function anova1(y,g,a){const N=y.length,s=new Array(a).fill(0),n=new Array(a).fill(0);let tot=0;for(let i=0;i<N;i++){s[g[i]]+=y[i];n[g[i]]++;tot+=y[i];}
+    const m=s.map((v,i)=>v/n[i]),gm=tot/N;let sct=0,sce=0;for(let i=0;i<N;i++){sct+=(y[i]-gm)**2;sce+=(y[i]-m[g[i]])**2;}
+    const sctr=sct-sce,cmt=sctr/(a-1),cme=sce/(N-a),F=cmt/cme;return {m,n,gm,sct,sctr,sce,cmt,cme,F,gl1:a-1,gl2:N-a,p:fsf(F,a-1,N-a)};}
+
+  // Experimento bloques de panaderia.py (semilla 2026): filas hornos 1 a 4, columnas fuerza, integral, panadera
+  const BLQ=[[12.48,11.39,10.84],[11.09,9.81,10.20],[10.48,8.78,9.65],[9.76,8.06,8.59]];
+  const HAR=['fuerza','integral','panadera'],COLH=['--good','--warm','--accent'],COLB=['--c-apl','--c-fis','--c-red','--c-enl'];
+  // análisis de la varianza de bloques completos: Y[j][i], j bloque (b filas), i tratamiento (a columnas)
+  function anova2(Y){const b=Y.length,a=Y[0].length;let G=0;const ti=new Array(a).fill(0),bj=new Array(b).fill(0);
+    for(let j=0;j<b;j++)for(let i=0;i<a;i++){G+=Y[j][i];ti[i]+=Y[j][i];bj[j]+=Y[j][i];}
+    const gm=G/(a*b),mt=ti.map(v=>v/b),mb=bj.map(v=>v/a);let sct=0,sce=0;const res=[],fit=[];
+    for(let j=0;j<b;j++){res.push([]);fit.push([]);for(let i=0;i<a;i++){const f=mt[i]+mb[j]-gm;sct+=(Y[j][i]-gm)**2;sce+=(Y[j][i]-f)**2;res[j].push(Y[j][i]-f);fit[j].push(f);}}
+    const sctr=b*mt.reduce((s,v)=>s+(v-gm)**2,0),scb=a*mb.reduce((s,v)=>s+(v-gm)**2,0);
+    const glt=a-1,glb=b-1,gle=(a-1)*(b-1),cmt=sctr/glt,cmb=scb/glb,cme=sce/gle;
+    // el mismo experimento analizado como completamente aleatorizado
+    const sce0=sct-sctr,gle0=a*b-a,cme0=sce0/gle0;
+    return {a,b,G,gm,ti,bj,mt,mb,sct,sctr,scb,sce,cmt,cmb,cme,F:cmt/cme,p:fsf(cmt/cme,glt,gle),Fb:cmb/cme,pb:fsf(cmb/cme,glb,gle),gle,
+      sce0,cme0,F0:cmt/cme0,p0:fsf(cmt/cme0,glt,gle0),gle0,res,fit};}
+
+  const TAU=[0.8583,-0.5842,-0.2742],BET=[1.4758,0.2725,-0.4575,-1.2908];
+  let semilla=2026,real=false,Z=[],Y=null,R=null,T=null;
+  function ruidos(){const r=mulberry32(semilla);Z=[];for(let j=0;j<4;j++){Z.push([]);for(let i=0;i<3;i++)Z[j].push(normal(r));}}
+  function datos(){if(real){Y=BLQ.map(f=>f.slice());return;}
+    const g=+$('#e4d-g').value,s=+$('#e4d-s').value;Y=BET.map((b,j)=>TAU.map((t,i)=>10+t+b+g*t*b+s*Z[j][i]));}
+  function tukey(){const t=R.mt.map(v=>v-R.gm),c=R.mb.map(v=>v-R.gm);let num=0,st=0,sc=0;
+    for(let j=0;j<4;j++)for(let i=0;i<3;i++)num+=Y[j][i]*t[i]*c[j];t.forEach(v=>st+=v*v);c.forEach(v=>sc+=v*v);
+    const scn=st*sc>0?num*num/(st*sc):0,resto=R.sce-scn,F=scn/(resto/5),gh=st*sc>0?num/(st*sc):0;return {scn,resto,F,p:fsf(F,1,5),gh};}
+  // parábola de mínimos cuadrados de los residuos contra los ajustados (Gauss-Jordan de 3×3)
+  function parabola(){const P=[],q=[];for(let j=0;j<4;j++)for(let i=0;i<3;i++){P.push(R.fit[j][i]);q.push(R.res[j][i]);}
+    const m=P.reduce((a,v)=>a+v,0)/P.length,A=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    P.forEach((x,k)=>{const u=x-m,f=[1,u,u*u];for(let r=0;r<3;r++){for(let c=0;c<3;c++)A[r][c]+=f[r]*f[c];A[r][3]+=f[r]*q[k];}});
+    for(let c=0;c<3;c++){let p=c;for(let r=c+1;r<3;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];const d=A[c][c];if(Math.abs(d)<1e-12)return null;for(let k=c;k<4;k++)A[c][k]/=d;for(let r=0;r<3;r++)if(r!==c){const f=A[r][c];for(let k=c;k<4;k++)A[r][k]-=f*A[c][k];}}
+    return x=>A[0][3]+A[1][3]*(x-m)+A[2][3]*(x-m)*(x-m);}
+  const dib=canvasWidget($('#e4d-cv'),w=>w<520?0.7:0.45,(ctx,w,h)=>{if(!R)return;
+    const f=R.fit.flat(),r=R.res.flat(),lo=Math.floor(Math.min(...f)-0.3),hi=Math.ceil(Math.max(...f)+0.3),M=Math.max(0.6,Math.ceil(Math.max(...r.map(Math.abs))*12)/10);
+    const F=frame(ctx,w,h,{x0:lo,x1:hi,y0:-M,y1:M,sx:1,sy:M>1.2?0.5:0.2,etiqueta:v=>coma(v,Math.abs(v%1)>1e-9?1:0)});
+    const pa=parabola();if(pa)curve(ctx,F,pa,tok('--c-tra'),2,[6,4]);
+    for(let j=0;j<4;j++)for(let i=0;i<3;i++)dot(ctx,F.X(R.fit[j][i]),F.Y(R.res[j][i]),tok(COLH[i]),6);
+    ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('residuo contra valor ajustado (cm)',F.p.l+6,F.p.t+2);
+  });
+  function leer(){
+    $('#e4d-g-o').textContent=coma(+$('#e4d-g').value,2);$('#e4d-s-o').textContent=coma(+$('#e4d-s').value,2);
+    $('#e4d-real').setAttribute('aria-pressed',real?'true':'false');
+    datos();R=anova2(Y);T=tukey();
+    let h='<span class="big">SC no aditividad = '+coma(T.scn,4)+' · F = '+coma(T.F,2)+' con 1 y 5 gl · p '+pcoma(T.p)+'</span>';
+    h+='<span>SCE del modelo aditivo '+coma(R.sce,4)+' (6 gl) = '+coma(T.scn,4)+' (no aditividad, 1 gl) + '+coma(T.resto,4)+' (resto, 5 gl). γ̂ = '+coma(T.gh,3)+(real?'':' (γ verdadero '+coma(+$('#e4d-g').value,2)+')')+'.</span>';
+    h+='<span>'+(real?'Datos del experimento bloques de la panadería.':'Simulación con semilla '+semilla+'.')+'</span>';
+    if(T.p<0.05)h+='<span class="warn">La prueba detecta la interacción: el horno no suma lo mismo a todas las harinas y el modelo aditivo no alcanza.</span>';
+    else h+='<span class="ok">No se detecta interacción multiplicativa: el modelo aditivo se sostiene con estos datos.</span>';
+    $('#e4d-out').innerHTML=h;dib();
+  }
+  ['#e4d-g','#e4d-s'].forEach(x=>$(x).addEventListener('input',()=>{real=false;leer();}));
+  $('#e4d-sem').addEventListener('click',()=>{semilla=nuevaSemilla(semilla);real=false;ruidos();leer();});
+  $('#e4d-reset').addEventListener('click',()=>{semilla=2026;real=false;ruidos();leer();});
+  $('#e4d-real').addEventListener('click',()=>{real=!real;leer();});
+  ruidos();leer();
+})();
+</script>
+</body>
+</html>

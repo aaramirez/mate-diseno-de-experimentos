@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloques incompletos · Diseño de experimentos · Diseño de experimentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo planear un experimento para que los datos respondan la pregunta: replicación, bloqueo y aleatorización, el modelo de rango incompleto, diseños completamente aleatorizados, en bloques, cuadrados latinos y bloques incompletos, factoriales 2ⁿ y 3ⁿ, confusión, fracciones, parcelas divididas y superficies de respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="bloques-incompletos">
+<header class="topbar"><a class="brand" href="index.html">Diseño de <b>experimentos</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 12</span><h1>Diseños en bloques incompletos</h1><p class="lede">La panadería quiere comparar siete recetas, pero su horno tiene tres bandejas y cada hornada sale distinta. No caben las siete en una hornada: el bloque es incompleto. Si cada par de recetas comparte hornada el mismo número de veces, todas las comparaciones tienen la misma precisión. Este capítulo define los diseños balanceados con sus cinco parámetros (v, b, r, k, λ), demuestra las dos relaciones que los atan y la desigualdad de Fisher, construye el de la panadería con el plano de Fano y con un conjunto de diferencias, lo analiza dentro de las hornadas con los totales ajustados y termina en los parcialmente balanceados, que piden menos bloques a cambio de dos precisiones.</p><p class="descargas"><a href="06-bloques-incompletos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="04-bloques-completos-al-azar.html">cap. 4</a> comparaba tres harinas dentro de cada horno porque las tres cabían en él. El <a href="05-cuadrados-latinos.html">cap. 5</a> bloqueaba horno y día porque había tantos de cada uno como recetas. Este capítulo trata el caso en que el bloque es más chico que el número de tratamientos. Usa las funciones estimables del <a href="02-modelo-de-rango-incompleto.html">cap. 2</a>, el rango y los valores propios de <a href="https://aaramirez.github.io/mate-algebra-lineal-avanzada/03-valores-propios.html" target="_blank" rel="noopener">Álgebra lineal avanzada</a> y la aritmética módulo <span class="math">v</span> de <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a>.</p></div></section>
+<section><h2>El problema: siete recetas y un horno de tres bandejas</h2><div class="analogia"><b>Imagínalo así</b><p>Un concurso de cocina con siete platos y jueces que solo pueden probar tres cada uno antes de que se les canse el paladar. Si a un juez le tocan los tres platos más sabrosos y a otro los tres más sosos, comparar los promedios crudos es injusto: depende de con quién te tocó. La solución es repartir los platos para que cada par se encuentre ante el mismo número de jueces, y comparar cada plato con los que compartió juez.</p></div><div class="enunciado enunciado-observacion" id="dde06-panaderia"><p class="enunciado-t"><b>Observación 6.1</b> <span class="nombre">(La panadería)</span></p><p>La panadería del curso quiere el pan más alto. Ahora prueba <b>siete recetas</b>, numeradas del 1 al 7, en un horno de <b>tres bandejas</b>: cada <b>hornada</b> cuece tres panes, y de una hornada a otra cambian la temperatura real, la humedad y la carga del horno. Hace siete hornadas, 21 panes. La hornada <span class="math">b+1</span> (<span class="math">b=0,\dots,6</span>) lleva las recetas del conjunto <span class="math">\{0,1,3\}+b</span> módulo 7, numeradas desde 1, en bandejas sorteadas. Los datos son ficticios; los genera <code>panaderia.py</code> del <a href="01-metodo-experimental.html">cap. 1</a> con semilla 2026 (<code>cargar("incompleto")</code>). La altura, en centímetros, con la receta entre paréntesis:</p><div class="tbl"><table><thead><tr><th>horn.</th><th>bandeja 1</th><th>bandeja 2</th><th>bandeja 3</th><th>total</th></tr></thead><tbody><tr><td>1</td><td>(1) 9,30</td><td>(2) 10,08</td><td>(4) 10,32</td><td>29,70</td></tr><tr><td>2</td><td>(3) 9,87</td><td>(2) 10,74</td><td>(5) 10,21</td><td>30,82</td></tr><tr><td>3</td><td>(4) 9,45</td><td>(6) 7,84</td><td>(3) 7,77</td><td>25,06</td></tr><tr><td>4</td><td>(5) 11,51</td><td>(4) 11,85</td><td>(7) 11,47</td><td>34,83</td></tr><tr><td>5</td><td>(5) 11,26</td><td>(1) 10,30</td><td>(6) 10,32</td><td>31,88</td></tr><tr><td>6</td><td>(6) 9,22</td><td>(2) 9,92</td><td>(7) 10,57</td><td>29,71</td></tr><tr><td>7</td><td>(1) 10,09</td><td>(3) 9,18</td><td>(7) 10,36</td><td>29,63</td></tr></tbody></table></div></div><div class="prose"><p>La hornada 3 salió fría y la 4 caliente: casi 10 cm de diferencia en el total. La receta 3 cayó en la hornada fría y la 5 en dos de las calientes. Comparar sus medias crudas sería comparar hornadas.</p></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Las siete hornadas de la panadería, cada una con tres bandejas: la hornada b lleva las recetas del conjunto {0, 1, 3} + b módulo 7, numeradas desde 1, en el orden de bandeja que salió al azar, con la altura de cada pan. Cada receta aparece en tres hornadas y cada par de recetas comparte exactamente una. Abajo, los totales de cada hornada: la 3 fue la más fría (25,06) y la 4 la más caliente (34,83).">
+<defs><marker id="d506a-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="380.0" y="22.0" class="t t-b" text-anchor="middle">7 recetas, 7 hornadas de 3 bandejas (21 panes)</text>
+<rect x="14.0" y="36.0" width="98.0" height="250.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="63.0" y="58.0" class="t t-s t-b" text-anchor="middle">hornada 1</text>
+<rect x="22.0" y="72.0" width="82.0" height="56.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="63.0" y="96.0" class="t t-s t-b" text-anchor="middle">receta 1</text>
+<text x="63.0" y="116.0" class="t t-s t-mono" text-anchor="middle">9,30</text>
+<rect x="22.0" y="138.0" width="82.0" height="56.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="63.0" y="162.0" class="t t-s t-b" text-anchor="middle">receta 2</text>
+<text x="63.0" y="182.0" class="t t-s t-mono" text-anchor="middle">10,08</text>
+<rect x="22.0" y="204.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="63.0" y="228.0" class="t t-s t-b" text-anchor="middle">receta 4</text>
+<text x="63.0" y="248.0" class="t t-s t-mono" text-anchor="middle">10,32</text>
+<text x="63.0" y="306.0" class="t t-s t-mono" text-anchor="middle">29,70</text>
+<rect x="120.0" y="36.0" width="98.0" height="250.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="169.0" y="58.0" class="t t-s t-b" text-anchor="middle">hornada 2</text>
+<rect x="128.0" y="72.0" width="82.0" height="56.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="169.0" y="96.0" class="t t-s t-b" text-anchor="middle">receta 3</text>
+<text x="169.0" y="116.0" class="t t-s t-mono" text-anchor="middle">9,87</text>
+<rect x="128.0" y="138.0" width="82.0" height="56.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="169.0" y="162.0" class="t t-s t-b" text-anchor="middle">receta 2</text>
+<text x="169.0" y="182.0" class="t t-s t-mono" text-anchor="middle">10,74</text>
+<rect x="128.0" y="204.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="169.0" y="228.0" class="t t-s t-b" text-anchor="middle">receta 5</text>
+<text x="169.0" y="248.0" class="t t-s t-mono" text-anchor="middle">10,21</text>
+<text x="169.0" y="306.0" class="t t-s t-mono" text-anchor="middle">30,82</text>
+<rect x="226.0" y="36.0" width="98.0" height="250.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="275.0" y="58.0" class="t t-s t-b" text-anchor="middle">hornada 3</text>
+<rect x="234.0" y="72.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="275.0" y="96.0" class="t t-s t-b" text-anchor="middle">receta 4</text>
+<text x="275.0" y="116.0" class="t t-s t-mono" text-anchor="middle">9,45</text>
+<rect x="234.0" y="138.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="275.0" y="162.0" class="t t-s t-b" text-anchor="middle">receta 6</text>
+<text x="275.0" y="182.0" class="t t-s t-mono" text-anchor="middle">7,84</text>
+<rect x="234.0" y="204.0" width="82.0" height="56.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="275.0" y="228.0" class="t t-s t-b" text-anchor="middle">receta 3</text>
+<text x="275.0" y="248.0" class="t t-s t-mono" text-anchor="middle">7,77</text>
+<text x="275.0" y="306.0" class="t t-s t-mono" text-anchor="middle">25,06</text>
+<rect x="332.0" y="36.0" width="98.0" height="250.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="381.0" y="58.0" class="t t-s t-b" text-anchor="middle">hornada 4</text>
+<rect x="340.0" y="72.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="381.0" y="96.0" class="t t-s t-b" text-anchor="middle">receta 5</text>
+<text x="381.0" y="116.0" class="t t-s t-mono" text-anchor="middle">11,51</text>
+<rect x="340.0" y="138.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="381.0" y="162.0" class="t t-s t-b" text-anchor="middle">receta 4</text>
+<text x="381.0" y="182.0" class="t t-s t-mono" text-anchor="middle">11,85</text>
+<rect x="340.0" y="204.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="381.0" y="228.0" class="t t-s t-b" text-anchor="middle">receta 7</text>
+<text x="381.0" y="248.0" class="t t-s t-mono" text-anchor="middle">11,47</text>
+<text x="381.0" y="306.0" class="t t-s t-mono" text-anchor="middle">34,83</text>
+<rect x="438.0" y="36.0" width="98.0" height="250.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="487.0" y="58.0" class="t t-s t-b" text-anchor="middle">hornada 5</text>
+<rect x="446.0" y="72.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="487.0" y="96.0" class="t t-s t-b" text-anchor="middle">receta 5</text>
+<text x="487.0" y="116.0" class="t t-s t-mono" text-anchor="middle">11,26</text>
+<rect x="446.0" y="138.0" width="82.0" height="56.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="487.0" y="162.0" class="t t-s t-b" text-anchor="middle">receta 1</text>
+<text x="487.0" y="182.0" class="t t-s t-mono" text-anchor="middle">10,30</text>
+<rect x="446.0" y="204.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="487.0" y="228.0" class="t t-s t-b" text-anchor="middle">receta 6</text>
+<text x="487.0" y="248.0" class="t t-s t-mono" text-anchor="middle">10,32</text>
+<text x="487.0" y="306.0" class="t t-s t-mono" text-anchor="middle">31,88</text>
+<rect x="544.0" y="36.0" width="98.0" height="250.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="593.0" y="58.0" class="t t-s t-b" text-anchor="middle">hornada 6</text>
+<rect x="552.0" y="72.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="593.0" y="96.0" class="t t-s t-b" text-anchor="middle">receta 6</text>
+<text x="593.0" y="116.0" class="t t-s t-mono" text-anchor="middle">9,22</text>
+<rect x="552.0" y="138.0" width="82.0" height="56.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="593.0" y="162.0" class="t t-s t-b" text-anchor="middle">receta 2</text>
+<text x="593.0" y="182.0" class="t t-s t-mono" text-anchor="middle">9,92</text>
+<rect x="552.0" y="204.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="593.0" y="228.0" class="t t-s t-b" text-anchor="middle">receta 7</text>
+<text x="593.0" y="248.0" class="t t-s t-mono" text-anchor="middle">10,57</text>
+<text x="593.0" y="306.0" class="t t-s t-mono" text-anchor="middle">29,71</text>
+<rect x="650.0" y="36.0" width="98.0" height="250.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="699.0" y="58.0" class="t t-s t-b" text-anchor="middle">hornada 7</text>
+<rect x="658.0" y="72.0" width="82.0" height="56.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="699.0" y="96.0" class="t t-s t-b" text-anchor="middle">receta 1</text>
+<text x="699.0" y="116.0" class="t t-s t-mono" text-anchor="middle">10,09</text>
+<rect x="658.0" y="138.0" width="82.0" height="56.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="699.0" y="162.0" class="t t-s t-b" text-anchor="middle">receta 3</text>
+<text x="699.0" y="182.0" class="t t-s t-mono" text-anchor="middle">9,18</text>
+<rect x="658.0" y="204.0" width="82.0" height="56.0" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="699.0" y="228.0" class="t t-s t-b" text-anchor="middle">receta 7</text>
+<text x="699.0" y="248.0" class="t t-s t-mono" text-anchor="middle">10,36</text>
+<text x="699.0" y="306.0" class="t t-s t-mono" text-anchor="middle">29,63</text>
+<text x="380.0" y="330.0" class="t t-xs t-m" text-anchor="middle">totales de cada hornada (cm)</text>
+<text x="380.0" y="360.0" class="t t-s" text-anchor="middle">Lo que la hornada suma o resta pesa más que la diferencia entre recetas: hay que compararlas dentro de cada hornada.</text>
+</svg></div><figcaption><b>Las siete hornadas.</b> Siete columnas, una por hornada, cada una con tres bandejas coloreadas por receta, con su número y la altura del pan en el orden sorteado. Debajo de cada columna, el total de la hornada: de 25,06 (la 3, fría) a 34,83 (la 4, caliente). Al pie: lo que la hornada suma o resta pesa más que la diferencia entre recetas, así que hay que compararlas dentro de cada hornada.</figcaption></figure><div class="enunciado enunciado-definicion" id="dde06-incompleto"><p class="enunciado-t"><b>Definición 6.2</b> <span class="nombre">(diseño en bloques incompletos)</span></p><p>Un <b>diseño en bloques incompletos</b> (<i>incomplete block design</i>) asigna <span class="math">v</span> tratamientos a <span class="math">b</span> bloques de <span class="math">k&lt;v</span> unidades cada uno, cada tratamiento a lo sumo una vez por bloque. Su <b>matriz de incidencia</b> (<i>incidence matrix</i>) <span class="math">N</span>, de <span class="math">v\times b</span>, tiene <span class="math">n_{ij}=1</span> si el tratamiento <span class="math">i</span> está en el bloque <span class="math">j</span> y 0 si no.</p></div><div class="prose"><p>Un ejemplo es el de la panadería, con <span class="math">v=7</span>, <span class="math">b=7</span> y <span class="math">k=3</span>. Un contraejemplo de lo que se busca: siete hornadas con los bloques <span class="math">\{0,1,2\}+b</span> módulo 7. También es incompleto, cada receta va en tres hornadas, pero las recetas 1 y 2 comparten dos y las 1 y 4 ninguna: su diferencia solo se puede estimar de manera indirecta, y con menos precisión.</p></div></section>
+<section><h2>Diseños en bloques incompletos balanceados: parámetros (v, b, r, k, λ) y sus relaciones</h2><div class="enunciado enunciado-definicion" id="dde06-bib"><p class="enunciado-t"><b>Definición 6.3</b> <span class="nombre">(diseño en bloques incompletos balanceado)</span></p><p>Un diseño en bloques incompletos es <b>balanceado</b> (<i>balanced incomplete block design</i>, BIB o BIBD) si cada tratamiento aparece en exactamente <span class="math">r</span> bloques y cada par de tratamientos distintos aparece junto en exactamente <span class="math">\lambda</span> bloques. Sus <b>parámetros</b> son <span class="math">(v,b,r,k,\lambda)</span>.</p></div><div class="prose"><p>El de la panadería es un <span class="math">(7,7,3,3,1)</span>: siete recetas, siete hornadas, cada receta en tres hornadas, tres bandejas por hornada y cada par de recetas junto una vez. Los cinco números no son libres.</p></div><div class="enunciado enunciado-proposicion" id="dde06-relaciones"><p class="enunciado-t"><b>Proposición 6.4</b> <span class="nombre">(las dos relaciones)</span></p><p>En todo diseño balanceado,</p><div class="math-display" id="eq:dde06-relaciones">\begin{aligned}bk&amp;=vr,\\ \lambda(v-1)&amp;=r(k-1).\end{aligned}\tag{6.1}</div></div><div class="prose"><p>La idea es contar lo mismo de dos maneras: primero, las parejas (tratamiento, bloque que lo contiene); después, con un tratamiento fijo, las parejas (otro tratamiento, bloque que comparten).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde06-relaciones">Proposición 6.4</a></summary><p><b>Primera.</b> Sea <span class="math">P=\{(i,j):n_{ij}=1\}</span>. Contando por bloques, cada uno de los <span class="math">b</span> bloques tiene <span class="math">k</span> tratamientos: <span class="math">|P|=bk</span>. Contando por tratamientos, cada uno de los <span class="math">v</span> está en <span class="math">r</span> bloques: <span class="math">|P|=vr</span>.</p><p><b>Segunda.</b> Fija el tratamiento <span class="math">i_0</span> y sea <span class="math">P_0=\{(i,j):i\ne i_0,\ n_{ij}=n_{i_0j}=1\}</span>. Contando por <span class="math">i</span>: cada uno de los otros <span class="math">v-1</span> tratamientos comparte <span class="math">\lambda</span> bloques con <span class="math">i_0</span>, así que <span class="math">|P_0|=\lambda(v-1)</span>. Contando por bloques: <span class="math">i_0</span> está en <span class="math">r</span> bloques, y en cada uno tiene <span class="math">k-1</span> compañeros, así que <span class="math">|P_0|=r(k-1)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Las dos relaciones de un diseño balanceado por conteo doble. A la izquierda, las 21 parejas receta–hornada en que la receta está en la hornada se cuentan por recetas, v por r, 7 por 3, o por hornadas, b por k, 7 por 3. A la derecha, se fija la receta 1 y se cuentan las ternas: cada una de las otras v − 1 = 6 recetas comparte λ = 1 hornada con ella, y cada una de sus r = 3 hornadas le da k − 1 = 2 compañeras: λ(v − 1) = r(k − 1) = 6.">
+<defs><marker id="d506d-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="190.0" y="22.0" class="t t-s t-b" text-anchor="middle">bk = vr: contar las 21 parejas</text>
+<circle cx="60.0" cy="46.0" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="60.0" y="51.0" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="60.0" cy="82.0" r="13" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="60.0" y="87.0" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="60.0" cy="118.0" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="60.0" y="123.0" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="60.0" cy="154.0" r="13" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="60.0" y="159.0" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="60.0" cy="190.0" r="13" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="60.0" y="195.0" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="60.0" cy="226.0" r="13" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="60.0" y="231.0" class="t t-s t-b" text-anchor="middle">6</text>
+<circle cx="60.0" cy="262.0" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="60.0" y="267.0" class="t t-s t-b" text-anchor="middle">7</text>
+<rect x="296.0" y="34.0" width="40.0" height="24.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="316.0" y="51.0" class="t t-xs t-b" text-anchor="middle">h1</text>
+<rect x="296.0" y="70.0" width="40.0" height="24.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="316.0" y="87.0" class="t t-xs t-b" text-anchor="middle">h2</text>
+<rect x="296.0" y="106.0" width="40.0" height="24.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="316.0" y="123.0" class="t t-xs t-b" text-anchor="middle">h3</text>
+<rect x="296.0" y="142.0" width="40.0" height="24.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="316.0" y="159.0" class="t t-xs t-b" text-anchor="middle">h4</text>
+<rect x="296.0" y="178.0" width="40.0" height="24.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="316.0" y="195.0" class="t t-xs t-b" text-anchor="middle">h5</text>
+<rect x="296.0" y="214.0" width="40.0" height="24.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="316.0" y="231.0" class="t t-xs t-b" text-anchor="middle">h6</text>
+<rect x="296.0" y="250.0" width="40.0" height="24.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="316.0" y="267.0" class="t t-xs t-b" text-anchor="middle">h7</text>
+<path d="M73.0 46.0 L296.0 46.0" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M73.0 82.0 L296.0 46.0" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M73.0 154.0 L296.0 46.0" style="stroke:var(--c-tra);stroke-width:1.2;fill:none"/>
+<path d="M73.0 82.0 L296.0 82.0" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M73.0 118.0 L296.0 82.0" style="stroke:var(--warm);stroke-width:1.2;fill:none"/>
+<path d="M73.0 190.0 L296.0 82.0" style="stroke:var(--c-apl);stroke-width:1.2;fill:none"/>
+<path d="M73.0 118.0 L296.0 118.0" style="stroke:var(--warm);stroke-width:1.2;fill:none"/>
+<path d="M73.0 154.0 L296.0 118.0" style="stroke:var(--c-tra);stroke-width:1.2;fill:none"/>
+<path d="M73.0 226.0 L296.0 118.0" style="stroke:var(--c-fis);stroke-width:1.2;fill:none"/>
+<path d="M73.0 154.0 L296.0 154.0" style="stroke:var(--c-tra);stroke-width:1.2;fill:none"/>
+<path d="M73.0 190.0 L296.0 154.0" style="stroke:var(--c-apl);stroke-width:1.2;fill:none"/>
+<path d="M73.0 262.0 L296.0 154.0" style="stroke:var(--c-red);stroke-width:1.2;fill:none"/>
+<path d="M73.0 190.0 L296.0 190.0" style="stroke:var(--c-apl);stroke-width:1.2;fill:none"/>
+<path d="M73.0 226.0 L296.0 190.0" style="stroke:var(--c-fis);stroke-width:1.2;fill:none"/>
+<path d="M73.0 46.0 L296.0 190.0" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M73.0 226.0 L296.0 226.0" style="stroke:var(--c-fis);stroke-width:1.2;fill:none"/>
+<path d="M73.0 262.0 L296.0 226.0" style="stroke:var(--c-red);stroke-width:1.2;fill:none"/>
+<path d="M73.0 82.0 L296.0 226.0" style="stroke:var(--good);stroke-width:1.2;fill:none"/>
+<path d="M73.0 262.0 L296.0 262.0" style="stroke:var(--c-red);stroke-width:1.2;fill:none"/>
+<path d="M73.0 46.0 L296.0 262.0" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M73.0 118.0 L296.0 262.0" style="stroke:var(--warm);stroke-width:1.2;fill:none"/>
+<text x="190.0" y="300.0" class="t t-s" text-anchor="middle">v·r = 7·3 = 21 = b·k = 7·3</text>
+<text x="570.0" y="22.0" class="t t-s t-b" text-anchor="middle">λ(v − 1) = r(k − 1): la receta 1</text>
+<path d="M570.0 168.0 L570.0 106.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M570.0 106.0 L524.2 63.8" style="stroke:var(--good);stroke-width:1.4;fill:none"/>
+<circle cx="524.2" cy="63.8" r="13" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="524.2" y="68.8" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M570.0 106.0 L615.8 63.8" style="stroke:var(--c-tra);stroke-width:1.4;fill:none"/>
+<circle cx="615.8" cy="63.8" r="13" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="615.8" y="68.8" class="t t-s t-b" text-anchor="middle">4</text>
+<rect x="550.0" y="95.0" width="40.0" height="22.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="570.0" y="110.0" class="t t-xs t-b" text-anchor="middle">h1</text>
+<path d="M570.0 168.0 L623.7 199.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M623.7 199.0 L693.6 184.6" style="stroke:var(--c-apl);stroke-width:1.4;fill:none"/>
+<circle cx="693.6" cy="184.6" r="13" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="693.6" y="189.6" class="t t-s t-b" text-anchor="middle">5</text>
+<path d="M623.7 199.0 L647.8 255.6" style="stroke:var(--c-fis);stroke-width:1.4;fill:none"/>
+<circle cx="647.8" cy="255.6" r="13" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="647.8" y="260.6" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="603.7" y="188.0" width="40.0" height="22.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="623.7" y="203.0" class="t t-xs t-b" text-anchor="middle">h5</text>
+<path d="M570.0 168.0 L516.3 199.0" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<path d="M516.3 199.0 L492.2 255.6" style="stroke:var(--c-red);stroke-width:1.4;fill:none"/>
+<circle cx="492.2" cy="255.6" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="492.2" y="260.6" class="t t-s t-b" text-anchor="middle">7</text>
+<path d="M516.3 199.0 L446.4 184.6" style="stroke:var(--warm);stroke-width:1.4;fill:none"/>
+<circle cx="446.4" cy="184.6" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/>
+<text x="446.4" y="189.6" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="496.3" y="188.0" width="40.0" height="22.0" rx="5" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<text x="516.3" y="203.0" class="t t-xs t-b" text-anchor="middle">h7</text>
+<circle cx="570.0" cy="168.0" r="18" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="570.0" y="174.0" class="t t-b" text-anchor="middle">1</text>
+<text x="570.0" y="300.0" class="t t-s" text-anchor="middle">r(k − 1) = 3·2 = 6 compañeras = λ(v − 1) = 1·6</text>
+</svg></div><figcaption><b>El conteo doble.</b> A la izquierda, un grafo con las siete recetas a un lado y las siete hornadas al otro, unidas por 21 líneas, una por pan: contadas desde las recetas son <span class="math">vr=7\cdot3</span> y desde las hornadas, <span class="math">bk=7\cdot3</span>. A la derecha, la receta 1 en el centro, sus tres hornadas alrededor y en cada una sus dos compañeras: <span class="math">r(k-1)=3\cdot2=6</span> compañeras, que son las otras seis recetas una vez cada una, <span class="math">\lambda(v-1)=1\cdot6</span>.</figcaption></figure><div class="prose"><p>Las relaciones dan condiciones <b>necesarias</b>: <span class="math">r=\lambda(v-1)/(k-1)</span> y <span class="math">b=vr/k</span> deben ser enteros. Con <span class="math">v=7</span> y <span class="math">k=3</span>, <span class="math">\lambda=1</span> da <span class="math">r=3</span> y <span class="math">b=7</span>; con <span class="math">v=8</span> y <span class="math">k=3</span>, <span class="math">r=7\lambda/2</span> pide <span class="math">\lambda</span> par, y el diseño más chico tiene <span class="math">\lambda=2</span>, <span class="math">r=7</span> y <span class="math">b=56/3</span>, que no es entero: hay que subir a <span class="math">\lambda=6</span>, <span class="math">r=21</span> y <span class="math">b=56</span>, todos los tríos posibles. Las condiciones no bastan: <span class="math">(15,21,7,5,2)</span> las cumple todas, también la de la sección siguiente, y se sabe que no existe.</p><p>Siempre hay un diseño balanceado con <span class="math">v</span> y <span class="math">k</span> dados: el <b>diseño completo</b> (<i>unreduced design</i>), que usa los <span class="math">\binom vk</span> subconjuntos de tamaño <span class="math">k</span> como bloques. Tiene <span class="math">r=\binom{v-1}{k-1}</span> y <span class="math">\lambda=\binom{v-2}{k-2}</span>, y con siete recetas en bloques de tres pide 35 hornadas. El trabajo está en encontrar diseños con muchos menos bloques.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve v, k y r y mira si existe un diseño balanceado con esos parámetros</h3></div><p class="hint">Elige el número de tratamientos <span class="math">v</span>, el tamaño del bloque <span class="math">k</span> y las réplicas <span class="math">r</span>. El laboratorio calcula <span class="math">b=vr/k</span> y <span class="math">\lambda=r(k-1)/(v-1)</span>, marca qué condición falla (enteros, <span class="math">b\ge v</span>, Bruck-Ryser-Chowla si <span class="math">b=v</span>) y, si pasan todas, dice si se conoce una construcción (plano proyectivo o afín, conjunto de diferencias, el diseño completo) o si el caso es de los que se sabe que no existen. La gráfica compara <span class="math">b</span> con <span class="math">v</span> y con el número de bloques del diseño completo.</p><style>
+[id="06-lab-2"] canvas{max-width:640px;margin:0 auto;display:block}
+[id="06-lab-2"] .e6b-ck{display:grid;gap:4px;font:.9rem var(--f-body)}
+[id="06-lab-2"] .e6b-ck span::before{display:inline-block;width:1.4em;font-weight:700}
+[id="06-lab-2"] .e6b-ck .e6b-si::before{content:"✓";color:var(--good)}
+[id="06-lab-2"] .e6b-ck .e6b-no::before{content:"✗";color:var(--warm)}
+[id="06-lab-2"] .e6b-ck .e6b-na::before{content:"–";color:var(--muted)}
+</style>
+<div class="ctls">
+  <label class="ctl">v, tratamientos = <output id="e6b-v-o"></output><input id="e6b-v" type="range" min="3" max="25" step="1" value="7"></label>
+  <label class="ctl">k, tamaño del bloque = <output id="e6b-k-o"></output><input id="e6b-k" type="range" min="2" max="24" step="1" value="3"></label>
+  <label class="ctl">r, réplicas de cada tratamiento = <output id="e6b-r-o"></output><input id="e6b-r" type="range" min="1" max="30" step="1" value="3"></label>
+</div>
+<div class="btns">
+  <button type="button" id="e6b-p1">Panadería (7, 3, 3)</button>
+  <button type="button" id="e6b-p2">9 en bloques de 3</button>
+  <button type="button" id="e6b-p3">(15, 5, 7)</button>
+  <button type="button" id="e6b-p4">(22, 7, 7)</button>
+  <button type="button" id="e6b-min">El menor r posible</button>
+</div>
+<canvas id="e6b-cv" role="img" aria-label="Barras en escala logarítmica con v, el número de bloques b del diseño propuesto y el número de bloques del diseño completo con todos los subconjuntos de tamaño k; la de b se pinta en verde si cumple la desigualdad de Fisher."></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>v</span><span><i style="background:var(--good)"></i>b propuesto</span><span><i style="background:var(--c-tra)"></i>b del diseño completo</span></div>
+<div class="readout texto" id="e6b-out" aria-live="polite"></div></div></section>
+<section><h2>La desigualdad de Fisher, demostrada</h2><div class="prose"><p>¿Podría la panadería usar menos hornadas que recetas? Fisher demostró en 1940 que no, si quiere balance.</p></div><div class="enunciado enunciado-lema" id="dde06-nnt"><p class="enunciado-t"><b>Lema 6.5</b> <span class="nombre">(la matriz de concurrencias)</span></p><p>En un diseño balanceado,</p><div class="math-display" id="eq:dde06-nnt">NN^\top=(r-\lambda)I+\lambda J,\tag{6.2}</div><p>donde <span class="math">J</span> es la matriz de unos de <span class="math">v\times v</span>. Sus valores propios son <span class="math">rk</span>, con vector propio <span class="math">\mathbf 1</span>, y <span class="math">r-\lambda</span>, con multiplicidad <span class="math">v-1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde06-nnt">Lema 6.5</a></summary><p>La entrada <span class="math">(i,i')</span> de <span class="math">NN^\top</span> es <span class="math">\sum_jn_{ij}n_{i'j}</span>, el número de bloques que contienen a <span class="math">i</span> y a <span class="math">i'</span>. Si <span class="math">i=i'</span> es el número de bloques de <span class="math">i</span>, <span class="math">r</span>; si no, <span class="math">\lambda</span>. Eso es <span class="math">(r-\lambda)I+\lambda J</span>. Como <span class="math">J\mathbf 1=v\mathbf 1</span>, <span class="math">NN^\top\mathbf 1=(r-\lambda+\lambda v)\mathbf 1</span>, y por la segunda relación de <a class="ref" href="#eq:dde06-relaciones">(6.1)</a>, <span class="math">r-\lambda+\lambda v=r+r(k-1)=rk</span>. Si <span class="math">x\perp\mathbf 1</span>, <span class="math">Jx=0</span> y <span class="math">NN^\top x=(r-\lambda)x</span>: el complemento de <span class="math">\mathbf 1</span>, de dimensión <span class="math">v-1</span>, es un espacio propio de valor <span class="math">r-\lambda</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="dde06-fisher"><p class="enunciado-t"><b>Teorema 6.6</b> <span class="nombre">(desigualdad de Fisher)</span></p><p>En todo diseño balanceado con <span class="math">k&lt;v</span>, <span class="math">b\ge v</span>.</p></div><div class="prose"><p>La idea: <span class="math">NN^\top</span> es invertible, así que tiene rango <span class="math">v</span>; pero su rango no puede pasar del de <span class="math">N</span>, que tiene solo <span class="math">b</span> columnas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde06-fisher">Teorema 6.6</a></summary><p>Por la segunda relación, <span class="math">r(k-1)=\lambda(v-1)</span>, y como <span class="math">k&lt;v</span>, <span class="math">k-1&lt;v-1</span>, así que <span class="math">r&gt;\lambda</span> (si <span class="math">\lambda=0</span>, <span class="math">r&gt;0</span> igual, porque cada tratamiento aparece). Los valores propios del <a class="ref" href="#dde06-nnt">Lema 6.5</a>, <span class="math">rk&gt;0</span> y <span class="math">r-\lambda&gt;0</span>, son todos positivos, así que <span class="math">\det NN^\top=rk(r-\lambda)^{v-1}\ne0</span> y <span class="math">NN^\top</span> tiene rango <span class="math">v</span>. El rango de un producto no pasa del rango de cada factor, y <span class="math">N</span> es de <span class="math">v\times b</span>, de rango a lo sumo <span class="math">b</span>. Entonces <span class="math">v=\operatorname{rango}NN^\top\le\operatorname{rango}N\le b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="La matriz de incidencia N del diseño de la panadería, de 7 recetas por 7 hornadas: un 1 coloreado si la receta va en la hornada. A la derecha, el producto N por N transpuesta: 3 en la diagonal, porque cada receta va en tres hornadas, y 1 fuera de ella, porque cada par comparte una. Es (r − λ) I + λ J con r = 3 y λ = 1.">
+<defs><marker id="d506c-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="150.0" y="24.0" class="t t-s t-b" text-anchor="middle">N (recetas × hornadas)</text>
+<text x="66.0" y="46.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="100.0" y="46.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="134.0" y="46.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<text x="168.0" y="46.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<text x="202.0" y="46.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="236.0" y="46.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<text x="270.0" y="46.0" class="t t-xs t-m" text-anchor="middle">7</text>
+<text x="38.0" y="78.0" class="t t-xs t-m" text-anchor="end">1</text>
+<rect x="50.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="65.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="84.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="99.5" y="75.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="118.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="133.5" y="75.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="152.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="167.5" y="75.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="186.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="201.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="220.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="235.5" y="75.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="254.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="269.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="38.0" y="112.0" class="t t-xs t-m" text-anchor="end">2</text>
+<rect x="50.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="65.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="84.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="99.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="118.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="133.5" y="109.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="152.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="167.5" y="109.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="186.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="201.5" y="109.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="220.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="235.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="254.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="269.5" y="109.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="38.0" y="146.0" class="t t-xs t-m" text-anchor="end">3</text>
+<rect x="50.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="65.5" y="143.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="84.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="99.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="118.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="133.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="152.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="167.5" y="143.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="186.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="201.5" y="143.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="220.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="235.5" y="143.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="254.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="269.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="38.0" y="180.0" class="t t-xs t-m" text-anchor="end">4</text>
+<rect x="50.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.2"/>
+<text x="65.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="84.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="99.5" y="177.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="118.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.2"/>
+<text x="133.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="152.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.2"/>
+<text x="167.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="186.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="201.5" y="177.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="220.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="235.5" y="177.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="254.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="269.5" y="177.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="38.0" y="214.0" class="t t-xs t-m" text-anchor="end">5</text>
+<rect x="50.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="65.5" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="84.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="99.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="118.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="133.5" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="152.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="167.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="186.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="201.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="220.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="235.5" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="254.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="269.5" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="38.0" y="248.0" class="t t-xs t-m" text-anchor="end">6</text>
+<rect x="50.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="65.5" y="245.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="84.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="99.5" y="245.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="118.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="133.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="152.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="167.5" y="245.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="186.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="201.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="220.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="235.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="254.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="269.5" y="245.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="38.0" y="282.0" class="t t-xs t-m" text-anchor="end">7</text>
+<rect x="50.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="65.5" y="279.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="84.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="99.5" y="279.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="118.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="133.5" y="279.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="152.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="167.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="186.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="201.5" y="279.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="220.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="235.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="254.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="269.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="170.0" y="316.0" class="t t-xs t-m" text-anchor="middle">cada fila suma r = 3 · cada columna suma k = 3</text>
+<text x="345.0" y="180.0" class="t t-b" text-anchor="middle">→</text>
+<text x="560.0" y="24.0" class="t t-s t-b" text-anchor="middle">N Nᵀ = 2 I + J</text>
+<rect x="420.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="435.5" y="75.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="454.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="469.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="488.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="503.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="522.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="537.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="556.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="571.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="590.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="605.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="624.0" y="54.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="639.5" y="75.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="420.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="435.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="454.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="469.5" y="109.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="488.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="503.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="522.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="537.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="556.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="571.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="590.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="605.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="624.0" y="88.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="639.5" y="109.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="420.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="435.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="454.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="469.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="488.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="503.5" y="143.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="522.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="537.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="556.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="571.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="590.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="605.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="624.0" y="122.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="639.5" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="420.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="435.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="454.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="469.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="488.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="503.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="522.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="537.5" y="177.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="556.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="571.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="590.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="605.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="624.0" y="156.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="639.5" y="177.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="420.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="435.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="454.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="469.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="488.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="503.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="522.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="537.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="556.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="571.5" y="211.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="590.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="605.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="624.0" y="190.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="639.5" y="211.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="420.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="435.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="454.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="469.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="488.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="503.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="522.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="537.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="556.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="571.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="590.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="605.5" y="245.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="624.0" y="224.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="639.5" y="245.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="420.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="435.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="454.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="469.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="488.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="503.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="522.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="537.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="556.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="571.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="590.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="605.5" y="279.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="624.0" y="258.0" width="31.0" height="31.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="639.5" y="279.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="540.0" y="316.0" class="t t-xs t-m" text-anchor="middle">diagonal: r = 3 · fuera: λ = 1</text>
+<rect x="40.0" y="334.0" width="680.0" height="36.0" rx="6" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="357.0" class="t t-s" text-anchor="middle">Valores propios de N Nᵀ: rk = 9 una vez y r − λ = 2 seis veces; ninguno es cero, así que su rango es 7 ≤ b.</text>
+</svg></div><figcaption><b>La matriz de incidencia y sus concurrencias.</b> A la izquierda, <span class="math">N</span> de la panadería, 7 recetas por 7 hornadas, con los unos coloreados por receta: cada fila suma <span class="math">r=3</span> y cada columna <span class="math">k=3</span>. A la derecha, <span class="math">NN^\top</span>: un 3 en cada lugar de la diagonal y un 1 en todos los demás, que es <span class="math">2I+J</span>. Al pie, sus valores propios: 9 una vez y 2 seis veces, ninguno cero, así que su rango es 7 y <span class="math">b\ge7</span>.</figcaption></figure><div class="prose"><p>Un diseño con <span class="math">b=v</span> se llama <b>simétrico</b> (<i>symmetric</i>), como el de la panadería: está justo en el borde de la desigualdad. Para ellos hay una condición más fina, que aquí solo se enuncia.</p></div><div class="enunciado enunciado-teorema" id="dde06-brc"><p class="enunciado-t"><b>Teorema 6.7</b> <span class="nombre">(Bruck-Ryser-Chowla)</span></p><p>Si existe un diseño balanceado simétrico con parámetros <span class="math">(v,v,k,k,\lambda)</span>, entonces: si <span class="math">v</span> es par, <span class="math">k-\lambda</span> es un cuadrado perfecto; si <span class="math">v</span> es impar, la ecuación <span class="math">x^2=(k-\lambda)y^2+(-1)^{(v-1)/2}\lambda z^2</span> tiene una solución entera con <span class="math">x,y,z</span> no todos cero.</p></div><div class="prose"><p>Bruck y Ryser lo probaron en 1949 para los planos proyectivos y Chowla y Ryser en 1950 para todo diseño simétrico; la demostración usa la teoría de formas cuadráticas racionales. Descarta, por ejemplo, el <span class="math">(22,22,7,7,2)</span>, porque <span class="math">v</span> es par y <span class="math">7-2=5</span> no es un cuadrado, y el plano proyectivo de orden 6, <span class="math">(43,43,7,7,1)</span>, que es otra forma de ver que no hay seis cuadrados latinos ortogonales de orden 6 (<a href="05-cuadrados-latinos.html">cap. 5</a>).</p></div><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La desigualdad de Fisher paso a paso: arma la matriz de incidencia N, calcula NNᵀ = (r − λ)I + λJ y mira por qué su rango obliga a que b ≥ v</h3></div><p class="hint">Elige un diseño (el de la panadería, el de bloques <span class="math">\{0,1,2\}+b</span>, el plano afín de 9 recetas en 12 bloques, el diseño completo de 5 en bloques de 3) o quita bloques del de la panadería con el deslizador. Recorre los pasos: la matriz <span class="math">N</span>, el producto <span class="math">NN^\top</span> como mapa de calor, sus valores propios calculados en el momento y el rango. La lectura dice si <span class="math">NN^\top</span> tiene la forma <span class="math">(r-\lambda)I+\lambda J</span> y compara su rango con <span class="math">b</span>: con menos hornadas que recetas, algún valor propio se vuelve cero.</p><style>
+[id="06-lab-3"] select{max-width:100%}
+[id="06-lab-3"] .opciones label{max-width:100%;flex-wrap:wrap}
+[id="06-lab-3"] canvas{max-width:700px;margin:0 auto;display:block}
+</style>
+<div class="opciones">
+  <label>Diseño
+    <select id="e6c-dis">
+      <option value="fano">Panadería: {0, 1, 3} + b mód 7</option>
+      <option value="malo">{0, 1, 2} + b mód 7 (no balanceado)</option>
+      <option value="afin">Plano afín: 9 tratamientos, 12 bloques de 3</option>
+      <option value="comp">Completo: 5 tratamientos, los 10 tríos</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">bloques que se usan, b = <output id="e6c-b-o"></output><input id="e6c-b" type="range" min="1" max="7" step="1" value="7"></label>
+</div>
+<div class="btns e6c-pasos" role="group" aria-label="Pasos">
+  <button type="button" data-p="1">1. N</button>
+  <button type="button" data-p="2">2. N Nᵀ</button>
+  <button type="button" data-p="3">3. Valores propios</button>
+  <button type="button" data-p="4">4. Rango y b</button>
+</div>
+<canvas id="e6c-cv" role="img" aria-label="A la izquierda la matriz de incidencia N como cuadrícula de unos y ceros; a la derecha la matriz N por N transpuesta como mapa de calor con sus números; abajo, los valores propios de N Nᵀ como barras."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>uno en N</span><span><i style="background:var(--good)"></i>diagonal de N Nᵀ (r)</span><span><i style="background:var(--c-tra)"></i>fuera de la diagonal (pares)</span><span><i style="background:var(--warm)"></i>valor propio cero</span></div>
+<div class="readout texto" id="e6c-out" aria-live="polite"></div></div></section>
+<section><h2>Construcciones: el plano de Fano y los conjuntos de diferencias</h2><div class="prose"><p>El diseño de la panadería tiene un dibujo famoso. Se ponen las siete recetas como siete puntos y las siete hornadas como siete «rectas», cada una por tres puntos: los tres lados de un triángulo, sus tres medianas y un círculo por los puntos medios de los lados. Cada par de puntos está en exactamente una recta y cada par de rectas se corta en exactamente un punto. Es el <b>plano de Fano</b> (<i>Fano plane</i>), el plano proyectivo más chico, que Gino Fano describió en 1892.</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 460" role="img" aria-label="El plano de Fano: siete puntos, las recetas 1 a 7, y siete rectas, las hornadas, seis segmentos y un círculo. Cada recta pasa por tres puntos y cada par de puntos está en exactamente una recta. Las rectas son {1,2,4}, {2,3,5}, {3,4,6}, {4,5,7}, {5,6,1}, {6,7,2} y {7,1,3}.">
+<defs><marker id="d506b-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M310.0 40.0 L102.2 400.0" style="stroke:var(--c-apl);stroke-width:2.4;fill:none"/>
+<path d="M102.2 400.0 L517.8 400.0" style="stroke:var(--c-fis);stroke-width:2.4;fill:none"/>
+<path d="M517.8 400.0 L310.0 40.0" style="stroke:var(--c-red);stroke-width:2.4;fill:none"/>
+<path d="M310.0 40.0 L310.0 400.0" style="stroke:var(--c-enl);stroke-width:2.4;fill:none"/>
+<path d="M102.2 400.0 L413.9 220.0" style="stroke:var(--c-tra);stroke-width:2.4;fill:none"/>
+<path d="M517.8 400.0 L206.1 220.0" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<circle cx="310.0" cy="280.0" r="120.0" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="310.0" cy="40.0" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="310.0" y="45.0" class="t t-b" text-anchor="middle">1</text>
+<circle cx="102.2" cy="400.0" r="17" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="102.2" y="405.0" class="t t-b" text-anchor="middle">2</text>
+<circle cx="517.8" cy="400.0" r="17" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="517.8" y="405.0" class="t t-b" text-anchor="middle">3</text>
+<circle cx="206.1" cy="220.0" r="17" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2"/>
+<text x="206.1" y="225.0" class="t t-b" text-anchor="middle">4</text>
+<circle cx="310.0" cy="400.0" r="17" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="310.0" y="405.0" class="t t-b" text-anchor="middle">5</text>
+<circle cx="413.9" cy="220.0" r="17" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<text x="413.9" y="225.0" class="t t-b" text-anchor="middle">7</text>
+<circle cx="310.0" cy="280.0" r="17" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2"/>
+<text x="310.0" y="285.0" class="t t-b" text-anchor="middle">6</text>
+<text x="310.0" y="444.0" class="t t-s t-m" text-anchor="middle">puntos = recetas · rectas (incluido el círculo) = hornadas</text>
+</svg></div><figcaption><b>El plano de Fano.</b> Un triángulo con sus tres lados, sus tres medianas y el círculo inscrito que pasa por los puntos medios: siete puntos (las recetas, coloreadas y numeradas) y siete «rectas» (las hornadas), cada una con tres puntos. Las rectas son <span class="math">\{1,2,4\}</span>, <span class="math">\{2,3,5\}</span>, <span class="math">\{3,4,6\}</span>, <span class="math">\{4,5,7\}</span>, <span class="math">\{5,6,1\}</span>, <span class="math">\{6,7,2\}</span> y <span class="math">\{7,1,3\}</span>: los bloques de la panadería.</figcaption></figure><div class="prose"><p>Un <b>plano proyectivo</b> de orden <span class="math">n</span> tiene <span class="math">n^2+n+1</span> puntos y otras tantas rectas, <span class="math">n+1</span> puntos por recta y <span class="math">n+1</span> rectas por punto, y cada par de puntos en una sola recta: es un diseño balanceado <span class="math">(n^2+n+1,\,n^2+n+1,\,n+1,\,n+1,\,1)</span>. El de Fano es <span class="math">n=2</span>. Existe para cada potencia de primo y es equivalente a un juego completo de <span class="math">n-1</span> cuadrados latinos ortogonales del <a href="05-cuadrados-latinos.html">cap. 5</a>. Si se le quita una recta con sus puntos queda un <b>plano afín</b> (<i>affine plane</i>), <span class="math">(n^2,\,n^2+n,\,n+1,\,n,\,1)</span>: con <span class="math">n=3</span>, nueve tratamientos en doce bloques de tres.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Siete recetas en siete hornadas de tres: arma el diseño sobre el plano de Fano y mira que cada par de recetas comparte exactamente una hornada</h3></div><p class="hint">Toca las rectas del plano (o los botones de las hornadas) para encenderlas: cada hornada encendida cuece sus tres recetas. La tabla de <span class="math">7\times7</span> cuenta cuántas hornadas comparte cada par. También puedes armar hornadas propias tocando tres recetas y «Agregar hornada». Antes de encender las siete, apuesta cuántas veces comparte hornada cada par al final y pulsa «Comprobar». La lectura cuenta pares cubiertos, repetidos y sin cubrir.</p><style>
+[id="06-lab-1"] .e6a-vista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start}
+[id="06-lab-1"] select{max-width:100%}
+[id="06-lab-1"] .opciones label{max-width:100%;flex-wrap:wrap}
+[id="06-lab-1"] svg{width:100%;max-width:360px;display:block;margin:0 auto;font-family:var(--f-display)}
+[id="06-lab-1"] .e6a-l{fill:none;stroke:var(--line);stroke-width:5;cursor:pointer;stroke-linecap:round}
+[id="06-lab-1"] .e6a-l.e6a-on{stroke-width:7}
+[id="06-lab-1"] .e6a-hit{fill:none;stroke:transparent;stroke-width:22;cursor:pointer}
+[id="06-lab-1"] .e6a-pt{cursor:pointer}
+[id="06-lab-1"] .e6a-pt circle{stroke-width:2.5}
+[id="06-lab-1"] .e6a-pt.e6a-sel circle{stroke:var(--ink);stroke-width:5}
+[id="06-lab-1"] .e6a-pt text{font-size:20px;font-weight:700;fill:var(--ink);pointer-events:none}
+[id="06-lab-1"] .e6a-m{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;max-width:300px;margin:0 auto}
+[id="06-lab-1"] .e6a-m span{aspect-ratio:1;display:grid;place-items:center;font:600 .78rem var(--f-mono);border-radius:3px;min-width:0}
+[id="06-lab-1"] .e6a-m .e6a-h{color:var(--muted);font-family:var(--f-display)}
+[id="06-lab-1"] .e6a-tit{font:600 .78rem var(--f-display);color:var(--muted);text-align:center;margin-bottom:4px}
+</style>
+<div class="e6a-vista">
+  <div><div class="e6a-tit">Plano de Fano: toca una recta (hornada) o tres puntos (recetas)</div><svg id="e6a-svg" viewBox="40 0 540 450" role="img" aria-label="Plano de Fano con siete puntos, las recetas, y siete rectas, las hornadas; las rectas encendidas se colorean."></svg></div>
+  <div><div class="e6a-tit">Hornadas que comparte cada par de recetas</div><div class="e6a-m" id="e6a-m"></div></div>
+</div>
+<div class="btns" id="e6a-hs" role="group" aria-label="Encender hornadas"></div>
+<div class="btns">
+  <button type="button" id="e6a-todas">Las siete rectas</button>
+  <button type="button" id="e6a-add">Agregar hornada con los 3 puntos elegidos</button>
+  <button type="button" id="e6a-clr">Apagar todo</button>
+</div>
+<div class="opciones">
+  <label>Tu apuesta: con las siete hornadas, cada par comparte…
+    <select id="e6a-bet"><option value="">(elige)</option><option value="0">ninguna hornada</option><option value="1">exactamente una</option><option value="2">dos</option><option value="v">depende del par</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="e6a-comp">Comprobar</button></div>
+<div class="legend"><span><i style="background:var(--good)"></i>par junto una vez</span><span><i style="background:var(--warm)"></i>par repetido</span><span><i style="background:var(--line)"></i>par sin hornada común</span></div>
+<div class="readout texto" id="e6a-out" aria-live="polite"></div></div><div class="prose"><p>Hay otra manera de ver el mismo diseño, con aritmética: el conjunto <span class="math">\{0,1,3\}</span> y sus traslados módulo 7.</p></div><div class="enunciado enunciado-definicion" id="dde06-diferencias"><p class="enunciado-t"><b>Definición 6.8</b> <span class="nombre">(conjunto de diferencias)</span></p><p>Un subconjunto <span class="math">D=\{d_1,\dots,d_k\}</span> de <span class="math">\mathbb Z_v</span> es un <b>conjunto de diferencias</b> (<i>difference set</i>) <span class="math">(v,k,\lambda)</span> si cada resto no nulo <span class="math">x\in\mathbb Z_v</span> se escribe exactamente de <span class="math">\lambda</span> maneras como <span class="math">d_a-d_c</span> con <span class="math">d_a,d_c\in D</span>.</p></div><div class="prose"><p>Con <span class="math">D=\{0,1,3\}</span> módulo 7, las seis diferencias son <span class="math">1-0=1</span>, <span class="math">3-0=3</span>, <span class="math">3-1=2</span> y sus opuestas <span class="math">0-1=6</span>, <span class="math">0-3=4</span>, <span class="math">1-3=5</span>: cada resto del 1 al 6 sale una vez, así que es un <span class="math">(7,3,1)</span>. El contraejemplo de la sección 1: en <span class="math">\{0,1,2\}</span> el 1 sale dos veces (<span class="math">1-0</span> y <span class="math">2-1</span>) y el 3 ninguna.</p></div><div class="enunciado enunciado-teorema" id="dde06-dif"><p class="enunciado-t"><b>Teorema 6.9</b> <span class="nombre">(un conjunto de diferencias da un diseño balanceado)</span></p><p>Si <span class="math">D</span> es un conjunto de diferencias <span class="math">(v,k,\lambda)</span> en <span class="math">\mathbb Z_v</span>, los <span class="math">v</span> traslados <span class="math">D+b=\{d+b:d\in D\}</span>, <span class="math">b\in\mathbb Z_v</span>, son los bloques de un diseño balanceado simétrico <span class="math">(v,v,k,k,\lambda)</span>.</p></div><div class="prose"><p>La idea: un par <span class="math">\{x,y\}</span> está en el bloque <span class="math">D+b</span> cuando <span class="math">x-b</span> y <span class="math">y-b</span> están en <span class="math">D</span>; su diferencia es <span class="math">x-y</span>, y cada manera de escribir <span class="math">x-y</span> como diferencia de <span class="math">D</span> da exactamente un <span class="math">b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde06-dif">Teorema 6.9</a></summary><p>Cada traslado tiene <span class="math">k</span> elementos distintos, porque sumar <span class="math">b</span> es una biyección de <span class="math">\mathbb Z_v</span>. Un elemento <span class="math">x</span> está en <span class="math">D+b</span> si y solo si <span class="math">x-b\in D</span>, es decir, <span class="math">b=x-d</span> para algún <span class="math">d\in D</span>: hay <span class="math">k</span> valores de <span class="math">b</span>, así que cada tratamiento está en <span class="math">r=k</span> bloques.</p><p>Sean <span class="math">x\ne y</span>. El par está en <span class="math">D+b</span> si y solo si existen <span class="math">d_a,d_c\in D</span> con <span class="math">x=d_a+b</span> y <span class="math">y=d_c+b</span>. Entonces <span class="math">d_a-d_c=x-y</span>, y <span class="math">b=x-d_a</span> queda determinado por el par <span class="math">(d_a,d_c)</span>. Recíprocamente, cada par ordenado <span class="math">(d_a,d_c)</span> con <span class="math">d_a-d_c=x-y</span> da el bloque <span class="math">b=x-d_a</span>, que contiene a <span class="math">x=d_a+b</span> y a <span class="math">y=x-(x-y)=d_c+b</span>. Dos pares distintos con la misma diferencia dan bloques distintos, porque <span class="math">d_a</span> cambia y <span class="math">b=x-d_a</span> también. Por la definición hay exactamente <span class="math">\lambda</span> pares <span class="math">(d_a,d_c)</span> con diferencia <span class="math">x-y\neq0</span>, así que <span class="math">\{x,y\}</span> está en exactamente <span class="math">\lambda</span> bloques. Son <span class="math">v</span> bloques de tamaño <span class="math">k</span>, cada tratamiento en <span class="math">k</span>, cada par en <span class="math">\lambda</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El método es de Bose (1939), que lo generalizó a diferencias en grupos y cuerpos finitos y construyó así buena parte de los diseños de las tablas. Otros ejemplos: <span class="math">\{1,3,4,5,9\}</span>, los cuadrados módulo 11, es un <span class="math">(11,5,2)</span>; <span class="math">\{0,1,3,9\}</span> módulo 13 es un <span class="math">(13,4,1)</span>, el plano proyectivo de orden 3.</p></div><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="El conjunto de diferencias {0, 1, 3} módulo 7. A la izquierda, los siete restos sobre un círculo con el conjunto marcado y sus seis cuerdas: las diferencias 1, 2 y 3 y sus opuestas 6, 5 y 4 aparecen una vez cada una. A la derecha, la tabla de diferencias y los siete bloques que salen de sumar 0, 1, …, 6: {0,1,3}, {1,2,4}, {2,3,5}, {3,4,6}, {4,5,0}, {5,6,1}, {6,0,2}.">
+<defs><marker id="d506e-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<circle cx="170.0" cy="180.0" r="120" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<path d="M170.0 60.0 L263.8 105.2" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M170.0 60.0 L222.1 288.1" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<path d="M263.8 105.2 L222.1 288.1" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="170.0" cy="60.0" r="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="170.0" y="65.0" class="t t-b" text-anchor="middle">0</text>
+<circle cx="263.8" cy="105.2" r="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="263.8" y="110.2" class="t t-b" text-anchor="middle">1</text>
+<circle cx="287.0" cy="206.7" r="16" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="287.0" y="211.7" class="t t-m" text-anchor="middle">2</text>
+<circle cx="222.1" cy="288.1" r="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="222.1" y="293.1" class="t t-b" text-anchor="middle">3</text>
+<circle cx="117.9" cy="288.1" r="16" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="117.9" y="293.1" class="t t-m" text-anchor="middle">4</text>
+<circle cx="53.0" cy="206.7" r="16" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="53.0" y="211.7" class="t t-m" text-anchor="middle">5</text>
+<circle cx="76.2" cy="105.2" r="16" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>
+<text x="76.2" y="110.2" class="t t-m" text-anchor="middle">6</text>
+<text x="170.0" y="340.0" class="t t-xs t-m" text-anchor="middle">cuerdas: distancia 1 (azul), 2 (verde), 3 (roja)</text>
+<text x="470.0" y="28.0" class="t t-s t-b" text-anchor="middle">diferencias a − b mód 7</text>
+<text x="450.0" y="54.0" class="t t-s t-b" text-anchor="middle">0</text>
+<text x="494.0" y="54.0" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="538.0" y="54.0" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="414.0" y="82.0" class="t t-s t-b" text-anchor="middle">0</text>
+<text x="450.0" y="82.0" class="t t-s t-m" text-anchor="middle">·</text>
+<text x="494.0" y="82.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="538.0" y="82.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="414.0" y="112.0" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="450.0" y="112.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="494.0" y="112.0" class="t t-s t-m" text-anchor="middle">·</text>
+<text x="538.0" y="112.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="414.0" y="142.0" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="450.0" y="142.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="494.0" y="142.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="538.0" y="142.0" class="t t-s t-m" text-anchor="middle">·</text>
+<text x="470.0" y="182.0" class="t t-xs" text-anchor="middle">1, 2, 3, 4, 5, 6: cada una una vez (λ = 1)</text>
+<text x="650.0" y="28.0" class="t t-s t-b" text-anchor="middle">bloques D + b</text>
+<text x="650.0" y="56.0" class="t t-s t-mono" text-anchor="middle">b = 0: {0, 1, 3}</text>
+<text x="650.0" y="78.0" class="t t-s t-mono" text-anchor="middle">b = 1: {1, 2, 4}</text>
+<text x="650.0" y="100.0" class="t t-s t-mono" text-anchor="middle">b = 2: {2, 3, 5}</text>
+<text x="650.0" y="122.0" class="t t-s t-mono" text-anchor="middle">b = 3: {3, 4, 6}</text>
+<text x="650.0" y="144.0" class="t t-s t-mono" text-anchor="middle">b = 4: {4, 5, 0}</text>
+<text x="650.0" y="166.0" class="t t-s t-mono" text-anchor="middle">b = 5: {5, 6, 1}</text>
+<text x="650.0" y="188.0" class="t t-s t-mono" text-anchor="middle">b = 6: {6, 0, 2}</text>
+<rect x="370.0" y="226.0" width="380.0" height="96.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="560.0" y="250.0" class="t t-s" text-anchor="middle">Cada diferencia d sale de λ pares de D;</text>
+<text x="560.0" y="270.0" class="t t-s" text-anchor="middle">al trasladar, cada par {x, x + d} cae en</text>
+<text x="560.0" y="290.0" class="t t-s" text-anchor="middle">exactamente λ bloques. Las recetas son</text>
+<text x="560.0" y="310.0" class="t t-s t-m" text-anchor="middle">estos restos más 1.</text>
+</svg></div><figcaption><b>El conjunto de diferencias <span class="math">\{0,1,3\}</span> módulo 7.</b> A la izquierda, los siete restos sobre un círculo, con el conjunto resaltado y las tres cuerdas entre sus elementos, coloreadas por su distancia: 1, 2 y 3, cada una una vez (sus opuestas 6, 5 y 4, recorridas al revés). A la derecha, la tabla de diferencias <span class="math">a-b</span> módulo 7, con los seis restos no nulos una vez cada uno, y los siete bloques <span class="math">D+b</span>, de <span class="math">\{0,1,3\}</span> a <span class="math">\{6,0,2\}</span>. Las recetas son estos restos más 1.</figcaption></figure><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Conjuntos de diferencias: toma {0, 1, 3} módulo 7, súmale cada número y mira aparecer los siete bloques; prueba otro conjunto y mira si sigue balanceado</h3></div><p class="hint">Elige el módulo <span class="math">v</span> (7, 11 o 13) y toca los puntos del círculo para armar el conjunto, o usa los botones con conjuntos conocidos. El círculo dibuja las cuerdas de todas las diferencias, la barra cuenta cuántas veces sale cada resto y «Trasladar» va sumando 1, 2, … hasta mostrar los <span class="math">v</span> bloques. La lectura dice si el conjunto es de diferencias y, en ese caso, los parámetros <span class="math">(v,b,r,k,\lambda)</span> del diseño.</p><style>
+[id="06-lab-4"] .e6d-vista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start}
+[id="06-lab-4"] svg{width:100%;max-width:340px;display:block;margin:0 auto;font-family:var(--f-display)}
+[id="06-lab-4"] .e6d-pt{cursor:pointer}
+[id="06-lab-4"] .e6d-pt text{font-size:15px;font-weight:700;fill:var(--ink);pointer-events:none}
+[id="06-lab-4"] .e6d-bl{font:.85rem var(--f-mono);display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+[id="06-lab-4"] .e6d-bl span{padding:2px 6px;border-radius:4px;background:var(--paper);border:1px solid var(--line)}
+[id="06-lab-4"] .e6d-bl span.e6d-act{background:var(--accent-soft);border-color:var(--accent)}
+[id="06-lab-4"] canvas{width:100%}
+</style>
+<div class="opciones">
+  <label>Módulo v <select id="e6d-v"><option>7</option><option>11</option><option>13</option></select></label>
+</div>
+<div class="btns">
+  <button type="button" data-set="7:0,1,3">{0, 1, 3} mód 7</button>
+  <button type="button" data-set="7:0,1,2">{0, 1, 2} mód 7</button>
+  <button type="button" data-set="11:1,3,4,5,9">{1, 3, 4, 5, 9} mód 11</button>
+  <button type="button" data-set="13:0,1,3,9">{0, 1, 3, 9} mód 13</button>
+  <button type="button" id="e6d-vac">Vaciar</button>
+</div>
+<div class="e6d-vista">
+  <svg id="e6d-svg" viewBox="0 0 340 340" role="img" aria-label="Los restos módulo v sobre un círculo; los elegidos en color y, entre ellos, las cuerdas de todas las diferencias, coloreadas por distancia."></svg>
+  <div><canvas id="e6d-cv" role="img" aria-label="Barras con cuántas veces sale cada resto no nulo como diferencia de dos elementos del conjunto."></canvas>
+    <div class="btns"><button type="button" class="primary" id="e6d-tras">Trasladar (+1)</button><button type="button" id="e6d-todos">Todos los bloques</button></div>
+    <div class="e6d-bl" id="e6d-bl"></div></div>
+</div>
+<div class="readout texto" id="e6d-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un diseño balanceado en R y su matriz de incidencia en NumPy</h3></div><p>Vas a pedirle a R un diseño de 7 tratamientos en 7 bloques de 3, revisar con NumPy que su matriz de incidencia cumple <span class="math">NN^\top=(r-\lambda)I+\lambda J</span>, comparar con un diseño que no es balanceado y analizar las siete recetas de la panadería. Trabaja en la carpeta <code>diseno-de-experimentos</code> del <a href="01-metodo-experimental.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/diseno-de-experimentos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Primero en R. Si no lo tienes instalado, abre <a href="https://webr.r-wasm.org/latest/" target="_blank" rel="noopener">webR</a> en el navegador, sube <code>incompleto.csv</code> (lo escribió <code>python panaderia.py</code> en el cap. 1) con el panel de archivos y pega el guion en la consola; <code>crossdes</code> se instala con <code>install.packages("crossdes")</code> (en webR, <code>webr::install("crossdes")</code>). Con R instalado, guárdalo como <code>bib.R</code> en la carpeta y córrelo con <code>Rscript bib.R</code>. Al final escribe <code>bib.csv</code>: en webR, descárgalo desde el panel de archivos a la carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">library(crossdes)</span>
+<span class="ln">set.seed(2026)</span>
+<span class="ln">dis &lt;- find.BIB(7, 7, 3)          # 7 tratamientos, 7 bloques de 3</span>
+<span class="ln">print(dis)</span>
+<span class="ln">isGYD(dis)                        # ¿es balanceado?</span>
+<span class="ln">N &lt;- matrix(0, 7, 7)</span>
+<span class="ln">for (j in 1:7) N[dis[j, ], j] &lt;- 1</span>
+<span class="ln">print(N %*% t(N))                 # 3 en la diagonal, 1 fuera</span>
+<span class="ln">write.csv(dis, "bib.csv", row.names = FALSE)</span>
+<span class="ln"></span>
+<span class="ln">d &lt;- read.csv("incompleto.csv")</span>
+<span class="ln">d$hornada &lt;- factor(d$hornada)</span>
+<span class="ln">d$receta &lt;- factor(d$receta)</span>
+<span class="ln">summary(aov(altura ~ hornada + receta, data = d))   # intrabloque: hornada primero</span>
+<span class="ln">summary(aov(altura ~ receta, data = d))             # sin hornadas</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ahora en Python. Guarda este programa como <code>bib_incidencia.py</code> en la misma carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Matriz de incidencia de un diseño en bloques incompletos: ¿N Nᵀ = (r − λ) I + λ J?</span>
+<span class="ln">Y el análisis intrabloque de las siete recetas de la panadería.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python bib_incidencia.py   (en la carpeta diseno-de-experimentos, junto a panaderia.py;</span>
+<span class="ln">si guardaste bib.csv desde R, también lo revisa)</span>
+<span class="ln">"""</span>
+<span class="ln">from pathlib import Path</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln">import statsmodels.formula.api as smf</span>
+<span class="ln">from statsmodels.stats.anova import anova_lm</span>
+<span class="ln"></span>
+<span class="ln">from panaderia import cargar</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def incidencia(bloques, v):</span>
+<span class="ln">    """N de v x b: N[i, j] = 1 si el tratamiento i (desde 1) está en el bloque j."""</span>
+<span class="ln">    N = np.zeros((v, len(bloques)), dtype=int)</span>
+<span class="ln">    for j, bloque in enumerate(bloques):</span>
+<span class="ln">        for t in bloque:</span>
+<span class="ln">            N[t - 1, j] = 1</span>
+<span class="ln">    return N</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def revisar(nombre, bloques, v):</span>
+<span class="ln">    N = incidencia(bloques, v)</span>
+<span class="ln">    r, k = N.sum(axis=1), N.sum(axis=0)</span>
+<span class="ln">    NNt = N @ N.T</span>
+<span class="ln">    fuera = NNt[~np.eye(v, dtype=bool)]</span>
+<span class="ln">    print(f"\n{nombre}: v = {v}, b = {N.shape[1]}, r = {sorted(set(r.tolist()))}, k = {sorted(set(k.tolist()))}")</span>
+<span class="ln">    print("N Nᵀ =\n", NNt)</span>
+<span class="ln">    if len(set(r)) == 1 and len(set(fuera)) == 1:</span>
+<span class="ln">        lam = fuera[0]</span>
+<span class="ln">        igual = np.array_equal(NNt, (r[0] - lam) * np.eye(v, dtype=int) + lam * np.ones((v, v), dtype=int))</span>
+<span class="ln">        print(f"balanceado: λ = {lam}; N Nᵀ = (r − λ)I + λJ: {igual}; rango de N = {np.linalg.matrix_rank(N)}")</span>
+<span class="ln">    else:</span>
+<span class="ln">        print(f"no balanceado: los pares comparten entre {fuera.min()} y {fuera.max()} bloques")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. El diseño de la panadería: {0, 1, 3} + b módulo 7, recetas numeradas desde 1</span>
+<span class="ln">fano = [[(t + b) % 7 + 1 for t in (0, 1, 3)] for b in range(7)]</span>
+<span class="ln">revisar("Conjunto de diferencias {0, 1, 3} mod 7", fano, 7)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Otro conjunto de partida que no es de diferencias: {0, 1, 2}</span>
+<span class="ln">revisar("Conjunto {0, 1, 2} mod 7", [[(t + b) % 7 + 1 for t in (0, 1, 2)] for b in range(7)], 7)</span>
+<span class="ln"></span>
+<span class="ln"># 3. El diseño que dio R (crossdes::find.BIB), si guardaste bib.csv</span>
+<span class="ln">if Path("bib.csv").exists():</span>
+<span class="ln">    revisar("El diseño de R (bib.csv)", pd.read_csv("bib.csv").values.tolist(), 7)</span>
+<span class="ln"></span>
+<span class="ln"># 4. Análisis intrabloque de las siete recetas</span>
+<span class="ln">d = cargar("incompleto")</span>
+<span class="ln">m = smf.ols("altura ~ C(hornada) + C(receta)", data=d).fit()      # hornada primero</span>
+<span class="ln">print("\n", anova_lm(m).round(4))</span>
+<span class="ln">print("Sin hornadas:\n", anova_lm(smf.ols("altura ~ C(receta)", data=d).fit()).round(4))</span>
+<span class="ln"></span>
+<span class="ln">v, k, lam = 7, 3, 1</span>
+<span class="ln">N = incidencia(d.groupby("hornada")["receta"].apply(list).tolist(), v)</span>
+<span class="ln">T = d.groupby("receta")["altura"].sum().values</span>
+<span class="ln">B = d.groupby("hornada")["altura"].sum().values</span>
+<span class="ln">Q = T - N @ B / k                                      # totales ajustados</span>
+<span class="ln">tau = k * Q / (lam * v)                                # efectos intrabloque</span>
+<span class="ln">ee = np.sqrt(2 * k * m.mse_resid / (lam * v))          # error estándar de una diferencia</span>
+<span class="ln">tabla = pd.DataFrame({"media cruda": d.groupby("receta")["altura"].mean().values,</span>
+<span class="ln">                      "Q": Q, "tau": tau, "ajustada": d["altura"].mean() + tau},</span>
+<span class="ln">                     index=range(1, 8)).round(4)</span>
+<span class="ln">print(tabla)</span>
+<span class="ln">print(f"Efectos respecto de la receta 1: {np.round(tau - tau[0], 4)}")</span>
+<span class="ln">print(f"Error estándar de una diferencia ajustada: {ee:.4f}; factor de eficiencia E = {lam * v / (3 * k):.4f}")</span>
+<span class="ln"></span>
+<span class="ln">ax = tabla[["media cruda", "ajustada"]].plot(kind="bar", figsize=(6, 3.5), rot=0)</span>
+<span class="ln">ax.set_xlabel("receta"); ax.set_ylabel("altura (cm)"); ax.set_ylim(8.5, 11.5)</span>
+<span class="ln">ax.set_title("Medias crudas contra ajustadas por hornada")</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("bib_incidencia.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 78 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python bib_incidencia.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> R devuelve siete bloques de tres (con la semilla 2026: <span class="math">\{2,4,5\}</span>, <span class="math">\{5,6,7\}</span>, <span class="math">\{3,4,7\}</span>, <span class="math">\{2,3,6\}</span>, <span class="math">\{1,4,6\}</span>, <span class="math">\{1,3,5\}</span>, <span class="math">\{1,2,7\}</span>), dice que es balanceado y su <span class="math">NN^\top</span> tiene 3 en la diagonal y 1 fuera; es otro plano de Fano, con las recetas renombradas. En Python, la igualdad <span class="math">NN^\top=(r-\lambda)I+\lambda J</span> sale <code>True</code> para el de diferencias y para el de R, y el de <span class="math">\{0,1,2\}</span> deja pares con 0 y con 2 hornadas compartidas: no es balanceado. La tabla intrabloque da recetas <span class="math">F=8{,}70</span> (<span class="math">p=0{,}0037</span>) y, sin hornadas, <span class="math">F=2{,}46</span> (<span class="math">p=0{,}078</span>), igual que <code>aov</code> en R. En la gráfica, la receta 5 baja y la 3 sube al ajustar. Si en tu R no está <code>crossdes</code>, <code>AlgDesign::optBlock(~., withinData = factor(1:7), blocksizes = rep(3, 7))</code> da un diseño equivalente; las dos corren en webR.</p></div></section>
+<section><h2>Análisis intrabloque: estimación y pruebas</h2><div class="prose"><p>El modelo es el de bloques del <a href="04-bloques-completos-al-azar.html">cap. 4</a>, con una diferencia: solo están las celdas que el diseño llenó.</p></div><div class="enunciado enunciado-definicion" id="dde06-modelo"><p class="enunciado-t"><b>Definición 6.10</b> <span class="nombre">(modelo intrabloque)</span></p><div class="math-display" id="eq:dde06-modelo">y_{ij}=\mu+\tau_i+\beta_j+\varepsilon_{ij},\qquad \varepsilon_{ij}\sim N(0,\sigma^2)\ \text{independientes},\tag{6.3}</div><p>para los pares <span class="math">(i,j)</span> con <span class="math">n_{ij}=1</span>: el tratamiento <span class="math">i</span> en el bloque <span class="math">j</span>. Con <span class="math">T_i</span> el total del tratamiento <span class="math">i</span> y <span class="math">B_j</span> el del bloque <span class="math">j</span>, el <b>total ajustado</b> (<i>adjusted treatment total</i>) del tratamiento <span class="math">i</span> es</p><div class="math-display" id="eq:dde06-Q">Q_i=T_i-\frac1k\sum_jn_{ij}B_j,\tag{6.4}</div><p>su total menos el promedio de los totales de los bloques donde estuvo.</p></div><div class="prose"><p><span class="math">Q_i</span> compara cada pan de la receta <span class="math">i</span> con la media de su hornada: es la suma de los <span class="math">r</span> desvíos de la receta respecto de las hornadas que le tocaron. Con eso el efecto de la hornada desaparece de la comparación.</p></div><div class="enunciado enunciado-teorema" id="dde06-intra"><p class="enunciado-t"><b>Teorema 6.11</b> <span class="nombre">(estimación intrabloque en un diseño balanceado)</span></p><p>En un diseño balanceado con el modelo <a class="ref" href="#eq:dde06-modelo">(6.3)</a>, con la restricción <span class="math">\sum_i\tau_i=0</span>, los estimadores de mínimos cuadrados de los efectos de tratamiento son</p><div class="math-display" id="eq:dde06-tau">\hat\tau_i=\frac{k\,Q_i}{\lambda v},\tag{6.5}</div><p>cada diferencia <span class="math">\tau_i-\tau_{i'}</span> es estimable y</p><div class="math-display" id="eq:dde06-var">\operatorname{Var}(\hat\tau_i-\hat\tau_{i'})=\frac{2k\sigma^2}{\lambda v}.\tag{6.6}</div><p>La suma de cuadrados de tratamientos ajustada por bloques es <span class="math">\text{SC}_{\text{trat(aj)}}=\sum_i\hat\tau_iQ_i=k\sum_iQ_i^2/(\lambda v)</span>, con <span class="math">v-1</span> grados de libertad.</p></div><div class="prose"><p>La idea: de las ecuaciones normales de cada bloque se despeja <span class="math">\mu+\beta_j</span> y se sustituye en las de cada tratamiento; queda un sistema <span class="math">C\tau=Q</span> que solo tiene tratamientos, y en un diseño balanceado <span class="math">C</span> es un múltiplo de la identidad sobre los contrastes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#dde06-intra">Teorema 6.11</a></summary><p><b>Ecuaciones reducidas.</b> Las ecuaciones normales de <a class="ref" href="#eq:dde06-modelo">(6.3)</a> para el tratamiento <span class="math">i</span> y el bloque <span class="math">j</span> son</p><div class="math-display">T_i=r\hat\mu+r\hat\tau_i+\sum_jn_{ij}\hat\beta_j,\qquad B_j=k\hat\mu+\sum_in_{ij}\hat\tau_i+k\hat\beta_j.</div><p>De la segunda, <span class="math">\hat\mu+\hat\beta_j=\bigl(B_j-\sum_ln_{lj}\hat\tau_l\bigr)/k</span>. Sustituyendo en la primera, porque <span class="math">r\hat\mu=\sum_jn_{ij}\hat\mu</span>,</p><div class="math-display">T_i=r\hat\tau_i+\frac1k\sum_jn_{ij}B_j-\frac1k\sum_l\Bigl(\sum_jn_{ij}n_{lj}\Bigr)\hat\tau_l,</div><p>es decir, <span class="math">Q=C\hat\tau</span> con <span class="math">C=rI-\frac1kNN^\top</span>, la <b>matriz C</b> (<i>C-matrix</i>, o de información).</p><p><b>El diseño balanceado.</b> Por <a class="ref" href="#eq:dde06-nnt">(6.2)</a> y la relación <span class="math">r(k-1)=\lambda(v-1)</span>,</p><div class="math-display">C=rI-\frac{(r-\lambda)I+\lambda J}{k}=\frac{r(k-1)+\lambda}{k}I-\frac\lambda kJ=\frac{\lambda v}{k}I-\frac\lambda kJ.</div><p>Con <span class="math">\sum\hat\tau_l=0</span>, <span class="math">J\hat\tau=0</span> y el sistema queda <span class="math">\frac{\lambda v}k\hat\tau=Q</span>, que es <a class="ref" href="#eq:dde06-tau">(6.5)</a>. (Los <span class="math">Q_i</span> suman cero, porque <span class="math">\sum_iT_i=\sum_jB_j=G</span> y <span class="math">\sum_i\sum_jn_{ij}B_j/k=\sum_jB_j</span>; la solución cumple la restricción.) Por el <a href="02-modelo-de-rango-incompleto.html">cap. 2</a>, un contraste <span class="math">\sum c_i\tau_i</span> con <span class="math">\sum c_i=0</span> se estima igual con cualquier solución de las ecuaciones normales, así que <span class="math">\hat\tau_i-\hat\tau_{i'}</span> no depende de la restricción.</p><p><b>La varianza.</b> Sean <span class="math">X_T</span> (<span class="math">n\times v</span>) y <span class="math">X_B</span> (<span class="math">n\times b</span>) las indicadoras de tratamientos y bloques; <span class="math">X_T^\top X_T=rI</span>, <span class="math">X_B^\top X_B=kI</span> y <span class="math">X_T^\top X_B=N</span>. Entonces <span class="math">Q=X_T^\top y-\frac1kNX_B^\top y=Ay</span> con <span class="math">A=X_T^\top-\frac1kNX_B^\top</span>, y</p><div class="math-display">\operatorname{Cov}Q=\sigma^2AA^\top=\sigma^2\Bigl(rI-\frac2kNN^\top+\frac1{k^2}N(kI)N^\top\Bigr)=\sigma^2C.</div><p>Para <span class="math">c=e_i-e_{i'}</span>, <span class="math">c^\top Cc=\frac{\lambda v}k\cdot2-\frac\lambda k\,c^\top Jc=\frac{2\lambda v}k</span>, porque <span class="math">c^\top J c=0</span>. Así,</p><div class="math-display">\operatorname{Var}(\hat\tau_i-\hat\tau_{i'})=\Bigl(\frac k{\lambda v}\Bigr)^2\sigma^2\frac{2\lambda v}k=\frac{2k\sigma^2}{\lambda v}.</div><p><b>La suma de cuadrados.</b> La reducción de la suma de cuadrados por los tratamientos, después de los bloques, es <span class="math">\hat\tau^\top Q</span> (el producto de la solución por el lado derecho de las ecuaciones reducidas, como en toda regresión por pasos), que con <a class="ref" href="#eq:dde06-tau">(6.5)</a> vale <span class="math">k\sum Q_i^2/(\lambda v)</span>. El rango de <span class="math">C</span> es <span class="math">v-1</span> (valores propios <span class="math">\lambda v/k</span> con multiplicidad <span class="math">v-1</span> y 0 en la dirección de <span class="math">\mathbf 1</span>), así que tiene <span class="math">v-1</span> grados de libertad. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Si las siete recetas hubieran cabido en cada hornada, con las mismas <span class="math">r=3</span> réplicas, la varianza de una diferencia sería <span class="math">2\sigma^2/r</span>. El cociente</p><div class="math-display">E=\frac{2\sigma^2/r}{2k\sigma^2/(\lambda v)}=\frac{\lambda v}{rk}</div><p>es el <b>factor de eficiencia</b> (<i>efficiency factor</i>) del diseño: lo que se pierde por no ver todas las comparaciones directas. Para el de la panadería, <span class="math">E=7/9=0{,}78</span>. Pero el <span class="math">\sigma^2</span> no es el mismo: una hornada de tres panes es más pareja que una de siete, y eso suele compensar con creces. Y el <span class="math">E</span> es el mismo para todos los pares: esa es la ganancia del balance.</p></div><div class="enunciado enunciado-ejemplo" id="dde06-ej-intra"><p class="enunciado-t"><b>Ejemplo 6.12</b> <span class="nombre">(las siete recetas, ajustadas por hornada)</span></p><p>Los totales por receta, de la 1 a la 7, son 29,69; 30,74; 26,82; 31,62; 32,98; 27,38 y 32,40. La receta 1 estuvo en las hornadas 1, 5 y 7, de totales 29,70, 31,88 y 29,63, así que</p><div class="math-display">Q_1=29{,}69-\frac{91{,}21}3=-0{,}7133,\qquad \hat\tau_1=\frac{3(-0{,}7133)}7=-0{,}3057.</div><p>Para las siete:</p><div class="tbl"><table><thead><tr><th>receta</th><th>media cruda</th><th><span class="math">Q_i</span></th><th><span class="math">\hat\tau_i</span></th><th>ajustada</th></tr></thead><tbody><tr><td>1</td><td>9,8967</td><td>−0,7133</td><td>−0,3057</td><td>9,7719</td></tr><tr><td>2</td><td>10,2467</td><td>0,6633</td><td>0,2843</td><td>10,3619</td></tr><tr><td>3</td><td>8,94</td><td>−1,6833</td><td>−0,7214</td><td>9,3562</td></tr><tr><td>4</td><td>10,54</td><td>1,7567</td><td>0,7529</td><td>10,8305</td></tr><tr><td>5</td><td>10,9933</td><td>0,47</td><td>0,2014</td><td>10,279</td></tr><tr><td>6</td><td>9,1267</td><td>−1,5033</td><td>−0,6443</td><td>9,4333</td></tr><tr><td>7</td><td>10,80</td><td>1,01</td><td>0,4329</td><td>10,5105</td></tr></tbody></table></div><p>La media ajustada es <span class="math">\bar y_{\cdot\cdot}+\hat\tau_i</span>, con <span class="math">\bar y_{\cdot\cdot}=10{,}0776</span>. Respecto de la receta 1, los efectos son <span class="math">0{,}59</span>; <span class="math">-0{,}4157</span>; <span class="math">1{,}0586</span>; <span class="math">0{,}5071</span>; <span class="math">-0{,}3386</span> y <span class="math">0{,}7386</span>, los mismos que da <code>statsmodels</code> con la receta 1 de referencia.</p><div class="tbl"><table><thead><tr><th>Fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th><th>p</th></tr></thead><tbody><tr><td>Hornadas (sin ajustar)</td><td>6</td><td>17,2902</td><td>2,8817</td><td></td><td></td></tr><tr><td>Recetas (ajustadas)</td><td>6</td><td>4,4440</td><td>0,7407</td><td>8,70</td><td>0,0037</td></tr><tr><td>Error</td><td>8</td><td>0,6809</td><td>0,0851</td><td></td><td></td></tr><tr><td>Total</td><td>20</td><td>22,4152</td><td></td><td></td><td></td></tr></tbody></table></div><p>El error estándar de una diferencia ajustada es <span class="math">\sqrt{2\cdot3\cdot0{,}0851/7}=0{,}270</span> cm. Sin hornadas, la misma comparación da <span class="math">F=2{,}46</span> (<span class="math">p=0{,}078</span>): no se ve nada.</p></div><div class="prose"><p>El orden de la tabla importa: en un diseño incompleto, recetas y hornadas <b>no</b> son ortogonales, y la suma de cuadrados de recetas cambia según entre antes o después de las hornadas. La prueba correcta usa las recetas ajustadas por hornada, después de ellas. La fila de hornadas «sin ajustar» no sirve para probar nada sobre las hornadas; si interesa, se calcula al revés.</p></div><figure class="fig fig-comparacion" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 740 330" role="img" aria-label="Medias crudas contra medias ajustadas por hornada de las siete recetas. Las crudas (círculos vacíos) premian a las recetas que tocaron hornadas calientes: la 5 tiene la cruda más alta, 10,99, pero ajustada baja a 10,28. La 3 sale de la hornada fría: cruda 8,94, ajustada 9,36. La mejor ajustada es la 4, 10,83. La barra horizontal en cada punto mide más o menos un error estándar de una diferencia, 0,27.">
+<defs><marker id="d506f-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M120.0 30.0 L120.0 276.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="120.0" y="292.0" class="t t-xs t-m" text-anchor="middle">8,6</text>
+<path d="M209.2 30.0 L209.2 276.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="209.2" y="292.0" class="t t-xs t-m" text-anchor="middle">9,0</text>
+<path d="M298.5 30.0 L298.5 276.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="298.5" y="292.0" class="t t-xs t-m" text-anchor="middle">9,4</text>
+<path d="M387.7 30.0 L387.7 276.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="387.7" y="292.0" class="t t-xs t-m" text-anchor="middle">9,8</text>
+<path d="M476.9 30.0 L476.9 276.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="476.9" y="292.0" class="t t-xs t-m" text-anchor="middle">10,2</text>
+<path d="M566.2 30.0 L566.2 276.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="566.2" y="292.0" class="t t-xs t-m" text-anchor="middle">10,6</text>
+<path d="M655.4 30.0 L655.4 276.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="655.4" y="292.0" class="t t-xs t-m" text-anchor="middle">11,0</text>
+<text x="410.0" y="314.0" class="t t-xs t-m" text-anchor="middle">altura (cm)</text>
+<text x="100.0" y="48.0" class="t t-s" text-anchor="end">receta 1</text>
+<path d="M409.3 44.0 L381.4 44.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3"/>
+<path d="M351.3 44.0 L411.5 44.0" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<circle cx="409.3" cy="44.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="381.4" cy="44.0" r="7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="100.0" y="82.0" class="t t-s" text-anchor="end">receta 2</text>
+<path d="M487.3 78.0 L513.0 78.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3"/>
+<path d="M482.9 78.0 L543.2 78.0" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<circle cx="487.3" cy="78.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="513.0" cy="78.0" r="7" style="fill:var(--good);stroke:var(--good);stroke-width:1"/>
+<text x="100.0" y="116.0" class="t t-s" text-anchor="end">receta 3</text>
+<path d="M195.8 112.0 L288.7 112.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3"/>
+<path d="M258.6 112.0 L318.8 112.0" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<circle cx="195.8" cy="112.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="288.7" cy="112.0" r="7" style="fill:var(--warm);stroke:var(--warm);stroke-width:1"/>
+<text x="100.0" y="150.0" class="t t-s" text-anchor="end">receta 4</text>
+<path d="M552.8 146.0 L617.6 146.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3"/>
+<path d="M587.5 146.0 L647.7 146.0" style="stroke:var(--c-tra);stroke-width:3;fill:none"/>
+<circle cx="552.8" cy="146.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="617.6" cy="146.0" r="7" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1"/>
+<text x="100.0" y="184.0" class="t t-s" text-anchor="end">receta 5</text>
+<path d="M653.9 180.0 L494.5 180.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3"/>
+<path d="M464.4 180.0 L524.7 180.0" style="stroke:var(--c-apl);stroke-width:3;fill:none"/>
+<circle cx="653.9" cy="180.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="494.5" cy="180.0" r="7" style="fill:var(--c-apl);stroke:var(--c-apl);stroke-width:1"/>
+<text x="100.0" y="218.0" class="t t-s" text-anchor="end">receta 6</text>
+<path d="M237.5 214.0 L305.9 214.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3"/>
+<path d="M275.8 214.0 L336.0 214.0" style="stroke:var(--c-fis);stroke-width:3;fill:none"/>
+<circle cx="237.5" cy="214.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="305.9" cy="214.0" r="7" style="fill:var(--c-fis);stroke:var(--c-fis);stroke-width:1"/>
+<text x="100.0" y="252.0" class="t t-s" text-anchor="end">receta 7</text>
+<path d="M610.8 248.0 L546.2 248.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:3 3"/>
+<path d="M516.1 248.0 L576.3 248.0" style="stroke:var(--c-red);stroke-width:3;fill:none"/>
+<circle cx="610.8" cy="248.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="546.2" cy="248.0" r="7" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1"/>
+<circle cx="450.0" cy="16.0" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="462.0" y="20.0" class="t t-xs" text-anchor="start">media cruda</text>
+<circle cx="560.0" cy="16.0" r="7" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+<text x="572.0" y="20.0" class="t t-xs" text-anchor="start">ajustada ± 0,135</text>
+</svg></div><figcaption><b>Medias crudas contra ajustadas.</b> Una fila por receta con dos marcas unidas por una línea punteada: la media cruda (círculo vacío) y la ajustada (punto lleno con su color), con una barra de más o menos 0,135 cm, la mitad del error estándar de una diferencia. La receta 5 cae de 10,99 a 10,28 y la 3 sube de 8,94 a 9,36; la mejor ajustada es la 4, con 10,83.</figcaption></figure><figure class="fig fig-comparacion" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 740 300" role="img" aria-label="La prueba de las recetas sin hornadas y con hornadas. Sin hornadas, la suma de cuadrados residual es 10,91 con 14 grados de libertad, el cuadrado medio del error 0,78 y la F de recetas 2,46, con valor p 0,078. Con el análisis intrabloque, las hornadas se llevan 17,29, el error queda en 0,68 con 8 grados de libertad, el cuadrado medio 0,085 y la F de recetas ajustadas 8,70, con valor p 0,0037.">
+<defs><marker id="d506g-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="30.0" y="32.0" class="t t-s t-b" text-anchor="start">sin hornadas</text>
+<rect x="30.0" y="40.0" width="348.9" height="40.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="204.5" y="58.0" class="t t-s t-b" text-anchor="middle">recetas</text>
+<text x="204.5" y="73.0" class="t t-xs" text-anchor="middle">11,50</text>
+<rect x="378.9" y="40.0" width="331.1" height="40.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="544.5" y="58.0" class="t t-s t-b" text-anchor="middle">error</text>
+<text x="544.5" y="73.0" class="t t-xs" text-anchor="middle">10,91</text>
+<text x="30.0" y="118.0" class="t t-s" text-anchor="start">F = 1,917 / 0,780 = 2,46 · p = 0,078</text>
+<text x="30.0" y="152.0" class="t t-s t-b" text-anchor="start">intrabloque</text>
+<rect x="30.0" y="160.0" width="524.5" height="40.0" rx="3" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="292.3" y="178.0" class="t t-s t-b" text-anchor="middle">hornadas</text>
+<text x="292.3" y="193.0" class="t t-xs" text-anchor="middle">17,29</text>
+<rect x="554.5" y="160.0" width="134.8" height="40.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="621.9" y="178.0" class="t t-s t-b" text-anchor="middle">recetas aj.</text>
+<text x="621.9" y="193.0" class="t t-xs" text-anchor="middle">4,44</text>
+<rect x="689.3" y="160.0" width="20.7" height="40.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="712.0" y="218.0" class="t t-xs t-m" text-anchor="end">error 0,68 (8 gl)</text>
+<text x="30.0" y="238.0" class="t t-s" text-anchor="start">F = 0,741 / 0,0851 = 8,70 · p = 0,0037</text>
+<text x="370.0" y="288.0" class="t t-s t-m" text-anchor="middle">La suma de cuadrados total (22,42) es la misma: la hornada solo se mueve del error a su propia fila.</text>
+</svg></div><figcaption><b>Sin hornadas y con hornadas.</b> Dos barras apiladas del mismo largo, la suma de cuadrados total 22,42. Arriba, sin hornadas: recetas 11,50 y error 10,91, con <span class="math">F=2{,}46</span> y <span class="math">p=0{,}078</span>. Abajo, intrabloque: hornadas 17,29, recetas ajustadas 4,44 y error 0,68, con <span class="math">F=8{,}70</span> y <span class="math">p=0{,}0037</span>. La hornada solo se mueve del error a su propia fila.</figcaption></figure><div class="prose"><p>El análisis intrabloque desperdicia algo: los totales de las hornadas también dicen algo de las recetas, porque cada hornada tiene una mezcla distinta. Si las hornadas se ven como una muestra al azar, con su propia varianza, esa <b>información interbloque</b> (<i>inter-block information</i>) se puede combinar con la intrabloque. Yates la propuso en 1940; hoy lo hace un modelo mixto con las hornadas aleatorias, como el del <a href="11-factores-aleatorios-y-parcelas-divididas.html">cap. 11</a>. Con siete hornadas, la ganancia es pequeña.</p></div><figure class="fig fig-flujo" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 540" role="img" aria-label="Diagrama de flujo del diseño en bloques incompletos de la panadería en seis pasos: planear con 7 recetas en bloques de 3; aleatorizar los bloques a las hornadas y las recetas a las bandejas; correr las siete hornadas; analizar intrabloque con los totales ajustados; verificar los supuestos; decidir: F 8,70 y la receta 4 es la mejor ajustada.">
+<defs><marker id="d506p-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="380.0" y="24.0" class="t t-b" text-anchor="middle">Las siete recetas en bloques incompletos, de principio a fin</text>
+<rect x="30.0" y="40.0" width="210.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="135.0" y="70.0" class="t t-s t-b" text-anchor="middle">1. Planear</text>
+<rect x="250.0" y="40.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="62.0" class="t t-s" text-anchor="start">v = 7 recetas, bloques de k = 3 bandejas: r = 3, b = 7, λ = 1.</text>
+<text x="266.0" y="81.0" class="t t-s" text-anchor="start">Diseño: los bloques {0, 1, 3} + b módulo 7 (plano de Fano).</text>
+<path d="M135.0 110.0 L135.0 126.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506p-m)"/>
+<rect x="30.0" y="126.0" width="210.0" height="70.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="135.0" y="156.0" class="t t-s t-b" text-anchor="middle">2. Aleatorizar</text>
+<rect x="250.0" y="126.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="148.0" class="t t-s" text-anchor="start">Sortear qué bloque va en qué hornada y, dentro de cada</text>
+<text x="266.0" y="167.0" class="t t-s" text-anchor="start">hornada, qué receta va en qué bandeja.</text>
+<path d="M135.0 196.0 L135.0 212.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506p-m)"/>
+<rect x="30.0" y="212.0" width="210.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="135.0" y="242.0" class="t t-s t-b" text-anchor="middle">3. Correr</text>
+<rect x="250.0" y="212.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="234.0" class="t t-s" text-anchor="start">Siete hornadas de tres panes; anotar la hornada y la bandeja</text>
+<text x="266.0" y="253.0" class="t t-s" text-anchor="start">de cada pan, porque el análisis las necesita.</text>
+<path d="M135.0 282.0 L135.0 298.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506p-m)"/>
+<rect x="30.0" y="298.0" width="210.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="135.0" y="328.0" class="t t-s t-b" text-anchor="middle">4. Analizar</text>
+<rect x="250.0" y="298.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="320.0" class="t t-s" text-anchor="start">Intrabloque: hornada primero, recetas ajustadas después;</text>
+<text x="266.0" y="339.0" class="t t-s" text-anchor="start">Q_i = T_i − (suma de sus hornadas)/k y τ_i = kQ_i/(λv).</text>
+<path d="M135.0 368.0 L135.0 384.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506p-m)"/>
+<rect x="30.0" y="384.0" width="210.0" height="70.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="135.0" y="414.0" class="t t-s t-b" text-anchor="middle">5. Verificar supuestos</text>
+<rect x="250.0" y="384.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="406.0" class="t t-s" text-anchor="start">Aditividad hornada + receta, varianza constante y residuos</text>
+<text x="266.0" y="425.0" class="t t-s" text-anchor="start">normales; ojo con las bandejas si el horno no es parejo.</text>
+<path d="M135.0 454.0 L135.0 470.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506p-m)"/>
+<rect x="30.0" y="470.0" width="210.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="135.0" y="500.0" class="t t-s t-b" text-anchor="middle">6. Decidir</text>
+<rect x="250.0" y="470.0" width="480.0" height="70.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="266.0" y="492.0" class="t t-s" text-anchor="start">F = 8,70 (p = 0,0037): las recetas difieren; la 4 es la mejor</text>
+<text x="266.0" y="511.0" class="t t-s" text-anchor="start">ajustada (10,83) aunque la 5 tenía la media cruda más alta.</text>
+</svg></div><figcaption><b>Las siete recetas en bloques incompletos, de principio a fin.</b> Seis pasos en columna con su detalle. Planear: <span class="math">v=7</span>, <span class="math">k=3</span>, así que <span class="math">r=3</span>, <span class="math">b=7</span> y <span class="math">\lambda=1</span>, con los bloques <span class="math">\{0,1,3\}+b</span> módulo 7. Aleatorizar: qué bloque va en qué hornada y qué receta en qué bandeja. Correr: siete hornadas, anotando hornada y bandeja de cada pan. Analizar: intrabloque, con la hornada primero y <span class="math">Q_i</span>, <span class="math">\hat\tau_i=kQ_i/(\lambda v)</span>. Verificar supuestos: aditividad, varianza constante, residuos normales, y la posición de la bandeja. Decidir: <span class="math">F=8{,}70</span>, la receta 4 es la mejor ajustada aunque la 5 tenía la media cruda más alta.</figcaption></figure></section>
+<section><h2>Diseños parcialmente balanceados</h2><div class="prose"><p>¿Y si la panadería quiere nueve recetas en hornadas de tres? El balanceado más chico es el plano afín de orden 3, con 12 hornadas. Si solo puede hacer seis, ningún diseño balanceado sirve: <span class="math">r=bk/v=2</span> y <span class="math">\lambda=r(k-1)/(v-1)=1/2</span> no es entero. Lo que queda es renunciar a que todos los pares se encuentren el mismo número de veces.</p></div><div class="enunciado enunciado-definicion" id="dde06-pbib"><p class="enunciado-t"><b>Definición 6.13</b> <span class="nombre">(diseño parcialmente balanceado)</span></p><p>Un diseño en bloques incompletos es <b>parcialmente balanceado con dos clases asociadas</b> (<i>partially balanced incomplete block design</i>, PBIB) si cada tratamiento está en <span class="math">r</span> bloques de tamaño <span class="math">k</span> y los pares de tratamientos se reparten en dos clases, <b>primeras</b> y <b>segundas asociadas</b>, de modo que: cada tratamiento tiene <span class="math">n_1</span> primeras y <span class="math">n_2</span> segundas asociadas; un par de primeras asociadas comparte <span class="math">\lambda_1</span> bloques y uno de segundas <span class="math">\lambda_2</span>; y el número de tratamientos que son asociados de clase dada de los dos miembros de un par depende solo de la clase del par.</p></div><div class="prose"><p>El ejemplo clásico es el <b>retículo</b> (<i>lattice</i>), de Yates (1936). Se ordenan las nueve recetas en una cuadrícula de <span class="math">3\times3</span>; las tres filas son tres hornadas y las tres columnas otras tres. Dos recetas de la misma fila o columna son primeras asociadas y comparten una hornada (<span class="math">n_1=4</span>, <span class="math">\lambda_1=1</span>); las demás son segundas asociadas y no comparten ninguna (<span class="math">n_2=4</span>, <span class="math">\lambda_2=0</span>). La diferencia entre segundas asociadas se estima de manera indirecta, a través de las recetas que cada una comparte con la otra. Un contraejemplo: si se toman las filas de la cuadrícula y tres hornadas más al azar, cada receta tiene asociadas de muchas clases y no hay una estructura que el análisis pueda aprovechar.</p><p>La teoría de los parcialmente balanceados la armaron Bose y Nair en 1939. El análisis sigue el mismo camino que el del <a class="ref" href="#dde06-intra">Teorema 6.11</a>, <span class="math">Q=C\hat\tau</span>, pero <span class="math">C</span> ya no es un múltiplo de la identidad sobre los contrastes: tiene dos valores propios no nulos, y las varianzas de las diferencias son dos, una para cada clase de asociadas. En el retículo simple, las segundas asociadas se comparan con más varianza que las primeras.</p></div><figure class="fig fig-esquema" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Un diseño parcialmente balanceado: el retículo simple de 9 recetas en 6 hornadas de 3. Las recetas se ordenan en una cuadrícula de 3 por 3; las hornadas 1 a 3 son las filas y las 4 a 6, las columnas. Dos recetas de la misma fila o columna son primeras asociadas y comparten una hornada; las demás son segundas asociadas y no comparten ninguna. Un diseño balanceado de 9 recetas en bloques de 3 necesita 12 hornadas.">
+<defs><marker id="d506h-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="165.0" y="28.0" class="t t-s t-b" text-anchor="middle">9 recetas en una cuadrícula</text>
+<rect x="60.0" y="60.0" width="62.0" height="62.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="91.0" y="96.0" class="t t-b" text-anchor="middle">1</text>
+<rect x="130.0" y="60.0" width="62.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="161.0" y="96.0" class="t t-b" text-anchor="middle">2</text>
+<rect x="200.0" y="60.0" width="62.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="231.0" y="96.0" class="t t-b" text-anchor="middle">3</text>
+<rect x="60.0" y="130.0" width="62.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="91.0" y="166.0" class="t t-b" text-anchor="middle">4</text>
+<rect x="130.0" y="130.0" width="62.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="161.0" y="166.0" class="t t-b" text-anchor="middle">5</text>
+<rect x="200.0" y="130.0" width="62.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="231.0" y="166.0" class="t t-b" text-anchor="middle">6</text>
+<rect x="60.0" y="200.0" width="62.0" height="62.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="91.0" y="236.0" class="t t-b" text-anchor="middle">7</text>
+<rect x="130.0" y="200.0" width="62.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="161.0" y="236.0" class="t t-b" text-anchor="middle">8</text>
+<rect x="200.0" y="200.0" width="62.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="231.0" y="236.0" class="t t-b" text-anchor="middle">9</text>
+<text x="50.0" y="96.0" class="t t-xs t-m" text-anchor="end">h1</text>
+<text x="91.0" y="282.0" class="t t-xs t-m" text-anchor="middle">h4</text>
+<text x="50.0" y="166.0" class="t t-xs t-m" text-anchor="end">h2</text>
+<text x="161.0" y="282.0" class="t t-xs t-m" text-anchor="middle">h5</text>
+<text x="50.0" y="236.0" class="t t-xs t-m" text-anchor="end">h3</text>
+<text x="231.0" y="282.0" class="t t-xs t-m" text-anchor="middle">h6</text>
+<text x="165.0" y="310.0" class="t t-xs" text-anchor="middle">verde: primeras asociadas de la 1 (λ₁ = 1)</text>
+<text x="165.0" y="326.0" class="t t-xs" text-anchor="middle">blanco: segundas asociadas (λ₂ = 0)</text>
+<rect x="360.0" y="40.0" width="380.0" height="130.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="550.0" y="64.0" class="t t-s t-b" text-anchor="middle">Retículo simple (PBIB de 2 clases)</text>
+<text x="550.0" y="88.0" class="t t-s t-mono" text-anchor="middle">v = 9, k = 3, r = 2, b = 6</text>
+<text x="550.0" y="110.0" class="t t-s t-mono" text-anchor="middle">λ₁ = 1 (4 compañeras), λ₂ = 0 (4)</text>
+<text x="550.0" y="132.0" class="t t-s t-m" text-anchor="middle">dos precisiones distintas</text>
+<text x="550.0" y="152.0" class="t t-s t-m" text-anchor="middle">para las comparaciones</text>
+<rect x="360.0" y="186.0" width="380.0" height="110.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="550.0" y="210.0" class="t t-s t-b" text-anchor="middle">Balanceado con v = 9 y k = 3</text>
+<text x="550.0" y="234.0" class="t t-s t-mono" text-anchor="middle">v = 9, k = 3, r = 4, b = 12, λ = 1</text>
+<text x="550.0" y="256.0" class="t t-s t-m" text-anchor="middle">(el plano afín de orden 3)</text>
+<text x="550.0" y="278.0" class="t t-s t-m" text-anchor="middle">el doble de hornadas</text>
+<text x="380.0" y="348.0" class="t t-s" text-anchor="middle">El parcialmente balanceado cambia precisión pareja por menos bloques.</text>
+</svg></div><figcaption><b>El retículo simple.</b> Nueve recetas en una cuadrícula de <span class="math">3\times3</span>; las filas son las hornadas 1 a 3 y las columnas las 4 a 6. La receta 1 resaltada; en verde, sus primeras asociadas (las de su fila y su columna, 2, 3, 4 y 7), que comparten una hornada con ella; en blanco, las segundas, que no comparten ninguna. A la derecha, las fichas: el retículo con <span class="math">v=9</span>, <span class="math">k=3</span>, <span class="math">r=2</span>, <span class="math">b=6</span>, <span class="math">\lambda_1=1</span>, <span class="math">\lambda_2=0</span>, y el balanceado con <span class="math">v=9</span>, <span class="math">k=3</span>, <span class="math">r=4</span>, <span class="math">b=12</span>, <span class="math">\lambda=1</span>: el doble de hornadas a cambio de una sola precisión.</figcaption></figure><div class="prose"><p>Un pariente cercano es el <b>rectángulo de Youden</b>, que Youden usó en los años treinta: un diseño balanceado cuyos bloques se pueden ordenar como columnas para que cada tratamiento aparezca una vez en cada fila. Es un cuadrado latino al que le faltan filas: bloquea por hornada (incompleto) y por bandeja (completo). Los bloques <span class="math">\{0,1,3\}+b</span> escritos en ese orden ya lo son: cada receta ocupa una vez la primera posición, una la segunda y una la tercera. Si la bandeja importara, la panadería podría hornear así en lugar de sortear las bandejas.</p></div><figure class="fig fig-flujo" id="06-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Diagrama de flujo para elegir un diseño cuando el bloque no tiene lugar para todos los tratamientos: con v tratamientos y bloques de k, buscar el menor r que haga enteros a b = vr/k y a λ = r(k − 1)/(v − 1); comprobar b ≥ v (Fisher) y, si el diseño es simétrico, Bruck-Ryser-Chowla; si hay una construcción conocida (plano proyectivo, conjunto de diferencias, todos los subconjuntos) usar el balanceado; si pide demasiados bloques, un parcialmente balanceado como el retículo, o un diseño generado por computadora.">
+<defs><marker id="d506i-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="14.0" width="260.0" height="50.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="33.5" class="t t-s t-b" text-anchor="middle">v tratamientos, bloques de k &lt; v</text>
+<text x="380.0" y="52.5" class="t t-s" text-anchor="middle">¿cuántos bloques puedo correr?</text>
+<path d="M380.0 64.0 L380.0 84.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506i-m)"/>
+<rect x="220.0" y="86.0" width="320.0" height="56.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="108.5" class="t t-s t-b" text-anchor="middle">Menor r con b = vr/k y</text>
+<text x="380.0" y="127.5" class="t t-s" text-anchor="middle">λ = r(k − 1)/(v − 1) enteros</text>
+<path d="M380.0 142.0 L380.0 162.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506i-m)"/>
+<rect x="220.0" y="164.0" width="320.0" height="56.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="186.5" class="t t-s t-b" text-anchor="middle">¿b ≥ v (Fisher)? Si b = v:</text>
+<text x="380.0" y="205.5" class="t t-s" text-anchor="middle">¿pasa Bruck-Ryser-Chowla?</text>
+<path d="M540.0 192.0 L590.0 192.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506i-m)"/>
+<text x="565.0" y="185.0" class="t t-xs t-m" text-anchor="middle">no</text>
+<rect x="592.0" y="164.0" width="156.0" height="56.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="670.0" y="186.5" class="t t-s t-b" text-anchor="middle">Subir r (más</text>
+<text x="670.0" y="205.5" class="t t-s" text-anchor="middle">réplicas) y repetir</text>
+<path d="M670 164 L670 114 L544 114" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506i-m)"/>
+<path d="M380.0 220.0 L380.0 240.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506i-m)"/>
+<text x="392.0" y="234.0" class="t t-xs t-m" text-anchor="start">sí</text>
+<rect x="220.0" y="242.0" width="320.0" height="56.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="264.5" class="t t-s t-b" text-anchor="middle">¿Hay construcción conocida?</text>
+<text x="380.0" y="283.5" class="t t-s" text-anchor="middle">plano, diferencias, todos los k-subconjuntos</text>
+<path d="M380.0 298.0 L380.0 318.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506i-m)"/>
+<text x="392.0" y="312.0" class="t t-xs t-m" text-anchor="start">sí</text>
+<rect x="220.0" y="320.0" width="320.0" height="50.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="339.5" class="t t-s t-b" text-anchor="middle">Balanceado (BIB)</text>
+<text x="380.0" y="358.5" class="t t-s" text-anchor="middle">análisis intrabloque</text>
+<path d="M220 270 L105 270 L105 318" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#d506i-m)"/>
+<text x="162.0" y="262.0" class="t t-xs t-m" text-anchor="middle">no, o b grande</text>
+<rect x="10.0" y="320.0" width="190.0" height="64.0" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="105.0" y="337.0" class="t t-s t-b" text-anchor="middle">Parcialmente balanceado</text>
+<text x="105.0" y="356.0" class="t t-s" text-anchor="middle">(retículo) u óptimo</text>
+<text x="105.0" y="375.0" class="t t-s" text-anchor="middle">por computadora</text>
+<rect x="130.0" y="392.0" width="500.0" height="62.0" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="416.0" class="t t-s" text-anchor="middle">Panadería: v = 7, k = 3 → r = 3, b = 7, λ = 1: el plano de Fano.</text>
+<text x="380.0" y="438.0" class="t t-s t-m" text-anchor="middle">Con v = 9, k = 3: r = 4, b = 12 (balanceado) o r = 2, b = 6 (retículo).</text>
+</svg></div><figcaption><b>Qué diseño usar cuando el bloque no cabe.</b> Un flujo de arriba abajo con <span class="math">v</span> tratamientos y bloques de <span class="math">k&lt;v</span>. Buscar el menor <span class="math">r</span> que haga enteros a <span class="math">b=vr/k</span> y <span class="math">\lambda=r(k-1)/(v-1)</span>. Comprobar <span class="math">b\ge v</span> y, si <span class="math">b=v</span>, Bruck-Ryser-Chowla; si falla, subir <span class="math">r</span>. ¿Hay construcción conocida (plano, conjunto de diferencias, todos los subconjuntos)? Si sí, balanceado con análisis intrabloque; si no, o si pide demasiados bloques, un parcialmente balanceado como el retículo o un diseño óptimo por computadora. Al pie, los dos ejemplos: <span class="math">v=7</span>, <span class="math">k=3</span> da el plano de Fano; <span class="math">v=9</span>, <span class="math">k=3</span>, 12 bloques balanceado o 6 en retículo.</figcaption></figure></section>
+<section><h2>Ventajas y desventajas</h2><div class="prose"><p><b>Ventajas.</b></p><ul><li>Permite <b>bloques chicos</b>, más homogéneos que uno grande: tres panes de una hornada se parecen más que siete de un día.</li><li>En un diseño <b>balanceado</b>, todas las diferencias entre tratamientos se estiman con la <b>misma varianza</b>, <span class="math">2k\sigma^2/(\lambda v)</span>, y el análisis tiene fórmula cerrada.</li><li>Las construcciones (planos, diferencias, tablas) dan diseños con pocos bloques, y el software los genera solo.</li></ul><p><b>Desventajas.</b></p><ul><li>Los parámetros no son libres: con <span class="math">v</span> y <span class="math">k</span> dados, <span class="math">r</span> y <span class="math">b</span> pueden salir grandes o el diseño puede no existir.</li><li>Tratamientos y bloques <b>no son ortogonales</b>: el análisis necesita los totales ajustados, el orden de las sumas de cuadrados importa y una observación perdida rompe el balance.</li><li>La eficiencia <span class="math">E=\lambda v/(rk)</span> es menor que 1: se paga en precisión por cada comparación indirecta.</li><li>Los parcialmente balanceados ahorran bloques a cambio de varianzas desiguales y un análisis más largo.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>Bloques incompletos fuera de la panadería.</b> En los paneles de <b>evaluación sensorial</b> un catador no puede probar más de unas pocas muestras sin cansarse: los diseños balanceados reparten los productos para que cada par se compare ante el mismo número de catadores. En los <b>ensayos de variedades</b>, cuando hay cientos de líneas y el bloque de campo tiene unas decenas de parcelas, se usan retículos y diseños <b>alfa</b> (<i>alpha designs</i>), parcialmente balanceados y resolubles en réplicas completas. En las encuestas de preferencias <b>MaxDiff</b> (<i>best-worst scaling</i>), cada pantalla muestra un subconjunto de opciones y el reparto sigue un diseño en bloques incompletos. En las evaluaciones de modelos de lenguaje y de sistemas de recomendación con jueces humanos, cada evaluador ve solo unas pocas respuestas, y repartirlas en bloques incompletos balanceados evita que un juez severo sesgue a los sistemas que le tocaron. El software: en R, <code>crossdes::find.BIB</code>, <code>AlgDesign::optBlock</code> (diseños óptimos), <code>agricolae::design.bib</code> y <code>BIB.test</code> (análisis intrabloque), y <code>design.lattice</code> para retículos; en Python, <code>statsmodels</code> con la fórmula de la práctica.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="dde06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba las relaciones <a class="ref" href="#eq:dde06-relaciones">(6.1)</a> para el plano afín de orden 3, <span class="math">(9,12,4,3,1)</span>, y para el diseño completo de 5 tratamientos en bloques de 3.</p></div><details class="pista"><summary>Pista</summary><p>El completo tiene <span class="math">\binom53</span> bloques; cada tratamiento está en los que lo contienen, <span class="math">\binom42</span>, y cada par en <span class="math">\binom31</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Plano afín: <span class="math">bk=12\cdot3=36=vr=9\cdot4</span> y <span class="math">\lambda(v-1)=8=r(k-1)=4\cdot2</span>. Completo: <span class="math">b=10</span>, <span class="math">r=6</span>, <span class="math">\lambda=3</span>; <span class="math">bk=30=vr=5\cdot6</span> y <span class="math">\lambda(v-1)=12=r(k-1)=6\cdot2</span>.</p></details><div class="ejercicio" id="dde06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Existe un diseño balanceado con <span class="math">v=6</span> y <span class="math">k=3</span> y <span class="math">b=6</span>? ¿Y con <span class="math">b=10</span>?</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">r=bk/v</span> y <span class="math">\lambda=r(k-1)/(v-1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">b=6</span>: <span class="math">r=3</span> y <span class="math">\lambda=6/5</span>, no entero: no existe. Con <span class="math">b=10</span>: <span class="math">r=5</span> y <span class="math">\lambda=2</span>, enteros y <span class="math">b\ge v</span>; existe, y está en las tablas de diseños: por ejemplo, los 10 tríos de <span class="math">\{1,\dots,6\}</span> que forman los triángulos de una triangulación del plano proyectivo real con 6 vértices.</p></details><div class="ejercicio" id="dde06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">Q_4</span> y <span class="math">\hat\tau_4</span> con los datos de la panadería y compáralos con la tabla. ¿Por qué la receta 4 queda primera aunque su media cruda (10,54) es menor que la de la 5 (10,99)?</p></div><details class="pista"><summary>Pista</summary><p>La receta 4 estuvo en las hornadas 1, 3 y 4.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T_4=31{,}62</span> y sus hornadas suman <span class="math">29{,}70+25{,}06+34{,}83=89{,}59</span>, así que <span class="math">Q_4=31{,}62-89{,}59/3=1{,}7567</span> y <span class="math">\hat\tau_4=3\cdot1{,}7567/7=0{,}7529</span>. La 4 pasó por la hornada fría (la 3), que le bajó la media cruda; la 5 pasó por las hornadas 2, 4 y 5, de totales <span class="math">30{,}82</span>, <span class="math">34{,}83</span> y <span class="math">31{,}88</span>, dos de las más calientes. Ajustar por hornada quita esa suerte.</p></details><div class="ejercicio" id="dde06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con el CME de la panadería, ¿difieren significativamente las recetas 4 y 3 según el método de Tukey al 5 %? Usa <span class="math">q_{7,8;0{,}05}=5{,}40</span>.</p></div><details class="pista"><summary>Pista</summary><p>En un diseño balanceado, la diferencia honestamente significativa es <span class="math">q\sqrt{k\,\text{CME}/(\lambda v)}</span>: la mitad de la varianza de una diferencia, como <span class="math">\text{CME}/r</span> en un diseño completo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sqrt{3\cdot0{,}0851/7}=0{,}191</span> y la diferencia honestamente significativa es <span class="math">5{,}40\cdot0{,}191=1{,}031</span> cm. La diferencia ajustada es <span class="math">0{,}7529-(-0{,}7214)=1{,}474&gt;1{,}031</span>: sí difieren.</p></details><div class="ejercicio" id="dde06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\{1,3,4,5,9\}</span> es un conjunto de diferencias <span class="math">(11,5,2)</span> y escribe los parámetros del diseño que genera.</p></div><details class="pista"><summary>Pista</summary><p>Son los cuadrados no nulos módulo 11. Hay 20 diferencias ordenadas y 10 restos no nulos.</p></details><details class="solucion"><summary>Solución</summary><p>Las diferencias <span class="math">a-c</span> módulo 11 con <span class="math">a\ne c</span> son: desde 1: <span class="math">-2,-3,-4,-8</span>, es decir <span class="math">9,8,7,3</span>; desde 3: <span class="math">2,10,9,5</span>; desde 4: <span class="math">3,1,10,6</span>; desde 5: <span class="math">4,2,1,7</span>; desde 9: <span class="math">8,6,5,4</span>. Cada resto de 1 a 10 sale exactamente dos veces. Por el <a class="ref" href="#dde06-dif">Teorema 6.9</a>, los 11 traslados forman un <span class="math">(11,11,5,5,2)</span>.</p></details><div class="ejercicio" id="dde06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en un diseño balanceado los totales ajustados suman cero y que <span class="math">\operatorname{Cov}(Q_i,Q_{i'})=-\lambda\sigma^2/k</span> para <span class="math">i\ne i'</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">\operatorname{Cov}Q=\sigma^2C</span> de la demostración del <a class="ref" href="#dde06-intra">Teorema 6.11</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum_iQ_i=\sum_iT_i-\frac1k\sum_jB_j\sum_in_{ij}=G-\frac1k\,kG=0</span>, porque cada bloque tiene <span class="math">k</span> tratamientos. La covarianza es <span class="math">\sigma^2C_{ii'}</span> y <span class="math">C=\frac{\lambda v}kI-\frac\lambda kJ</span>, cuya entrada fuera de la diagonal es <span class="math">-\lambda/k</span>.</p></details><div class="ejercicio" id="dde06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en un diseño balanceado simétrico (<span class="math">b=v</span>) dos bloques cualesquiera comparten exactamente <span class="math">\lambda</span> tratamientos.</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">b=v</span>, <span class="math">N</span> es cuadrada e invertible. Calcula <span class="math">N^\top N</span> usando <span class="math">NJ=kJ</span> y <span class="math">JN=rJ</span>, y <span class="math">N^\top N=N^{-1}(NN^\top)N</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">N</span> es de <span class="math">v\times v</span> con <span class="math">\det N\ne0</span> (por el <a class="ref" href="#dde06-fisher">Teorema 6.6</a>, <span class="math">\det NN^\top\ne0</span>). Además <span class="math">r=k</span>, porque <span class="math">bk=vr</span> con <span class="math">b=v</span>. Las filas y columnas de <span class="math">N</span> suman <span class="math">k</span>: <span class="math">NJ=JN=kJ</span>. Entonces <span class="math">N^\top N=N^{-1}(NN^\top)N=N^{-1}\bigl((r-\lambda)I+\lambda J\bigr)N=(r-\lambda)I+\lambda N^{-1}JN</span>, y <span class="math">JN=kJ=NJ</span> da <span class="math">N^{-1}JN=J</span>. Así <span class="math">N^\top N=(k-\lambda)I+\lambda J</span>: la entrada <span class="math">(j,j')</span>, que cuenta los tratamientos comunes a los bloques <span class="math">j</span> y <span class="math">j'</span>, vale <span class="math">\lambda</span>.</p></details><div class="ejercicio" id="dde06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En el retículo simple de 9 tratamientos, escribe la matriz <span class="math">C=rI-\frac1kNN^\top</span> en términos de las matrices de asociación <span class="math">A_1</span> (1 si son primeras asociadas) y muestra que <span class="math">C</span> tiene los valores propios <span class="math">0</span>, <span class="math">1</span> y <span class="math">2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">NN^\top=2I+A_1</span> con <span class="math">r=2</span>, <span class="math">\lambda_1=1</span>, <span class="math">\lambda_2=0</span>. <span class="math">A_1</span> es la matriz de adyacencia de la «cuadrícula de torres» <span class="math">3\times3</span>: sus valores propios son <span class="math">4</span> (una vez), <span class="math">1</span> (cuatro veces) y <span class="math">-2</span> (cuatro veces).</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">C=2I-\frac13(2I+A_1)=\frac43I-\frac13A_1</span>. Con los valores propios de <span class="math">A_1</span>: <span class="math">\frac43-\frac43=0</span> (vector <span class="math">\mathbf 1</span>), <span class="math">\frac43-\frac13=1</span> (cuatro veces) y <span class="math">\frac43+\frac23=2</span> (cuatro veces). Dos valores propios distintos sobre los contrastes: dos precisiones, una para primeras y otra para segundas asociadas.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Existe mi diseño?</h3></div><div class="code-copia"><pre><code>Quiero comparar v tratamientos en bloques de k unidades y puedo correr como mucho b bloques. Te daré los números. Calcula r y λ, dime qué condición necesaria falla (enteros, Fisher, Bruck-Ryser-Chowla), si se conoce una construcción y, si no existe un balanceado, propón un parcialmente balanceado o un diseño óptimo con el que pueda vivir. Muéstrame las cuentas.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi análisis intrabloque</h3></div><div class="code-copia"><pre><code>Te paso los datos de un diseño en bloques incompletos y mi cálculo de los totales ajustados Q_i y de los efectos τ_i = kQ_i/(λv). Revisa si usé los bloques correctos para cada tratamiento, si mi tabla ANOVA ajusta las recetas por los bloques y no al revés, y si el error estándar de las diferencias es el del diseño balanceado. Señala el primer error sin rehacer todo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cuando el bloque no tiene lugar para todos los tratamientos, cada uno se compara con los que compartieron su bloque. Si cada par comparte bloque el mismo número de veces, <span class="math">\lambda</span>, la matriz de concurrencias es <span class="math">(r-\lambda)I+\lambda J</span>: de ahí salen la desigualdad de Fisher, <span class="math">b\ge v</span>, los estimadores intrabloque <span class="math">\hat\tau_i=kQ_i/(\lambda v)</span> y una misma varianza <span class="math">2k\sigma^2/(\lambda v)</span> para todas las diferencias. El plano de Fano y los conjuntos de diferencias construyen esos diseños con pocos bloques; los parcialmente balanceados ahorran más a cambio de dos precisiones. <b>Si cada par de tratamientos comparte bloque el mismo número de veces, todas las comparaciones tienen la misma precisión.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué parámetros tiene el diseño de la panadería y qué significa cada uno?</summary><p><span class="math">(7,7,3,3,1)</span>: 7 recetas, 7 hornadas, cada receta en 3 hornadas, 3 bandejas por hornada y cada par de recetas junto en 1 hornada.</p></details><details><summary>¿Por qué no basta con comparar las medias crudas de las recetas?</summary><p>Porque cada receta pasó por hornadas distintas, y lo que la hornada suma o resta queda en su media.</p></details><details><summary>¿Qué dice la desigualdad de Fisher y en qué se apoya su demostración?</summary><p>Que <span class="math">b\ge v</span>; en que <span class="math">NN^\top=(r-\lambda)I+\lambda J</span> es invertible y su rango no puede pasar de <span class="math">b</span>.</p></details><details><summary>¿Por qué <span class="math">\{0,1,3\}</span> módulo 7 da un diseño balanceado y <span class="math">\{0,1,2\}</span> no?</summary><p>Porque en el primero cada diferencia no nula sale una vez; en el segundo el 1 sale dos veces y el 3 ninguna.</p></details><details><summary>¿Por qué en la tabla del diseño incompleto importa el orden de hornadas y recetas?</summary><p>Porque tratamientos y bloques no son ortogonales: las recetas se prueban ajustadas por las hornadas, entrando después.</p></details><details><summary>¿Qué se gana y qué se pierde con un retículo frente a un diseño balanceado?</summary><p>Se ganan bloques (6 en vez de 12 con 9 tratamientos) y se pierde la precisión pareja: hay dos varianzas, una por clase de asociadas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los diseños alfa y por qué se usan tanto en los ensayos de mejoramiento genético?<small>Pista: busca «alpha designs Patterson Williams 1976».</small></li><li>¿Cómo se recupera la información interbloque y cuándo vale la pena hacerlo?<small>Pista: busca «recovery of inter-block information Yates 1940 mixed model».</small></li><li>¿Qué es un diseño resoluble y qué tiene que ver con el problema de las colegialas de Kirkman?<small>Pista: busca «Kirkman schoolgirl problem resolvable design».</small></li><li>¿Qué relación hay entre el plano de Fano, el código de Hamming de longitud 7 y los octoniones?<small>Pista: busca «Fano plane Hamming code octonions».</small></li><li>¿Qué criterios de optimalidad (A, D, E) se usan para elegir diseños por computadora, y por qué los balanceados suelen ser óptimos en todos?<small>Pista: busca «Kiefer optimality balanced incomplete block designs».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Block_design" target="_blank" rel="noopener">Block design <small>los diseños en bloques, sus parámetros, la desigualdad de Fisher y Bruck-Ryser-Chowla, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Fano_plane" target="_blank" rel="noopener">Fano plane <small>el plano proyectivo de siete puntos y sus muchas caras, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Difference_set" target="_blank" rel="noopener">Difference set <small>conjuntos de diferencias y los diseños que generan, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Fisher%27s_inequality" target="_blank" rel="noopener">Fisher's inequality <small>la desigualdad <span class="math">b\ge v</span> con la demostración por el rango de <span class="math">NN^\top</span>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Bruck%E2%80%93Ryser%E2%80%93Chowla_theorem" target="_blank" rel="noopener">Bruck-Ryser-Chowla theorem <small>la condición para los diseños simétricos y los planos proyectivos, en inglés</small></a><a class="vid" href="https://rdrr.io/cran/crossdes/man/find.BIB.html" target="_blank" rel="noopener">find.BIB en crossdes <small>cómo genera R un diseño en bloques incompletos, en inglés</small></a><a class="vid" href="https://rdrr.io/cran/agricolae/man/BIB.test.html" target="_blank" rel="noopener">BIB.test en agricolae <small>el análisis intrabloque en R, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const comb=(n,k)=>{let c=1;for(let i=1;i<=k;i++)c=c*(n-k+i)/i;return Math.round(c);};
+  const CONOCIDOS={'7,7,3,3,1':'el plano de Fano, con el conjunto de diferencias {0, 1, 3} mód 7','7,7,4,4,2':'el complemento del plano de Fano','9,12,4,3,1':'el plano afín de orden 3','13,13,4,4,1':'el plano proyectivo de orden 3, con {0, 1, 3, 9} mód 13','16,20,5,4,1':'el plano afín de orden 4','21,21,5,5,1':'el plano proyectivo de orden 4','25,30,6,5,1':'el plano afín de orden 5','11,11,5,5,2':'los cuadrados módulo 11, {1, 3, 4, 5, 9}','11,11,6,6,3':'el complemento del de los cuadrados módulo 11','19,19,9,9,4':'los cuadrados módulo 19','23,23,11,11,5':'los cuadrados módulo 23','15,15,7,7,3':'el espacio proyectivo de dimensión 3 sobre el cuerpo de 2 elementos','8,14,7,4,3':'el espacio afín de dimensión 3 sobre el cuerpo de 2 elementos'};
+  const NOEXISTE={'15,21,7,5,2':'Cumple todas las condiciones necesarias y, aun así, se sabe que no existe: es el ejemplo clásico de que no bastan.'};
+  function cuadrado(n){const s=Math.round(Math.sqrt(n));return s*s===n;}
+  function brcImpar(v,n,l){// x² = n y² + (−1)^((v−1)/2) l z², solución entera no trivial (búsqueda acotada)
+    const s=((v-1)/2)%2===0?1:-1;for(let y=0;y<=40;y++)for(let z=0;z<=40;z++){if(!y&&!z)continue;const x2=n*y*y+s*l*z*z;if(x2>=0&&cuadrado(x2))return [Math.round(Math.sqrt(x2)),y,z];}return null;}
+  function leer(){
+    const v=+$('#e6b-v').value;const kk=$('#e6b-k');kk.max=v-1;if(+kk.value>v-1)kk.value=v-1;const k=+kk.value,r=+$('#e6b-r').value;
+    $('#e6b-v-o').textContent=v;$('#e6b-k-o').textContent=k;$('#e6b-r-o').textContent=r;
+    const b=v*r/k,l=r*(k-1)/(v-1),bE=Number.isInteger(b),lE=Number.isInteger(l),bc=comb(v,k);
+    const ck=[];let ok=true;
+    ck.push([bE,'b = vr/k = '+(bE?b:(v*r)+'/'+k)+(bE?' es entero':' no es entero')]);ok=ok&&bE;
+    ck.push([lE,'λ = r(k − 1)/(v − 1) = '+(lE?l:(r*(k-1))+'/'+(v-1))+(lE?' es entero':' no es entero')]);ok=ok&&lE;
+    const fis=b>=v;ck.push([fis,'Fisher: b = '+(bE?b:b.toFixed(2).replace('.',','))+(fis?' ≥ ':' < ')+'v = '+v]);ok=ok&&fis;
+    let brc=null;
+    if(ok&&b===v){if(v%2===0){brc=cuadrado(r-l);ck.push([brc,'Bruck-Ryser-Chowla (v par): k − λ = '+(r-l)+(brc?' es un cuadrado':' no es un cuadrado')]);}
+      else{const s=brcImpar(v,r-l,l);brc=!!s;ck.push([brc,'Bruck-Ryser-Chowla (v impar): x² = '+(r-l)+'y² '+(((v-1)/2)%2===0?'+':'−')+' '+l+'z² '+(s?'tiene la solución ('+s.join(', ')+')':'sin solución pequeña')]);}
+      ok=ok&&brc;}
+    else ck.push([null,'Bruck-Ryser-Chowla: solo para diseños simétricos (b = v)']);
+    const key=[v,b,r,k,l].join(',');let veredicto,clase='';
+    if(!ok){veredicto='No existe un diseño balanceado con estos parámetros.';clase='warn';}
+    else if(NOEXISTE[key]){veredicto=NOEXISTE[key];clase='warn';}
+    else if(CONOCIDOS[key]){veredicto='Existe: '+CONOCIDOS[key]+'.';clase='ok';}
+    else if(k===2||k===v-1||(b%bc===0)){veredicto='Existe: '+(b===bc?'es el diseño completo, con los '+bc+' subconjuntos de tamaño '+k:'repetir el diseño completo '+(b/bc)+' veces')+'.';clase='ok';}
+    else if(k===3||k===4){veredicto='Existe: para bloques de 3 y de 4 las condiciones necesarias bastan (teorema de Hanani).';clase='ok';}
+    else veredicto='Las condiciones necesarias se cumplen; esta lista no decide si existe. Búscalo en las tablas o con find.BIB.';
+    let h='<span class="big">(v, b, r, k, λ) = ('+v+', '+(bE?b:'—')+', '+r+', '+k+', '+(lE?l:'—')+')</span><span class="e6b-ck">';
+    ck.forEach(([s,t])=>{h+='<span class="'+(s===null?'e6b-na':s?'e6b-si':'e6b-no')+'">'+t+'</span>';});
+    h+='</span><span class="'+clase+'">'+veredicto+'</span>';
+    if(ok&&bE)h+='<span>Frente al diseño completo ('+bc+' bloques) usa '+b+': '+(b<bc?'ahorra '+(bc-b)+' bloques.':'el mismo.')+' Factor de eficiencia E = λv/(rk) = '+(lE?(l*v/(r*k)).toFixed(3).replace('.',','):'—')+'.</span>';
+    $('#e6b-out').innerHTML=h;dib();}
+  const dib=canvasWidget($('#e6b-cv'),w=>w<420?0.55:0.36,(ctx,w,h)=>{
+    const v=+$('#e6b-v').value,k=+$('#e6b-k').value,r=+$('#e6b-r').value,b=v*r/k,bc=comb(v,k);
+    ctx.clearRect(0,0,w,h);const x0=96,W=w-x0-80,top=Math.max(bc,b,v)*1.2,X=x=>x0+W*Math.log10(1+x)/Math.log10(1+top);
+    ctx.font='12px '+tok('--f-display');ctx.textBaseline='middle';
+    [[v,'v','--muted'],[b,'b propuesto',b>=v&&Number.isInteger(b)?'--good':'--warm'],[bc,'b completo','--c-tra']].forEach(([val,n,c],q)=>{
+      const y=h*(0.15+q*0.28),bh=h*0.18;ctx.fillStyle=tok('--grid');ctx.fillRect(x0,y,W,bh);ctx.fillStyle=tok(c);ctx.fillRect(x0,y,X(val)-x0,bh);
+      ctx.fillStyle=tok('--ink');ctx.textAlign='right';ctx.fillText(n,x0-6,y+bh/2);ctx.textAlign='left';ctx.fillText(Number.isInteger(val)?String(val):val.toFixed(2).replace('.',','),X(val)+6,y+bh/2);});
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(X(v),4);ctx.lineTo(X(v),h-4);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText('b = v (borde de Fisher) · escala logarítmica',x0+W/2,h-8);});
+  function poner(v,k,r){$('#e6b-v').value=v;$('#e6b-k').max=v-1;$('#e6b-k').value=k;$('#e6b-r').value=r;leer();}
+  ['#e6b-v','#e6b-k','#e6b-r'].forEach(id=>$(id).addEventListener('input',leer));
+  $('#e6b-p1').addEventListener('click',()=>poner(7,3,3));
+  $('#e6b-p2').addEventListener('click',()=>poner(9,3,4));
+  $('#e6b-p3').addEventListener('click',()=>poner(15,5,7));
+  $('#e6b-p4').addEventListener('click',()=>poner(22,7,7));
+  $('#e6b-min').addEventListener('click',()=>{const v=+$('#e6b-v').value,k=+$('#e6b-k').value;for(let r=1;r<=30;r++){if((v*r)%k===0&&(r*(k-1))%(v-1)===0&&v*r/k>=v){$('#e6b-r').value=r;break;}}leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const cic=(D,v)=>Array.from({length:v},(_,b)=>D.map(t=>(t+b)%v));
+  const tri=[];for(let a=0;a<5;a++)for(let b=a+1;b<5;b++)for(let c=b+1;c<5;c++)tri.push([a,b,c]);
+  const afin=[];for(let i=0;i<3;i++){afin.push([0,1,2].map(j=>3*i+j));afin.push([0,1,2].map(j=>3*j+i));}
+  for(const s of [1,2])for(let c=0;c<3;c++)afin.push([0,1,2].map(x=>3*x+((s*x+c)%3)));
+  const DIS={fano:{v:7,B:cic([0,1,3],7)},malo:{v:7,B:cic([0,1,2],7)},afin:{v:9,B:afin},comp:{v:5,B:tri}};
+  let paso=4;
+  function jacobi(A){const n=A.length,a=A.map(r=>r.slice());
+    for(let it=0;it<100;it++){let off=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)off+=a[i][j]*a[i][j];if(off<1e-18)break;
+      for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(a[p][q])<1e-12)continue;
+        const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+        for(let k=0;k<n;k++){const akp=a[k][p],akq=a[k][q];a[k][p]=c*akp-s*akq;a[k][q]=s*akp+c*akq;}
+        for(let k=0;k<n;k++){const apk=a[p][k],aqk=a[q][k];a[p][k]=c*apk-s*aqk;a[q][k]=s*apk+c*aqk;}}}
+    return a.map((r,i)=>r[i]).sort((x,y)=>y-x);}
+  function estado(){const d=DIS[$('#e6c-dis').value],sl=$('#e6c-b');sl.max=d.B.length;if(+sl.value>d.B.length)sl.value=d.B.length;
+    const b=+sl.value,B=d.B.slice(0,b),v=d.v;$('#e6c-b-o').textContent=b;
+    const N=Array.from({length:v},()=>Array(b).fill(0));B.forEach((bl,j)=>bl.forEach(t=>N[t][j]=1));
+    const M=Array.from({length:v},(_,i)=>Array.from({length:v},(_,k)=>N[i].reduce((s,x,j)=>s+x*N[k][j],0)));
+    const ev=jacobi(M).map(x=>Math.abs(x)<1e-9?0:x);return {v,b,N,M,ev,full:d.B.length};}
+  const dib=canvasWidget($('#e6c-cv'),w=>w<480?1.05:0.62,(ctx,w,h)=>{
+    const {v,b,N,M,ev}=estado();ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='middle';
+    const top=22,altM=h*0.58,cell=Math.min((w*0.46-20)/Math.max(b,1),altM/v,(w*0.46-20)/v,34);
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');
+    const x1=w*0.25-cell*b/2,x2=w*0.75-cell*v/2;
+    ctx.fillText('N ('+v+' × '+b+')',w*0.25,10);if(paso>=2)ctx.fillText('N Nᵀ ('+v+' × '+v+')',w*0.75,10);
+    ctx.font=Math.max(9,cell*0.45)+'px '+tok('--f-mono');
+    for(let i=0;i<v;i++)for(let j=0;j<b;j++){ctx.fillStyle=N[i][j]?tok('--accent'):tok('--grid');ctx.fillRect(x1+j*cell+1,top+i*cell+1,cell-2,cell-2);}
+    if(paso>=2){const mx=Math.max(...M.flat(),1);
+      for(let i=0;i<v;i++)for(let k=0;k<v;k++){const val=M[i][k];ctx.globalAlpha=0.25+0.75*val/mx;
+        ctx.fillStyle=i===k?tok('--good'):val?tok('--c-tra'):tok('--grid');ctx.fillRect(x2+k*cell+1,top+i*cell+1,cell-2,cell-2);ctx.globalAlpha=1;
+        ctx.fillStyle=tok('--ink');ctx.fillText(val,x2+k*cell+cell/2,top+i*cell+cell/2);}}
+    if(paso>=3){const y0=top+v*cell+30,y1=h-18,mx=Math.max(...ev,1),bw=Math.min(40,(w-60)/v);
+      ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.fillText('valores propios de N Nᵀ',w/2,y0-12);
+      ev.forEach((e,q)=>{const x=w/2-bw*v/2+q*bw,hh=(y1-y0-14)*e/mx;ctx.fillStyle=e===0?tok('--warm'):tok('--good');
+        if(e===0)ctx.fillRect(x+3,y1-16,bw-6,3);else ctx.fillRect(x+3,y1-14-hh,bw-6,hh);
+        ctx.fillStyle=tok('--ink');ctx.font='11px '+tok('--f-mono');ctx.fillText(e.toFixed(2).replace(/\.?0+$/,'').replace('.',','),x+bw/2,y1-4);});}});
+  function leer(){const {v,b,M,ev,full}=estado();const f=x=>x.toFixed(2).replace('.',',');
+    const r=M.map((row,i)=>row[i]),fuera=[];for(let i=0;i<v;i++)for(let k=i+1;k<v;k++)fuera.push(M[i][k]);
+    const rIg=r.every(x=>x===r[0]),lIg=fuera.every(x=>x===fuera[0]),rango=ev.filter(x=>x>1e-9).length;
+    let h='<span class="big">v = '+v+' tratamientos, b = '+b+' bloque'+(b===1?'':'s')+(b<full?' (de '+full+')':'')+'</span>';
+    h+='<span>Paso 1: cada columna de N es un bloque; cada fila, un tratamiento. Filas suman '+[...new Set(r)].sort((a,b)=>a-b).join(', ')+'.</span>';
+    if(paso>=2)h+='<span>Paso 2: la diagonal de N Nᵀ cuenta los bloques de cada tratamiento y fuera de ella los que comparte cada par: '+(rIg&&lIg?'<b>tiene la forma (r − λ)I + λJ</b> con r = '+r[0]+' y λ = '+fuera[0]+'.':'no tiene la forma (r − λ)I + λJ: pares con '+Math.min(...fuera)+' a '+Math.max(...fuera)+' bloques comunes.')+'</span>';
+    if(paso>=3)h+='<span>Paso 3: valores propios '+ev.map(f).join('; ')+'. '+(rIg&&lIg?'Son rk = '+f(ev[0])+' una vez y r − λ = '+(r[0]-fuera[0])+' ('+(v-1)+' veces).':'')+'</span>';
+    if(paso>=4){h+='<span>Paso 4: rango de N Nᵀ = '+rango+' ≤ rango de N ≤ b = '+b+'.</span>';
+      h+=rango===v?'<span class="ok">N Nᵀ es invertible: su rango es v = '+v+', así que b ≥ '+v+'. Se cumple Fisher.</span>':'<span class="warn">'+(v-rango)+' valor'+(v-rango===1?'':'es')+' propio'+(v-rango===1?'':'s')+' cero: con '+b+' bloques el rango no llega a v = '+v+'. Para que N Nᵀ fuera (r − λ)I + λJ, invertible, haría falta b ≥ v.</span>';}
+    $('#e6c-out').innerHTML=h;
+    document.querySelectorAll('[id="06-lab-3"] .e6c-pasos button').forEach(bt=>bt.setAttribute('aria-pressed',+bt.dataset.p===paso?'true':'false'));dib();}
+  document.querySelectorAll('[id="06-lab-3"] .e6c-pasos button').forEach(bt=>bt.addEventListener('click',()=>{paso=+bt.dataset.p;leer();}));
+  $('#e6c-dis').addEventListener('change',()=>{$('#e6c-b').value=DIS[$('#e6c-dis').value].B.length;leer();});
+  $('#e6c-b').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NS='http://www.w3.org/2000/svg';
+  const P={1:[310,40],2:[102.2,400],3:[517.8,400],4:[206.1,220],5:[310,400],6:[310,280],7:[413.9,220]};
+  const H=[[1,2,4],[2,3,5],[3,4,6],[4,5,7],[5,6,1],[6,7,2],[7,1,3]];
+  const SEG=[[1,2],[2,3],[3,4],null,[1,5],[2,7],[3,1]];  // h4 es el círculo
+  const HC=['--c-apl','--c-fis','--c-red','--c-enl','--c-tra','--warm','--accent'];
+  const RC=['--accent','--good','--warm','--c-tra','--c-apl','--c-fis','--c-red'],RS=['--accent-soft','--good-soft','--warm-soft','--c-tra-s','--c-apl-s','--c-fis-s','--c-red-s'];
+  let on=Array(7).fill(false),propias=[],sel=[],comprobado=false;
+  const svg=$('#e6a-svg'),lin=[];
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  H.forEach((h,q)=>{let e,hit;
+    if(SEG[q]){const [a,b]=SEG[q];const at={x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]};e=el('line',at);hit=el('line',at);}
+    else{e=el('circle',{cx:310,cy:280,r:120});hit=el('circle',{cx:310,cy:280,r:120});}
+    e.setAttribute('class','e6a-l');hit.setAttribute('class','e6a-hit');
+    const tt=el('title',{});tt.textContent='hornada '+(q+1)+': recetas '+h.join(', ');hit.appendChild(tt);
+    hit.addEventListener('click',()=>{on[q]=!on[q];dibujar();});svg.appendChild(e);svg.appendChild(hit);lin.push(e);});
+  const pts={};
+  for(let r=1;r<=7;r++){const g=el('g',{class:'e6a-pt',tabindex:0,role:'button','aria-label':'receta '+r});
+    g.appendChild(el('circle',{cx:P[r][0],cy:P[r][1],r:20,style:'fill:var('+RS[r-1]+');stroke:var('+RC[r-1]+')'}));
+    const t=el('text',{x:P[r][0],y:P[r][1]+7,'text-anchor':'middle'});t.textContent=r;g.appendChild(t);
+    const tog=()=>{const i=sel.indexOf(r);if(i>=0)sel.splice(i,1);else{if(sel.length===3)sel.shift();sel.push(r);}dibujar();};
+    g.addEventListener('click',tog);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+    svg.appendChild(g);pts[r]=g;}
+  const hs=$('#e6a-hs'),hb=[];
+  H.forEach((h,q)=>{const b=document.createElement('button');b.type='button';b.textContent='h'+(q+1)+' {'+h.join(',')+'}';b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',()=>{on[q]=!on[q];dibujar();});hs.appendChild(b);hb.push(b);});
+  function bloques(){return H.filter((_,q)=>on[q]).concat(propias);}
+  function dibujar(){
+    lin.forEach((e,q)=>{e.classList.toggle('e6a-on',on[q]);e.style.stroke=on[q]?'var('+HC[q]+')':'';hb[q].setAttribute('aria-pressed',on[q]?'true':'false');});
+    for(const r in pts)pts[r].classList.toggle('e6a-sel',sel.includes(+r));
+    const B=bloques(),M=Array.from({length:8},()=>Array(8).fill(0));
+    B.forEach(b=>{for(const x of b)for(const y of b)M[x][y]++;});
+    const m=$('#e6a-m');m.innerHTML='<span class="e6a-h"></span>';
+    for(let j=1;j<=7;j++)m.innerHTML+='<span class="e6a-h">'+j+'</span>';
+    let cub=0,rep=0,sin=0;
+    for(let i=1;i<=7;i++){m.innerHTML+='<span class="e6a-h">'+i+'</span>';
+      for(let j=1;j<=7;j++){let st;const v=M[i][j];
+        if(i===j)st='background:var(--paper);color:var(--muted)';
+        else{st=v===1?'background:var(--good-soft);color:var(--good)':v>1?'background:var(--warm-soft);color:var(--warm)':'background:var(--card);color:var(--muted);border:1px solid var(--line)';
+          if(i<j){if(v===1)cub++;else if(v>1)rep++;else sin++;}}
+        m.innerHTML+='<span style="'+st+'">'+(i===j?(v||'·'):v)+'</span>';}}
+    let h='<span class="big">'+B.length+' hornada'+(B.length===1?'':'s')+' · '+cub+' de 21 pares juntos una vez</span>';
+    h+='<span>'+rep+' pares repetidos y '+sin+' pares que todavía no comparten hornada. La diagonal cuenta las hornadas de cada receta (r).</span>';
+    if(sel.length)h+='<span>Puntos elegidos: '+sel.join(', ')+(sel.length<3?' (elige 3 para agregar una hornada propia).':'.')+'</span>';
+    if(propias.length)h+='<span>Hornadas propias: '+propias.map(b=>'{'+b.join(',')+'}').join(' ')+'.</span>';
+    if(cub===21&&B.length===7)h+='<span class="ok">Balanceado: (v, b, r, k, λ) = (7, 7, 3, 3, 1). Cada receta va en 3 hornadas y cada par comparte exactamente una.</span>';
+    if(comprobado){const bet=$('#e6a-bet').value;
+      if(!bet)h+='<span class="warn">Elige primero tu apuesta.</span>';
+      else{const ok=bet==='1';h+='<span class="'+(ok?'ok':'warn')+'">'+(ok?'Acertaste: ':'No era eso: ')+'con las siete rectas del plano de Fano cada par de puntos está en exactamente una recta, así que λ = 1.'+(on.every(x=>x)&&!propias.length?'':' Enciende las siete rectas para verlo en la tabla.')+'</span>';}}
+    $('#e6a-out').innerHTML=h;}
+  $('#e6a-todas').addEventListener('click',()=>{on=Array(7).fill(true);dibujar();});
+  $('#e6a-clr').addEventListener('click',()=>{on=Array(7).fill(false);propias=[];sel=[];comprobado=false;dibujar();});
+  $('#e6a-add').addEventListener('click',()=>{if(sel.length===3){propias.push(sel.slice().sort((a,b)=>a-b));sel=[];}dibujar();});
+  $('#e6a-bet').addEventListener('change',()=>{comprobado=false;dibujar();});
+  $('#e6a-comp').addEventListener('click',()=>{comprobado=true;dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const NS='http://www.w3.org/2000/svg';
+  const COL=['--accent','--good','--warm','--c-tra','--c-apl','--c-fis'];
+  let v=7,D=new Set([0,1,3]),tras=0,todos=false;
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const pos=i=>{const a=-Math.PI/2+2*Math.PI*i/v;return [170+130*Math.cos(a),170+130*Math.sin(a)];};
+  function cuentas(){const c=Array(v).fill(0),S=[...D];for(const a of S)for(const b of S)if(a!==b)c[((a-b)%v+v)%v]++;return c;}
+  function dibujar(){
+    const svg=$('#e6d-svg');svg.innerHTML='';svg.appendChild(el('circle',{cx:170,cy:170,r:130,fill:'none',stroke:'var(--grid)','stroke-width':2}));
+    const S=[...D].sort((a,b)=>a-b),Sb=S.map(x=>(x+tras)%v);
+    for(let i=0;i<Sb.length;i++)for(let j=i+1;j<Sb.length;j++){const [x1,y1]=pos(Sb[i]),[x2,y2]=pos(Sb[j]);let d=(Sb[j]-Sb[i]+v)%v;d=Math.min(d,v-d);
+      svg.appendChild(el('line',{x1,y1,x2,y2,stroke:'var('+COL[(d-1)%COL.length]+')','stroke-width':3,opacity:0.8}));}
+    for(let i=0;i<v;i++){const [x,y]=pos(i),en=Sb.includes(i);const g=el('g',{class:'e6d-pt',tabindex:0,role:'button','aria-pressed':en?'true':'false','aria-label':'resto '+i});
+      g.appendChild(el('circle',{cx:x,cy:y,r:16,fill:en?'var(--accent)':'var(--card)',stroke:en?'var(--accent)':'var(--line)','stroke-width':2}));
+      const t=el('text',{x,y:y+5,'text-anchor':'middle',style:en?'fill:var(--paper)':''});t.textContent=i;g.appendChild(t);
+      const tog=()=>{const o=((i-tras)%v+v)%v;if(D.has(o))D.delete(o);else D.add(o);todos=false;dibujar();};
+      g.addEventListener('click',tog);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});svg.appendChild(g);}
+    const c=cuentas(),nz=c.slice(1),k=D.size,lam=nz[0],es=k>1&&nz.every(x=>x===lam)&&lam>0;
+    const bl=$('#e6d-bl');bl.innerHTML='';
+    const hasta=todos?v:tras+1;for(let b=0;b<hasta;b++){const s=document.createElement('span');s.textContent='{'+S.map(x=>(x+b)%v).sort((a,b)=>a-b).join(', ')+'}';if(b===tras&&!todos)s.className='e6d-act';bl.appendChild(s);}
+    let h='<span class="big">D = {'+S.join(', ')+'} mód '+v+', k = '+k+'</span>';
+    h+='<span>Diferencias: '+nz.map((x,i)=>(i+1)+'→'+x).join(', ')+' (resto→veces). Bloque mostrado: D + '+tras+'.</span>';
+    if(k<2)h+='<span>Toca al menos dos puntos del círculo.</span>';
+    else if(es)h+='<span class="ok">Es un conjunto de diferencias ('+v+', '+k+', '+lam+'): cada resto no nulo sale '+lam+(lam>1?' veces':' vez')+'. Sus '+v+' traslados forman un diseño balanceado (v, b, r, k, λ) = ('+v+', '+v+', '+k+', '+k+', '+lam+'). Comprueba: λ(v − 1) = '+lam*(v-1)+' = k(k − 1) = '+k*(k-1)+'.</span>';
+    else h+='<span class="warn">No es un conjunto de diferencias: los restos salen entre '+Math.min(...nz)+' y '+Math.max(...nz)+' veces. En el diseño de sus traslados, los pares a esa distancia comparten tantos bloques como veces sale su diferencia.'+(k*(k-1)%(v-1)?' Además k(k − 1) = '+k*(k-1)+' no es múltiplo de v − 1 = '+(v-1)+': ningún conjunto de ese tamaño sirve.':'')+'</span>';
+    $('#e6d-out').innerHTML=h;dib();}
+  const dib=canvasWidget($('#e6d-cv'),()=>0.55,(ctx,w,h)=>{const c=cuentas().slice(1),mx=Math.max(3,...c),bw=(w-30)/c.length;
+    ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.font='11px '+tok('--f-mono');
+    const nz=c.filter(x=>x>0),ig=c.every(x=>x===c[0])&&c[0]>0;
+    c.forEach((x,i)=>{const hh=(h-40)*x/mx;ctx.fillStyle=ig?tok('--good'):tok('--warm');ctx.fillRect(20+i*bw+2,h-22-hh,bw-4,hh);
+      ctx.fillStyle=tok('--ink');ctx.fillText(String(i+1),20+i*bw+bw/2,h-8);if(x)ctx.fillText(String(x),20+i*bw+bw/2,h-28-hh);});
+    ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-display');ctx.fillText('veces que sale cada diferencia',w/2,12);});
+  function setV(n){v=n;$('#e6d-v').value=String(n);tras=0;todos=false;}
+  $('#e6d-v').addEventListener('change',()=>{setV(+$('#e6d-v').value);D=new Set([...D].filter(x=>x<v));dibujar();});
+  document.querySelectorAll('[id="06-lab-4"] [data-set]').forEach(b=>b.addEventListener('click',()=>{const [m,s]=b.dataset.set.split(':');setV(+m);D=new Set(s.split(',').map(Number));dibujar();}));
+  $('#e6d-vac').addEventListener('click',()=>{D=new Set();tras=0;todos=false;dibujar();});
+  $('#e6d-tras').addEventListener('click',()=>{tras=(tras+1)%v;todos=false;dibujar();});
+  $('#e6d-todos').addEventListener('click',()=>{todos=true;tras=0;dibujar();});
+  dibujar();
+})();
+</script>
+</body>
+</html>

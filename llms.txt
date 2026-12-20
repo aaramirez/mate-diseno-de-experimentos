@@ -9,3 +9,27 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-diseno-de-experimentos/temario.md)
+
+## Parte 1 · Principios
+
+- [01. El método experimental](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.md)
+- [02. Modelo de rango incompleto](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.md)
+
+## Parte 2 · Controlar el ruido
+
+- [03. Completamente aleatorizado](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.md)
+- [04. Bloques completos](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.md)
+- [05. Cuadrados latinos](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.md)
+- [06. Bloques incompletos](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.md)
+
+## Parte 3 · Varios factores a la vez
+
+- [07. Factoriales](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.md)
+- [08. Factoriales 2ⁿ, 3ⁿ y pⁿ](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.md)
+- [09. Confusión](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.md)
+- [10. Factoriales fraccionales](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.md)
+
+## Parte 4 · Diseños para el mundo real
+
+- [11. Parcelas divididas](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.md)
+- [12. Superficies de respuesta](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.md)
