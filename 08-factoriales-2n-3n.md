@@ -77,7 +77,7 @@ Para $S\ne T$, $\operatorname{Cov}(L_S,L_T)=r\sigma^2\sum_ts_S(t)s_T(t)=0$ por e
 
 **Punto 3.** La matriz $X$ de la regresión tiene una fila por observación ($r2^n$ filas) y las columnas de signos; por el punto 1, sus columnas son ortogonales y cada una tiene norma al cuadrado $r2^n$. Entonces $X^\top X=r2^nI$ y $\hat\beta=X^\top y/(r2^n)$, cuya entrada de $S$ es $\sum_ts_S(t)y_t/(r2^n)=L_S/(r2^n)$, la mitad del efecto.
 
-**Punto 4.** La proyección de $y$ sobre la columna $X_S$ tiene norma al cuadrado $(X_S^\top y)^2/\|X_S\|^2=L_S^2/(r2^n)$. Las $2^n-1$ columnas no constantes son ortogonales entre sí y a $\mathbf 1$, y generan el espacio de los contrastes entre tratamientos, de dimensión $2^n-1$; por Pitágoras, sus proyecciones suman la de ese espacio, que es la SC de tratamientos. $\blacksquare$
+**Punto 4.** La proyección de $y$ sobre la columna $X_S$ tiene norma al cuadrado $(X_S^\top y)^2/\|X_S\|^2=L_S^2/(r2^n)$. Las $2^n-1$ columnas no constantes son ortogonales entre sí y a $\mathbf 1$, y generan el espacio de los contrastes entre tratamientos, de dimensión $2^n-1$; por Pitágoras, sus proyecciones suman la de ese espacio, que es la SC de tratamientos.
 
 ∎
 
@@ -122,7 +122,7 @@ La idea: una pasada aplica $H$ al dígito binario de A y rota los dígitos, de m
 
 **$n$ pasadas.** En la pasada $k$, el dígito original $u_k$ está en las unidades (las $k-1$ pasadas anteriores lo bajaron $k-1$ lugares) y recibe su $H$, que produce $s_k$ en el dígito más alto; las $n-k$ pasadas siguientes lo bajan hasta el lugar $k$. Al final, el dígito $k$ de la salida es $s_k$, obtenido con $H_{s_k,u_k}$ a partir del dígito $k$ de la entrada, y la salida completa es $z_s=\sum_u\prod_kH_{s_k,u_k}\,y_u$, es decir, $H^{\otimes n}$.
 
-**Los signos.** $H_{0,u}=1$ y $H_{1,u}=-1$ si $u=0$, $+1$ si $u=1$: $H_{1,u_k}=x_k(u)$. Luego $\prod_kH_{s_k,u_k}=\prod_{k:s_k=1}x_k(u)=s_S(u)$ y $z_s=\sum_us_S(u)y_u=L_S$. La posición $s$ de $S$ en orden estándar es la del tratamiento con las mismas letras. $\blacksquare$
+**Los signos.** $H_{0,u}=1$ y $H_{1,u}=-1$ si $u=0$, $+1$ si $u=1$: $H_{1,u_k}=x_k(u)$. Luego $\prod_kH_{s_k,u_k}=\prod_{k:s_k=1}x_k(u)=s_S(u)$ y $z_s=\sum_us_S(u)y_u=L_S$. La posición $s$ de $S$ en orden estándar es la del tratamiento con las mismas letras.
 
 ∎
 
@@ -144,7 +144,7 @@ Con cuatro factores, un $2^4$ tiene 16 recetas. Si cada una se hornea una sola v
 
 **Proposición 8.8** (los efectos nulos son una muestra normal). En un $2^n$ con errores independientes $N(0,\sigma^2)$, los $2^n-1$ efectos estimados son normales e independientes, cada uno con varianza $\sigma^2/(r2^{n-2})$ y media igual a su efecto verdadero. En particular, los efectos verdaderamente nulos forman una muestra de una $N(0,\sigma^2/(r2^{n-2}))$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-daniel).** Cada efecto es una función lineal del vector de observaciones, que es normal; el vector de los $2^n-1$ efectos es normal multivariado. Por el [Teorema 8.3](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-ortogonales), sus covarianzas son cero y sus varianzas, $\sigma^2/(r2^{n-2})$. Un vector normal con covarianzas nulas tiene componentes independientes. La media de cada estimación es la columna de signos aplicada a las medias, que da el efecto verdadero. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-daniel).** Cada efecto es una función lineal del vector de observaciones, que es normal; el vector de los $2^n-1$ efectos es normal multivariado. Por el [Teorema 8.3](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-ortogonales), sus covarianzas son cero y sus varianzas, $\sigma^2/(r2^{n-2})$. Un vector normal con covarianzas nulas tiene componentes independientes. La media de cada estimación es la columna de signos aplicada a las medias, que da el efecto verdadero.
 
 ∎
 
@@ -303,7 +303,7 @@ $$
 
 Los $(p^n-1)/(p-1)$ subespacios son ortogonales y cada uno tiene dimensión $p-1$: su suma tiene dimensión $p^n-1$, la del espacio de contrastes entre los $p^n$ tratamientos. Ese espacio es entonces su suma directa ortogonal, y por Pitágoras la SC de tratamientos es la suma de las SC de las componentes.
 
-**Punto 3.** Los efectos principales y las interacciones de los factores de un conjunto $S$ generan los contrastes que solo dependen de las coordenadas $x_k$, $k\in S$; esos son las componentes con $\alpha_k=0$ fuera de $S$. Quitando las de soportes más chicos, que son de interacciones de orden menor, quedan las de soporte exactamente $S$. Hay $(p-1)^{|S|}$ vectores con ese soporte, y en cada clase hay $p-1$: son $(p-1)^{|S|-1}$ componentes, cada una con $p-1$ gl. $\blacksquare$
+**Punto 3.** Los efectos principales y las interacciones de los factores de un conjunto $S$ generan los contrastes que solo dependen de las coordenadas $x_k$, $k\in S$; esos son las componentes con $\alpha_k=0$ fuera de $S$. Quitando las de soportes más chicos, que son de interacciones de orden menor, quedan las de soporte exactamente $S$. Hay $(p-1)^{|S|}$ vectores con ese soporte, y en cada clase hay $p-1$: son $(p-1)^{|S|-1}$ componentes, cada una con $p-1$ gl.
 
 ∎
 

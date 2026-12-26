@@ -51,7 +51,7 @@ En forma matricial, $y=X\beta+\varepsilon$ con $\beta=(\mu,\tau_1,\dots,\tau_a)^
 
 **Proposición 3.4** (estimadores de mínimos cuadrados). En el modelo [(3.1)](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#eq:dde03-modelo), la media de tratamiento $\mu_i$ se estima con $\hat\mu_i=\bar y_{i\cdot}$, la media de su grupo. Con la restricción $\sum_i n_i\tau_i=0$, los estimadores son $\hat\mu=\bar y_{\cdot\cdot}$ y $\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$.
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-estimadores).** La suma de cuadrados es $Q(\mu,\tau)=\sum_i\sum_j(y_{ij}-\mu-\tau_i)^2$ y depende de $\mu$ y $\tau_i$ solo a través de $m_i=\mu+\tau_i$. Se separa en $a$ sumas, una por grupo, y cada $\sum_j(y_{ij}-m_i)^2$ se minimiza en la media del grupo: al derivar, $-2\sum_j(y_{ij}-m_i)=0$, es decir, $m_i=\bar y_{i\cdot}$. Ese mínimo es único en las $m_i$ (por eso $\mu_i$ es estimable) y es el mismo para todas las soluciones de las ecuaciones normales. Si además $\sum_in_i\tau_i=0$, entonces $\sum_i n_i m_i=N\mu$, es decir, $\hat\mu=\sum_i n_i\bar y_{i\cdot}/N=\bar y_{\cdot\cdot}$, y $\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$. $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-estimadores).** La suma de cuadrados es $Q(\mu,\tau)=\sum_i\sum_j(y_{ij}-\mu-\tau_i)^2$ y depende de $\mu$ y $\tau_i$ solo a través de $m_i=\mu+\tau_i$. Se separa en $a$ sumas, una por grupo, y cada $\sum_j(y_{ij}-m_i)^2$ se minimiza en la media del grupo: al derivar, $-2\sum_j(y_{ij}-m_i)=0$, es decir, $m_i=\bar y_{i\cdot}$. Ese mínimo es único en las $m_i$ (por eso $\mu_i$ es estimable) y es el mismo para todas las soluciones de las ecuaciones normales. Si además $\sum_in_i\tau_i=0$, entonces $\sum_i n_i m_i=N\mu$, es decir, $\hat\mu=\sum_i n_i\bar y_{i\cdot}/N=\bar y_{\cdot\cdot}$, y $\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$.
 
 ∎
 
@@ -75,7 +75,7 @@ $$
 2\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})\sum_j(y_{ij}-\bar y_{i\cdot})=0,
 $$
 
-porque dentro de cada grupo las desviaciones respecto de su media suman cero. Lo que queda son los dos cuadrados: $\sum_i\sum_j(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2=\text{SC}_{\text{trat}}$, porque el sumando no depende de $j$, y $\text{SCE}$. $\blacksquare$
+porque dentro de cada grupo las desviaciones respecto de su media suman cero. Lo que queda son los dos cuadrados: $\sum_i\sum_j(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2=\text{SC}_{\text{trat}}$, porque el sumando no depende de $j$, y $\text{SCE}$.
 
 ∎
 
@@ -99,7 +99,7 @@ $$
 \text{SC}_{\text{trat}}=\sum_i n_i\tau_i^2+2\sum_i n_i\tau_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})+\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2.
 $$
 
-El término del medio tiene esperanza cero. Para el último, $\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2=\sum_i n_i\bar\varepsilon_{i\cdot}^2-N\bar\varepsilon_{\cdot\cdot}^2$, porque $\sum_i n_i\bar\varepsilon_{i\cdot}=N\bar\varepsilon_{\cdot\cdot}$. Con $E(\bar\varepsilon_{i\cdot}^2)=\sigma^2/n_i$ y $E(\bar\varepsilon_{\cdot\cdot}^2)=\sigma^2/N$, su esperanza es $a\sigma^2-\sigma^2=(a-1)\sigma^2$. Dividiendo entre $a-1$ sale [(3.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#eq:dde03-ecm). $\blacksquare$
+El término del medio tiene esperanza cero. Para el último, $\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2=\sum_i n_i\bar\varepsilon_{i\cdot}^2-N\bar\varepsilon_{\cdot\cdot}^2$, porque $\sum_i n_i\bar\varepsilon_{i\cdot}=N\bar\varepsilon_{\cdot\cdot}$. Con $E(\bar\varepsilon_{i\cdot}^2)=\sigma^2/n_i$ y $E(\bar\varepsilon_{\cdot\cdot}^2)=\sigma^2/N$, su esperanza es $a\sigma^2-\sigma^2=(a-1)\sigma^2$. Dividiendo entre $a-1$ sale [(3.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#eq:dde03-ecm).
 
 ∎
 
@@ -113,7 +113,7 @@ $$
 
 Se rechaza $H_0$ al nivel $\alpha$ si $F>F_{a-1,N-a;\alpha}$.
 
-**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f).** Sea $V=\operatorname{col}(X)$, el espacio de los vectores constantes dentro de cada grupo, de dimensión $a$, que contiene a $\mathbf 1$. Descompón $\mathbb R^N=\operatorname{span}(\mathbf 1)\oplus W\oplus V^\perp$, con $W=V\ominus\operatorname{span}(\mathbf 1)$ de dimensión $a-1$ y $V^\perp$ de dimensión $N-a$. La proyección sobre $V$ reemplaza cada $y_{ij}$ por $\bar y_{i\cdot}$; la proyección sobre $\operatorname{span}(\mathbf 1)$, por $\bar y_{\cdot\cdot}$. Por tanto $P_Wy$ tiene entradas $\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ y $\|P_Wy\|^2=\text{SC}_{\text{trat}}$, y $P_{V^\perp}y$ tiene entradas $y_{ij}-\bar y_{i\cdot}$ y $\|P_{V^\perp}y\|^2=\text{SCE}$. La media $E(y)=X\beta$ está en $V$, así que $P_{V^\perp}y=P_{V^\perp}\varepsilon$. Bajo $H_0$, $X\beta=\mu\mathbf 1$ y también $P_Wy=P_W\varepsilon$. Como $\varepsilon\sim N_N(0,\sigma^2I)$ y $W\perp V^\perp$, el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) da que $\|P_W\varepsilon\|^2/\sigma^2\sim\chi^2_{a-1}$ y $\|P_{V^\perp}\varepsilon\|^2/\sigma^2\sim\chi^2_{N-a}$ son independientes. El cociente de las dos, cada una entre sus grados de libertad, es $F_{a-1,N-a}$, y $\sigma^2$ se cancela. $\blacksquare$
+**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f).** Sea $V=\operatorname{col}(X)$, el espacio de los vectores constantes dentro de cada grupo, de dimensión $a$, que contiene a $\mathbf 1$. Descompón $\mathbb R^N=\operatorname{span}(\mathbf 1)\oplus W\oplus V^\perp$, con $W=V\ominus\operatorname{span}(\mathbf 1)$ de dimensión $a-1$ y $V^\perp$ de dimensión $N-a$. La proyección sobre $V$ reemplaza cada $y_{ij}$ por $\bar y_{i\cdot}$; la proyección sobre $\operatorname{span}(\mathbf 1)$, por $\bar y_{\cdot\cdot}$. Por tanto $P_Wy$ tiene entradas $\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ y $\|P_Wy\|^2=\text{SC}_{\text{trat}}$, y $P_{V^\perp}y$ tiene entradas $y_{ij}-\bar y_{i\cdot}$ y $\|P_{V^\perp}y\|^2=\text{SCE}$. La media $E(y)=X\beta$ está en $V$, así que $P_{V^\perp}y=P_{V^\perp}\varepsilon$. Bajo $H_0$, $X\beta=\mu\mathbf 1$ y también $P_Wy=P_W\varepsilon$. Como $\varepsilon\sim N_N(0,\sigma^2I)$ y $W\perp V^\perp$, el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) da que $\|P_W\varepsilon\|^2/\sigma^2\sim\chi^2_{a-1}$ y $\|P_{V^\perp}\varepsilon\|^2/\sigma^2\sim\chi^2_{N-a}$ son independientes. El cociente de las dos, cada una entre sus grados de libertad, es $F_{a-1,N-a}$, y $\sigma^2$ se cancela.
 
 ∎
 
@@ -163,7 +163,7 @@ $$
 \sum_{k=1}^{a-1}(u_k^\top m)^2=\sum_i\bar y_{i\cdot}^2-a\bar y_{\cdot\cdot}^2=\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2.
 $$
 
-Multiplica por $r$: a la derecha queda $\text{SC}_{\text{trat}}$, y a la izquierda cada término es $r(c_k^\top m)^2/\|c_k\|^2=\text{SC}_{c_k}$. Para la distribución, cada $\text{SC}_{c_k}$ es el cuadrado de la proyección de $y$ sobre un vector de $W$ (el que vale $c_{ki}$ en las unidades del grupo $i$); esos $a-1$ vectores son perpendiculares entre sí, y Cochran da $\chi^2_1$ independientes, como en [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f). $\blacksquare$
+Multiplica por $r$: a la derecha queda $\text{SC}_{\text{trat}}$, y a la izquierda cada término es $r(c_k^\top m)^2/\|c_k\|^2=\text{SC}_{c_k}$. Para la distribución, cada $\text{SC}_{c_k}$ es el cuadrado de la proyección de $y$ sobre un vector de $W$ (el que vale $c_{ki}$ en las unidades del grupo $i$); esos $a-1$ vectores son perpendiculares entre sí, y Cochran da $\chi^2_1$ independientes, como en [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f).
 
 ∎
 
@@ -195,7 +195,7 @@ $$
 
 La potencia de la prueba de nivel $\alpha$ es $P\bigl(F_{a-1,N-a}(\lambda)>F_{a-1,N-a;\alpha}\bigr)$.
 
-**Demostración · [Teorema 3.14](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-potencia).** Con la descomposición de la demostración de [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f), $P_{V^\perp}y=P_{V^\perp}\varepsilon$ sigue igual: $\text{SCE}/\sigma^2\sim\chi^2_{N-a}$. Ahora $P_Wy=P_WX\beta+P_W\varepsilon$. El vector $X\beta$ vale $\mu+\tau_i$ en las unidades del grupo $i$, y su proyección sobre $W$ le resta su media ponderada, que es $\mu$ porque $\sum_in_i\tau_i=0$: $P_WX\beta$ vale $\tau_i$ en el grupo $i$ y $\|P_WX\beta\|^2=\sum_in_i\tau_i^2$. En una base ortonormal de $W$, $P_Wy/\sigma$ tiene coordenadas $N_{a-1}(\delta,I)$ con $\|\delta\|^2=\sum_in_i\tau_i^2/\sigma^2$, así que $\text{SC}_{\text{trat}}/\sigma^2\sim\chi^2_{a-1}(\lambda)$, independiente de SCE como antes. El cociente es $F_{a-1,N-a}(\lambda)$ por definición. $\blacksquare$
+**Demostración · [Teorema 3.14](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-potencia).** Con la descomposición de la demostración de [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f), $P_{V^\perp}y=P_{V^\perp}\varepsilon$ sigue igual: $\text{SCE}/\sigma^2\sim\chi^2_{N-a}$. Ahora $P_Wy=P_WX\beta+P_W\varepsilon$. El vector $X\beta$ vale $\mu+\tau_i$ en las unidades del grupo $i$, y su proyección sobre $W$ le resta su media ponderada, que es $\mu$ porque $\sum_in_i\tau_i=0$: $P_WX\beta$ vale $\tau_i$ en el grupo $i$ y $\|P_WX\beta\|^2=\sum_in_i\tau_i^2$. En una base ortonormal de $W$, $P_Wy/\sigma$ tiene coordenadas $N_{a-1}(\delta,I)$ con $\|\delta\|^2=\sum_in_i\tau_i^2/\sigma^2$, así que $\text{SC}_{\text{trat}}/\sigma^2\sim\chi^2_{a-1}(\lambda)$, independiente de SCE como antes. El cociente es $F_{a-1,N-a}(\lambda)$ por definición.
 
 ∎
 
@@ -303,7 +303,7 @@ La F supone errores normales con la misma varianza. Con las harinas, la desviaci
 
 **Proposición 3.17** (la prueba de aleatorización es exacta). Bajo la hipótesis nula aguda, si la asignación se sorteó con probabilidad uniforme entre las $M$ posibles, el valor p de la prueba de aleatorización cumple $P(p\le\alpha)\le\alpha$ para todo $\alpha\in(0,1)$.
 
-**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-valida).** Las alturas están fijas, así que $T$ es una función $T(g)$ de la asignación $g$ y el valor p es $p(g)=\#\{h:T(h)\ge T(g)\}/M$. Sea $A=\{g:p(g)\le\alpha\}$. Si $A$ es vacío, no hay nada que probar. Si no, sea $g^*\in A$ con el menor valor de $T$ dentro de $A$. Todo $g\in A$ cumple $T(g)\ge T(g^*)$, así que $A\subseteq\{h:T(h)\ge T(g^*)\}$, un conjunto con $p(g^*)M\le\alpha M$ elementos. Como la asignación observada es uniforme entre las $M$, $P(p\le\alpha)=|A|/M\le\alpha$. $\blacksquare$
+**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-valida).** Las alturas están fijas, así que $T$ es una función $T(g)$ de la asignación $g$ y el valor p es $p(g)=\#\{h:T(h)\ge T(g)\}/M$. Sea $A=\{g:p(g)\le\alpha\}$. Si $A$ es vacío, no hay nada que probar. Si no, sea $g^*\in A$ con el menor valor de $T$ dentro de $A$. Todo $g\in A$ cumple $T(g)\ge T(g^*)$, así que $A\subseteq\{h:T(h)\ge T(g^*)\}$, un conjunto con $p(g^*)M\le\alpha M$ elementos. Como la asignación observada es uniforme entre las $M$, $P(p\le\alpha)=|A|/M\le\alpha$.
 
 ∎
 

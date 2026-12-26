@@ -57,7 +57,7 @@ La idea es contar lo mismo de dos maneras: primero, las parejas (tratamiento, bl
 
 **Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-relaciones).** **Primera.** Sea $P=\{(i,j):n_{ij}=1\}$. Contando por bloques, cada uno de los $b$ bloques tiene $k$ tratamientos: $|P|=bk$. Contando por tratamientos, cada uno de los $v$ está en $r$ bloques: $|P|=vr$.
 
-**Segunda.** Fija el tratamiento $i_0$ y sea $P_0=\{(i,j):i\ne i_0,\ n_{ij}=n_{i_0j}=1\}$. Contando por $i$: cada uno de los otros $v-1$ tratamientos comparte $\lambda$ bloques con $i_0$, así que $|P_0|=\lambda(v-1)$. Contando por bloques: $i_0$ está en $r$ bloques, y en cada uno tiene $k-1$ compañeros, así que $|P_0|=r(k-1)$. $\blacksquare$
+**Segunda.** Fija el tratamiento $i_0$ y sea $P_0=\{(i,j):i\ne i_0,\ n_{ij}=n_{i_0j}=1\}$. Contando por $i$: cada uno de los otros $v-1$ tratamientos comparte $\lambda$ bloques con $i_0$, así que $|P_0|=\lambda(v-1)$. Contando por bloques: $i_0$ está en $r$ bloques, y en cada uno tiene $k-1$ compañeros, así que $|P_0|=r(k-1)$.
 
 ∎
 
@@ -85,7 +85,7 @@ $$
 
 donde $J$ es la matriz de unos de $v\times v$. Sus valores propios son $rk$, con vector propio $\mathbf 1$, y $r-\lambda$, con multiplicidad $v-1$.
 
-**Demostración · [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt).** La entrada $(i,i')$ de $NN^\top$ es $\sum_jn_{ij}n_{i'j}$, el número de bloques que contienen a $i$ y a $i'$. Si $i=i'$ es el número de bloques de $i$, $r$; si no, $\lambda$. Eso es $(r-\lambda)I+\lambda J$. Como $J\mathbf 1=v\mathbf 1$, $NN^\top\mathbf 1=(r-\lambda+\lambda v)\mathbf 1$, y por la segunda relación de [(6.1)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-relaciones), $r-\lambda+\lambda v=r+r(k-1)=rk$. Si $x\perp\mathbf 1$, $Jx=0$ y $NN^\top x=(r-\lambda)x$: el complemento de $\mathbf 1$, de dimensión $v-1$, es un espacio propio de valor $r-\lambda$. $\blacksquare$
+**Demostración · [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt).** La entrada $(i,i')$ de $NN^\top$ es $\sum_jn_{ij}n_{i'j}$, el número de bloques que contienen a $i$ y a $i'$. Si $i=i'$ es el número de bloques de $i$, $r$; si no, $\lambda$. Eso es $(r-\lambda)I+\lambda J$. Como $J\mathbf 1=v\mathbf 1$, $NN^\top\mathbf 1=(r-\lambda+\lambda v)\mathbf 1$, y por la segunda relación de [(6.1)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-relaciones), $r-\lambda+\lambda v=r+r(k-1)=rk$. Si $x\perp\mathbf 1$, $Jx=0$ y $NN^\top x=(r-\lambda)x$: el complemento de $\mathbf 1$, de dimensión $v-1$, es un espacio propio de valor $r-\lambda$.
 
 ∎
 
@@ -93,7 +93,7 @@ donde $J$ es la matriz de unos de $v\times v$. Sus valores propios son $rk$, con
 
 La idea: $NN^\top$ es invertible, así que tiene rango $v$; pero su rango no puede pasar del de $N$, que tiene solo $b$ columnas.
 
-**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-fisher).** Por la segunda relación, $r(k-1)=\lambda(v-1)$, y como $k<v$, $k-1<v-1$, así que $r>\lambda$ (si $\lambda=0$, $r>0$ igual, porque cada tratamiento aparece). Los valores propios del [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt), $rk>0$ y $r-\lambda>0$, son todos positivos, así que $\det NN^\top=rk(r-\lambda)^{v-1}\ne0$ y $NN^\top$ tiene rango $v$. El rango de un producto no pasa del rango de cada factor, y $N$ es de $v\times b$, de rango a lo sumo $b$. Entonces $v=\operatorname{rango}NN^\top\le\operatorname{rango}N\le b$. $\blacksquare$
+**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-fisher).** Por la segunda relación, $r(k-1)=\lambda(v-1)$, y como $k<v$, $k-1<v-1$, así que $r>\lambda$ (si $\lambda=0$, $r>0$ igual, porque cada tratamiento aparece). Los valores propios del [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt), $rk>0$ y $r-\lambda>0$, son todos positivos, así que $\det NN^\top=rk(r-\lambda)^{v-1}\ne0$ y $NN^\top$ tiene rango $v$. El rango de un producto no pasa del rango de cada factor, y $N$ es de $v\times b$, de rango a lo sumo $b$. Entonces $v=\operatorname{rango}NN^\top\le\operatorname{rango}N\le b$.
 
 ∎
 
@@ -137,7 +137,7 @@ La idea: un par $\{x,y\}$ está en el bloque $D+b$ cuando $x-b$ y $y-b$ están e
 
 **Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-dif).** Cada traslado tiene $k$ elementos distintos, porque sumar $b$ es una biyección de $\mathbb Z_v$. Un elemento $x$ está en $D+b$ si y solo si $x-b\in D$, es decir, $b=x-d$ para algún $d\in D$: hay $k$ valores de $b$, así que cada tratamiento está en $r=k$ bloques.
 
-Sean $x\ne y$. El par está en $D+b$ si y solo si existen $d_a,d_c\in D$ con $x=d_a+b$ y $y=d_c+b$. Entonces $d_a-d_c=x-y$, y $b=x-d_a$ queda determinado por el par $(d_a,d_c)$. Recíprocamente, cada par ordenado $(d_a,d_c)$ con $d_a-d_c=x-y$ da el bloque $b=x-d_a$, que contiene a $x=d_a+b$ y a $y=x-(x-y)=d_c+b$. Dos pares distintos con la misma diferencia dan bloques distintos, porque $d_a$ cambia y $b=x-d_a$ también. Por la definición hay exactamente $\lambda$ pares $(d_a,d_c)$ con diferencia $x-y\neq0$, así que $\{x,y\}$ está en exactamente $\lambda$ bloques. Son $v$ bloques de tamaño $k$, cada tratamiento en $k$, cada par en $\lambda$. $\blacksquare$
+Sean $x\ne y$. El par está en $D+b$ si y solo si existen $d_a,d_c\in D$ con $x=d_a+b$ y $y=d_c+b$. Entonces $d_a-d_c=x-y$, y $b=x-d_a$ queda determinado por el par $(d_a,d_c)$. Recíprocamente, cada par ordenado $(d_a,d_c)$ con $d_a-d_c=x-y$ da el bloque $b=x-d_a$, que contiene a $x=d_a+b$ y a $y=x-(x-y)=d_c+b$. Dos pares distintos con la misma diferencia dan bloques distintos, porque $d_a$ cambia y $b=x-d_a$ también. Por la definición hay exactamente $\lambda$ pares $(d_a,d_c)$ con diferencia $x-y\neq0$, así que $\{x,y\}$ está en exactamente $\lambda$ bloques. Son $v$ bloques de tamaño $k$, cada tratamiento en $k$, cada par en $\lambda$.
 
 ∎
 
@@ -343,7 +343,7 @@ $$
 \operatorname{Var}(\hat\tau_i-\hat\tau_{i'})=\Bigl(\frac k{\lambda v}\Bigr)^2\sigma^2\frac{2\lambda v}k=\frac{2k\sigma^2}{\lambda v}.
 $$
 
-**La suma de cuadrados.** La reducción de la suma de cuadrados por los tratamientos, después de los bloques, es $\hat\tau^\top Q$ (el producto de la solución por el lado derecho de las ecuaciones reducidas, como en toda regresión por pasos), que con [(6.5)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-tau) vale $k\sum Q_i^2/(\lambda v)$. El rango de $C$ es $v-1$ (valores propios $\lambda v/k$ con multiplicidad $v-1$ y 0 en la dirección de $\mathbf 1$), así que tiene $v-1$ grados de libertad. $\blacksquare$
+**La suma de cuadrados.** La reducción de la suma de cuadrados por los tratamientos, después de los bloques, es $\hat\tau^\top Q$ (el producto de la solución por el lado derecho de las ecuaciones reducidas, como en toda regresión por pasos), que con [(6.5)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-tau) vale $k\sum Q_i^2/(\lambda v)$. El rango de $C$ es $v-1$ (valores propios $\lambda v/k$ con multiplicidad $v-1$ y 0 en la dirección de $\mathbf 1$), así que tiene $v-1$ grados de libertad.
 
 ∎
 

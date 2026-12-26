@@ -410,7 +410,7 @@ $$
 E(\bar y_{i\cdot}-\bar y_{k\cdot})=\tau_i-\tau_k,\qquad \operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{2\sigma^2}{r}.\tag{1.1}
 $$
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif).** La media del tratamiento $i$ es $\bar y_{i\cdot}=\mu+\tau_i+\bar\varepsilon_{i\cdot}$, con $\bar\varepsilon_{i\cdot}=\frac1r\sum_{j=1}^r\varepsilon_{ij}$. Por linealidad, $E\bar\varepsilon_{i\cdot}=0$, así que $E\bar y_{i\cdot}=\mu+\tau_i$ y la diferencia de esperanzas es $\tau_i-\tau_k$. Por independencia, $\operatorname{Var}\bar\varepsilon_{i\cdot}=\frac1{r^2}\sum_j\operatorname{Var}\varepsilon_{ij}=\frac{r\sigma^2}{r^2}=\frac{\sigma^2}r$. Las medias de dos tratamientos distintos usan errores distintos, que son independientes, así que la covarianza es cero y $\operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{\sigma^2}r+\frac{\sigma^2}r=\frac{2\sigma^2}r$. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif).** La media del tratamiento $i$ es $\bar y_{i\cdot}=\mu+\tau_i+\bar\varepsilon_{i\cdot}$, con $\bar\varepsilon_{i\cdot}=\frac1r\sum_{j=1}^r\varepsilon_{ij}$. Por linealidad, $E\bar\varepsilon_{i\cdot}=0$, así que $E\bar y_{i\cdot}=\mu+\tau_i$ y la diferencia de esperanzas es $\tau_i-\tau_k$. Por independencia, $\operatorname{Var}\bar\varepsilon_{i\cdot}=\frac1{r^2}\sum_j\operatorname{Var}\varepsilon_{ij}=\frac{r\sigma^2}{r^2}=\frac{\sigma^2}r$. Las medias de dos tratamientos distintos usan errores distintos, que son independientes, así que la covarianza es cero y $\operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{\sigma^2}r+\frac{\sigma^2}r=\frac{2\sigma^2}r$.
 
 ∎
 
@@ -522,7 +522,7 @@ $$
 \operatorname{Var}(U_A-U_B)=\frac1{r^2}\Bigl[2\,\frac{r(N-r)}{N(N-1)}D+2\,\frac{r^2}{N(N-1)}D\Bigr]=\frac{2D}{r(N-1)}=\frac{2S_u^2}r.
 $$
 
-**Varianza total.** Condicionada a la asignación, la parte de los errores, $\bar e_A-\bar e_B$, tiene media cero y varianza $2\sigma^2/r$ (la [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif)), sin importar cuál sea la asignación. Por la fórmula de la varianza total, $\operatorname{Var}(\bar y_A-\bar y_B)=\operatorname{Var}(U_A-U_B)+E\bigl[\operatorname{Var}(\bar e_A-\bar e_B\mid\text{asignación})\bigr]=\frac{2S_u^2}r+\frac{2\sigma^2}r$, porque la esperanza condicional de la parte de los errores es cero y no aporta a la varianza. $\blacksquare$
+**Varianza total.** Condicionada a la asignación, la parte de los errores, $\bar e_A-\bar e_B$, tiene media cero y varianza $2\sigma^2/r$ (la [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif)), sin importar cuál sea la asignación. Por la fórmula de la varianza total, $\operatorname{Var}(\bar y_A-\bar y_B)=\operatorname{Var}(U_A-U_B)+E\bigl[\operatorname{Var}(\bar e_A-\bar e_B\mid\text{asignación})\bigr]=\frac{2S_u^2}r+\frac{2\sigma^2}r$, porque la esperanza condicional de la parte de los errores es cero y no aporta a la varianza.
 
 ∎
 
@@ -1059,7 +1059,7 @@ con los $\varepsilon_{ij}$ independientes, de media cero y varianza $\sigma^2$. 
 
 **La primera columna sobra.** Como cada fila tiene exactamente un 1 en $Z$, $Z\mathbf 1_a=\mathbf 1_N$: la columna de unos es la suma de las indicadoras. Entonces $\operatorname{col}(X)=\operatorname{col}(Z)$ y $\operatorname{rango}X=a$.
 
-**El núcleo.** Por el teorema de la dimensión, el núcleo de $X$ tiene dimensión $(a+1)-a=1$. El vector $n=(1,-1,\dots,-1)^\top$ cumple $Xn=\mathbf 1_N-Z\mathbf 1_a=0$ y no es nulo, así que genera el núcleo. $\blacksquare$
+**El núcleo.** Por el teorema de la dimensión, el núcleo de $X$ tiene dimensión $(a+1)-a=1$. El vector $n=(1,-1,\dots,-1)^\top$ cumple $Xn=\mathbf 1_N-Z\mathbf 1_a=0$ y no es nulo, así que genera el núcleo.
 
 ∎
 
@@ -1101,7 +1101,7 @@ Para $A=X^\top X$ de un factor, una inversa generalizada se obtiene borrando una
 
 **Parte 1.** $X^\top Xb=X^\top XGX^\top y=X^\top y$, por la igualdad $X^\top XGX^\top=X^\top$ de la parte 2.
 
-**Parte 3.** Si $b$ y $b'$ son soluciones, $X^\top X(b'-b)=0$, y el paso previo (con $A=b'-b$, $B=0$) da $X(b'-b)=0$. Al revés, si $Xt=0$, $X^\top X(b+t)=X^\top Xb=X^\top y$. $\blacksquare$
+**Parte 3.** Si $b$ y $b'$ son soluciones, $X^\top X(b'-b)=0$, y el paso previo (con $A=b'-b$, $B=0$) da $X(b'-b)=0$. Al revés, si $Xt=0$, $X^\top X(b+t)=X^\top Xb=X^\top y$.
 
 ∎
 
@@ -1135,7 +1135,7 @@ Si el parámetro no está determinado por los datos, ¿qué se puede estimar? La
 
 **Teorema 2.7** (estimable si y solo si está en el espacio de filas). $\lambda^\top\beta$ es estimable si y solo si $\lambda$ está en el espacio de filas de $X$, es decir, $\lambda=X^\top c$ para algún $c$. Equivalentemente, si y solo si $\lambda$ es perpendicular al núcleo de $X$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-espacio-filas).** $E(c^\top y)=c^\top X\beta=(X^\top c)^\top\beta$. Esto es igual a $\lambda^\top\beta$ para todo $\beta$ si y solo si $X^\top c=\lambda$ (tomando $\beta$ igual a cada vector de la base canónica). Así que existe tal $c$ si y solo si $\lambda\in\operatorname{col}(X^\top)$, el espacio de filas de $X$. La equivalencia final es el teorema fundamental del álgebra lineal: el espacio de filas es el complemento ortogonal del núcleo. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-espacio-filas).** $E(c^\top y)=c^\top X\beta=(X^\top c)^\top\beta$. Esto es igual a $\lambda^\top\beta$ para todo $\beta$ si y solo si $X^\top c=\lambda$ (tomando $\beta$ igual a cada vector de la base canónica). Así que existe tal $c$ si y solo si $\lambda\in\operatorname{col}(X^\top)$, el espacio de filas de $X$. La equivalencia final es el teorema fundamental del álgebra lineal: el espacio de filas es el complemento ortogonal del núcleo.
 
 ∎
 
@@ -1147,7 +1147,7 @@ $$
 
 **Corolario 2.8** (los contrastes son estimables). En el modelo de un factor: $\mu+\tau_i$ es estimable para cada $i$; $\mu$ y cada $\tau_i$ por separado no lo son, y un **contraste** (*contrast*) $\sum_ic_i\tau_i$ con $\sum_ic_i=0$ siempre es estimable.
 
-**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-contrastes).** Se aplica [(2.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#eq:dde02-condicion). Para $\mu+\tau_i$, $\lambda_0=1$ y $\lambda_i=1$: se cumple. Para $\mu$, $\lambda_0=1\neq0$; para $\tau_i$, $\lambda_0=0\neq1$: no se cumple. Para el contraste, $\lambda_0=0=\sum_ic_i$: se cumple. Explícitamente, $\sum_ic_i\tau_i=\sum_ic_i(\mu+\tau_i)$ porque $\sum_ic_i\mu=0$, una combinación de filas de $X$. $\blacksquare$
+**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-contrastes).** Se aplica [(2.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#eq:dde02-condicion). Para $\mu+\tau_i$, $\lambda_0=1$ y $\lambda_i=1$: se cumple. Para $\mu$, $\lambda_0=1\neq0$; para $\tau_i$, $\lambda_0=0\neq1$: no se cumple. Para el contraste, $\lambda_0=0=\sum_ic_i$: se cumple. Explícitamente, $\sum_ic_i\tau_i=\sum_ic_i(\mu+\tau_i)$ porque $\sum_ic_i\mu=0$, una combinación de filas de $X$.
 
 ∎
 
@@ -1157,7 +1157,7 @@ $$
 
 **Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-invariancia).** Con $\lambda=X^\top c$, $\lambda^\top b=c^\top XGX^\top y=c^\top Hy$, y $H$ no depende de $G$ por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion). Es insesgado: $E(c^\top Hy)=c^\top HX\beta=c^\top X\beta=\lambda^\top\beta$. Su varianza es $\sigma^2\|Hc\|^2=\sigma^2c^\top Hc=\sigma^2c^\top XGX^\top c=\sigma^2\lambda^\top G\lambda$, usando que $H$ es simétrica e idempotente.
 
-Si $\lambda$ no está en el espacio de filas, no es perpendicular al núcleo: hay $t$ con $Xt=0$ y $\lambda^\top t\neq0$. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), $b+t$ también es solución, y $\lambda^\top(b+t)\neq\lambda^\top b$. $\blacksquare$
+Si $\lambda$ no está en el espacio de filas, no es perpendicular al núcleo: hay $t$ con $Xt=0$ y $\lambda^\top t\neq0$. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), $b+t$ también es solución, y $\lambda^\top(b+t)\neq\lambda^\top b$.
 
 ∎
 
@@ -1173,7 +1173,7 @@ $$
 \operatorname{Var}(d^\top y)=\sigma^2\|d\|^2=\sigma^2\|Hc\|^2+\sigma^2\|(I-H)d\|^2=\operatorname{Var}(\lambda^\top b)+\sigma^2\|(I-H)d\|^2.
 $$
 
-El último término es mayor o igual que cero, y es cero solo si $d=Hc$, es decir, si $d^\top y=\lambda^\top b$. $\blacksquare$
+El último término es mayor o igual que cero, y es cero solo si $d=Hc$, es decir, si $d^\top y=\lambda^\top b$.
 
 ∎
 
@@ -1199,7 +1199,7 @@ Los programas no muestran infinitas soluciones: eligen una agregando una **restr
 
 **Teorema 2.11** (restricciones de identificación). Sea $X$ de $N\times p$ con rango $k<p$ y sea $R$ una matriz de $(p-k)\times p$ tal que la matriz apilada $\binom XR$ tiene rango $p$. Entonces hay exactamente una solución de las ecuaciones normales que cumple $Rb=0$, y para toda función estimable $\lambda^\top\beta$, $\lambda^\top b$ es el mismo que con cualquier otra solución.
 
-**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-identificacion).** Sea $b_0$ una solución. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), las soluciones son $b_0+t$ con $t\in\mathcal N(X)$, el núcleo de $X$, de dimensión $p-k$. Considera la función lineal $t\mapsto Rt$ de $\mathcal N(X)$ en $\mathbb R^{p-k}$. Es inyectiva: si $t\in\mathcal N(X)$ y $Rt=0$, entonces $\binom XRt=0$ y $t=0$, porque la matriz apilada tiene rango $p$. Una función lineal inyectiva entre espacios de la misma dimensión $p-k$ es biyectiva, así que hay un único $t$ con $Rt=-Rb_0$, y $b_0+t$ es la única solución con $Rb=0$. La segunda parte es el [Teorema 2.9](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-invariancia). $\blacksquare$
+**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-identificacion).** Sea $b_0$ una solución. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), las soluciones son $b_0+t$ con $t\in\mathcal N(X)$, el núcleo de $X$, de dimensión $p-k$. Considera la función lineal $t\mapsto Rt$ de $\mathcal N(X)$ en $\mathbb R^{p-k}$. Es inyectiva: si $t\in\mathcal N(X)$ y $Rt=0$, entonces $\binom XRt=0$ y $t=0$, porque la matriz apilada tiene rango $p$. Una función lineal inyectiva entre espacios de la misma dimensión $p-k$ es biyectiva, así que hay un único $t$ con $Rt=-Rb_0$, y $b_0+t$ es la única solución con $Rb=0$. La segunda parte es el [Teorema 2.9](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-invariancia).
 
 ∎
 
@@ -1304,7 +1304,7 @@ El numerador es la diferencia $\text{SCE}_0-\text{SCE}$ entre el modelo restring
 
 **Es invertible.** $CGC^\top=LHL^\top=(HL^\top)^\top(HL^\top)$, porque $H$ es simétrica e idempotente, y $HL^\top=XGX^\top L^\top=XGC^\top$. Su rango es el de $HL^\top$. Si $HL^\top a=0$, entonces $C^\top a=X^\top L^\top a=X^\top HL^\top a=0$ (porque $X^\top H=X^\top$), y $a=0$ porque las filas de $C$ son independientes. Luego $HL^\top$ tiene rango $q$ y $CGC^\top$, de $q\times q$, es invertible.
 
-**Se reduce al caso de rango completo.** Elige $k$ columnas independientes de $X$ y llama $X_1$ a la matriz que forman: $\operatorname{col}(X_1)=\operatorname{col}(X)$ y cada columna de $X$ es $X_1$ por algo, así que $X=X_1T$ con $T$ de $k\times p$ y rango $k$. El modelo es $y=X_1\gamma+\varepsilon$ con $\gamma=T\beta$, de rango completo. Como $C=LX=(LX_1)T$, la hipótesis es $C_1\gamma=0$ con $C_1=LX_1$ de rango $q$ (porque $C$ lo tiene). Para ese modelo, el [cap. 5 de Modelos lineales](https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html) prueba que $(C_1\hat\gamma)^\top(C_1(X_1^\top X_1)^{-1}C_1^\top)^{-1}(C_1\hat\gamma)=\text{SCE}_0-\text{SCE}$ y que la F tiene distribución $F_{q,N-k}$. Y $C_1\hat\gamma=LX_1\hat\gamma=LHy=Cb$, $C_1(X_1^\top X_1)^{-1}C_1^\top=LX_1(X_1^\top X_1)^{-1}X_1^\top L^\top=LHL^\top=CGC^\top$, porque la proyección sobre $\operatorname{col}(X_1)=\operatorname{col}(X)$ es $H$. $\blacksquare$
+**Se reduce al caso de rango completo.** Elige $k$ columnas independientes de $X$ y llama $X_1$ a la matriz que forman: $\operatorname{col}(X_1)=\operatorname{col}(X)$ y cada columna de $X$ es $X_1$ por algo, así que $X=X_1T$ con $T$ de $k\times p$ y rango $k$. El modelo es $y=X_1\gamma+\varepsilon$ con $\gamma=T\beta$, de rango completo. Como $C=LX=(LX_1)T$, la hipótesis es $C_1\gamma=0$ con $C_1=LX_1$ de rango $q$ (porque $C$ lo tiene). Para ese modelo, el [cap. 5 de Modelos lineales](https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html) prueba que $(C_1\hat\gamma)^\top(C_1(X_1^\top X_1)^{-1}C_1^\top)^{-1}(C_1\hat\gamma)=\text{SCE}_0-\text{SCE}$ y que la F tiene distribución $F_{q,N-k}$. Y $C_1\hat\gamma=LX_1\hat\gamma=LHy=Cb$, $C_1(X_1^\top X_1)^{-1}C_1^\top=LX_1(X_1^\top X_1)^{-1}X_1^\top L^\top=LHL^\top=CGC^\top$, porque la proyección sobre $\operatorname{col}(X_1)=\operatorname{col}(X)$ es $H$.
 
 ∎
 
@@ -1341,7 +1341,7 @@ La idea: los contrastes normalizados son una base ortonormal del plano de los ve
 **Demostración · [Teorema 2.16](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-particion).** Sea $S=\{v\in\mathbb R^a:\sum_iv_i=0\}$, de dimensión $a-1$, y sea $v=\sqrt r\,(\bar y_{1\cdot}-\bar y_{\cdot\cdot},\dots,\bar y_{a\cdot}-\bar y_{\cdot\cdot})^\top$. Como el diseño es balanceado, $\bar y_{\cdot\cdot}$ es el promedio de las $\bar y_{i\cdot}$, así que $v\in S$ y $\|v\|^2=\text{SC}_{\text{trat}}$. Cada $c_k$ está en $S$ y los $u_k=c_k/\|c_k\|$ son ortonormales; $a-1$ vectores ortonormales en un espacio de dimensión $a-1$ son una base. Por Pitágoras, $\|v\|^2=\sum_k(u_k^\top v)^2$. Y como $\sum_ic_{ki}=0$, el término $\bar y_{\cdot\cdot}$ se cancela:
 
 $$
-u_k^\top v=\frac{\sqrt r}{\|c_k\|}\sum_ic_{ki}\bar y_{i\cdot}=\frac{\sqrt r\,\hat L_k}{\|c_k\|},\qquad(u_k^\top v)^2=\frac{\hat L_k^2}{\sum_ic_{ki}^2/r}=\text{SC}(c_k).\qquad\blacksquare
+u_k^\top v=\frac{\sqrt r}{\|c_k\|}\sum_ic_{ki}\bar y_{i\cdot}=\frac{\sqrt r\,\hat L_k}{\|c_k\|},\qquad(u_k^\top v)^2=\frac{\hat L_k^2}{\sum_ic_{ki}^2/r}=\text{SC}(c_k).
 $$
 
 ∎
@@ -1553,7 +1553,7 @@ En forma matricial, $y=X\beta+\varepsilon$ con $\beta=(\mu,\tau_1,\dots,\tau_a)^
 
 **Proposición 3.4** (estimadores de mínimos cuadrados). En el modelo [(3.1)](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#eq:dde03-modelo), la media de tratamiento $\mu_i$ se estima con $\hat\mu_i=\bar y_{i\cdot}$, la media de su grupo. Con la restricción $\sum_i n_i\tau_i=0$, los estimadores son $\hat\mu=\bar y_{\cdot\cdot}$ y $\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$.
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-estimadores).** La suma de cuadrados es $Q(\mu,\tau)=\sum_i\sum_j(y_{ij}-\mu-\tau_i)^2$ y depende de $\mu$ y $\tau_i$ solo a través de $m_i=\mu+\tau_i$. Se separa en $a$ sumas, una por grupo, y cada $\sum_j(y_{ij}-m_i)^2$ se minimiza en la media del grupo: al derivar, $-2\sum_j(y_{ij}-m_i)=0$, es decir, $m_i=\bar y_{i\cdot}$. Ese mínimo es único en las $m_i$ (por eso $\mu_i$ es estimable) y es el mismo para todas las soluciones de las ecuaciones normales. Si además $\sum_in_i\tau_i=0$, entonces $\sum_i n_i m_i=N\mu$, es decir, $\hat\mu=\sum_i n_i\bar y_{i\cdot}/N=\bar y_{\cdot\cdot}$, y $\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$. $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-estimadores).** La suma de cuadrados es $Q(\mu,\tau)=\sum_i\sum_j(y_{ij}-\mu-\tau_i)^2$ y depende de $\mu$ y $\tau_i$ solo a través de $m_i=\mu+\tau_i$. Se separa en $a$ sumas, una por grupo, y cada $\sum_j(y_{ij}-m_i)^2$ se minimiza en la media del grupo: al derivar, $-2\sum_j(y_{ij}-m_i)=0$, es decir, $m_i=\bar y_{i\cdot}$. Ese mínimo es único en las $m_i$ (por eso $\mu_i$ es estimable) y es el mismo para todas las soluciones de las ecuaciones normales. Si además $\sum_in_i\tau_i=0$, entonces $\sum_i n_i m_i=N\mu$, es decir, $\hat\mu=\sum_i n_i\bar y_{i\cdot}/N=\bar y_{\cdot\cdot}$, y $\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$.
 
 ∎
 
@@ -1577,7 +1577,7 @@ $$
 2\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})\sum_j(y_{ij}-\bar y_{i\cdot})=0,
 $$
 
-porque dentro de cada grupo las desviaciones respecto de su media suman cero. Lo que queda son los dos cuadrados: $\sum_i\sum_j(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2=\text{SC}_{\text{trat}}$, porque el sumando no depende de $j$, y $\text{SCE}$. $\blacksquare$
+porque dentro de cada grupo las desviaciones respecto de su media suman cero. Lo que queda son los dos cuadrados: $\sum_i\sum_j(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2=\text{SC}_{\text{trat}}$, porque el sumando no depende de $j$, y $\text{SCE}$.
 
 ∎
 
@@ -1601,7 +1601,7 @@ $$
 \text{SC}_{\text{trat}}=\sum_i n_i\tau_i^2+2\sum_i n_i\tau_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})+\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2.
 $$
 
-El término del medio tiene esperanza cero. Para el último, $\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2=\sum_i n_i\bar\varepsilon_{i\cdot}^2-N\bar\varepsilon_{\cdot\cdot}^2$, porque $\sum_i n_i\bar\varepsilon_{i\cdot}=N\bar\varepsilon_{\cdot\cdot}$. Con $E(\bar\varepsilon_{i\cdot}^2)=\sigma^2/n_i$ y $E(\bar\varepsilon_{\cdot\cdot}^2)=\sigma^2/N$, su esperanza es $a\sigma^2-\sigma^2=(a-1)\sigma^2$. Dividiendo entre $a-1$ sale [(3.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#eq:dde03-ecm). $\blacksquare$
+El término del medio tiene esperanza cero. Para el último, $\sum_i n_i(\bar\varepsilon_{i\cdot}-\bar\varepsilon_{\cdot\cdot})^2=\sum_i n_i\bar\varepsilon_{i\cdot}^2-N\bar\varepsilon_{\cdot\cdot}^2$, porque $\sum_i n_i\bar\varepsilon_{i\cdot}=N\bar\varepsilon_{\cdot\cdot}$. Con $E(\bar\varepsilon_{i\cdot}^2)=\sigma^2/n_i$ y $E(\bar\varepsilon_{\cdot\cdot}^2)=\sigma^2/N$, su esperanza es $a\sigma^2-\sigma^2=(a-1)\sigma^2$. Dividiendo entre $a-1$ sale [(3.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#eq:dde03-ecm).
 
 ∎
 
@@ -1615,7 +1615,7 @@ $$
 
 Se rechaza $H_0$ al nivel $\alpha$ si $F>F_{a-1,N-a;\alpha}$.
 
-**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f).** Sea $V=\operatorname{col}(X)$, el espacio de los vectores constantes dentro de cada grupo, de dimensión $a$, que contiene a $\mathbf 1$. Descompón $\mathbb R^N=\operatorname{span}(\mathbf 1)\oplus W\oplus V^\perp$, con $W=V\ominus\operatorname{span}(\mathbf 1)$ de dimensión $a-1$ y $V^\perp$ de dimensión $N-a$. La proyección sobre $V$ reemplaza cada $y_{ij}$ por $\bar y_{i\cdot}$; la proyección sobre $\operatorname{span}(\mathbf 1)$, por $\bar y_{\cdot\cdot}$. Por tanto $P_Wy$ tiene entradas $\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ y $\|P_Wy\|^2=\text{SC}_{\text{trat}}$, y $P_{V^\perp}y$ tiene entradas $y_{ij}-\bar y_{i\cdot}$ y $\|P_{V^\perp}y\|^2=\text{SCE}$. La media $E(y)=X\beta$ está en $V$, así que $P_{V^\perp}y=P_{V^\perp}\varepsilon$. Bajo $H_0$, $X\beta=\mu\mathbf 1$ y también $P_Wy=P_W\varepsilon$. Como $\varepsilon\sim N_N(0,\sigma^2I)$ y $W\perp V^\perp$, el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) da que $\|P_W\varepsilon\|^2/\sigma^2\sim\chi^2_{a-1}$ y $\|P_{V^\perp}\varepsilon\|^2/\sigma^2\sim\chi^2_{N-a}$ son independientes. El cociente de las dos, cada una entre sus grados de libertad, es $F_{a-1,N-a}$, y $\sigma^2$ se cancela. $\blacksquare$
+**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f).** Sea $V=\operatorname{col}(X)$, el espacio de los vectores constantes dentro de cada grupo, de dimensión $a$, que contiene a $\mathbf 1$. Descompón $\mathbb R^N=\operatorname{span}(\mathbf 1)\oplus W\oplus V^\perp$, con $W=V\ominus\operatorname{span}(\mathbf 1)$ de dimensión $a-1$ y $V^\perp$ de dimensión $N-a$. La proyección sobre $V$ reemplaza cada $y_{ij}$ por $\bar y_{i\cdot}$; la proyección sobre $\operatorname{span}(\mathbf 1)$, por $\bar y_{\cdot\cdot}$. Por tanto $P_Wy$ tiene entradas $\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ y $\|P_Wy\|^2=\text{SC}_{\text{trat}}$, y $P_{V^\perp}y$ tiene entradas $y_{ij}-\bar y_{i\cdot}$ y $\|P_{V^\perp}y\|^2=\text{SCE}$. La media $E(y)=X\beta$ está en $V$, así que $P_{V^\perp}y=P_{V^\perp}\varepsilon$. Bajo $H_0$, $X\beta=\mu\mathbf 1$ y también $P_Wy=P_W\varepsilon$. Como $\varepsilon\sim N_N(0,\sigma^2I)$ y $W\perp V^\perp$, el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) da que $\|P_W\varepsilon\|^2/\sigma^2\sim\chi^2_{a-1}$ y $\|P_{V^\perp}\varepsilon\|^2/\sigma^2\sim\chi^2_{N-a}$ son independientes. El cociente de las dos, cada una entre sus grados de libertad, es $F_{a-1,N-a}$, y $\sigma^2$ se cancela.
 
 ∎
 
@@ -1665,7 +1665,7 @@ $$
 \sum_{k=1}^{a-1}(u_k^\top m)^2=\sum_i\bar y_{i\cdot}^2-a\bar y_{\cdot\cdot}^2=\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2.
 $$
 
-Multiplica por $r$: a la derecha queda $\text{SC}_{\text{trat}}$, y a la izquierda cada término es $r(c_k^\top m)^2/\|c_k\|^2=\text{SC}_{c_k}$. Para la distribución, cada $\text{SC}_{c_k}$ es el cuadrado de la proyección de $y$ sobre un vector de $W$ (el que vale $c_{ki}$ en las unidades del grupo $i$); esos $a-1$ vectores son perpendiculares entre sí, y Cochran da $\chi^2_1$ independientes, como en [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f). $\blacksquare$
+Multiplica por $r$: a la derecha queda $\text{SC}_{\text{trat}}$, y a la izquierda cada término es $r(c_k^\top m)^2/\|c_k\|^2=\text{SC}_{c_k}$. Para la distribución, cada $\text{SC}_{c_k}$ es el cuadrado de la proyección de $y$ sobre un vector de $W$ (el que vale $c_{ki}$ en las unidades del grupo $i$); esos $a-1$ vectores son perpendiculares entre sí, y Cochran da $\chi^2_1$ independientes, como en [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f).
 
 ∎
 
@@ -1697,7 +1697,7 @@ $$
 
 La potencia de la prueba de nivel $\alpha$ es $P\bigl(F_{a-1,N-a}(\lambda)>F_{a-1,N-a;\alpha}\bigr)$.
 
-**Demostración · [Teorema 3.14](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-potencia).** Con la descomposición de la demostración de [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f), $P_{V^\perp}y=P_{V^\perp}\varepsilon$ sigue igual: $\text{SCE}/\sigma^2\sim\chi^2_{N-a}$. Ahora $P_Wy=P_WX\beta+P_W\varepsilon$. El vector $X\beta$ vale $\mu+\tau_i$ en las unidades del grupo $i$, y su proyección sobre $W$ le resta su media ponderada, que es $\mu$ porque $\sum_in_i\tau_i=0$: $P_WX\beta$ vale $\tau_i$ en el grupo $i$ y $\|P_WX\beta\|^2=\sum_in_i\tau_i^2$. En una base ortonormal de $W$, $P_Wy/\sigma$ tiene coordenadas $N_{a-1}(\delta,I)$ con $\|\delta\|^2=\sum_in_i\tau_i^2/\sigma^2$, así que $\text{SC}_{\text{trat}}/\sigma^2\sim\chi^2_{a-1}(\lambda)$, independiente de SCE como antes. El cociente es $F_{a-1,N-a}(\lambda)$ por definición. $\blacksquare$
+**Demostración · [Teorema 3.14](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-potencia).** Con la descomposición de la demostración de [Teorema 3.8](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-f), $P_{V^\perp}y=P_{V^\perp}\varepsilon$ sigue igual: $\text{SCE}/\sigma^2\sim\chi^2_{N-a}$. Ahora $P_Wy=P_WX\beta+P_W\varepsilon$. El vector $X\beta$ vale $\mu+\tau_i$ en las unidades del grupo $i$, y su proyección sobre $W$ le resta su media ponderada, que es $\mu$ porque $\sum_in_i\tau_i=0$: $P_WX\beta$ vale $\tau_i$ en el grupo $i$ y $\|P_WX\beta\|^2=\sum_in_i\tau_i^2$. En una base ortonormal de $W$, $P_Wy/\sigma$ tiene coordenadas $N_{a-1}(\delta,I)$ con $\|\delta\|^2=\sum_in_i\tau_i^2/\sigma^2$, así que $\text{SC}_{\text{trat}}/\sigma^2\sim\chi^2_{a-1}(\lambda)$, independiente de SCE como antes. El cociente es $F_{a-1,N-a}(\lambda)$ por definición.
 
 ∎
 
@@ -1805,7 +1805,7 @@ La F supone errores normales con la misma varianza. Con las harinas, la desviaci
 
 **Proposición 3.17** (la prueba de aleatorización es exacta). Bajo la hipótesis nula aguda, si la asignación se sorteó con probabilidad uniforme entre las $M$ posibles, el valor p de la prueba de aleatorización cumple $P(p\le\alpha)\le\alpha$ para todo $\alpha\in(0,1)$.
 
-**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-valida).** Las alturas están fijas, así que $T$ es una función $T(g)$ de la asignación $g$ y el valor p es $p(g)=\#\{h:T(h)\ge T(g)\}/M$. Sea $A=\{g:p(g)\le\alpha\}$. Si $A$ es vacío, no hay nada que probar. Si no, sea $g^*\in A$ con el menor valor de $T$ dentro de $A$. Todo $g\in A$ cumple $T(g)\ge T(g^*)$, así que $A\subseteq\{h:T(h)\ge T(g^*)\}$, un conjunto con $p(g^*)M\le\alpha M$ elementos. Como la asignación observada es uniforme entre las $M$, $P(p\le\alpha)=|A|/M\le\alpha$. $\blacksquare$
+**Demostración · [Proposición 3.17](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html#dde03-valida).** Las alturas están fijas, así que $T$ es una función $T(g)$ de la asignación $g$ y el valor p es $p(g)=\#\{h:T(h)\ge T(g)\}/M$. Sea $A=\{g:p(g)\le\alpha\}$. Si $A$ es vacío, no hay nada que probar. Si no, sea $g^*\in A$ con el menor valor de $T$ dentro de $A$. Todo $g\in A$ cumple $T(g)\ge T(g^*)$, así que $A\subseteq\{h:T(h)\ge T(g^*)\}$, un conjunto con $p(g^*)M\le\alpha M$ elementos. Como la asignación observada es uniforme entre las $M$, $P(p\le\alpha)=|A|/M\le\alpha$.
 
 ∎
 
@@ -2002,7 +2002,7 @@ $$
 
 con $a-1$, $b-1$ y $(a-1)(b-1)$ grados de libertad, que suman $ab-1$.
 
-**Demostración · [Teorema 4.4](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-particion).** Escribe $y_{ij}-\bar y_{\cdot\cdot}=t_i+c_j+e_{ij}$ con $t_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$, $c_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}$ y $e_{ij}$ el residuo, eleva al cuadrado y suma en $i$ y $j$. Los cuadrados dan $b\sum t_i^2$, $a\sum c_j^2$ y $\sum\sum e_{ij}^2$. Quedan tres términos cruzados. $\sum_i\sum_jt_ic_j=(\sum_it_i)(\sum_jc_j)=0$, porque cada factor suma cero. Para los otros dos hace falta que los residuos sumen cero por fila y por columna: $\sum_je_{ij}=b\bar y_{i\cdot}-b\bar y_{i\cdot}-b\bar y_{\cdot\cdot}+b\bar y_{\cdot\cdot}=0$, y del mismo modo $\sum_ie_{ij}=0$. Entonces $\sum_it_i\sum_je_{ij}=0$ y $\sum_jc_j\sum_ie_{ij}=0$. $\blacksquare$
+**Demostración · [Teorema 4.4](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-particion).** Escribe $y_{ij}-\bar y_{\cdot\cdot}=t_i+c_j+e_{ij}$ con $t_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$, $c_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}$ y $e_{ij}$ el residuo, eleva al cuadrado y suma en $i$ y $j$. Los cuadrados dan $b\sum t_i^2$, $a\sum c_j^2$ y $\sum\sum e_{ij}^2$. Quedan tres términos cruzados. $\sum_i\sum_jt_ic_j=(\sum_it_i)(\sum_jc_j)=0$, porque cada factor suma cero. Para los otros dos hace falta que los residuos sumen cero por fila y por columna: $\sum_je_{ij}=b\bar y_{i\cdot}-b\bar y_{i\cdot}-b\bar y_{\cdot\cdot}+b\bar y_{\cdot\cdot}=0$, y del mismo modo $\sum_ie_{ij}=0$. Entonces $\sum_it_i\sum_je_{ij}=0$ y $\sum_jc_j\sum_ie_{ij}=0$.
 
 ∎
 
@@ -2016,7 +2016,7 @@ con los cuadrados medios (CM) iguales a cada SC dividida entre sus grados de lib
 
 **Demostración · [Teorema 4.5](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-f).** Sea $V$ el espacio de las matrices $a\times b$ de la forma $m+u_i+v_j$ (el espacio columna de $X$), de dimensión $a+b-1$. En $\mathbb R^{ab}$ hay cuatro subespacios perpendiculares: $\operatorname{span}(\mathbf 1)$; $W_T$, las matrices $u_i$ constantes en cada fila con $\sum u_i=0$ (dimensión $a-1$); $W_B$, las $v_j$ con $\sum v_j=0$ (dimensión $b-1$), y $V^\perp$, de dimensión $(a-1)(b-1)$. Son perpendiculares porque $\sum_{ij}u_iv_j=(\sum u_i)(\sum v_j)=0$, y suman $\mathbb R^{ab}$ porque las dimensiones dan $ab$. La proyección de $y$ sobre $W_T$ es la matriz de entradas $t_i$; sobre $W_B$, la de entradas $c_j$, y sobre $V^\perp$, la de residuos $e_{ij}$, que es perpendicular a las otras tres porque suma cero por filas y por columnas. Así $\text{SC}_{\text{trat}}=\|P_{W_T}y\|^2$, $\text{SC}_{\text{bloq}}=\|P_{W_B}y\|^2$ y $\text{SCE}=\|P_{V^\perp}y\|^2$.
 
-La media $E(y)$, de entradas $\mu+\tau_i+\beta_j$, está en $V$; su proyección sobre $W_T$ tiene entradas $\tau_i$ y norma al cuadrado $b\sum\tau_i^2$, y sobre $W_B$, entradas $\beta_j$ y norma $a\sum\beta_j^2$. Para cualquier subespacio $W$ de dimensión $k$, $E\|P_Wy\|^2=\|P_WE(y)\|^2+E\|P_W\varepsilon\|^2=\|P_WE(y)\|^2+k\sigma^2$, porque $E\|P_W\varepsilon\|^2=\sigma^2\operatorname{tr}P_W=k\sigma^2$ y el término cruzado tiene media cero. Dividiendo por las dimensiones salen las tres esperanzas. Con normalidad, el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) da que $\|P_{W_T}y\|^2/\sigma^2\sim\chi^2_{a-1}(\lambda)$ y $\text{SCE}/\sigma^2\sim\chi^2_{(a-1)(b-1)}$ son independientes, como en el [cap. 3](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html), y su cociente es la F no central. $\blacksquare$
+La media $E(y)$, de entradas $\mu+\tau_i+\beta_j$, está en $V$; su proyección sobre $W_T$ tiene entradas $\tau_i$ y norma al cuadrado $b\sum\tau_i^2$, y sobre $W_B$, entradas $\beta_j$ y norma $a\sum\beta_j^2$. Para cualquier subespacio $W$ de dimensión $k$, $E\|P_Wy\|^2=\|P_WE(y)\|^2+E\|P_W\varepsilon\|^2=\|P_WE(y)\|^2+k\sigma^2$, porque $E\|P_W\varepsilon\|^2=\sigma^2\operatorname{tr}P_W=k\sigma^2$ y el término cruzado tiene media cero. Dividiendo por las dimensiones salen las tres esperanzas. Con normalidad, el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) da que $\|P_{W_T}y\|^2/\sigma^2\sim\chi^2_{a-1}(\lambda)$ y $\text{SCE}/\sigma^2\sim\chi^2_{(a-1)(b-1)}$ son independientes, como en el [cap. 3](https://aaramirez.github.io/mate-diseno-de-experimentos/03-completamente-aleatorizado.html), y su cociente es la F no central.
 
 ∎
 
@@ -2162,7 +2162,7 @@ $$
 
 **Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-s2ca).** **La varianza de las unidades.** Sin tratamientos, la respuesta de la unidad $(i,j)$ es $\mu+\beta_j+\varepsilon_{ij}$. La varianza entre las $ab$ unidades, con divisor $ab-1$, es $\sum_{ij}(\beta_j+\varepsilon_{ij}-\bar\varepsilon_{\cdot\cdot})^2/(ab-1)$, porque $\sum_j\beta_j=0$. Su esperanza: el término $\sum_{ij}\beta_j^2=a\sum_j\beta_j^2$, el cruzado $2\sum_{ij}\beta_j(\varepsilon_{ij}-\bar\varepsilon_{\cdot\cdot})$ con media cero, y $E\sum_{ij}(\varepsilon_{ij}-\bar\varepsilon_{\cdot\cdot})^2=(ab-1)\sigma^2$. Dividiendo, $\sigma^2+a\sum\beta_j^2/(ab-1)$: eso es lo que el CME de un diseño completamente aleatorizado estimaría con estas unidades.
 
-**El estimador.** Por [(4.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#eq:dde04-ecm), $E[(b-1)\text{CM}_{\text{bloq}}]=(b-1)\sigma^2+a\sum\beta_j^2$ y $E[b(a-1)\text{CME}]=b(a-1)\sigma^2$. La suma tiene esperanza $(ab-1)\sigma^2+a\sum\beta_j^2$, porque $(b-1)+b(a-1)=ab-1$, y al dividir entre $ab-1$ queda $\sigma^2_{\text{CA}}$. $\blacksquare$
+**El estimador.** Por [(4.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#eq:dde04-ecm), $E[(b-1)\text{CM}_{\text{bloq}}]=(b-1)\sigma^2+a\sum\beta_j^2$ y $E[b(a-1)\text{CME}]=b(a-1)\sigma^2$. La suma tiene esperanza $(ab-1)\sigma^2+a\sum\beta_j^2$, porque $(b-1)+b(a-1)=ab-1$, y al dividir entre $ab-1$ queda $\sigma^2_{\text{CA}}$.
 
 ∎
 
@@ -2204,7 +2204,7 @@ $$
 \frac{d\,\text{SCE}}{dx}=2x-\frac{2(T+x)}{b}-\frac{2(B+x)}{a}+\frac{2(G+x)}{ab}.
 $$
 
-Igualar a cero y multiplicar por $ab/2$ da $abx-a(T+x)-b(B+x)+G+x=0$, es decir, $x(ab-a-b+1)=aT+bB-G$, y $ab-a-b+1=(a-1)(b-1)$. La segunda derivada es $2(1-1/a)(1-1/b)>0$: es un mínimo. Además, el residuo de la celda rellena es cero, así que $x$ es también el valor que el modelo ajustado con las otras $ab-1$ observaciones predice para esa celda. $\blacksquare$
+Igualar a cero y multiplicar por $ab/2$ da $abx-a(T+x)-b(B+x)+G+x=0$, es decir, $x(ab-a-b+1)=aT+bB-G$, y $ab-a-b+1=(a-1)(b-1)$. La segunda derivada es $2(1-1/a)(1-1/b)>0$: es un mínimo. Además, el residuo de la celda rellena es cero, así que $x$ es también el valor que el modelo ajustado con las otras $ab-1$ observaciones predice para esa celda.
 
 ∎
 
@@ -2246,7 +2246,7 @@ La construcción es una regresión de los residuos sobre una sola variable nueva
 
 **Proposición 4.13** (la prueba de Tukey es exacta). Bajo el modelo aditivo con errores normales, $\text{SC}_N/\sigma^2\sim\chi^2_1$ y $(\text{SCE}-\text{SC}_N)/\sigma^2\sim\chi^2_{(a-1)(b-1)-1}$ son independientes, así que la F de la definición tiene distribución $F_{1,(a-1)(b-1)-1}$.
 
-**Demostración · [Proposición 4.13](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-tukeyF).** La idea es que la variable $w$ depende de los datos, pero solo a través de las medias de fila y de columna, que son independientes de los residuos. En la notación de la demostración de [Teorema 4.5](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-f), $t$ es $P_{W_T}y$ y $c$ es $P_{W_B}y$, y el residuo es $e=P_{V^\perp}y=P_{V^\perp}\varepsilon$ bajo el modelo aditivo. Como $W_T$, $W_B$ y $V^\perp$ son perpendiculares y $y$ es normal, $e$ es independiente de $(t,c)$. Condiciona en $(t,c)$ con $w\neq0$: el vector $w$ queda fijo y está en $V^\perp$, porque suma cero por filas y por columnas. Toma una base ortonormal de $V^\perp$ cuyo primer vector sea $w/\|w\|$. En esa base, las coordenadas de $e/\sigma$ son normales estándar independientes (siguen siéndolo condicionadas, porque $e$ no depende de $(t,c)$); el cuadrado de la primera es $\text{SC}_N/\sigma^2\sim\chi^2_1$ y la suma de los cuadrados de las otras $(a-1)(b-1)-1$ es $(\text{SCE}-\text{SC}_N)/\sigma^2$. Esas leyes condicionales no dependen de $(t,c)$, así que también son las incondicionales, y la independencia se mantiene. $\blacksquare$
+**Demostración · [Proposición 4.13](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-tukeyF).** La idea es que la variable $w$ depende de los datos, pero solo a través de las medias de fila y de columna, que son independientes de los residuos. En la notación de la demostración de [Teorema 4.5](https://aaramirez.github.io/mate-diseno-de-experimentos/04-bloques-completos-al-azar.html#dde04-f), $t$ es $P_{W_T}y$ y $c$ es $P_{W_B}y$, y el residuo es $e=P_{V^\perp}y=P_{V^\perp}\varepsilon$ bajo el modelo aditivo. Como $W_T$, $W_B$ y $V^\perp$ son perpendiculares y $y$ es normal, $e$ es independiente de $(t,c)$. Condiciona en $(t,c)$ con $w\neq0$: el vector $w$ queda fijo y está en $V^\perp$, porque suma cero por filas y por columnas. Toma una base ortonormal de $V^\perp$ cuyo primer vector sea $w/\|w\|$. En esa base, las coordenadas de $e/\sigma$ son normales estándar independientes (siguen siéndolo condicionadas, porque $e$ no depende de $(t,c)$); el cuadrado de la primera es $\text{SC}_N/\sigma^2\sim\chi^2_1$ y la suma de los cuadrados de las otras $(a-1)(b-1)-1$ es $(\text{SCE}-\text{SC}_N)/\sigma^2$. Esas leyes condicionales no dependen de $(t,c)$, así que también son las incondicionales, y la independencia se mantiene.
 
 ∎
 
@@ -2441,7 +2441,7 @@ Siempre hay al menos un cuadrado latino de cada orden, y la aritmética módulo 
 
 **Proposición 5.4** (el cuadrado cíclico). Para todo $n\ge1$, la matriz $L(i,j)=(i+j)\bmod n$, con $i,j\in\{0,\dots,n-1\}$, es un cuadrado latino de orden $n$.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-ciclico).** Fija la fila $i$. Si $L(i,j)=L(i,j')$, entonces $i+j\equiv i+j'\pmod n$, y restando $i$, $j\equiv j'$; como $0\le j,j'<n$, $j=j'$. Así, los $n$ valores de la fila son distintos y, al ser $n$ valores en un conjunto de $n$ símbolos, aparecen todos una vez. El mismo argumento, restando $j$, vale para cada columna. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-ciclico).** Fija la fila $i$. Si $L(i,j)=L(i,j')$, entonces $i+j\equiv i+j'\pmod n$, y restando $i$, $j\equiv j'$; como $0\le j,j'<n$, $j=j'$. Así, los $n$ valores de la fila son distintos y, al ser $n$ valores en un conjunto de $n$ símbolos, aparecen todos una vez. El mismo argumento, restando $j$, vale para cada columna.
 
 ∎
 
@@ -2457,7 +2457,7 @@ $$
 
 La idea: todo cuadrado se lleva a uno reducido de una sola manera, ordenando primero las columnas y luego las filas.
 
-**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo).** Sea $S$ un cuadrado de orden $n$. Hay una única permutación $\pi$ de las columnas que deja su primera fila en orden natural; después, la primera columna empieza con el primer símbolo y hay una única permutación $\sigma$ de las filas $2,\dots,n$ que la ordena sin tocar la primera fila. Permutar no crea repeticiones ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)), así que el resultado $R_S$ es reducido. La función $S\mapsto(R_S,\pi,\sigma)$ es una biyección entre los cuadrados de orden $n$ y las ternas (reducido, permutación de $n$ columnas, permutación de $n-1$ filas): su inversa aplica $\sigma^{-1}$ y luego $\pi^{-1}$ a cualquier reducido, y da un cuadrado latino cuya terna es la original por la unicidad de $\pi$ y $\sigma$. Contando ternas, $L(n)=R(n)\cdot n!\cdot(n-1)!$. $\blacksquare$
+**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo).** Sea $S$ un cuadrado de orden $n$. Hay una única permutación $\pi$ de las columnas que deja su primera fila en orden natural; después, la primera columna empieza con el primer símbolo y hay una única permutación $\sigma$ de las filas $2,\dots,n$ que la ordena sin tocar la primera fila. Permutar no crea repeticiones ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)), así que el resultado $R_S$ es reducido. La función $S\mapsto(R_S,\pi,\sigma)$ es una biyección entre los cuadrados de orden $n$ y las ternas (reducido, permutación de $n$ columnas, permutación de $n-1$ filas): su inversa aplica $\sigma^{-1}$ y luego $\pi^{-1}$ a cualquier reducido, y da un cuadrado latino cuya terna es la original por la unicidad de $\pi$ y $\sigma$. Contando ternas, $L(n)=R(n)\cdot n!\cdot(n-1)!$.
 
 ∎
 
@@ -2473,7 +2473,7 @@ El cuadrado no se elige a mano. El cíclico pone la misma receta en toda la diag
 
 **Proposición 5.7** (permutar conserva lo latino). Si $S$ es un cuadrado latino, también lo son el que resulta de permutar sus filas, el de permutar sus columnas y el de aplicar una biyección a sus símbolos.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar).** Permutar las filas cambia el orden de las filas pero no su contenido: cada fila sigue teniendo los $p$ símbolos una vez; cada columna sigue teniendo las mismas entradas en otro orden, de nuevo todos los símbolos una vez. Lo mismo, cambiando los papeles, al permutar columnas. Una biyección $\phi$ de los símbolos manda $p$ símbolos distintos de una fila a $p$ símbolos distintos, y lo mismo en cada columna. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar).** Permutar las filas cambia el orden de las filas pero no su contenido: cada fila sigue teniendo los $p$ símbolos una vez; cada columna sigue teniendo las mismas entradas en otro orden, de nuevo todos los símbolos una vez. Lo mismo, cambiando los papeles, al permutar columnas. Una biyección $\phi$ de los símbolos manda $p$ símbolos distintos de una fila a $p$ símbolos distintos, y lo mismo en cada columna.
 
 ∎
 
@@ -2481,7 +2481,7 @@ La receta clásica, con las tablas de cuadrados de las *Statistical Tables* de F
 
 **Corolario 5.8** (un cuadrado al azar, con todos igual de probables). Si se eligen al azar, independientes y uniformes, un cuadrado reducido, una permutación de las $p$ columnas y otra de las filas $2,\dots,p$, el cuadrado resultante es uniforme entre los $L(p)$ de orden $p$, y sigue siéndolo si además se permutan los símbolos al azar.
 
-**Demostración · [Corolario 5.8](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-uniforme).** Por la biyección de [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo), cada cuadrado corresponde a una sola terna (reducido, $\pi$, $\sigma$), y la terna es uniforme entre las $R(p)\,p!\,(p-1)!$. Si $U$ es uniforme y $\phi$ permuta los símbolos, $\phi(U)$ es uniforme porque $\phi$ es una biyección del conjunto de cuadrados; promediando sobre $\phi$ independiente de $U$, también. $\blacksquare$
+**Demostración · [Corolario 5.8](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-uniforme).** Por la biyección de [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo), cada cuadrado corresponde a una sola terna (reducido, $\pi$, $\sigma$), y la terna es uniforme entre las $R(p)\,p!\,(p-1)!$. Si $U$ es uniforme y $\phi$ permuta los símbolos, $\phi(U)$ es uniforme porque $\phi$ es una biyección del conjunto de cuadrados; promediando sobre $\phi$ independiente de $U$, también.
 
 ∎
 
@@ -2541,7 +2541,7 @@ El mismo argumento, con «en cada columna aparecen todos los tratamientos una ve
 
 **Proyecciones.** Proyectar $y$ sobre las funciones de la fila da las medias de fila; restando la proyección sobre $\mathbf 1$ queda $P_{W_F}y=(\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot})$, de norma al cuadrado $\text{SC}_{\text{fila}}$, y lo mismo con tratamientos y columnas. Como los subespacios son perpendiculares, la proyección sobre su suma es la suma de las proyecciones: el ajustado es $\bar y_{\cdot\cdot\cdot}+\hat\alpha_i+\hat\tau_j+\hat\beta_k$ y Pitágoras da [(5.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#eq:dde05-sc). El residuo vive en el complemento, de dimensión $p^2-1-3(p-1)=(p-1)(p-2)$.
 
-**Distribución.** La media $E\,y$ está en $V_0\oplus W_F\oplus W_T\oplus W_C$, así que $P_{W^\perp}y=P_{W^\perp}\varepsilon$ y, por el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)), las normas al cuadrado de las proyecciones de $\varepsilon$ sobre subespacios perpendiculares, divididas por $\sigma^2$, son χ² independientes con las dimensiones como grados de libertad. Para el tratamiento, $P_{W_T}y=P_{W_T}Ey+P_{W_T}\varepsilon$, y $P_{W_T}Ey$ es el vector $(\tau_j-\bar\tau)$, que con la restricción vale $(\tau_j)$ y tiene norma al cuadrado $p\sum\tau_j^2$ (cada tratamiento ocupa $p$ celdas). Como $E\|P_{W_T}\varepsilon\|^2=(p-1)\sigma^2$ y el término cruzado tiene media cero, $E\,\text{SC}_{\text{trat}}=p\sum\tau_j^2+(p-1)\sigma^2$, que dividido entre $p-1$ es [(5.4)](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#eq:dde05-ecm). Bajo $H_0$, $P_{W_T}y=P_{W_T}\varepsilon$ y el cociente de las dos χ² independientes divididas por sus grados de libertad es $F_{p-1,(p-1)(p-2)}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). $\blacksquare$
+**Distribución.** La media $E\,y$ está en $V_0\oplus W_F\oplus W_T\oplus W_C$, así que $P_{W^\perp}y=P_{W^\perp}\varepsilon$ y, por el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)), las normas al cuadrado de las proyecciones de $\varepsilon$ sobre subespacios perpendiculares, divididas por $\sigma^2$, son χ² independientes con las dimensiones como grados de libertad. Para el tratamiento, $P_{W_T}y=P_{W_T}Ey+P_{W_T}\varepsilon$, y $P_{W_T}Ey$ es el vector $(\tau_j-\bar\tau)$, que con la restricción vale $(\tau_j)$ y tiene norma al cuadrado $p\sum\tau_j^2$ (cada tratamiento ocupa $p$ celdas). Como $E\|P_{W_T}\varepsilon\|^2=(p-1)\sigma^2$ y el término cruzado tiene media cero, $E\,\text{SC}_{\text{trat}}=p\sum\tau_j^2+(p-1)\sigma^2$, que dividido entre $p-1$ es [(5.4)](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#eq:dde05-ecm). Bajo $H_0$, $P_{W_T}y=P_{W_T}\varepsilon$ y el cociente de las dos χ² independientes divididas por sus grados de libertad es $F_{p-1,(p-1)(p-2)}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)).
 
 ∎
 
@@ -2601,7 +2601,7 @@ $$
 
 Igualar a cero y multiplicar por $p^2/2$ da $x\,(p^2-3p+2)=p(R+C+T)-2G$, y $p^2-3p+2=(p-1)(p-2)>0$ para $p\ge3$. El coeficiente de $x^2$ en SCE es $1-3/p+2/p^2=(p-1)(p-2)/p^2>0$, así que es un mínimo.
 
-Para cada $x$, $\text{SCE}(x)=\min_\theta\|y(x)-X\theta\|^2$, donde $y(x)$ es el vector completado. Entonces $\min_x\text{SCE}(x)=\min_\theta\min_x\|y(x)-X\theta\|^2$, y para $\theta$ fijo el mínimo en $x$ se alcanza con $x$ igual al ajustado $(X\theta)_{\text{celda}}$, que anula ese sumando. Queda $\min_\theta\sum_{\text{observadas}}(y-X\theta)^2$, la SCE con los $p^2-1$ datos, con un grado de libertad menos. $\blacksquare$
+Para cada $x$, $\text{SCE}(x)=\min_\theta\|y(x)-X\theta\|^2$, donde $y(x)$ es el vector completado. Entonces $\min_x\text{SCE}(x)=\min_\theta\min_x\|y(x)-X\theta\|^2$, y para $\theta$ fijo el mínimo en $x$ se alcanza con $x$ igual al ajustado $(X\theta)_{\text{celda}}$, que anula ese sumando. Queda $\min_\theta\sum_{\text{observadas}}(y-X\theta)^2$, la SCE con los $p^2-1$ datos, con un grado de libertad menos.
 
 ∎
 
@@ -2645,7 +2645,7 @@ $$
 
 Restando, $(k-m)j\equiv a-b$, y como $k\ne m$ son distintos módulo $p$, $k-m$ tiene inverso: $j\equiv(k-m)^{-1}(a-b)$, único, y luego $i\equiv a-kj$, único. Cada par aparece exactamente una vez.
 
-**Potencias de primo.** Todo el argumento usa solo que los elementos no nulos tienen inverso para la multiplicación y las reglas de la suma y el producto: vale en cualquier cuerpo. El cuerpo finito $\mathrm{GF}(q)$ tiene $q$ elementos ([Álgebra, cap. 12](https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html)); se numeran sus elementos de $0$ a $q-1$ y se toma $L_k(i,j)=i+k\cdot j$ en el cuerpo, con $k$ recorriendo los $q-1$ elementos no nulos. $\blacksquare$
+**Potencias de primo.** Todo el argumento usa solo que los elementos no nulos tienen inverso para la multiplicación y las reglas de la suma y el producto: vale en cualquier cuerpo. El cuerpo finito $\mathrm{GF}(q)$ tiene $q$ elementos ([Álgebra, cap. 12](https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html)); se numeran sus elementos de $0$ a $q-1$ y se toma $L_k(i,j)=i+k\cdot j$ en el cuerpo, con $k$ recorriendo los $q-1$ elementos no nulos.
 
 ∎
 
@@ -2667,7 +2667,7 @@ Con $q=4$ no sirve la aritmética módulo 4: el 2 no tiene inverso, y $i+2j$ ni 
 
 La idea: se renombran los símbolos para que todos tengan la misma primera fila; entonces la celda debajo de la esquina obliga a usar un símbolo distinto en cada cuadrado, y no hay suficientes.
 
-**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-cota).** Renombrar los símbolos de un cuadrado no cambia que sea latino ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)) ni que sea ortogonal a otro: una biyección de los símbolos de $L_1$ manda pares distintos a pares distintos. Renombra los de cada $L_s$ para que su primera fila sea $0,1,\dots,n-1$. Mira la celda $(2,1)$, en la segunda fila y la primera columna. Su símbolo $c_s=L_s(2,1)$ no es 0, porque la primera columna de $L_s$ ya tiene un 0 en la fila 1. Si dos cuadrados distintos tuvieran $c_s=c_t=c$, el par $(c,c)$ aparecería en la celda $(2,1)$ y también en la celda $(1,c+1)$ de la primera fila, donde los dos valen $c$: dos veces, contra la ortogonalidad de $L_s$ y $L_t$. Así, los $c_s$ son $m$ símbolos distintos entre los $n-1$ no nulos, y $m\le n-1$. $\blacksquare$
+**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-cota).** Renombrar los símbolos de un cuadrado no cambia que sea latino ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)) ni que sea ortogonal a otro: una biyección de los símbolos de $L_1$ manda pares distintos a pares distintos. Renombra los de cada $L_s$ para que su primera fila sea $0,1,\dots,n-1$. Mira la celda $(2,1)$, en la segunda fila y la primera columna. Su símbolo $c_s=L_s(2,1)$ no es 0, porque la primera columna de $L_s$ ya tiene un 0 en la fila 1. Si dos cuadrados distintos tuvieran $c_s=c_t=c$, el par $(c,c)$ aparecería en la celda $(2,1)$ y también en la celda $(1,c+1)$ de la primera fila, donde los dos valen $c$: dos veces, contra la ortogonalidad de $L_s$ y $L_t$. Así, los $c_s$ son $m$ símbolos distintos entre los $n-1$ no nulos, y $m\le n-1$.
 
 ∎
 
@@ -2945,7 +2945,7 @@ La idea es contar lo mismo de dos maneras: primero, las parejas (tratamiento, bl
 
 **Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-relaciones).** **Primera.** Sea $P=\{(i,j):n_{ij}=1\}$. Contando por bloques, cada uno de los $b$ bloques tiene $k$ tratamientos: $|P|=bk$. Contando por tratamientos, cada uno de los $v$ está en $r$ bloques: $|P|=vr$.
 
-**Segunda.** Fija el tratamiento $i_0$ y sea $P_0=\{(i,j):i\ne i_0,\ n_{ij}=n_{i_0j}=1\}$. Contando por $i$: cada uno de los otros $v-1$ tratamientos comparte $\lambda$ bloques con $i_0$, así que $|P_0|=\lambda(v-1)$. Contando por bloques: $i_0$ está en $r$ bloques, y en cada uno tiene $k-1$ compañeros, así que $|P_0|=r(k-1)$. $\blacksquare$
+**Segunda.** Fija el tratamiento $i_0$ y sea $P_0=\{(i,j):i\ne i_0,\ n_{ij}=n_{i_0j}=1\}$. Contando por $i$: cada uno de los otros $v-1$ tratamientos comparte $\lambda$ bloques con $i_0$, así que $|P_0|=\lambda(v-1)$. Contando por bloques: $i_0$ está en $r$ bloques, y en cada uno tiene $k-1$ compañeros, así que $|P_0|=r(k-1)$.
 
 ∎
 
@@ -2973,7 +2973,7 @@ $$
 
 donde $J$ es la matriz de unos de $v\times v$. Sus valores propios son $rk$, con vector propio $\mathbf 1$, y $r-\lambda$, con multiplicidad $v-1$.
 
-**Demostración · [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt).** La entrada $(i,i')$ de $NN^\top$ es $\sum_jn_{ij}n_{i'j}$, el número de bloques que contienen a $i$ y a $i'$. Si $i=i'$ es el número de bloques de $i$, $r$; si no, $\lambda$. Eso es $(r-\lambda)I+\lambda J$. Como $J\mathbf 1=v\mathbf 1$, $NN^\top\mathbf 1=(r-\lambda+\lambda v)\mathbf 1$, y por la segunda relación de [(6.1)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-relaciones), $r-\lambda+\lambda v=r+r(k-1)=rk$. Si $x\perp\mathbf 1$, $Jx=0$ y $NN^\top x=(r-\lambda)x$: el complemento de $\mathbf 1$, de dimensión $v-1$, es un espacio propio de valor $r-\lambda$. $\blacksquare$
+**Demostración · [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt).** La entrada $(i,i')$ de $NN^\top$ es $\sum_jn_{ij}n_{i'j}$, el número de bloques que contienen a $i$ y a $i'$. Si $i=i'$ es el número de bloques de $i$, $r$; si no, $\lambda$. Eso es $(r-\lambda)I+\lambda J$. Como $J\mathbf 1=v\mathbf 1$, $NN^\top\mathbf 1=(r-\lambda+\lambda v)\mathbf 1$, y por la segunda relación de [(6.1)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-relaciones), $r-\lambda+\lambda v=r+r(k-1)=rk$. Si $x\perp\mathbf 1$, $Jx=0$ y $NN^\top x=(r-\lambda)x$: el complemento de $\mathbf 1$, de dimensión $v-1$, es un espacio propio de valor $r-\lambda$.
 
 ∎
 
@@ -2981,7 +2981,7 @@ donde $J$ es la matriz de unos de $v\times v$. Sus valores propios son $rk$, con
 
 La idea: $NN^\top$ es invertible, así que tiene rango $v$; pero su rango no puede pasar del de $N$, que tiene solo $b$ columnas.
 
-**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-fisher).** Por la segunda relación, $r(k-1)=\lambda(v-1)$, y como $k<v$, $k-1<v-1$, así que $r>\lambda$ (si $\lambda=0$, $r>0$ igual, porque cada tratamiento aparece). Los valores propios del [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt), $rk>0$ y $r-\lambda>0$, son todos positivos, así que $\det NN^\top=rk(r-\lambda)^{v-1}\ne0$ y $NN^\top$ tiene rango $v$. El rango de un producto no pasa del rango de cada factor, y $N$ es de $v\times b$, de rango a lo sumo $b$. Entonces $v=\operatorname{rango}NN^\top\le\operatorname{rango}N\le b$. $\blacksquare$
+**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-fisher).** Por la segunda relación, $r(k-1)=\lambda(v-1)$, y como $k<v$, $k-1<v-1$, así que $r>\lambda$ (si $\lambda=0$, $r>0$ igual, porque cada tratamiento aparece). Los valores propios del [Lema 6.5](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-nnt), $rk>0$ y $r-\lambda>0$, son todos positivos, así que $\det NN^\top=rk(r-\lambda)^{v-1}\ne0$ y $NN^\top$ tiene rango $v$. El rango de un producto no pasa del rango de cada factor, y $N$ es de $v\times b$, de rango a lo sumo $b$. Entonces $v=\operatorname{rango}NN^\top\le\operatorname{rango}N\le b$.
 
 ∎
 
@@ -3025,7 +3025,7 @@ La idea: un par $\{x,y\}$ está en el bloque $D+b$ cuando $x-b$ y $y-b$ están e
 
 **Demostración · [Teorema 6.9](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#dde06-dif).** Cada traslado tiene $k$ elementos distintos, porque sumar $b$ es una biyección de $\mathbb Z_v$. Un elemento $x$ está en $D+b$ si y solo si $x-b\in D$, es decir, $b=x-d$ para algún $d\in D$: hay $k$ valores de $b$, así que cada tratamiento está en $r=k$ bloques.
 
-Sean $x\ne y$. El par está en $D+b$ si y solo si existen $d_a,d_c\in D$ con $x=d_a+b$ y $y=d_c+b$. Entonces $d_a-d_c=x-y$, y $b=x-d_a$ queda determinado por el par $(d_a,d_c)$. Recíprocamente, cada par ordenado $(d_a,d_c)$ con $d_a-d_c=x-y$ da el bloque $b=x-d_a$, que contiene a $x=d_a+b$ y a $y=x-(x-y)=d_c+b$. Dos pares distintos con la misma diferencia dan bloques distintos, porque $d_a$ cambia y $b=x-d_a$ también. Por la definición hay exactamente $\lambda$ pares $(d_a,d_c)$ con diferencia $x-y\neq0$, así que $\{x,y\}$ está en exactamente $\lambda$ bloques. Son $v$ bloques de tamaño $k$, cada tratamiento en $k$, cada par en $\lambda$. $\blacksquare$
+Sean $x\ne y$. El par está en $D+b$ si y solo si existen $d_a,d_c\in D$ con $x=d_a+b$ y $y=d_c+b$. Entonces $d_a-d_c=x-y$, y $b=x-d_a$ queda determinado por el par $(d_a,d_c)$. Recíprocamente, cada par ordenado $(d_a,d_c)$ con $d_a-d_c=x-y$ da el bloque $b=x-d_a$, que contiene a $x=d_a+b$ y a $y=x-(x-y)=d_c+b$. Dos pares distintos con la misma diferencia dan bloques distintos, porque $d_a$ cambia y $b=x-d_a$ también. Por la definición hay exactamente $\lambda$ pares $(d_a,d_c)$ con diferencia $x-y\neq0$, así que $\{x,y\}$ está en exactamente $\lambda$ bloques. Son $v$ bloques de tamaño $k$, cada tratamiento en $k$, cada par en $\lambda$.
 
 ∎
 
@@ -3231,7 +3231,7 @@ $$
 \operatorname{Var}(\hat\tau_i-\hat\tau_{i'})=\Bigl(\frac k{\lambda v}\Bigr)^2\sigma^2\frac{2\lambda v}k=\frac{2k\sigma^2}{\lambda v}.
 $$
 
-**La suma de cuadrados.** La reducción de la suma de cuadrados por los tratamientos, después de los bloques, es $\hat\tau^\top Q$ (el producto de la solución por el lado derecho de las ecuaciones reducidas, como en toda regresión por pasos), que con [(6.5)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-tau) vale $k\sum Q_i^2/(\lambda v)$. El rango de $C$ es $v-1$ (valores propios $\lambda v/k$ con multiplicidad $v-1$ y 0 en la dirección de $\mathbf 1$), así que tiene $v-1$ grados de libertad. $\blacksquare$
+**La suma de cuadrados.** La reducción de la suma de cuadrados por los tratamientos, después de los bloques, es $\hat\tau^\top Q$ (el producto de la solución por el lado derecho de las ecuaciones reducidas, como en toda regresión por pasos), que con [(6.5)](https://aaramirez.github.io/mate-diseno-de-experimentos/06-bloques-incompletos.html#eq:dde06-tau) vale $k\sum Q_i^2/(\lambda v)$. El rango de $C$ es $v-1$ (valores propios $\lambda v/k$ con multiplicidad $v-1$ y 0 en la dirección de $\mathbf 1$), así que tiene $v-1$ grados de libertad.
 
 ∎
 
@@ -3453,7 +3453,7 @@ El **experimento factorial** (*factorial experiment*) prueba todas las combinaci
 
 **Demostración · [Proposición 7.1](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#dde07-ofat).** **Factorial.** Sin interacción, el efecto del factor $j$ se estima con la media de los $N/2$ panes que lo tienen en el nivel alto menos la de los $N/2$ que lo tienen en el bajo; en cada mitad los demás factores están balanceados, así que su efecto se cancela. Son dos medias independientes de $N/2$ observaciones: la varianza es $\sigma^2/(N/2)+\sigma^2/(N/2)=4\sigma^2/N$.
 
-**Un factor a la vez.** El efecto del factor $j$ es la media de la receta con $j$ cambiado menos la de la receta base, dos medias independientes de $m$ panes: varianza $2\sigma^2/m$. Igualar $2\sigma^2/m=4\sigma^2/N$ da $m=N/2$, y con $k+1$ recetas el total es $(k+1)N/2$. Dividido entre $N$ queda $(k+1)/2$. $\blacksquare$
+**Un factor a la vez.** El efecto del factor $j$ es la media de la receta con $j$ cambiado menos la de la receta base, dos medias independientes de $m$ panes: varianza $2\sigma^2/m$. Igualar $2\sigma^2/m=4\sigma^2/N$ da $m=N/2$, y con $k+1$ recetas el total es $(k+1)N/2$. Dividido entre $N$ queda $(k+1)/2$.
 
 ∎
 
@@ -3520,7 +3520,7 @@ y la de integral con 25 g, $-0{,}3856$: con mucha levadura, la de fuerza crece m
 
 **Proposición 7.5** (líneas paralelas). Dibuja, para cada nivel $i$ de A, la poligonal que une los puntos $(j,\mu_{ij})$, $j=1,\dots,b$. Todas las poligonales son paralelas (cada una es la otra desplazada verticalmente) si y solo si $(\tau\beta)_{ij}=0$ para todo $i$ y $j$.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#dde07-paralelas).** Si $(\tau\beta)_{ij}=0$, $\mu_{ij}=\mu+\tau_i+\beta_j$ y la poligonal $i$ es la poligonal $j\mapsto\mu+\beta_j$ subida $\tau_i$: todas son traslados verticales de la misma. Recíprocamente, si $\mu_{ij}=c_i+g_j$ para ciertos $c_i$ y $g_j$, promediar en $j$ da $\bar\mu_{i\cdot}=c_i+\bar g$, en $i$ da $\bar\mu_{\cdot j}=\bar c+g_j$, y en los dos, $\bar\mu_{\cdot\cdot}=\bar c+\bar g$. Sustituyendo en [(7.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#eq:dde07-inter), $(\tau\beta)_{ij}=c_i+g_j-c_i-\bar g-\bar c-g_j+\bar c+\bar g=0$. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#dde07-paralelas).** Si $(\tau\beta)_{ij}=0$, $\mu_{ij}=\mu+\tau_i+\beta_j$ y la poligonal $i$ es la poligonal $j\mapsto\mu+\beta_j$ subida $\tau_i$: todas son traslados verticales de la misma. Recíprocamente, si $\mu_{ij}=c_i+g_j$ para ciertos $c_i$ y $g_j$, promediar en $j$ da $\bar\mu_{i\cdot}=c_i+\bar g$, en $i$ da $\bar\mu_{\cdot j}=\bar c+g_j$, y en los dos, $\bar\mu_{\cdot\cdot}=\bar c+\bar g$. Sustituyendo en [(7.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#eq:dde07-inter), $(\tau\beta)_{ij}=c_i+g_j-c_i-\bar g-\bar c-g_j+\bar c+\bar g=0$.
 
 ∎
 
@@ -3570,7 +3570,7 @@ La idea: cada pieza es la proyección del vector de datos sobre un subespacio, l
 
 **Las esperanzas.** Si $P$ es la proyección sobre un subespacio $W$ de dimensión $w$ y $y=m+\varepsilon$ con $E\varepsilon=0$ y $\operatorname{Var}\varepsilon=\sigma^2I$, entonces $E\|Py\|^2=\|Pm\|^2+E\|P\varepsilon\|^2=\|Pm\|^2+\sigma^2\operatorname{tr}P=\|Pm\|^2+\sigma^2w$ (el término cruzado tiene media cero). Aquí $m_{ijk}=\mu_{ij}$, y con las restricciones de suma cero $P_{V_A}m$ tiene entradas $\bar\mu_{i\cdot}-\bar\mu_{\cdot\cdot}=\tau_i$, así que $\|P_{V_A}m\|^2=bn\sum_i\tau_i^2$; del mismo modo $\|P_{V_B}m\|^2=an\sum_j\beta_j^2$, $\|P_{V_{AB}}m\|^2=n\sum_{ij}(\tau\beta)_{ij}^2$ y $P_{V_E}m=0$. Dividir entre la dimensión da [(7.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#eq:dde07-ecm).
 
-**Las leyes.** Con $\varepsilon$ normal, el teorema de Cochran ([Modelos lineales cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) aplicado a la suma directa ortogonal da cuatro χ² independientes con esas dimensiones como grados de libertad, centrales cuando $P m=0$. El cociente de dos de ellas divididas por sus grados de libertad es $F$. $\blacksquare$
+**Las leyes.** Con $\varepsilon$ normal, el teorema de Cochran ([Modelos lineales cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) aplicado a la suma directa ortogonal da cuatro χ² independientes con esas dimensiones como grados de libertad, centrales cuando $P m=0$. El cociente de dos de ellas divididas por sus grados de libertad es $F$.
 
 ∎
 
@@ -3918,7 +3918,7 @@ Para $S\ne T$, $\operatorname{Cov}(L_S,L_T)=r\sigma^2\sum_ts_S(t)s_T(t)=0$ por e
 
 **Punto 3.** La matriz $X$ de la regresión tiene una fila por observación ($r2^n$ filas) y las columnas de signos; por el punto 1, sus columnas son ortogonales y cada una tiene norma al cuadrado $r2^n$. Entonces $X^\top X=r2^nI$ y $\hat\beta=X^\top y/(r2^n)$, cuya entrada de $S$ es $\sum_ts_S(t)y_t/(r2^n)=L_S/(r2^n)$, la mitad del efecto.
 
-**Punto 4.** La proyección de $y$ sobre la columna $X_S$ tiene norma al cuadrado $(X_S^\top y)^2/\|X_S\|^2=L_S^2/(r2^n)$. Las $2^n-1$ columnas no constantes son ortogonales entre sí y a $\mathbf 1$, y generan el espacio de los contrastes entre tratamientos, de dimensión $2^n-1$; por Pitágoras, sus proyecciones suman la de ese espacio, que es la SC de tratamientos. $\blacksquare$
+**Punto 4.** La proyección de $y$ sobre la columna $X_S$ tiene norma al cuadrado $(X_S^\top y)^2/\|X_S\|^2=L_S^2/(r2^n)$. Las $2^n-1$ columnas no constantes son ortogonales entre sí y a $\mathbf 1$, y generan el espacio de los contrastes entre tratamientos, de dimensión $2^n-1$; por Pitágoras, sus proyecciones suman la de ese espacio, que es la SC de tratamientos.
 
 ∎
 
@@ -3963,7 +3963,7 @@ La idea: una pasada aplica $H$ al dígito binario de A y rota los dígitos, de m
 
 **$n$ pasadas.** En la pasada $k$, el dígito original $u_k$ está en las unidades (las $k-1$ pasadas anteriores lo bajaron $k-1$ lugares) y recibe su $H$, que produce $s_k$ en el dígito más alto; las $n-k$ pasadas siguientes lo bajan hasta el lugar $k$. Al final, el dígito $k$ de la salida es $s_k$, obtenido con $H_{s_k,u_k}$ a partir del dígito $k$ de la entrada, y la salida completa es $z_s=\sum_u\prod_kH_{s_k,u_k}\,y_u$, es decir, $H^{\otimes n}$.
 
-**Los signos.** $H_{0,u}=1$ y $H_{1,u}=-1$ si $u=0$, $+1$ si $u=1$: $H_{1,u_k}=x_k(u)$. Luego $\prod_kH_{s_k,u_k}=\prod_{k:s_k=1}x_k(u)=s_S(u)$ y $z_s=\sum_us_S(u)y_u=L_S$. La posición $s$ de $S$ en orden estándar es la del tratamiento con las mismas letras. $\blacksquare$
+**Los signos.** $H_{0,u}=1$ y $H_{1,u}=-1$ si $u=0$, $+1$ si $u=1$: $H_{1,u_k}=x_k(u)$. Luego $\prod_kH_{s_k,u_k}=\prod_{k:s_k=1}x_k(u)=s_S(u)$ y $z_s=\sum_us_S(u)y_u=L_S$. La posición $s$ de $S$ en orden estándar es la del tratamiento con las mismas letras.
 
 ∎
 
@@ -3985,7 +3985,7 @@ Con cuatro factores, un $2^4$ tiene 16 recetas. Si cada una se hornea una sola v
 
 **Proposición 8.8** (los efectos nulos son una muestra normal). En un $2^n$ con errores independientes $N(0,\sigma^2)$, los $2^n-1$ efectos estimados son normales e independientes, cada uno con varianza $\sigma^2/(r2^{n-2})$ y media igual a su efecto verdadero. En particular, los efectos verdaderamente nulos forman una muestra de una $N(0,\sigma^2/(r2^{n-2}))$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-daniel).** Cada efecto es una función lineal del vector de observaciones, que es normal; el vector de los $2^n-1$ efectos es normal multivariado. Por el [Teorema 8.3](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-ortogonales), sus covarianzas son cero y sus varianzas, $\sigma^2/(r2^{n-2})$. Un vector normal con covarianzas nulas tiene componentes independientes. La media de cada estimación es la columna de signos aplicada a las medias, que da el efecto verdadero. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-daniel).** Cada efecto es una función lineal del vector de observaciones, que es normal; el vector de los $2^n-1$ efectos es normal multivariado. Por el [Teorema 8.3](https://aaramirez.github.io/mate-diseno-de-experimentos/08-factoriales-2n-3n.html#dde08-ortogonales), sus covarianzas son cero y sus varianzas, $\sigma^2/(r2^{n-2})$. Un vector normal con covarianzas nulas tiene componentes independientes. La media de cada estimación es la columna de signos aplicada a las medias, que da el efecto verdadero.
 
 ∎
 
@@ -4144,7 +4144,7 @@ $$
 
 Los $(p^n-1)/(p-1)$ subespacios son ortogonales y cada uno tiene dimensión $p-1$: su suma tiene dimensión $p^n-1$, la del espacio de contrastes entre los $p^n$ tratamientos. Ese espacio es entonces su suma directa ortogonal, y por Pitágoras la SC de tratamientos es la suma de las SC de las componentes.
 
-**Punto 3.** Los efectos principales y las interacciones de los factores de un conjunto $S$ generan los contrastes que solo dependen de las coordenadas $x_k$, $k\in S$; esos son las componentes con $\alpha_k=0$ fuera de $S$. Quitando las de soportes más chicos, que son de interacciones de orden menor, quedan las de soporte exactamente $S$. Hay $(p-1)^{|S|}$ vectores con ese soporte, y en cada clase hay $p-1$: son $(p-1)^{|S|-1}$ componentes, cada una con $p-1$ gl. $\blacksquare$
+**Punto 3.** Los efectos principales y las interacciones de los factores de un conjunto $S$ generan los contrastes que solo dependen de las coordenadas $x_k$, $k\in S$; esos son las componentes con $\alpha_k=0$ fuera de $S$. Quitando las de soportes más chicos, que son de interacciones de orden menor, quedan las de soporte exactamente $S$. Hay $(p-1)^{|S|}$ vectores con ese soporte, y en cada clase hay $p-1$: son $(p-1)^{|S|-1}$ componentes, cada una con $p-1$ gl.
 
 ∎
 
@@ -4360,7 +4360,7 @@ $$
 E\,l_V=\frac1{2^{n-1}}\Bigl(\mu\sum_xx_V+\sum_c\delta_c\sum_{x\in B_c}x_V+\tfrac12\sum_UE_U\sum_xx_Vx_U\Bigr)=\frac1{2^{n-1}}\Bigl(0+\sum_c\delta_c\sum_{x\in B_c}x_V+\tfrac12E_V2^n\Bigr).
 $$
 
-Si $V\neq W$, la suma de $x_V$ en cada bloque es cero por el punto 2 y queda $E_V$. Si $V=W$, $x_W$ vale una constante $s_c=\pm1$ en $B_c$ y $\sum_{x\in B_c}x_W=s_c2^{n-1}$; el término del bloque es $s_0\delta_0+s_1\delta_1=\pm(\delta_1-\delta_0)$ porque $s_1=-s_0$. $\blacksquare$
+Si $V\neq W$, la suma de $x_V$ en cada bloque es cero por el punto 2 y queda $E_V$. Si $V=W$, $x_W$ vale una constante $s_c=\pm1$ en $B_c$ y $\sum_{x\in B_c}x_W=s_c2^{n-1}$; el término del bloque es $s_0\delta_0+s_1\delta_1=\pm(\delta_1-\delta_0)$ porque $s_1=-s_0$.
 
 ∎
 
@@ -4403,7 +4403,7 @@ donde $V\triangle W$ es la diferencia simétrica, las letras que están en uno s
 
 **Lo de afuera no.** Si $U$ no está en el subgrupo, su vector no está en el espacio generado por los de $W_1,\dots,W_p$, y los $p+1$ vectores son independientes. La aplicación $x\mapsto(L_{W_1},\dots,L_{W_p},L_U)$ tiene rango $p+1$, es sobreyectiva sobre $\mathrm{GF}(2)^{p+1}$ y cada valor tiene $2^{n-p-1}$ preimágenes. Dentro de cada bloque (un valor fijo de las primeras $p$ coordenadas) hay $2^{n-p-1}$ tratamientos con $L_U=0$ y otros tantos con $L_U=1$: la columna de $U$ es mitad $+$ y mitad $-$, y el argumento del punto 3 de [Proposición 9.4](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-dos) muestra que los bloques se cancelan en $l_U$.
 
-**Cuenta.** El subgrupo generado por $p$ vectores independientes tiene $2^p$ elementos, así que hay $2^p-1$ confundidos: uno por cada grado de libertad entre los $2^p$ bloques. $\blacksquare$
+**Cuenta.** El subgrupo generado por $p$ vectores independientes tiene $2^p$ elementos, así que hay $2^p-1$ confundidos: uno por cada grado de libertad entre los $2^p$ bloques.
 
 ∎
 
@@ -4431,7 +4431,7 @@ $$
 
 es insesgada, tiene varianza $\sigma^2/(r_V2^{n-2})$ y su suma de cuadrados es $\text{SC}_V=\bigl(\sum_{k\in R_V}c_V^{(k)}\bigr)^2/(r_V2^n)$, donde $c_V^{(k)}=\sum x_Vy$ es el contraste de $V$ en la réplica $k$. La información relativa sobre $V$ respecto de un diseño sin confusión es $r_V/r$.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-parcial).** Por [Proposición 9.4](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-dos), cada $l_V^{(k)}$ con $k\in R_V$ es insesgada para $E_V$, y el promedio también. Cada una es $c_V^{(k)}/2^{n-1}$, una combinación de $2^n$ observaciones independientes con coeficientes $\pm1/2^{n-1}$, así que $\operatorname{Var}l_V^{(k)}=2^n\sigma^2/2^{2(n-1)}=\sigma^2/2^{n-2}$. Las réplicas usan panes distintos y son independientes: el promedio de $r_V$ de ellas tiene varianza $\sigma^2/(r_V2^{n-2})$. Sin confusión, $r_V=r$; el cociente de las varianzas es $r_V/r$. La suma de cuadrados de un contraste $\sum_jc_jy_j$ es $(\sum c_jy_j)^2/\sum c_j^2$ ([cap. 2](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html)); aquí el contraste juntado tiene $r_V2^n$ coeficientes $\pm1$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-parcial).** Por [Proposición 9.4](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-dos), cada $l_V^{(k)}$ con $k\in R_V$ es insesgada para $E_V$, y el promedio también. Cada una es $c_V^{(k)}/2^{n-1}$, una combinación de $2^n$ observaciones independientes con coeficientes $\pm1/2^{n-1}$, así que $\operatorname{Var}l_V^{(k)}=2^n\sigma^2/2^{2(n-1)}=\sigma^2/2^{n-2}$. Las réplicas usan panes distintos y son independientes: el promedio de $r_V$ de ellas tiene varianza $\sigma^2/(r_V2^{n-2})$. Sin confusión, $r_V=r$; el cociente de las varianzas es $r_V/r$. La suma de cuadrados de un contraste $\sum_jc_jy_j$ es $(\sum c_jy_j)^2/\sum c_j^2$ ([cap. 2](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html)); aquí el contraste juntado tiene $r_V2^n$ coeficientes $\pm1$.
 
 ∎
 
@@ -4612,7 +4612,7 @@ Mira solo el horno 1 de la réplica 1: $(1)$, $ab$, $ac$ y $bc$, medio 2³. Ahí
 
 **Proposición 9.12** (cada bloque es una fracción). En un 2ⁿ repartido en $2^p$ bloques con el subgrupo confundido $\mathcal W=\{I,W_1,\dots\}$, dentro de cada bloque cada columna $x_W$ con $W\in\mathcal W$ es una constante $s_W=\pm1$, y para todo efecto $V$ las columnas de $V$ y de $VW$ cumplen $x_{VW}=s_Wx_V$ en ese bloque. Con los datos de un solo bloque, $V$ y $VW$ no se pueden separar.
 
-**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-fraccion).** Que $x_W$ es constante en cada bloque es la parte «confundido» de [Teorema 9.6](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-teo-grupo). Por el punto 1 del mismo teorema, $x_{VW}=x_Vx_W=s_Wx_V$ casilla por casilla dentro del bloque. Dos columnas proporcionales dan el mismo contraste salvo el signo, así que ninguna función de esos datos distingue $E_V$ de $\pm E_{VW}$. $\blacksquare$
+**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-fraccion).** Que $x_W$ es constante en cada bloque es la parte «confundido» de [Teorema 9.6](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-teo-grupo). Por el punto 1 del mismo teorema, $x_{VW}=x_Vx_W=s_Wx_V$ casilla por casilla dentro del bloque. Dos columnas proporcionales dan el mismo contraste salvo el signo, así que ninguna función de esos datos distingue $E_V$ de $\pm E_{VW}$.
 
 ∎
 
@@ -4802,7 +4802,7 @@ $$
 E\,l_V=\frac2N\Bigl(\mu\sum_{\mathcal F}x_V+\tfrac12\sum_UE_U\sum_{\mathcal F}x_Vx_U\Bigr)=\frac2N\cdot\tfrac12\sum_{U:\,VU\in\mathcal D}E_U\,Ns_{VU}=\sum_{W\in\mathcal D}s_WE_{VW},
 $$
 
-donde el primer término se anula porque $V\notin\mathcal D$, y en el último paso se escribió $U=VW$ con $W=VU$ (cada efecto es su propio inverso). $\blacksquare$
+donde el primer término se anula porque $V\notin\mathcal D$, y en el último paso se escribió $U=VW$ con $W=VU$ (cada efecto es su propio inverso).
 
 ∎
 
@@ -4838,7 +4838,7 @@ Cuatro contrastes se destacan: A, D, G y B. Una lectura ingenua diría que impor
 - **IV**: los efectos principales no son alias de efectos principales ni de dobles; las dobles sí son alias entre sí.
 - **V**: ni los principales ni las dobles son alias de principales o dobles; las dobles son alias de triples.
 
-**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-prop-resolucion).** Si $V$ ($p$ letras) y $U$ ($q$ letras) son alias, por el punto 2 de [Teorema 10.3](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-teo-alias) $U=VW$ para una palabra $W\neq I$, así que $W=VU$ y $|W|\le|V|+|U|=p+q$ (las letras comunes se borran). Como $|W|\ge R$, queda $p+q\ge R$. Los tres casos salen de $p=q=1$ (dos principales, $p+q=2$), $p=1,q=2$ ($3$) y $p=q=2$ ($4$): en resolución III se excluye solo el primero; en IV, los dos primeros; en V, los tres. $\blacksquare$
+**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-prop-resolucion).** Si $V$ ($p$ letras) y $U$ ($q$ letras) son alias, por el punto 2 de [Teorema 10.3](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-teo-alias) $U=VW$ para una palabra $W\neq I$, así que $W=VU$ y $|W|\le|V|+|U|=p+q$ (las letras comunes se borran). Como $|W|\ge R$, queda $p+q\ge R$. Los tres casos salen de $p=q=1$ (dos principales, $p+q=2$), $p=1,q=2$ ($3$) y $p=q=2$ ($4$): en resolución III se excluye solo el primero; en IV, los dos primeros; en V, los tres.
 
 ∎
 
@@ -5001,7 +5001,7 @@ La idea: cambiar todos los signos multiplica una columna de $|W|$ letras por $(-
 
 **2.** Una palabra de la unión tiene columna constante en las dos mitades, así que está en $\mathcal D$ (es palabra de $\mathcal F$) y su signo es el mismo en ambas: $(-1)^{|W|}s_W=s_W$, es decir, $|W|$ par. Recíprocamente, toda $W\in\mathcal D$ de largo par tiene el mismo signo $s_W$ en las dos mitades y es palabra de la unión. $\mathcal F$ no tiene palabras de una o dos letras (es de resolución III), así que la palabra par más corta tiene al menos cuatro letras: resolución IV o más. Además $\mathcal F'\neq\mathcal F$, porque $\mathcal D$ tiene una palabra de tres letras que cambia de signo; las dos mitades son disjuntas y la unión tiene el doble de corridas.
 
-**3.** $\mathcal F'$ es una fracción con la misma relación definidora y signos $s'_W=(-1)^{|W|}s_W$, y un principal $V$ no está en $\mathcal D$. Aplicando [(10.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#eq:dde10-alias) a cada mitad, $E\,l_V=\sum_{W\in\mathcal D}s_WE_{VW}$ y $E\,l'_V=\sum_{W\in\mathcal D}(-1)^{|W|}s_WE_{VW}$. La semisuma conserva los términos con $|W|$ par (entre ellos $W=I$, que da $E_V$) y la semidiferencia los de $|W|$ impar. Como $V$ tiene una letra, $|VW|=2$ exige $|W|=3$ con $V\in W$: los alias de dos letras quedan todos en la semidiferencia, y con $|W|\ge4$ par, $|VW|\ge3$. $\blacksquare$
+**3.** $\mathcal F'$ es una fracción con la misma relación definidora y signos $s'_W=(-1)^{|W|}s_W$, y un principal $V$ no está en $\mathcal D$. Aplicando [(10.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#eq:dde10-alias) a cada mitad, $E\,l_V=\sum_{W\in\mathcal D}s_WE_{VW}$ y $E\,l'_V=\sum_{W\in\mathcal D}(-1)^{|W|}s_WE_{VW}$. La semisuma conserva los términos con $|W|$ par (entre ellos $W=I$, que da $E_V$) y la semidiferencia los de $|W|$ impar. Como $V$ tiene una letra, $|VW|=2$ exige $|W|=3$ con $V\in W$: los alias de dos letras quedan todos en la semidiferencia, y con $|W|\ge4$ par, $|VW|\ge3$.
 
 ∎
 
@@ -5222,7 +5222,7 @@ Las sumas de cuadrados son las del factorial del [cap. 7](https://aaramirez.gith
 
 **Lema 11.3** (la esperanza de una proyección de ruido). Si $w\in\mathbb R^m$ tiene componentes independientes de media cero y varianza $v$, y $P$ es la proyección ortogonal sobre un subespacio de dimensión $d$, entonces $E\|Pw\|^2=v\,d$.
 
-**Demostración · [Lema 11.3](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-traza).** $E\|Pw\|^2=E\,w^\top Pw=E\operatorname{tr}(Pww^\top)=\operatorname{tr}(P\,E\,ww^\top)=\operatorname{tr}(P\,vI)=v\operatorname{tr}P$, porque $P^\top P=P$. La traza de una proyección es su rango, $d$, porque sus valores propios son unos ($d$ veces) y ceros. $\blacksquare$
+**Demostración · [Lema 11.3](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-traza).** $E\|Pw\|^2=E\,w^\top Pw=E\operatorname{tr}(Pww^\top)=\operatorname{tr}(P\,E\,ww^\top)=\operatorname{tr}(P\,vI)=v\operatorname{tr}P$, porque $P^\top P=P$. La traza de una proyección es su rango, $d$, porque sus valores propios son unos ($d$ veces) y ceros.
 
 ∎
 
@@ -5240,7 +5240,7 @@ La idea: cada suma de cuadrados es la longitud de una proyección de los datos. 
 
 **AB.** En $\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot}$, el doble centrado borra todo lo que depende solo de $i$ o solo de $j$: quedan $w_{ij}=(\tau\beta)_{ij}+\bar\varepsilon_{ij\cdot}$ doblemente centrados. Las $w_{ij}$ son independientes con varianza $\sigma_{AB}^2+\sigma^2/n$, y el doble centrado es la proyección sobre un subespacio de dimensión $(a-1)(b-1)$. Por el lema, $E\,\text{SCAB}=n(a-1)(b-1)(\sigma_{AB}^2+\sigma^2/n)$. **Error:** dentro de una celda solo queda $\varepsilon$, y $E\,\text{SCE}=ab(n-1)\sigma^2$.
 
-**A fijo.** Ahora $\tau_i$ es una constante con $\sum\tau_i=0$: $\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot}=\tau_i+(z_i-\bar z)$ con $z_i=\overline{(\tau\beta)}_{i\cdot}+\bar\varepsilon_{i\cdot\cdot}$. El producto cruzado tiene esperanza cero, así que $E\,\text{SCA}=bn\sum\tau_i^2+bn(a-1)(\sigma_{AB}^2/b+\sigma^2/(bn))$. Con todo fijo, las partes aleatorias son solo los $\varepsilon$ y el mismo cálculo da las tres esperanzas restantes. $\blacksquare$
+**A fijo.** Ahora $\tau_i$ es una constante con $\sum\tau_i=0$: $\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot}=\tau_i+(z_i-\bar z)$ con $z_i=\overline{(\tau\beta)}_{i\cdot}+\bar\varepsilon_{i\cdot\cdot}$. El producto cruzado tiene esperanza cero, así que $E\,\text{SCA}=bn\sum\tau_i^2+bn(a-1)(\sigma_{AB}^2/b+\sigma^2/(bn))$. Con todo fijo, las partes aleatorias son solo los $\varepsilon$ y el mismo cálculo da las tres esperanzas restantes.
 
 ∎
 
@@ -5280,7 +5280,7 @@ No hay interacción proveedor × lote: para que hubiera, el mismo lote tendría 
 
 **Proposición 11.7** (la suma anidada es lote más interacción). Si se analizaran los datos como si lote y proveedor estuvieran cruzados (el lote $j$ de todos los proveedores tratado como un mismo nivel), se tendría $\text{SCB(A)}=\text{SCB}+\text{SCAB}$, con $a(b-1)=(b-1)+(a-1)(b-1)$ grados de libertad.
 
-**Demostración · [Proposición 11.7](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-anidada-cruzada).** Escribe $\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}=(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})+(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$. Al elevar al cuadrado y sumar en $i,j$, el producto cruzado es $\sum_j(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})\sum_i(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$, y la suma interior vale $a\bar y_{\cdot j\cdot}-a\bar y_{\cdot\cdot\cdot}-a\bar y_{\cdot j\cdot}+a\bar y_{\cdot\cdot\cdot}=0$. Multiplicando por $n$ quedan $\text{SCB}$ y $\text{SCAB}$. $\blacksquare$
+**Demostración · [Proposición 11.7](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-anidada-cruzada).** Escribe $\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}=(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})+(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$. Al elevar al cuadrado y sumar en $i,j$, el producto cruzado es $\sum_j(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})\sum_i(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$, y la suma interior vale $a\bar y_{\cdot j\cdot}-a\bar y_{\cdot\cdot\cdot}-a\bar y_{\cdot j\cdot}+a\bar y_{\cdot\cdot\cdot}=0$. Multiplicando por $n$ quedan $\text{SCB}$ y $\text{SCAB}$.
 
 ∎
 
@@ -5342,7 +5342,7 @@ La idea: una comparación **entre** hornadas arrastra el $\delta_{ik}$ de cada h
 
 **Error de hornada.** Es el doble centrado de las medias de hornada $\bar y_{i\cdot k}$ en $i$ y $k$. Borra $\rho_k$ y $\tau_i$ y deja $w_{ik}=\delta_{ik}+\bar\varepsilon_{i\cdot k}$, de varianza $\sigma_\delta^2+\sigma^2/b$, proyectado sobre un subespacio de dimensión $(a-1)(r-1)$. Por el [Lema 11.3](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-traza) y el factor $b$ de la suma, $E\,\text{SC}_\delta=b(a-1)(r-1)(\sigma_\delta^2+\sigma^2/b)$.
 
-**Harina.** $\bar y_{\cdot j\cdot}=\mu+\bar\rho+\bar\tau+\bar{\bar\delta}+\beta_j+\bar\varepsilon_{\cdot j\cdot}$, donde $\bar{\bar\delta}$ es el promedio de **todos** los $\delta_{ik}$: el mismo para cada harina, porque cada harina está en todas las hornadas. Se cancela al restar la media general, y $E\,\text{SC}_{\text{harina}}=ra\sum\beta_j^2+(b-1)\sigma^2$. El mismo argumento, con doble centrado en $i,j$, da la interacción: cada media de celda $\bar y_{ij\cdot}$ lleva $\bar\delta_{i\cdot}$, que depende solo de $i$ y lo borra el doble centrado. El CME es lo que queda dentro de las hornadas después de quitar la harina y la interacción: solo $\varepsilon$. $\blacksquare$
+**Harina.** $\bar y_{\cdot j\cdot}=\mu+\bar\rho+\bar\tau+\bar{\bar\delta}+\beta_j+\bar\varepsilon_{\cdot j\cdot}$, donde $\bar{\bar\delta}$ es el promedio de **todos** los $\delta_{ik}$: el mismo para cada harina, porque cada harina está en todas las hornadas. Se cancela al restar la media general, y $E\,\text{SC}_{\text{harina}}=ra\sum\beta_j^2+(b-1)\sigma^2$. El mismo argumento, con doble centrado en $i,j$, da la interacción: cada media de celda $\bar y_{ij\cdot}$ lleva $\bar\delta_{i\cdot}$, que depende solo de $i$ y lo borra el doble centrado. El CME es lo que queda dentro de las hornadas después de quitar la harina y la interacción: solo $\varepsilon$.
 
 ∎
 
@@ -5356,7 +5356,7 @@ Si se escribe el modelo completo en `statsmodels` y se lee la tabla de `anova_lm
 
 **Proposición 11.12** (la precisión de cada comparación). En el modelo [(11.4)](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#eq:dde11-pd), la diferencia de dos medias de temperatura tiene varianza $2(\sigma^2+b\sigma_\delta^2)/(rb)$; la de dos medias de harina, $2\sigma^2/(ra)$; la de dos temperaturas con la misma harina, $2(\sigma^2+\sigma_\delta^2)/r$.
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-varianzas).** En $\bar y_{i\cdot\cdot}-\bar y_{i'\cdot\cdot}$ quedan $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$, de varianza $2\sigma_\delta^2/r$, y $\bar\varepsilon_{i\cdot\cdot}-\bar\varepsilon_{i'\cdot\cdot}$, de varianza $2\sigma^2/(rb)$; la suma es $2(b\sigma_\delta^2+\sigma^2)/(rb)$. En $\bar y_{\cdot j\cdot}-\bar y_{\cdot j'\cdot}$ los $\delta$ se cancelan (cada hornada aporta a las dos) y queda $2\sigma^2/(ra)$. En $\bar y_{ij\cdot}-\bar y_{i'j\cdot}$ queda $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$ más los errores de $r$ bandejas de cada lado: $2\sigma_\delta^2/r+2\sigma^2/r$. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-varianzas).** En $\bar y_{i\cdot\cdot}-\bar y_{i'\cdot\cdot}$ quedan $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$, de varianza $2\sigma_\delta^2/r$, y $\bar\varepsilon_{i\cdot\cdot}-\bar\varepsilon_{i'\cdot\cdot}$, de varianza $2\sigma^2/(rb)$; la suma es $2(b\sigma_\delta^2+\sigma^2)/(rb)$. En $\bar y_{\cdot j\cdot}-\bar y_{\cdot j'\cdot}$ los $\delta$ se cancelan (cada hornada aporta a las dos) y queda $2\sigma^2/(ra)$. En $\bar y_{ij\cdot}-\bar y_{i'j\cdot}$ queda $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$ más los errores de $r$ bandejas de cada lado: $2\sigma_\delta^2/r+2\sigma^2/r$.
 
 ∎
 
@@ -5663,7 +5663,7 @@ Las dos pendientes son positivas: la altura sube con más levadura y con más te
 
 La idea: sobre una esfera, $b^\top x$ es el producto de las dos longitudes por el coseno del ángulo, y el coseno es máximo cuando $x$ apunta como $b$.
 
-**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-ascenso).** Por la desigualdad de Cauchy-Schwarz, $b^\top x\le\|b\|\,\|x\|=\rho\|b\|$, con igualdad si y solo si $x$ es un múltiplo positivo de $b$. Con $\|x\|=\rho$, ese múltiplo es $x=\rho\,b/\|b\|$. Como $b_0$ no depende de $x$, ese punto maximiza $\hat y$ en la esfera, y al variar $\rho\ge0$ los maximizadores recorren la semirrecta $t\,b$, que es la dirección del gradiente $\nabla\hat y=b$. $\blacksquare$
+**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-ascenso).** Por la desigualdad de Cauchy-Schwarz, $b^\top x\le\|b\|\,\|x\|=\rho\|b\|$, con igualdad si y solo si $x$ es un múltiplo positivo de $b$. Con $\|x\|=\rho$, ese múltiplo es $x=\rho\,b/\|b\|$. Como $b_0$ no depende de $x$, ese punto maximiza $\hat y$ en la esfera, y al variar $\rho\ge0$ los maximizadores recorren la semirrecta $t\,b$, que es la dirección del gradiente $\nabla\hat y=b$.
 
 ∎
 
@@ -5695,7 +5695,7 @@ $$
 
 y la suma de cuadrados de la curvatura, $\text{SC}_{\text{curv}}=n_Fn_C(\bar y_F-\bar y_C)^2/(n_F+n_C)$, tiene un grado de libertad.
 
-**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-curvatura).** En el centro, todas las $x_i$ valen cero y $E\,y=\beta_0$. En los vértices, $x_i^2=1$, así que $E\,y=\beta_0+\sum\beta_{ii}+\sum\beta_ix_i+\sum_{i<j}\beta_{ij}x_ix_j$. En el factorial completo cada columna $x_i$ y cada producto $x_ix_j$ tienen tantos $+1$ como $-1$, y al promediar sobre los vértices esos términos se anulan: $E\,\bar y_F=\beta_0+\sum\beta_{ii}$. Restando, sale la primera fórmula. Las dos medias son de corridas distintas e independientes, y sus varianzas son $\sigma^2/n_F$ y $\sigma^2/n_C$. El contraste $\bar y_F-\bar y_C$, normalizado, da la suma de cuadrados: $(\bar y_F-\bar y_C)^2/(1/n_F+1/n_C)$, que es la fórmula del enunciado. $\blacksquare$
+**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-curvatura).** En el centro, todas las $x_i$ valen cero y $E\,y=\beta_0$. En los vértices, $x_i^2=1$, así que $E\,y=\beta_0+\sum\beta_{ii}+\sum\beta_ix_i+\sum_{i<j}\beta_{ij}x_ix_j$. En el factorial completo cada columna $x_i$ y cada producto $x_ix_j$ tienen tantos $+1$ como $-1$, y al promediar sobre los vértices esos términos se anulan: $E\,\bar y_F=\beta_0+\sum\beta_{ii}$. Restando, sale la primera fórmula. Las dos medias son de corridas distintas e independientes, y sus varianzas son $\sigma^2/n_F$ y $\sigma^2/n_C$. El contraste $\bar y_F-\bar y_C$, normalizado, da la suma de cuadrados: $(\bar y_F-\bar y_C)^2/(1/n_F+1/n_C)$, que es la fórmula del enunciado.
 
 ∎
 
@@ -5753,7 +5753,7 @@ con $R^2=0{,}648$. El $R^2$ es bajo porque cerca de la cima la superficie es pla
 
 **Lema 12.8** (la inversa de aI + bJ). Si $a\ne0$ y $a+kb\ne0$, la matriz $k\times k$ $\,aI+bJ$, con $J$ la matriz de unos, tiene inversa $\frac1aI-\frac{b}{a(a+kb)}J$.
 
-**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-inversa).** Con $J^2=kJ$: $(aI+bJ)\bigl(\frac1aI-\frac{b}{a(a+kb)}J\bigr)=I+\frac baJ-\frac{b}{a+kb}J-\frac{b^2k}{a(a+kb)}J$. El coeficiente de $J$ es $\frac{b(a+kb)-ab-b^2k}{a(a+kb)}=0$. $\blacksquare$
+**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-inversa).** Con $J^2=kJ$: $(aI+bJ)\bigl(\frac1aI-\frac{b}{a(a+kb)}J\bigr)=I+\frac baJ-\frac{b}{a+kb}J-\frac{b^2k}{a(a+kb)}J$. El coeficiente de $J$ es $\frac{b(a+kb)-ab-b^2k}{a(a+kb)}=0$.
 
 ∎
 
@@ -5769,7 +5769,7 @@ La idea: la varianza es un polinomio en las $x_i$; los términos lineales y de i
 
 **La varianza.** $\operatorname{Var}\hat y(x)/\sigma^2$ es la suma de tres partes. La lineal, $\|x\|^2/c$, y la de interacciones, $\sum_{i<j}x_i^2x_j^2/e$. La tercera es $q^\top M^{-1}q$ con $q=(1,x_1^2,\dots,x_k^2)$. Por el complemento de Schur, el bloque de los cuadrados en $M^{-1}$ es $\bigl((d-e)I+(e-c^2/N)J\bigr)^{-1}$, que por el [Lema 12.8](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-inversa) es $sI+tJ$ con $s=1/(d-e)$; las otras entradas de $M^{-1}$ son constantes $p$ y $r\mathbf 1$. La tercera parte vale $p+2r\|x\|^2+s\sum x_i^4+t\|x\|^4$.
 
-**La condición.** Como $\sum x_i^4=\|x\|^4-2\sum_{i<j}x_i^2x_j^2$, todo lo que no es función de $\|x\|$ es $\bigl(\frac1e-2s\bigr)\sum_{i<j}x_i^2x_j^2$, y la suma $\sum_{i<j}x_i^2x_j^2$ no es función de $\|x\|$ (vale 0 en un eje y $\|x\|^4/4$ en la diagonal con $k=2$). El diseño es rotable si y solo si $\frac1e=2s$, es decir, $\frac1F=\frac2{d-e}=\frac2{2\alpha^4}$: $\alpha^4=F$. $\blacksquare$
+**La condición.** Como $\sum x_i^4=\|x\|^4-2\sum_{i<j}x_i^2x_j^2$, todo lo que no es función de $\|x\|$ es $\bigl(\frac1e-2s\bigr)\sum_{i<j}x_i^2x_j^2$, y la suma $\sum_{i<j}x_i^2x_j^2$ no es función de $\|x\|$ (vale 0 en un eje y $\|x\|^4/4$ en la diagonal con $k=2$). El diseño es rotable si y solo si $\frac1e=2s$, es decir, $\frac1F=\frac2{d-e}=\frac2{2\alpha^4}$: $\alpha^4=F$.
 
 ∎
 
@@ -5807,7 +5807,7 @@ Si todos los $\lambda_i<0$, $x_s$ es un máximo; si todos son positivos, un mín
 
 La idea: trasladar el origen al punto estacionario borra los términos lineales, y rotar los ejes a los vectores propios de $B$ borra los productos cruzados.
 
-**Demostración · [Teorema 12.10](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-canonico).** $\nabla\hat y=b+2Bx$, porque $B$ es simétrica; se anula si y solo si $x=-\frac12B^{-1}b$. Con $x=x_s+z$: $\hat y=b_0+x_s^\top b+x_s^\top Bx_s+z^\top(b+2Bx_s)+z^\top Bz$. El paréntesis es cero, y $x_s^\top Bx_s=-\frac12x_s^\top b$, así que el término constante es $b_0+\frac12x_s^\top b=\hat y_s$. Por el teorema espectral, $z^\top Bz=z^\top P\Lambda P^\top z=w^\top\Lambda w=\sum\lambda_iw_i^2$ con $w=P^\top z$. Si todos los $\lambda_i<0$, $\hat y<\hat y_s$ para todo $w\ne0$: máximo estricto. Con todos positivos, mínimo. Con $\lambda_1>0>\lambda_2$, $\hat y$ crece al moverse sobre $w_1$ y decrece sobre $w_2$: silla. $\blacksquare$
+**Demostración · [Teorema 12.10](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-canonico).** $\nabla\hat y=b+2Bx$, porque $B$ es simétrica; se anula si y solo si $x=-\frac12B^{-1}b$. Con $x=x_s+z$: $\hat y=b_0+x_s^\top b+x_s^\top Bx_s+z^\top(b+2Bx_s)+z^\top Bz$. El paréntesis es cero, y $x_s^\top Bx_s=-\frac12x_s^\top b$, así que el término constante es $b_0+\frac12x_s^\top b=\hat y_s$. Por el teorema espectral, $z^\top Bz=z^\top P\Lambda P^\top z=w^\top\Lambda w=\sum\lambda_iw_i^2$ con $w=P^\top z$. Si todos los $\lambda_i<0$, $\hat y<\hat y_s$ para todo $w\ne0$: máximo estricto. Con todos positivos, mínimo. Con $\lambda_1>0>\lambda_2$, $\hat y$ crece al moverse sobre $w_1$ y decrece sobre $w_2$: silla.
 
 ∎
 

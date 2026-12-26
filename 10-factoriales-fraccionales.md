@@ -75,7 +75,7 @@ $$
 E\,l_V=\frac2N\Bigl(\mu\sum_{\mathcal F}x_V+\tfrac12\sum_UE_U\sum_{\mathcal F}x_Vx_U\Bigr)=\frac2N\cdot\tfrac12\sum_{U:\,VU\in\mathcal D}E_U\,Ns_{VU}=\sum_{W\in\mathcal D}s_WE_{VW},
 $$
 
-donde el primer término se anula porque $V\notin\mathcal D$, y en el último paso se escribió $U=VW$ con $W=VU$ (cada efecto es su propio inverso). $\blacksquare$
+donde el primer término se anula porque $V\notin\mathcal D$, y en el último paso se escribió $U=VW$ con $W=VU$ (cada efecto es su propio inverso).
 
 ∎
 
@@ -111,7 +111,7 @@ Cuatro contrastes se destacan: A, D, G y B. Una lectura ingenua diría que impor
 - **IV**: los efectos principales no son alias de efectos principales ni de dobles; las dobles sí son alias entre sí.
 - **V**: ni los principales ni las dobles son alias de principales o dobles; las dobles son alias de triples.
 
-**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-prop-resolucion).** Si $V$ ($p$ letras) y $U$ ($q$ letras) son alias, por el punto 2 de [Teorema 10.3](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-teo-alias) $U=VW$ para una palabra $W\neq I$, así que $W=VU$ y $|W|\le|V|+|U|=p+q$ (las letras comunes se borran). Como $|W|\ge R$, queda $p+q\ge R$. Los tres casos salen de $p=q=1$ (dos principales, $p+q=2$), $p=1,q=2$ ($3$) y $p=q=2$ ($4$): en resolución III se excluye solo el primero; en IV, los dos primeros; en V, los tres. $\blacksquare$
+**Demostración · [Proposición 10.6](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-prop-resolucion).** Si $V$ ($p$ letras) y $U$ ($q$ letras) son alias, por el punto 2 de [Teorema 10.3](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#dde10-teo-alias) $U=VW$ para una palabra $W\neq I$, así que $W=VU$ y $|W|\le|V|+|U|=p+q$ (las letras comunes se borran). Como $|W|\ge R$, queda $p+q\ge R$. Los tres casos salen de $p=q=1$ (dos principales, $p+q=2$), $p=1,q=2$ ($3$) y $p=q=2$ ($4$): en resolución III se excluye solo el primero; en IV, los dos primeros; en V, los tres.
 
 ∎
 
@@ -274,7 +274,7 @@ La idea: cambiar todos los signos multiplica una columna de $|W|$ letras por $(-
 
 **2.** Una palabra de la unión tiene columna constante en las dos mitades, así que está en $\mathcal D$ (es palabra de $\mathcal F$) y su signo es el mismo en ambas: $(-1)^{|W|}s_W=s_W$, es decir, $|W|$ par. Recíprocamente, toda $W\in\mathcal D$ de largo par tiene el mismo signo $s_W$ en las dos mitades y es palabra de la unión. $\mathcal F$ no tiene palabras de una o dos letras (es de resolución III), así que la palabra par más corta tiene al menos cuatro letras: resolución IV o más. Además $\mathcal F'\neq\mathcal F$, porque $\mathcal D$ tiene una palabra de tres letras que cambia de signo; las dos mitades son disjuntas y la unión tiene el doble de corridas.
 
-**3.** $\mathcal F'$ es una fracción con la misma relación definidora y signos $s'_W=(-1)^{|W|}s_W$, y un principal $V$ no está en $\mathcal D$. Aplicando [(10.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#eq:dde10-alias) a cada mitad, $E\,l_V=\sum_{W\in\mathcal D}s_WE_{VW}$ y $E\,l'_V=\sum_{W\in\mathcal D}(-1)^{|W|}s_WE_{VW}$. La semisuma conserva los términos con $|W|$ par (entre ellos $W=I$, que da $E_V$) y la semidiferencia los de $|W|$ impar. Como $V$ tiene una letra, $|VW|=2$ exige $|W|=3$ con $V\in W$: los alias de dos letras quedan todos en la semidiferencia, y con $|W|\ge4$ par, $|VW|\ge3$. $\blacksquare$
+**3.** $\mathcal F'$ es una fracción con la misma relación definidora y signos $s'_W=(-1)^{|W|}s_W$, y un principal $V$ no está en $\mathcal D$. Aplicando [(10.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/10-factoriales-fraccionales.html#eq:dde10-alias) a cada mitad, $E\,l_V=\sum_{W\in\mathcal D}s_WE_{VW}$ y $E\,l'_V=\sum_{W\in\mathcal D}(-1)^{|W|}s_WE_{VW}$. La semisuma conserva los términos con $|W|$ par (entre ellos $W=I$, que da $E_V$) y la semidiferencia los de $|W|$ impar. Como $V$ tiene una letra, $|VW|=2$ exige $|W|=3$ con $V\in W$: los alias de dos letras quedan todos en la semidiferencia, y con $|W|\ge4$ par, $|VW|\ge3$.
 
 ∎
 

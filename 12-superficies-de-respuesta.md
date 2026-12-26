@@ -61,7 +61,7 @@ Las dos pendientes son positivas: la altura sube con más levadura y con más te
 
 La idea: sobre una esfera, $b^\top x$ es el producto de las dos longitudes por el coseno del ángulo, y el coseno es máximo cuando $x$ apunta como $b$.
 
-**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-ascenso).** Por la desigualdad de Cauchy-Schwarz, $b^\top x\le\|b\|\,\|x\|=\rho\|b\|$, con igualdad si y solo si $x$ es un múltiplo positivo de $b$. Con $\|x\|=\rho$, ese múltiplo es $x=\rho\,b/\|b\|$. Como $b_0$ no depende de $x$, ese punto maximiza $\hat y$ en la esfera, y al variar $\rho\ge0$ los maximizadores recorren la semirrecta $t\,b$, que es la dirección del gradiente $\nabla\hat y=b$. $\blacksquare$
+**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-ascenso).** Por la desigualdad de Cauchy-Schwarz, $b^\top x\le\|b\|\,\|x\|=\rho\|b\|$, con igualdad si y solo si $x$ es un múltiplo positivo de $b$. Con $\|x\|=\rho$, ese múltiplo es $x=\rho\,b/\|b\|$. Como $b_0$ no depende de $x$, ese punto maximiza $\hat y$ en la esfera, y al variar $\rho\ge0$ los maximizadores recorren la semirrecta $t\,b$, que es la dirección del gradiente $\nabla\hat y=b$.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 
 y la suma de cuadrados de la curvatura, $\text{SC}_{\text{curv}}=n_Fn_C(\bar y_F-\bar y_C)^2/(n_F+n_C)$, tiene un grado de libertad.
 
-**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-curvatura).** En el centro, todas las $x_i$ valen cero y $E\,y=\beta_0$. En los vértices, $x_i^2=1$, así que $E\,y=\beta_0+\sum\beta_{ii}+\sum\beta_ix_i+\sum_{i<j}\beta_{ij}x_ix_j$. En el factorial completo cada columna $x_i$ y cada producto $x_ix_j$ tienen tantos $+1$ como $-1$, y al promediar sobre los vértices esos términos se anulan: $E\,\bar y_F=\beta_0+\sum\beta_{ii}$. Restando, sale la primera fórmula. Las dos medias son de corridas distintas e independientes, y sus varianzas son $\sigma^2/n_F$ y $\sigma^2/n_C$. El contraste $\bar y_F-\bar y_C$, normalizado, da la suma de cuadrados: $(\bar y_F-\bar y_C)^2/(1/n_F+1/n_C)$, que es la fórmula del enunciado. $\blacksquare$
+**Demostración · [Proposición 12.4](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-curvatura).** En el centro, todas las $x_i$ valen cero y $E\,y=\beta_0$. En los vértices, $x_i^2=1$, así que $E\,y=\beta_0+\sum\beta_{ii}+\sum\beta_ix_i+\sum_{i<j}\beta_{ij}x_ix_j$. En el factorial completo cada columna $x_i$ y cada producto $x_ix_j$ tienen tantos $+1$ como $-1$, y al promediar sobre los vértices esos términos se anulan: $E\,\bar y_F=\beta_0+\sum\beta_{ii}$. Restando, sale la primera fórmula. Las dos medias son de corridas distintas e independientes, y sus varianzas son $\sigma^2/n_F$ y $\sigma^2/n_C$. El contraste $\bar y_F-\bar y_C$, normalizado, da la suma de cuadrados: $(\bar y_F-\bar y_C)^2/(1/n_F+1/n_C)$, que es la fórmula del enunciado.
 
 ∎
 
@@ -151,7 +151,7 @@ con $R^2=0{,}648$. El $R^2$ es bajo porque cerca de la cima la superficie es pla
 
 **Lema 12.8** (la inversa de aI + bJ). Si $a\ne0$ y $a+kb\ne0$, la matriz $k\times k$ $\,aI+bJ$, con $J$ la matriz de unos, tiene inversa $\frac1aI-\frac{b}{a(a+kb)}J$.
 
-**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-inversa).** Con $J^2=kJ$: $(aI+bJ)\bigl(\frac1aI-\frac{b}{a(a+kb)}J\bigr)=I+\frac baJ-\frac{b}{a+kb}J-\frac{b^2k}{a(a+kb)}J$. El coeficiente de $J$ es $\frac{b(a+kb)-ab-b^2k}{a(a+kb)}=0$. $\blacksquare$
+**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-inversa).** Con $J^2=kJ$: $(aI+bJ)\bigl(\frac1aI-\frac{b}{a(a+kb)}J\bigr)=I+\frac baJ-\frac{b}{a+kb}J-\frac{b^2k}{a(a+kb)}J$. El coeficiente de $J$ es $\frac{b(a+kb)-ab-b^2k}{a(a+kb)}=0$.
 
 ∎
 
@@ -167,7 +167,7 @@ La idea: la varianza es un polinomio en las $x_i$; los términos lineales y de i
 
 **La varianza.** $\operatorname{Var}\hat y(x)/\sigma^2$ es la suma de tres partes. La lineal, $\|x\|^2/c$, y la de interacciones, $\sum_{i<j}x_i^2x_j^2/e$. La tercera es $q^\top M^{-1}q$ con $q=(1,x_1^2,\dots,x_k^2)$. Por el complemento de Schur, el bloque de los cuadrados en $M^{-1}$ es $\bigl((d-e)I+(e-c^2/N)J\bigr)^{-1}$, que por el [Lema 12.8](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-inversa) es $sI+tJ$ con $s=1/(d-e)$; las otras entradas de $M^{-1}$ son constantes $p$ y $r\mathbf 1$. La tercera parte vale $p+2r\|x\|^2+s\sum x_i^4+t\|x\|^4$.
 
-**La condición.** Como $\sum x_i^4=\|x\|^4-2\sum_{i<j}x_i^2x_j^2$, todo lo que no es función de $\|x\|$ es $\bigl(\frac1e-2s\bigr)\sum_{i<j}x_i^2x_j^2$, y la suma $\sum_{i<j}x_i^2x_j^2$ no es función de $\|x\|$ (vale 0 en un eje y $\|x\|^4/4$ en la diagonal con $k=2$). El diseño es rotable si y solo si $\frac1e=2s$, es decir, $\frac1F=\frac2{d-e}=\frac2{2\alpha^4}$: $\alpha^4=F$. $\blacksquare$
+**La condición.** Como $\sum x_i^4=\|x\|^4-2\sum_{i<j}x_i^2x_j^2$, todo lo que no es función de $\|x\|$ es $\bigl(\frac1e-2s\bigr)\sum_{i<j}x_i^2x_j^2$, y la suma $\sum_{i<j}x_i^2x_j^2$ no es función de $\|x\|$ (vale 0 en un eje y $\|x\|^4/4$ en la diagonal con $k=2$). El diseño es rotable si y solo si $\frac1e=2s$, es decir, $\frac1F=\frac2{d-e}=\frac2{2\alpha^4}$: $\alpha^4=F$.
 
 ∎
 
@@ -205,7 +205,7 @@ Si todos los $\lambda_i<0$, $x_s$ es un máximo; si todos son positivos, un mín
 
 La idea: trasladar el origen al punto estacionario borra los términos lineales, y rotar los ejes a los vectores propios de $B$ borra los productos cruzados.
 
-**Demostración · [Teorema 12.10](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-canonico).** $\nabla\hat y=b+2Bx$, porque $B$ es simétrica; se anula si y solo si $x=-\frac12B^{-1}b$. Con $x=x_s+z$: $\hat y=b_0+x_s^\top b+x_s^\top Bx_s+z^\top(b+2Bx_s)+z^\top Bz$. El paréntesis es cero, y $x_s^\top Bx_s=-\frac12x_s^\top b$, así que el término constante es $b_0+\frac12x_s^\top b=\hat y_s$. Por el teorema espectral, $z^\top Bz=z^\top P\Lambda P^\top z=w^\top\Lambda w=\sum\lambda_iw_i^2$ con $w=P^\top z$. Si todos los $\lambda_i<0$, $\hat y<\hat y_s$ para todo $w\ne0$: máximo estricto. Con todos positivos, mínimo. Con $\lambda_1>0>\lambda_2$, $\hat y$ crece al moverse sobre $w_1$ y decrece sobre $w_2$: silla. $\blacksquare$
+**Demostración · [Teorema 12.10](https://aaramirez.github.io/mate-diseno-de-experimentos/12-superficies-de-respuesta.html#dde12-canonico).** $\nabla\hat y=b+2Bx$, porque $B$ es simétrica; se anula si y solo si $x=-\frac12B^{-1}b$. Con $x=x_s+z$: $\hat y=b_0+x_s^\top b+x_s^\top Bx_s+z^\top(b+2Bx_s)+z^\top Bz$. El paréntesis es cero, y $x_s^\top Bx_s=-\frac12x_s^\top b$, así que el término constante es $b_0+\frac12x_s^\top b=\hat y_s$. Por el teorema espectral, $z^\top Bz=z^\top P\Lambda P^\top z=w^\top\Lambda w=\sum\lambda_iw_i^2$ con $w=P^\top z$. Si todos los $\lambda_i<0$, $\hat y<\hat y_s$ para todo $w\ne0$: máximo estricto. Con todos positivos, mínimo. Con $\lambda_1>0>\lambda_2$, $\hat y$ crece al moverse sobre $w_1$ y decrece sobre $w_2$: silla.
 
 ∎
 

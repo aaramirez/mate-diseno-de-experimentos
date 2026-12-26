@@ -45,7 +45,7 @@ Las sumas de cuadrados son las del factorial del [cap. 7](https://aaramirez.gith
 
 **Lema 11.3** (la esperanza de una proyección de ruido). Si $w\in\mathbb R^m$ tiene componentes independientes de media cero y varianza $v$, y $P$ es la proyección ortogonal sobre un subespacio de dimensión $d$, entonces $E\|Pw\|^2=v\,d$.
 
-**Demostración · [Lema 11.3](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-traza).** $E\|Pw\|^2=E\,w^\top Pw=E\operatorname{tr}(Pww^\top)=\operatorname{tr}(P\,E\,ww^\top)=\operatorname{tr}(P\,vI)=v\operatorname{tr}P$, porque $P^\top P=P$. La traza de una proyección es su rango, $d$, porque sus valores propios son unos ($d$ veces) y ceros. $\blacksquare$
+**Demostración · [Lema 11.3](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-traza).** $E\|Pw\|^2=E\,w^\top Pw=E\operatorname{tr}(Pww^\top)=\operatorname{tr}(P\,E\,ww^\top)=\operatorname{tr}(P\,vI)=v\operatorname{tr}P$, porque $P^\top P=P$. La traza de una proyección es su rango, $d$, porque sus valores propios son unos ($d$ veces) y ceros.
 
 ∎
 
@@ -63,7 +63,7 @@ La idea: cada suma de cuadrados es la longitud de una proyección de los datos. 
 
 **AB.** En $\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot}$, el doble centrado borra todo lo que depende solo de $i$ o solo de $j$: quedan $w_{ij}=(\tau\beta)_{ij}+\bar\varepsilon_{ij\cdot}$ doblemente centrados. Las $w_{ij}$ son independientes con varianza $\sigma_{AB}^2+\sigma^2/n$, y el doble centrado es la proyección sobre un subespacio de dimensión $(a-1)(b-1)$. Por el lema, $E\,\text{SCAB}=n(a-1)(b-1)(\sigma_{AB}^2+\sigma^2/n)$. **Error:** dentro de una celda solo queda $\varepsilon$, y $E\,\text{SCE}=ab(n-1)\sigma^2$.
 
-**A fijo.** Ahora $\tau_i$ es una constante con $\sum\tau_i=0$: $\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot}=\tau_i+(z_i-\bar z)$ con $z_i=\overline{(\tau\beta)}_{i\cdot}+\bar\varepsilon_{i\cdot\cdot}$. El producto cruzado tiene esperanza cero, así que $E\,\text{SCA}=bn\sum\tau_i^2+bn(a-1)(\sigma_{AB}^2/b+\sigma^2/(bn))$. Con todo fijo, las partes aleatorias son solo los $\varepsilon$ y el mismo cálculo da las tres esperanzas restantes. $\blacksquare$
+**A fijo.** Ahora $\tau_i$ es una constante con $\sum\tau_i=0$: $\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot}=\tau_i+(z_i-\bar z)$ con $z_i=\overline{(\tau\beta)}_{i\cdot}+\bar\varepsilon_{i\cdot\cdot}$. El producto cruzado tiene esperanza cero, así que $E\,\text{SCA}=bn\sum\tau_i^2+bn(a-1)(\sigma_{AB}^2/b+\sigma^2/(bn))$. Con todo fijo, las partes aleatorias son solo los $\varepsilon$ y el mismo cálculo da las tres esperanzas restantes.
 
 ∎
 
@@ -103,7 +103,7 @@ No hay interacción proveedor × lote: para que hubiera, el mismo lote tendría 
 
 **Proposición 11.7** (la suma anidada es lote más interacción). Si se analizaran los datos como si lote y proveedor estuvieran cruzados (el lote $j$ de todos los proveedores tratado como un mismo nivel), se tendría $\text{SCB(A)}=\text{SCB}+\text{SCAB}$, con $a(b-1)=(b-1)+(a-1)(b-1)$ grados de libertad.
 
-**Demostración · [Proposición 11.7](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-anidada-cruzada).** Escribe $\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}=(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})+(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$. Al elevar al cuadrado y sumar en $i,j$, el producto cruzado es $\sum_j(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})\sum_i(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$, y la suma interior vale $a\bar y_{\cdot j\cdot}-a\bar y_{\cdot\cdot\cdot}-a\bar y_{\cdot j\cdot}+a\bar y_{\cdot\cdot\cdot}=0$. Multiplicando por $n$ quedan $\text{SCB}$ y $\text{SCAB}$. $\blacksquare$
+**Demostración · [Proposición 11.7](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-anidada-cruzada).** Escribe $\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}=(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})+(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$. Al elevar al cuadrado y sumar en $i,j$, el producto cruzado es $\sum_j(\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot\cdot})\sum_i(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdot\cdot\cdot})$, y la suma interior vale $a\bar y_{\cdot j\cdot}-a\bar y_{\cdot\cdot\cdot}-a\bar y_{\cdot j\cdot}+a\bar y_{\cdot\cdot\cdot}=0$. Multiplicando por $n$ quedan $\text{SCB}$ y $\text{SCAB}$.
 
 ∎
 
@@ -165,7 +165,7 @@ La idea: una comparación **entre** hornadas arrastra el $\delta_{ik}$ de cada h
 
 **Error de hornada.** Es el doble centrado de las medias de hornada $\bar y_{i\cdot k}$ en $i$ y $k$. Borra $\rho_k$ y $\tau_i$ y deja $w_{ik}=\delta_{ik}+\bar\varepsilon_{i\cdot k}$, de varianza $\sigma_\delta^2+\sigma^2/b$, proyectado sobre un subespacio de dimensión $(a-1)(r-1)$. Por el [Lema 11.3](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-traza) y el factor $b$ de la suma, $E\,\text{SC}_\delta=b(a-1)(r-1)(\sigma_\delta^2+\sigma^2/b)$.
 
-**Harina.** $\bar y_{\cdot j\cdot}=\mu+\bar\rho+\bar\tau+\bar{\bar\delta}+\beta_j+\bar\varepsilon_{\cdot j\cdot}$, donde $\bar{\bar\delta}$ es el promedio de **todos** los $\delta_{ik}$: el mismo para cada harina, porque cada harina está en todas las hornadas. Se cancela al restar la media general, y $E\,\text{SC}_{\text{harina}}=ra\sum\beta_j^2+(b-1)\sigma^2$. El mismo argumento, con doble centrado en $i,j$, da la interacción: cada media de celda $\bar y_{ij\cdot}$ lleva $\bar\delta_{i\cdot}$, que depende solo de $i$ y lo borra el doble centrado. El CME es lo que queda dentro de las hornadas después de quitar la harina y la interacción: solo $\varepsilon$. $\blacksquare$
+**Harina.** $\bar y_{\cdot j\cdot}=\mu+\bar\rho+\bar\tau+\bar{\bar\delta}+\beta_j+\bar\varepsilon_{\cdot j\cdot}$, donde $\bar{\bar\delta}$ es el promedio de **todos** los $\delta_{ik}$: el mismo para cada harina, porque cada harina está en todas las hornadas. Se cancela al restar la media general, y $E\,\text{SC}_{\text{harina}}=ra\sum\beta_j^2+(b-1)\sigma^2$. El mismo argumento, con doble centrado en $i,j$, da la interacción: cada media de celda $\bar y_{ij\cdot}$ lleva $\bar\delta_{i\cdot}$, que depende solo de $i$ y lo borra el doble centrado. El CME es lo que queda dentro de las hornadas después de quitar la harina y la interacción: solo $\varepsilon$.
 
 ∎
 
@@ -179,7 +179,7 @@ Si se escribe el modelo completo en `statsmodels` y se lee la tabla de `anova_lm
 
 **Proposición 11.12** (la precisión de cada comparación). En el modelo [(11.4)](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#eq:dde11-pd), la diferencia de dos medias de temperatura tiene varianza $2(\sigma^2+b\sigma_\delta^2)/(rb)$; la de dos medias de harina, $2\sigma^2/(ra)$; la de dos temperaturas con la misma harina, $2(\sigma^2+\sigma_\delta^2)/r$.
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-varianzas).** En $\bar y_{i\cdot\cdot}-\bar y_{i'\cdot\cdot}$ quedan $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$, de varianza $2\sigma_\delta^2/r$, y $\bar\varepsilon_{i\cdot\cdot}-\bar\varepsilon_{i'\cdot\cdot}$, de varianza $2\sigma^2/(rb)$; la suma es $2(b\sigma_\delta^2+\sigma^2)/(rb)$. En $\bar y_{\cdot j\cdot}-\bar y_{\cdot j'\cdot}$ los $\delta$ se cancelan (cada hornada aporta a las dos) y queda $2\sigma^2/(ra)$. En $\bar y_{ij\cdot}-\bar y_{i'j\cdot}$ queda $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$ más los errores de $r$ bandejas de cada lado: $2\sigma_\delta^2/r+2\sigma^2/r$. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-diseno-de-experimentos/11-factores-aleatorios-y-parcelas-divididas.html#dde11-varianzas).** En $\bar y_{i\cdot\cdot}-\bar y_{i'\cdot\cdot}$ quedan $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$, de varianza $2\sigma_\delta^2/r$, y $\bar\varepsilon_{i\cdot\cdot}-\bar\varepsilon_{i'\cdot\cdot}$, de varianza $2\sigma^2/(rb)$; la suma es $2(b\sigma_\delta^2+\sigma^2)/(rb)$. En $\bar y_{\cdot j\cdot}-\bar y_{\cdot j'\cdot}$ los $\delta$ se cancelan (cada hornada aporta a las dos) y queda $2\sigma^2/(ra)$. En $\bar y_{ij\cdot}-\bar y_{i'j\cdot}$ queda $\bar\delta_{i\cdot}-\bar\delta_{i'\cdot}$ más los errores de $r$ bandejas de cada lado: $2\sigma_\delta^2/r+2\sigma^2/r$.
 
 ∎
 

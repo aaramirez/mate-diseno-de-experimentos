@@ -61,7 +61,7 @@ Siempre hay al menos un cuadrado latino de cada orden, y la aritmética módulo 
 
 **Proposición 5.4** (el cuadrado cíclico). Para todo $n\ge1$, la matriz $L(i,j)=(i+j)\bmod n$, con $i,j\in\{0,\dots,n-1\}$, es un cuadrado latino de orden $n$.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-ciclico).** Fija la fila $i$. Si $L(i,j)=L(i,j')$, entonces $i+j\equiv i+j'\pmod n$, y restando $i$, $j\equiv j'$; como $0\le j,j'<n$, $j=j'$. Así, los $n$ valores de la fila son distintos y, al ser $n$ valores en un conjunto de $n$ símbolos, aparecen todos una vez. El mismo argumento, restando $j$, vale para cada columna. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-ciclico).** Fija la fila $i$. Si $L(i,j)=L(i,j')$, entonces $i+j\equiv i+j'\pmod n$, y restando $i$, $j\equiv j'$; como $0\le j,j'<n$, $j=j'$. Así, los $n$ valores de la fila son distintos y, al ser $n$ valores en un conjunto de $n$ símbolos, aparecen todos una vez. El mismo argumento, restando $j$, vale para cada columna.
 
 ∎
 
@@ -77,7 +77,7 @@ $$
 
 La idea: todo cuadrado se lleva a uno reducido de una sola manera, ordenando primero las columnas y luego las filas.
 
-**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo).** Sea $S$ un cuadrado de orden $n$. Hay una única permutación $\pi$ de las columnas que deja su primera fila en orden natural; después, la primera columna empieza con el primer símbolo y hay una única permutación $\sigma$ de las filas $2,\dots,n$ que la ordena sin tocar la primera fila. Permutar no crea repeticiones ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)), así que el resultado $R_S$ es reducido. La función $S\mapsto(R_S,\pi,\sigma)$ es una biyección entre los cuadrados de orden $n$ y las ternas (reducido, permutación de $n$ columnas, permutación de $n-1$ filas): su inversa aplica $\sigma^{-1}$ y luego $\pi^{-1}$ a cualquier reducido, y da un cuadrado latino cuya terna es la original por la unicidad de $\pi$ y $\sigma$. Contando ternas, $L(n)=R(n)\cdot n!\cdot(n-1)!$. $\blacksquare$
+**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo).** Sea $S$ un cuadrado de orden $n$. Hay una única permutación $\pi$ de las columnas que deja su primera fila en orden natural; después, la primera columna empieza con el primer símbolo y hay una única permutación $\sigma$ de las filas $2,\dots,n$ que la ordena sin tocar la primera fila. Permutar no crea repeticiones ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)), así que el resultado $R_S$ es reducido. La función $S\mapsto(R_S,\pi,\sigma)$ es una biyección entre los cuadrados de orden $n$ y las ternas (reducido, permutación de $n$ columnas, permutación de $n-1$ filas): su inversa aplica $\sigma^{-1}$ y luego $\pi^{-1}$ a cualquier reducido, y da un cuadrado latino cuya terna es la original por la unicidad de $\pi$ y $\sigma$. Contando ternas, $L(n)=R(n)\cdot n!\cdot(n-1)!$.
 
 ∎
 
@@ -93,7 +93,7 @@ El cuadrado no se elige a mano. El cíclico pone la misma receta en toda la diag
 
 **Proposición 5.7** (permutar conserva lo latino). Si $S$ es un cuadrado latino, también lo son el que resulta de permutar sus filas, el de permutar sus columnas y el de aplicar una biyección a sus símbolos.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar).** Permutar las filas cambia el orden de las filas pero no su contenido: cada fila sigue teniendo los $p$ símbolos una vez; cada columna sigue teniendo las mismas entradas en otro orden, de nuevo todos los símbolos una vez. Lo mismo, cambiando los papeles, al permutar columnas. Una biyección $\phi$ de los símbolos manda $p$ símbolos distintos de una fila a $p$ símbolos distintos, y lo mismo en cada columna. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar).** Permutar las filas cambia el orden de las filas pero no su contenido: cada fila sigue teniendo los $p$ símbolos una vez; cada columna sigue teniendo las mismas entradas en otro orden, de nuevo todos los símbolos una vez. Lo mismo, cambiando los papeles, al permutar columnas. Una biyección $\phi$ de los símbolos manda $p$ símbolos distintos de una fila a $p$ símbolos distintos, y lo mismo en cada columna.
 
 ∎
 
@@ -101,7 +101,7 @@ La receta clásica, con las tablas de cuadrados de las *Statistical Tables* de F
 
 **Corolario 5.8** (un cuadrado al azar, con todos igual de probables). Si se eligen al azar, independientes y uniformes, un cuadrado reducido, una permutación de las $p$ columnas y otra de las filas $2,\dots,p$, el cuadrado resultante es uniforme entre los $L(p)$ de orden $p$, y sigue siéndolo si además se permutan los símbolos al azar.
 
-**Demostración · [Corolario 5.8](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-uniforme).** Por la biyección de [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo), cada cuadrado corresponde a una sola terna (reducido, $\pi$, $\sigma$), y la terna es uniforme entre las $R(p)\,p!\,(p-1)!$. Si $U$ es uniforme y $\phi$ permuta los símbolos, $\phi(U)$ es uniforme porque $\phi$ es una biyección del conjunto de cuadrados; promediando sobre $\phi$ independiente de $U$, también. $\blacksquare$
+**Demostración · [Corolario 5.8](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-uniforme).** Por la biyección de [Proposición 5.6](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-conteo), cada cuadrado corresponde a una sola terna (reducido, $\pi$, $\sigma$), y la terna es uniforme entre las $R(p)\,p!\,(p-1)!$. Si $U$ es uniforme y $\phi$ permuta los símbolos, $\phi(U)$ es uniforme porque $\phi$ es una biyección del conjunto de cuadrados; promediando sobre $\phi$ independiente de $U$, también.
 
 ∎
 
@@ -161,7 +161,7 @@ El mismo argumento, con «en cada columna aparecen todos los tratamientos una ve
 
 **Proyecciones.** Proyectar $y$ sobre las funciones de la fila da las medias de fila; restando la proyección sobre $\mathbf 1$ queda $P_{W_F}y=(\bar y_{i\cdot\cdot}-\bar y_{\cdot\cdot\cdot})$, de norma al cuadrado $\text{SC}_{\text{fila}}$, y lo mismo con tratamientos y columnas. Como los subespacios son perpendiculares, la proyección sobre su suma es la suma de las proyecciones: el ajustado es $\bar y_{\cdot\cdot\cdot}+\hat\alpha_i+\hat\tau_j+\hat\beta_k$ y Pitágoras da [(5.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#eq:dde05-sc). El residuo vive en el complemento, de dimensión $p^2-1-3(p-1)=(p-1)(p-2)$.
 
-**Distribución.** La media $E\,y$ está en $V_0\oplus W_F\oplus W_T\oplus W_C$, así que $P_{W^\perp}y=P_{W^\perp}\varepsilon$ y, por el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)), las normas al cuadrado de las proyecciones de $\varepsilon$ sobre subespacios perpendiculares, divididas por $\sigma^2$, son χ² independientes con las dimensiones como grados de libertad. Para el tratamiento, $P_{W_T}y=P_{W_T}Ey+P_{W_T}\varepsilon$, y $P_{W_T}Ey$ es el vector $(\tau_j-\bar\tau)$, que con la restricción vale $(\tau_j)$ y tiene norma al cuadrado $p\sum\tau_j^2$ (cada tratamiento ocupa $p$ celdas). Como $E\|P_{W_T}\varepsilon\|^2=(p-1)\sigma^2$ y el término cruzado tiene media cero, $E\,\text{SC}_{\text{trat}}=p\sum\tau_j^2+(p-1)\sigma^2$, que dividido entre $p-1$ es [(5.4)](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#eq:dde05-ecm). Bajo $H_0$, $P_{W_T}y=P_{W_T}\varepsilon$ y el cociente de las dos χ² independientes divididas por sus grados de libertad es $F_{p-1,(p-1)(p-2)}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). $\blacksquare$
+**Distribución.** La media $E\,y$ está en $V_0\oplus W_F\oplus W_T\oplus W_C$, así que $P_{W^\perp}y=P_{W^\perp}\varepsilon$ y, por el teorema de Cochran ([Modelos lineales, cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)), las normas al cuadrado de las proyecciones de $\varepsilon$ sobre subespacios perpendiculares, divididas por $\sigma^2$, son χ² independientes con las dimensiones como grados de libertad. Para el tratamiento, $P_{W_T}y=P_{W_T}Ey+P_{W_T}\varepsilon$, y $P_{W_T}Ey$ es el vector $(\tau_j-\bar\tau)$, que con la restricción vale $(\tau_j)$ y tiene norma al cuadrado $p\sum\tau_j^2$ (cada tratamiento ocupa $p$ celdas). Como $E\|P_{W_T}\varepsilon\|^2=(p-1)\sigma^2$ y el término cruzado tiene media cero, $E\,\text{SC}_{\text{trat}}=p\sum\tau_j^2+(p-1)\sigma^2$, que dividido entre $p-1$ es [(5.4)](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#eq:dde05-ecm). Bajo $H_0$, $P_{W_T}y=P_{W_T}\varepsilon$ y el cociente de las dos χ² independientes divididas por sus grados de libertad es $F_{p-1,(p-1)(p-2)}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)).
 
 ∎
 
@@ -221,7 +221,7 @@ $$
 
 Igualar a cero y multiplicar por $p^2/2$ da $x\,(p^2-3p+2)=p(R+C+T)-2G$, y $p^2-3p+2=(p-1)(p-2)>0$ para $p\ge3$. El coeficiente de $x^2$ en SCE es $1-3/p+2/p^2=(p-1)(p-2)/p^2>0$, así que es un mínimo.
 
-Para cada $x$, $\text{SCE}(x)=\min_\theta\|y(x)-X\theta\|^2$, donde $y(x)$ es el vector completado. Entonces $\min_x\text{SCE}(x)=\min_\theta\min_x\|y(x)-X\theta\|^2$, y para $\theta$ fijo el mínimo en $x$ se alcanza con $x$ igual al ajustado $(X\theta)_{\text{celda}}$, que anula ese sumando. Queda $\min_\theta\sum_{\text{observadas}}(y-X\theta)^2$, la SCE con los $p^2-1$ datos, con un grado de libertad menos. $\blacksquare$
+Para cada $x$, $\text{SCE}(x)=\min_\theta\|y(x)-X\theta\|^2$, donde $y(x)$ es el vector completado. Entonces $\min_x\text{SCE}(x)=\min_\theta\min_x\|y(x)-X\theta\|^2$, y para $\theta$ fijo el mínimo en $x$ se alcanza con $x$ igual al ajustado $(X\theta)_{\text{celda}}$, que anula ese sumando. Queda $\min_\theta\sum_{\text{observadas}}(y-X\theta)^2$, la SCE con los $p^2-1$ datos, con un grado de libertad menos.
 
 ∎
 
@@ -265,7 +265,7 @@ $$
 
 Restando, $(k-m)j\equiv a-b$, y como $k\ne m$ son distintos módulo $p$, $k-m$ tiene inverso: $j\equiv(k-m)^{-1}(a-b)$, único, y luego $i\equiv a-kj$, único. Cada par aparece exactamente una vez.
 
-**Potencias de primo.** Todo el argumento usa solo que los elementos no nulos tienen inverso para la multiplicación y las reglas de la suma y el producto: vale en cualquier cuerpo. El cuerpo finito $\mathrm{GF}(q)$ tiene $q$ elementos ([Álgebra, cap. 12](https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html)); se numeran sus elementos de $0$ a $q-1$ y se toma $L_k(i,j)=i+k\cdot j$ en el cuerpo, con $k$ recorriendo los $q-1$ elementos no nulos. $\blacksquare$
+**Potencias de primo.** Todo el argumento usa solo que los elementos no nulos tienen inverso para la multiplicación y las reglas de la suma y el producto: vale en cualquier cuerpo. El cuerpo finito $\mathrm{GF}(q)$ tiene $q$ elementos ([Álgebra, cap. 12](https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html)); se numeran sus elementos de $0$ a $q-1$ y se toma $L_k(i,j)=i+k\cdot j$ en el cuerpo, con $k$ recorriendo los $q-1$ elementos no nulos.
 
 ∎
 
@@ -287,7 +287,7 @@ Con $q=4$ no sirve la aritmética módulo 4: el 2 no tiene inverso, y $i+2j$ ni 
 
 La idea: se renombran los símbolos para que todos tengan la misma primera fila; entonces la celda debajo de la esquina obliga a usar un símbolo distinto en cada cuadrado, y no hay suficientes.
 
-**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-cota).** Renombrar los símbolos de un cuadrado no cambia que sea latino ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)) ni que sea ortogonal a otro: una biyección de los símbolos de $L_1$ manda pares distintos a pares distintos. Renombra los de cada $L_s$ para que su primera fila sea $0,1,\dots,n-1$. Mira la celda $(2,1)$, en la segunda fila y la primera columna. Su símbolo $c_s=L_s(2,1)$ no es 0, porque la primera columna de $L_s$ ya tiene un 0 en la fila 1. Si dos cuadrados distintos tuvieran $c_s=c_t=c$, el par $(c,c)$ aparecería en la celda $(2,1)$ y también en la celda $(1,c+1)$ de la primera fila, donde los dos valen $c$: dos veces, contra la ortogonalidad de $L_s$ y $L_t$. Así, los $c_s$ son $m$ símbolos distintos entre los $n-1$ no nulos, y $m\le n-1$. $\blacksquare$
+**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-cota).** Renombrar los símbolos de un cuadrado no cambia que sea latino ([Proposición 5.7](https://aaramirez.github.io/mate-diseno-de-experimentos/05-cuadrados-latinos.html#dde05-permutar)) ni que sea ortogonal a otro: una biyección de los símbolos de $L_1$ manda pares distintos a pares distintos. Renombra los de cada $L_s$ para que su primera fila sea $0,1,\dots,n-1$. Mira la celda $(2,1)$, en la segunda fila y la primera columna. Su símbolo $c_s=L_s(2,1)$ no es 0, porque la primera columna de $L_s$ ya tiene un 0 en la fila 1. Si dos cuadrados distintos tuvieran $c_s=c_t=c$, el par $(c,c)$ aparecería en la celda $(2,1)$ y también en la celda $(1,c+1)$ de la primera fila, donde los dos valen $c$: dos veces, contra la ortogonalidad de $L_s$ y $L_t$. Así, los $c_s$ son $m$ símbolos distintos entre los $n-1$ no nulos, y $m\le n-1$.
 
 ∎
 

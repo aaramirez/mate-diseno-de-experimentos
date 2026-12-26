@@ -87,7 +87,7 @@ $$
 E(\bar y_{i\cdot}-\bar y_{k\cdot})=\tau_i-\tau_k,\qquad \operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{2\sigma^2}{r}.\tag{1.1}
 $$
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif).** La media del tratamiento $i$ es $\bar y_{i\cdot}=\mu+\tau_i+\bar\varepsilon_{i\cdot}$, con $\bar\varepsilon_{i\cdot}=\frac1r\sum_{j=1}^r\varepsilon_{ij}$. Por linealidad, $E\bar\varepsilon_{i\cdot}=0$, así que $E\bar y_{i\cdot}=\mu+\tau_i$ y la diferencia de esperanzas es $\tau_i-\tau_k$. Por independencia, $\operatorname{Var}\bar\varepsilon_{i\cdot}=\frac1{r^2}\sum_j\operatorname{Var}\varepsilon_{ij}=\frac{r\sigma^2}{r^2}=\frac{\sigma^2}r$. Las medias de dos tratamientos distintos usan errores distintos, que son independientes, así que la covarianza es cero y $\operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{\sigma^2}r+\frac{\sigma^2}r=\frac{2\sigma^2}r$. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif).** La media del tratamiento $i$ es $\bar y_{i\cdot}=\mu+\tau_i+\bar\varepsilon_{i\cdot}$, con $\bar\varepsilon_{i\cdot}=\frac1r\sum_{j=1}^r\varepsilon_{ij}$. Por linealidad, $E\bar\varepsilon_{i\cdot}=0$, así que $E\bar y_{i\cdot}=\mu+\tau_i$ y la diferencia de esperanzas es $\tau_i-\tau_k$. Por independencia, $\operatorname{Var}\bar\varepsilon_{i\cdot}=\frac1{r^2}\sum_j\operatorname{Var}\varepsilon_{ij}=\frac{r\sigma^2}{r^2}=\frac{\sigma^2}r$. Las medias de dos tratamientos distintos usan errores distintos, que son independientes, así que la covarianza es cero y $\operatorname{Var}(\bar y_{i\cdot}-\bar y_{k\cdot})=\frac{\sigma^2}r+\frac{\sigma^2}r=\frac{2\sigma^2}r$.
 
 ∎
 
@@ -199,7 +199,7 @@ $$
 \operatorname{Var}(U_A-U_B)=\frac1{r^2}\Bigl[2\,\frac{r(N-r)}{N(N-1)}D+2\,\frac{r^2}{N(N-1)}D\Bigr]=\frac{2D}{r(N-1)}=\frac{2S_u^2}r.
 $$
 
-**Varianza total.** Condicionada a la asignación, la parte de los errores, $\bar e_A-\bar e_B$, tiene media cero y varianza $2\sigma^2/r$ (la [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif)), sin importar cuál sea la asignación. Por la fórmula de la varianza total, $\operatorname{Var}(\bar y_A-\bar y_B)=\operatorname{Var}(U_A-U_B)+E\bigl[\operatorname{Var}(\bar e_A-\bar e_B\mid\text{asignación})\bigr]=\frac{2S_u^2}r+\frac{2\sigma^2}r$, porque la esperanza condicional de la parte de los errores es cero y no aporta a la varianza. $\blacksquare$
+**Varianza total.** Condicionada a la asignación, la parte de los errores, $\bar e_A-\bar e_B$, tiene media cero y varianza $2\sigma^2/r$ (la [Proposición 1.6](https://aaramirez.github.io/mate-diseno-de-experimentos/01-metodo-experimental.html#dde01-var-dif)), sin importar cuál sea la asignación. Por la fórmula de la varianza total, $\operatorname{Var}(\bar y_A-\bar y_B)=\operatorname{Var}(U_A-U_B)+E\bigl[\operatorname{Var}(\bar e_A-\bar e_B\mid\text{asignación})\bigr]=\frac{2S_u^2}r+\frac{2\sigma^2}r$, porque la esperanza condicional de la parte de los errores es cero y no aporta a la varianza.
 
 ∎
 

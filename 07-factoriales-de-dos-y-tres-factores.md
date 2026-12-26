@@ -29,7 +29,7 @@ El **experimento factorial** (*factorial experiment*) prueba todas las combinaci
 
 **Demostración · [Proposición 7.1](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#dde07-ofat).** **Factorial.** Sin interacción, el efecto del factor $j$ se estima con la media de los $N/2$ panes que lo tienen en el nivel alto menos la de los $N/2$ que lo tienen en el bajo; en cada mitad los demás factores están balanceados, así que su efecto se cancela. Son dos medias independientes de $N/2$ observaciones: la varianza es $\sigma^2/(N/2)+\sigma^2/(N/2)=4\sigma^2/N$.
 
-**Un factor a la vez.** El efecto del factor $j$ es la media de la receta con $j$ cambiado menos la de la receta base, dos medias independientes de $m$ panes: varianza $2\sigma^2/m$. Igualar $2\sigma^2/m=4\sigma^2/N$ da $m=N/2$, y con $k+1$ recetas el total es $(k+1)N/2$. Dividido entre $N$ queda $(k+1)/2$. $\blacksquare$
+**Un factor a la vez.** El efecto del factor $j$ es la media de la receta con $j$ cambiado menos la de la receta base, dos medias independientes de $m$ panes: varianza $2\sigma^2/m$. Igualar $2\sigma^2/m=4\sigma^2/N$ da $m=N/2$, y con $k+1$ recetas el total es $(k+1)N/2$. Dividido entre $N$ queda $(k+1)/2$.
 
 ∎
 
@@ -96,7 +96,7 @@ y la de integral con 25 g, $-0{,}3856$: con mucha levadura, la de fuerza crece m
 
 **Proposición 7.5** (líneas paralelas). Dibuja, para cada nivel $i$ de A, la poligonal que une los puntos $(j,\mu_{ij})$, $j=1,\dots,b$. Todas las poligonales son paralelas (cada una es la otra desplazada verticalmente) si y solo si $(\tau\beta)_{ij}=0$ para todo $i$ y $j$.
 
-**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#dde07-paralelas).** Si $(\tau\beta)_{ij}=0$, $\mu_{ij}=\mu+\tau_i+\beta_j$ y la poligonal $i$ es la poligonal $j\mapsto\mu+\beta_j$ subida $\tau_i$: todas son traslados verticales de la misma. Recíprocamente, si $\mu_{ij}=c_i+g_j$ para ciertos $c_i$ y $g_j$, promediar en $j$ da $\bar\mu_{i\cdot}=c_i+\bar g$, en $i$ da $\bar\mu_{\cdot j}=\bar c+g_j$, y en los dos, $\bar\mu_{\cdot\cdot}=\bar c+\bar g$. Sustituyendo en [(7.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#eq:dde07-inter), $(\tau\beta)_{ij}=c_i+g_j-c_i-\bar g-\bar c-g_j+\bar c+\bar g=0$. $\blacksquare$
+**Demostración · [Proposición 7.5](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#dde07-paralelas).** Si $(\tau\beta)_{ij}=0$, $\mu_{ij}=\mu+\tau_i+\beta_j$ y la poligonal $i$ es la poligonal $j\mapsto\mu+\beta_j$ subida $\tau_i$: todas son traslados verticales de la misma. Recíprocamente, si $\mu_{ij}=c_i+g_j$ para ciertos $c_i$ y $g_j$, promediar en $j$ da $\bar\mu_{i\cdot}=c_i+\bar g$, en $i$ da $\bar\mu_{\cdot j}=\bar c+g_j$, y en los dos, $\bar\mu_{\cdot\cdot}=\bar c+\bar g$. Sustituyendo en [(7.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#eq:dde07-inter), $(\tau\beta)_{ij}=c_i+g_j-c_i-\bar g-\bar c-g_j+\bar c+\bar g=0$.
 
 ∎
 
@@ -146,7 +146,7 @@ La idea: cada pieza es la proyección del vector de datos sobre un subespacio, l
 
 **Las esperanzas.** Si $P$ es la proyección sobre un subespacio $W$ de dimensión $w$ y $y=m+\varepsilon$ con $E\varepsilon=0$ y $\operatorname{Var}\varepsilon=\sigma^2I$, entonces $E\|Py\|^2=\|Pm\|^2+E\|P\varepsilon\|^2=\|Pm\|^2+\sigma^2\operatorname{tr}P=\|Pm\|^2+\sigma^2w$ (el término cruzado tiene media cero). Aquí $m_{ijk}=\mu_{ij}$, y con las restricciones de suma cero $P_{V_A}m$ tiene entradas $\bar\mu_{i\cdot}-\bar\mu_{\cdot\cdot}=\tau_i$, así que $\|P_{V_A}m\|^2=bn\sum_i\tau_i^2$; del mismo modo $\|P_{V_B}m\|^2=an\sum_j\beta_j^2$, $\|P_{V_{AB}}m\|^2=n\sum_{ij}(\tau\beta)_{ij}^2$ y $P_{V_E}m=0$. Dividir entre la dimensión da [(7.3)](https://aaramirez.github.io/mate-diseno-de-experimentos/07-factoriales-de-dos-y-tres-factores.html#eq:dde07-ecm).
 
-**Las leyes.** Con $\varepsilon$ normal, el teorema de Cochran ([Modelos lineales cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) aplicado a la suma directa ortogonal da cuatro χ² independientes con esas dimensiones como grados de libertad, centrales cuando $P m=0$. El cociente de dos de ellas divididas por sus grados de libertad es $F$. $\blacksquare$
+**Las leyes.** Con $\varepsilon$ normal, el teorema de Cochran ([Modelos lineales cap. 3](https://aaramirez.github.io/mate-modelos-lineales/03-normal-en-rn-y-cochran.html)) aplicado a la suma directa ortogonal da cuatro χ² independientes con esas dimensiones como grados de libertad, centrales cuando $P m=0$. El cociente de dos de ellas divididas por sus grados de libertad es $F$.
 
 ∎
 

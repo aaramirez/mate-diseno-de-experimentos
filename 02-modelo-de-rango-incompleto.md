@@ -37,7 +37,7 @@ con los $\varepsilon_{ij}$ independientes, de media cero y varianza $\sigma^2$. 
 
 **La primera columna sobra.** Como cada fila tiene exactamente un 1 en $Z$, $Z\mathbf 1_a=\mathbf 1_N$: la columna de unos es la suma de las indicadoras. Entonces $\operatorname{col}(X)=\operatorname{col}(Z)$ y $\operatorname{rango}X=a$.
 
-**El núcleo.** Por el teorema de la dimensión, el núcleo de $X$ tiene dimensión $(a+1)-a=1$. El vector $n=(1,-1,\dots,-1)^\top$ cumple $Xn=\mathbf 1_N-Z\mathbf 1_a=0$ y no es nulo, así que genera el núcleo. $\blacksquare$
+**El núcleo.** Por el teorema de la dimensión, el núcleo de $X$ tiene dimensión $(a+1)-a=1$. El vector $n=(1,-1,\dots,-1)^\top$ cumple $Xn=\mathbf 1_N-Z\mathbf 1_a=0$ y no es nulo, así que genera el núcleo.
 
 ∎
 
@@ -79,7 +79,7 @@ Para $A=X^\top X$ de un factor, una inversa generalizada se obtiene borrando una
 
 **Parte 1.** $X^\top Xb=X^\top XGX^\top y=X^\top y$, por la igualdad $X^\top XGX^\top=X^\top$ de la parte 2.
 
-**Parte 3.** Si $b$ y $b'$ son soluciones, $X^\top X(b'-b)=0$, y el paso previo (con $A=b'-b$, $B=0$) da $X(b'-b)=0$. Al revés, si $Xt=0$, $X^\top X(b+t)=X^\top Xb=X^\top y$. $\blacksquare$
+**Parte 3.** Si $b$ y $b'$ son soluciones, $X^\top X(b'-b)=0$, y el paso previo (con $A=b'-b$, $B=0$) da $X(b'-b)=0$. Al revés, si $Xt=0$, $X^\top X(b+t)=X^\top Xb=X^\top y$.
 
 ∎
 
@@ -113,7 +113,7 @@ Si el parámetro no está determinado por los datos, ¿qué se puede estimar? La
 
 **Teorema 2.7** (estimable si y solo si está en el espacio de filas). $\lambda^\top\beta$ es estimable si y solo si $\lambda$ está en el espacio de filas de $X$, es decir, $\lambda=X^\top c$ para algún $c$. Equivalentemente, si y solo si $\lambda$ es perpendicular al núcleo de $X$.
 
-**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-espacio-filas).** $E(c^\top y)=c^\top X\beta=(X^\top c)^\top\beta$. Esto es igual a $\lambda^\top\beta$ para todo $\beta$ si y solo si $X^\top c=\lambda$ (tomando $\beta$ igual a cada vector de la base canónica). Así que existe tal $c$ si y solo si $\lambda\in\operatorname{col}(X^\top)$, el espacio de filas de $X$. La equivalencia final es el teorema fundamental del álgebra lineal: el espacio de filas es el complemento ortogonal del núcleo. $\blacksquare$
+**Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-espacio-filas).** $E(c^\top y)=c^\top X\beta=(X^\top c)^\top\beta$. Esto es igual a $\lambda^\top\beta$ para todo $\beta$ si y solo si $X^\top c=\lambda$ (tomando $\beta$ igual a cada vector de la base canónica). Así que existe tal $c$ si y solo si $\lambda\in\operatorname{col}(X^\top)$, el espacio de filas de $X$. La equivalencia final es el teorema fundamental del álgebra lineal: el espacio de filas es el complemento ortogonal del núcleo.
 
 ∎
 
@@ -125,7 +125,7 @@ $$
 
 **Corolario 2.8** (los contrastes son estimables). En el modelo de un factor: $\mu+\tau_i$ es estimable para cada $i$; $\mu$ y cada $\tau_i$ por separado no lo son, y un **contraste** (*contrast*) $\sum_ic_i\tau_i$ con $\sum_ic_i=0$ siempre es estimable.
 
-**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-contrastes).** Se aplica [(2.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#eq:dde02-condicion). Para $\mu+\tau_i$, $\lambda_0=1$ y $\lambda_i=1$: se cumple. Para $\mu$, $\lambda_0=1\neq0$; para $\tau_i$, $\lambda_0=0\neq1$: no se cumple. Para el contraste, $\lambda_0=0=\sum_ic_i$: se cumple. Explícitamente, $\sum_ic_i\tau_i=\sum_ic_i(\mu+\tau_i)$ porque $\sum_ic_i\mu=0$, una combinación de filas de $X$. $\blacksquare$
+**Demostración · [Corolario 2.8](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-contrastes).** Se aplica [(2.2)](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#eq:dde02-condicion). Para $\mu+\tau_i$, $\lambda_0=1$ y $\lambda_i=1$: se cumple. Para $\mu$, $\lambda_0=1\neq0$; para $\tau_i$, $\lambda_0=0\neq1$: no se cumple. Para el contraste, $\lambda_0=0=\sum_ic_i$: se cumple. Explícitamente, $\sum_ic_i\tau_i=\sum_ic_i(\mu+\tau_i)$ porque $\sum_ic_i\mu=0$, una combinación de filas de $X$.
 
 ∎
 
@@ -135,7 +135,7 @@ $$
 
 **Demostración · [Teorema 2.9](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-invariancia).** Con $\lambda=X^\top c$, $\lambda^\top b=c^\top XGX^\top y=c^\top Hy$, y $H$ no depende de $G$ por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion). Es insesgado: $E(c^\top Hy)=c^\top HX\beta=c^\top X\beta=\lambda^\top\beta$. Su varianza es $\sigma^2\|Hc\|^2=\sigma^2c^\top Hc=\sigma^2c^\top XGX^\top c=\sigma^2\lambda^\top G\lambda$, usando que $H$ es simétrica e idempotente.
 
-Si $\lambda$ no está en el espacio de filas, no es perpendicular al núcleo: hay $t$ con $Xt=0$ y $\lambda^\top t\neq0$. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), $b+t$ también es solución, y $\lambda^\top(b+t)\neq\lambda^\top b$. $\blacksquare$
+Si $\lambda$ no está en el espacio de filas, no es perpendicular al núcleo: hay $t$ con $Xt=0$ y $\lambda^\top t\neq0$. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), $b+t$ también es solución, y $\lambda^\top(b+t)\neq\lambda^\top b$.
 
 ∎
 
@@ -151,7 +151,7 @@ $$
 \operatorname{Var}(d^\top y)=\sigma^2\|d\|^2=\sigma^2\|Hc\|^2+\sigma^2\|(I-H)d\|^2=\operatorname{Var}(\lambda^\top b)+\sigma^2\|(I-H)d\|^2.
 $$
 
-El último término es mayor o igual que cero, y es cero solo si $d=Hc$, es decir, si $d^\top y=\lambda^\top b$. $\blacksquare$
+El último término es mayor o igual que cero, y es cero solo si $d=Hc$, es decir, si $d^\top y=\lambda^\top b$.
 
 ∎
 
@@ -177,7 +177,7 @@ Los programas no muestran infinitas soluciones: eligen una agregando una **restr
 
 **Teorema 2.11** (restricciones de identificación). Sea $X$ de $N\times p$ con rango $k<p$ y sea $R$ una matriz de $(p-k)\times p$ tal que la matriz apilada $\binom XR$ tiene rango $p$. Entonces hay exactamente una solución de las ecuaciones normales que cumple $Rb=0$, y para toda función estimable $\lambda^\top\beta$, $\lambda^\top b$ es el mismo que con cualquier otra solución.
 
-**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-identificacion).** Sea $b_0$ una solución. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), las soluciones son $b_0+t$ con $t\in\mathcal N(X)$, el núcleo de $X$, de dimensión $p-k$. Considera la función lineal $t\mapsto Rt$ de $\mathcal N(X)$ en $\mathbb R^{p-k}$. Es inyectiva: si $t\in\mathcal N(X)$ y $Rt=0$, entonces $\binom XRt=0$ y $t=0$, porque la matriz apilada tiene rango $p$. Una función lineal inyectiva entre espacios de la misma dimensión $p-k$ es biyectiva, así que hay un único $t$ con $Rt=-Rb_0$, y $b_0+t$ es la única solución con $Rb=0$. La segunda parte es el [Teorema 2.9](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-invariancia). $\blacksquare$
+**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-identificacion).** Sea $b_0$ una solución. Por el [Lema 2.4](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-solucion), las soluciones son $b_0+t$ con $t\in\mathcal N(X)$, el núcleo de $X$, de dimensión $p-k$. Considera la función lineal $t\mapsto Rt$ de $\mathcal N(X)$ en $\mathbb R^{p-k}$. Es inyectiva: si $t\in\mathcal N(X)$ y $Rt=0$, entonces $\binom XRt=0$ y $t=0$, porque la matriz apilada tiene rango $p$. Una función lineal inyectiva entre espacios de la misma dimensión $p-k$ es biyectiva, así que hay un único $t$ con $Rt=-Rb_0$, y $b_0+t$ es la única solución con $Rb=0$. La segunda parte es el [Teorema 2.9](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-invariancia).
 
 ∎
 
@@ -282,7 +282,7 @@ El numerador es la diferencia $\text{SCE}_0-\text{SCE}$ entre el modelo restring
 
 **Es invertible.** $CGC^\top=LHL^\top=(HL^\top)^\top(HL^\top)$, porque $H$ es simétrica e idempotente, y $HL^\top=XGX^\top L^\top=XGC^\top$. Su rango es el de $HL^\top$. Si $HL^\top a=0$, entonces $C^\top a=X^\top L^\top a=X^\top HL^\top a=0$ (porque $X^\top H=X^\top$), y $a=0$ porque las filas de $C$ son independientes. Luego $HL^\top$ tiene rango $q$ y $CGC^\top$, de $q\times q$, es invertible.
 
-**Se reduce al caso de rango completo.** Elige $k$ columnas independientes de $X$ y llama $X_1$ a la matriz que forman: $\operatorname{col}(X_1)=\operatorname{col}(X)$ y cada columna de $X$ es $X_1$ por algo, así que $X=X_1T$ con $T$ de $k\times p$ y rango $k$. El modelo es $y=X_1\gamma+\varepsilon$ con $\gamma=T\beta$, de rango completo. Como $C=LX=(LX_1)T$, la hipótesis es $C_1\gamma=0$ con $C_1=LX_1$ de rango $q$ (porque $C$ lo tiene). Para ese modelo, el [cap. 5 de Modelos lineales](https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html) prueba que $(C_1\hat\gamma)^\top(C_1(X_1^\top X_1)^{-1}C_1^\top)^{-1}(C_1\hat\gamma)=\text{SCE}_0-\text{SCE}$ y que la F tiene distribución $F_{q,N-k}$. Y $C_1\hat\gamma=LX_1\hat\gamma=LHy=Cb$, $C_1(X_1^\top X_1)^{-1}C_1^\top=LX_1(X_1^\top X_1)^{-1}X_1^\top L^\top=LHL^\top=CGC^\top$, porque la proyección sobre $\operatorname{col}(X_1)=\operatorname{col}(X)$ es $H$. $\blacksquare$
+**Se reduce al caso de rango completo.** Elige $k$ columnas independientes de $X$ y llama $X_1$ a la matriz que forman: $\operatorname{col}(X_1)=\operatorname{col}(X)$ y cada columna de $X$ es $X_1$ por algo, así que $X=X_1T$ con $T$ de $k\times p$ y rango $k$. El modelo es $y=X_1\gamma+\varepsilon$ con $\gamma=T\beta$, de rango completo. Como $C=LX=(LX_1)T$, la hipótesis es $C_1\gamma=0$ con $C_1=LX_1$ de rango $q$ (porque $C$ lo tiene). Para ese modelo, el [cap. 5 de Modelos lineales](https://aaramirez.github.io/mate-modelos-lineales/05-hipotesis-lineal-general.html) prueba que $(C_1\hat\gamma)^\top(C_1(X_1^\top X_1)^{-1}C_1^\top)^{-1}(C_1\hat\gamma)=\text{SCE}_0-\text{SCE}$ y que la F tiene distribución $F_{q,N-k}$. Y $C_1\hat\gamma=LX_1\hat\gamma=LHy=Cb$, $C_1(X_1^\top X_1)^{-1}C_1^\top=LX_1(X_1^\top X_1)^{-1}X_1^\top L^\top=LHL^\top=CGC^\top$, porque la proyección sobre $\operatorname{col}(X_1)=\operatorname{col}(X)$ es $H$.
 
 ∎
 
@@ -319,7 +319,7 @@ La idea: los contrastes normalizados son una base ortonormal del plano de los ve
 **Demostración · [Teorema 2.16](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html#dde02-particion).** Sea $S=\{v\in\mathbb R^a:\sum_iv_i=0\}$, de dimensión $a-1$, y sea $v=\sqrt r\,(\bar y_{1\cdot}-\bar y_{\cdot\cdot},\dots,\bar y_{a\cdot}-\bar y_{\cdot\cdot})^\top$. Como el diseño es balanceado, $\bar y_{\cdot\cdot}$ es el promedio de las $\bar y_{i\cdot}$, así que $v\in S$ y $\|v\|^2=\text{SC}_{\text{trat}}$. Cada $c_k$ está en $S$ y los $u_k=c_k/\|c_k\|$ son ortonormales; $a-1$ vectores ortonormales en un espacio de dimensión $a-1$ son una base. Por Pitágoras, $\|v\|^2=\sum_k(u_k^\top v)^2$. Y como $\sum_ic_{ki}=0$, el término $\bar y_{\cdot\cdot}$ se cancela:
 
 $$
-u_k^\top v=\frac{\sqrt r}{\|c_k\|}\sum_ic_{ki}\bar y_{i\cdot}=\frac{\sqrt r\,\hat L_k}{\|c_k\|},\qquad(u_k^\top v)^2=\frac{\hat L_k^2}{\sum_ic_{ki}^2/r}=\text{SC}(c_k).\qquad\blacksquare
+u_k^\top v=\frac{\sqrt r}{\|c_k\|}\sum_ic_{ki}\bar y_{i\cdot}=\frac{\sqrt r\,\hat L_k}{\|c_k\|},\qquad(u_k^\top v)^2=\frac{\hat L_k^2}{\sum_ic_{ki}^2/r}=\text{SC}(c_k).
 $$
 
 ∎

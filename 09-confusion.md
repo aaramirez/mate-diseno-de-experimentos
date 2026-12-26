@@ -82,7 +82,7 @@ $$
 E\,l_V=\frac1{2^{n-1}}\Bigl(\mu\sum_xx_V+\sum_c\delta_c\sum_{x\in B_c}x_V+\tfrac12\sum_UE_U\sum_xx_Vx_U\Bigr)=\frac1{2^{n-1}}\Bigl(0+\sum_c\delta_c\sum_{x\in B_c}x_V+\tfrac12E_V2^n\Bigr).
 $$
 
-Si $V\neq W$, la suma de $x_V$ en cada bloque es cero por el punto 2 y queda $E_V$. Si $V=W$, $x_W$ vale una constante $s_c=\pm1$ en $B_c$ y $\sum_{x\in B_c}x_W=s_c2^{n-1}$; el término del bloque es $s_0\delta_0+s_1\delta_1=\pm(\delta_1-\delta_0)$ porque $s_1=-s_0$. $\blacksquare$
+Si $V\neq W$, la suma de $x_V$ en cada bloque es cero por el punto 2 y queda $E_V$. Si $V=W$, $x_W$ vale una constante $s_c=\pm1$ en $B_c$ y $\sum_{x\in B_c}x_W=s_c2^{n-1}$; el término del bloque es $s_0\delta_0+s_1\delta_1=\pm(\delta_1-\delta_0)$ porque $s_1=-s_0$.
 
 ∎
 
@@ -125,7 +125,7 @@ donde $V\triangle W$ es la diferencia simétrica, las letras que están en uno s
 
 **Lo de afuera no.** Si $U$ no está en el subgrupo, su vector no está en el espacio generado por los de $W_1,\dots,W_p$, y los $p+1$ vectores son independientes. La aplicación $x\mapsto(L_{W_1},\dots,L_{W_p},L_U)$ tiene rango $p+1$, es sobreyectiva sobre $\mathrm{GF}(2)^{p+1}$ y cada valor tiene $2^{n-p-1}$ preimágenes. Dentro de cada bloque (un valor fijo de las primeras $p$ coordenadas) hay $2^{n-p-1}$ tratamientos con $L_U=0$ y otros tantos con $L_U=1$: la columna de $U$ es mitad $+$ y mitad $-$, y el argumento del punto 3 de [Proposición 9.4](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-dos) muestra que los bloques se cancelan en $l_U$.
 
-**Cuenta.** El subgrupo generado por $p$ vectores independientes tiene $2^p$ elementos, así que hay $2^p-1$ confundidos: uno por cada grado de libertad entre los $2^p$ bloques. $\blacksquare$
+**Cuenta.** El subgrupo generado por $p$ vectores independientes tiene $2^p$ elementos, así que hay $2^p-1$ confundidos: uno por cada grado de libertad entre los $2^p$ bloques.
 
 ∎
 
@@ -153,7 +153,7 @@ $$
 
 es insesgada, tiene varianza $\sigma^2/(r_V2^{n-2})$ y su suma de cuadrados es $\text{SC}_V=\bigl(\sum_{k\in R_V}c_V^{(k)}\bigr)^2/(r_V2^n)$, donde $c_V^{(k)}=\sum x_Vy$ es el contraste de $V$ en la réplica $k$. La información relativa sobre $V$ respecto de un diseño sin confusión es $r_V/r$.
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-parcial).** Por [Proposición 9.4](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-dos), cada $l_V^{(k)}$ con $k\in R_V$ es insesgada para $E_V$, y el promedio también. Cada una es $c_V^{(k)}/2^{n-1}$, una combinación de $2^n$ observaciones independientes con coeficientes $\pm1/2^{n-1}$, así que $\operatorname{Var}l_V^{(k)}=2^n\sigma^2/2^{2(n-1)}=\sigma^2/2^{n-2}$. Las réplicas usan panes distintos y son independientes: el promedio de $r_V$ de ellas tiene varianza $\sigma^2/(r_V2^{n-2})$. Sin confusión, $r_V=r$; el cociente de las varianzas es $r_V/r$. La suma de cuadrados de un contraste $\sum_jc_jy_j$ es $(\sum c_jy_j)^2/\sum c_j^2$ ([cap. 2](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html)); aquí el contraste juntado tiene $r_V2^n$ coeficientes $\pm1$. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-parcial).** Por [Proposición 9.4](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-dos), cada $l_V^{(k)}$ con $k\in R_V$ es insesgada para $E_V$, y el promedio también. Cada una es $c_V^{(k)}/2^{n-1}$, una combinación de $2^n$ observaciones independientes con coeficientes $\pm1/2^{n-1}$, así que $\operatorname{Var}l_V^{(k)}=2^n\sigma^2/2^{2(n-1)}=\sigma^2/2^{n-2}$. Las réplicas usan panes distintos y son independientes: el promedio de $r_V$ de ellas tiene varianza $\sigma^2/(r_V2^{n-2})$. Sin confusión, $r_V=r$; el cociente de las varianzas es $r_V/r$. La suma de cuadrados de un contraste $\sum_jc_jy_j$ es $(\sum c_jy_j)^2/\sum c_j^2$ ([cap. 2](https://aaramirez.github.io/mate-diseno-de-experimentos/02-modelo-de-rango-incompleto.html)); aquí el contraste juntado tiene $r_V2^n$ coeficientes $\pm1$.
 
 ∎
 
@@ -334,7 +334,7 @@ Mira solo el horno 1 de la réplica 1: $(1)$, $ab$, $ac$ y $bc$, medio 2³. Ahí
 
 **Proposición 9.12** (cada bloque es una fracción). En un 2ⁿ repartido en $2^p$ bloques con el subgrupo confundido $\mathcal W=\{I,W_1,\dots\}$, dentro de cada bloque cada columna $x_W$ con $W\in\mathcal W$ es una constante $s_W=\pm1$, y para todo efecto $V$ las columnas de $V$ y de $VW$ cumplen $x_{VW}=s_Wx_V$ en ese bloque. Con los datos de un solo bloque, $V$ y $VW$ no se pueden separar.
 
-**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-fraccion).** Que $x_W$ es constante en cada bloque es la parte «confundido» de [Teorema 9.6](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-teo-grupo). Por el punto 1 del mismo teorema, $x_{VW}=x_Vx_W=s_Wx_V$ casilla por casilla dentro del bloque. Dos columnas proporcionales dan el mismo contraste salvo el signo, así que ninguna función de esos datos distingue $E_V$ de $\pm E_{VW}$. $\blacksquare$
+**Demostración · [Proposición 9.12](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-prop-fraccion).** Que $x_W$ es constante en cada bloque es la parte «confundido» de [Teorema 9.6](https://aaramirez.github.io/mate-diseno-de-experimentos/09-confusion.html#dde09-teo-grupo). Por el punto 1 del mismo teorema, $x_{VW}=x_Vx_W=s_Wx_V$ casilla por casilla dentro del bloque. Dos columnas proporcionales dan el mismo contraste salvo el signo, así que ninguna función de esos datos distingue $E_V$ de $\pm E_{VW}$.
 
 ∎
 
